@@ -369,6 +369,10 @@ import {
   MIDDLE_SIMUL_SERIES,
 } from "./seriesMiddle";
 import {
+  MA_SIGNED_NUMBER_SERIES,
+  MIDDLE_ALGEBRA_SERIES_LIST,
+} from "./seriesMiddleAlgebra";
+import {
   PROOF_AM_GM_SERIES,
   PROOF_BINOMIAL_SERIES,
   PROOF_CUBIC_SERIES,
@@ -1160,7 +1164,16 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     shortDescription:
       "n 進法（束ね方を決めて、余りを並べる）— 数そのものと書き表し方は別のもの。重みで読む・割って余りを下から並べる・n でくり上がるたし算・桁数・底の逆算・2 進から 8 進へ区切って移る・分銅と 2 進法まで",
   },
-  /* 中学校数学 */
+  /* 中学校数学 — 代数の鎖（体系数学1 の章順。背骨 docs/middle_signed_numbers_design.md） */
+  {
+    series: MA_SIGNED_NUMBER_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "正の数と負の数",
+    shortDescription:
+      "符号のついた数（0 を基準に見直す）— 小学校の 0 と数直線から出発。温度・東西・平均点との違いを符号で表し、絶対値と大小まで",
+  },
+  /* 中学校数学（初期の試作） */
   {
     series: MIDDLE_SIMUL_SERIES,
     subject: "middle",
@@ -2822,6 +2835,7 @@ export const ALL_STATIC_SERIES: LearnerSeries[] = [
   ...FUNCTIONS_GRAPHS_SERIES_LIST,
   ...TRIG_RATIO_SERIES_LIST,
   ...ALGEBRA_1_SERIES_LIST,
+  ...MIDDLE_ALGEBRA_SERIES_LIST,
   ...MIDDLE_SCHOOL_SERIES_LIST,
   ...ALGEBRA_2_SERIES_LIST,
   ...MATH3_FUNCTIONS_SERIES_LIST,

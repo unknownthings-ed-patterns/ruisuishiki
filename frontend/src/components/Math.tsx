@@ -3586,6 +3586,65 @@ export function NumLineExternal() {
 /**
  * Step 1 用の足場図：A(2), B(8) の距離。具体値は座標だけ表示。
  */
+/**
+ * 中学代数 系列1 step1 用：温度計。0℃ を基準にし、0 より下の目もりには数を書かない（答えを書かない）。
+ */
+export function Ms1Thermometer() {
+  const stroke = "var(--foreground)";
+  const accent = "var(--accent)";
+  const muted = "var(--muted)";
+  // 目もり：+10 → y=30、0 → y=110、-10 → y=190（1 度 = 8 px）
+  const y = (t: number) => 110 - t * 8;
+  const ticks = [10, 8, 6, 4, 2, 0, -2, -4, -6, -8, -10];
+  return (
+    <svg viewBox="0 0 240 240" className="w-full h-auto" style={{ maxWidth: 240 }} role="img" aria-label="温度計。0 度の目もりが基準で、その下にも目もりが続いている。0 度より下の目もりには数が書かれていない">
+      {/* 管 */}
+      <rect x="96" y="20" width="22" height="182" rx="11" fill="none" stroke={stroke} strokeWidth="1.5" />
+      <circle cx="107" cy="214" r="16" fill="none" stroke={stroke} strokeWidth="1.5" />
+      {ticks.map((t) => (
+        <line key={t} x1={t % 10 === 0 ? 118 : 118} y1={y(t)} x2={t % 10 === 0 ? 132 : 126} y2={y(t)} stroke={t === 0 ? accent : muted} strokeWidth={t === 0 ? 2 : 0.9} />
+      ))}
+      <text x="138" y={y(10) + 4} fontSize="12" fill={muted}>10</text>
+      <text x="138" y={y(0) + 4} fontSize="13" fill={accent} fontWeight="700">0℃（基準）</text>
+      <text x="138" y={y(-10) + 4} fontSize="13" fill={accent} fontWeight="700">?</text>
+      <text x="138" y={y(-5) + 4} fontSize="13" fill={accent} fontWeight="700">?</text>
+      <text x="40" y={y(6)} fontSize="12" fill={muted} textAnchor="middle">高い</text>
+      <text x="40" y={y(6) + 16} fontSize="14" fill={muted} textAnchor="middle">↑</text>
+      <text x="40" y={y(-6) - 4} fontSize="14" fill={muted} textAnchor="middle">↓</text>
+      <text x="40" y={y(-6) + 12} fontSize="12" fill={muted} textAnchor="middle">低い</text>
+    </svg>
+  );
+}
+
+/**
+ * 中学代数 系列1 step7 用：−4.5 の点と原点との距離。距離の値は書かない。
+ */
+export function Ms1AbsDistance() {
+  const stroke = "var(--foreground)";
+  const accent = "var(--accent)";
+  const muted = "var(--muted)";
+  // 0 → x=180、1 単位 = 24 px（-6〜6）
+  const x = (v: number) => 180 + v * 24;
+  return (
+    <svg viewBox="0 0 360 120" className="w-full h-auto" style={{ maxWidth: 360 }} role="img" aria-label="数直線上の −4.5 を表す点 P と原点 O。2 点の距離はまだ分からない">
+      <line x1="20" y1="72" x2="340" y2="72" stroke={stroke} strokeWidth="1.5" />
+      <polyline points="334,67 340,72 334,77" fill="none" stroke={stroke} strokeWidth="1.2" />
+      {[-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].map((v) => (
+        <line key={v} x1={x(v)} y1="68" x2={x(v)} y2="76" stroke={muted} strokeWidth="0.8" />
+      ))}
+      {[-5, 0, 5].map((v) => (
+        <text key={v} x={x(v)} y="90" fontSize="10" fill={muted} textAnchor="middle">{v === -5 ? "−5" : v}</text>
+      ))}
+      <circle cx={x(0)} cy="72" r="3.5" fill={stroke} />
+      <text x={x(0)} y="108" fontSize="12" fill={stroke} textAnchor="middle" fontWeight="600">O（原点）</text>
+      <circle cx={x(-4.5)} cy="72" r="4.5" fill={accent} />
+      <text x={x(-4.5)} y="108" fontSize="12" fill={accent} textAnchor="middle" fontWeight="700">P（−4.5）</text>
+      <path d={`M ${x(-4.5)},58 Q ${(x(-4.5) + x(0)) / 2},30 ${x(0)},58`} fill="none" stroke={accent} strokeWidth="1.2" />
+      <text x={(x(-4.5) + x(0)) / 2} y="30" fontSize="13" fill={accent} textAnchor="middle" fontWeight="700">距離 = ?</text>
+    </svg>
+  );
+}
+
 export function NumLineDistStep1() {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
@@ -14264,6 +14323,20 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <NumLineExternal />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS1_THERMOMETER>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms1Thermometer />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS1_ABS_DISTANCE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms1AbsDistance />
             </div>
           );
         }
