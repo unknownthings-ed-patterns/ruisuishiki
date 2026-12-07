@@ -372,6 +372,7 @@ import {
   MA_SIGNED_NUMBER_SERIES,
   MA_SIGNED_ADDSUB_SERIES,
   MA_SIGNED_MULDIV_SERIES,
+  MA_SIGNED_FOUR_OPS_SERIES,
   MIDDLE_ALGEBRA_SERIES_LIST,
 } from "./seriesMiddleAlgebra";
 import {
@@ -1190,6 +1191,14 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     topicGroup: "正の数と負の数",
     shortDescription:
       "正負の数の乗法と除法（負×負はなぜ正か）— 速さ×時間で東西の移動を見直し、符号のきまりを場面から導く。累乗・逆数・基準との違いから平均まで",
+  },
+  {
+    series: MA_SIGNED_FOUR_OPS_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "正の数と負の数",
+    shortDescription:
+      "四則の混じった計算と分配法則（式は項の和）— 計算の順序・かっこ・分配法則を「項」の見方でまとめる。わり算はどこまで配れるか、負の数の魔方陣まで。素因数分解は高校数学の「素数」「素因数分解と約数の設計図」の前半を歩く",
   },
   /* 中学校数学（初期の試作） */
   {

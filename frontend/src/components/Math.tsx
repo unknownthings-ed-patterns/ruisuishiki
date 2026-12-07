@@ -3819,6 +3819,74 @@ export function Ms3WestWalker() {
   return <WalkerLine speed={-5} ask={-2} aria="東西の数直線。西へ時速 5 km で歩く人の、3 時間前から 3 時間後までの位置。現在が 0、1 時間後が −5。2 時間前の位置は書かれていない" />;
 }
 
+/** 中学代数 系列4 step1：式を項ごとに囲む。各項の値・答えは書かない。 */
+export function Ms4Terms() {
+  const stroke = "var(--foreground)";
+  const accent = "var(--accent)";
+  const muted = "var(--muted)";
+  return (
+    <svg viewBox="0 0 360 130" className="w-full h-auto" style={{ maxWidth: 360 }} role="img" aria-label="式 15 + (−4)×3 を、15 と (−4)×3 の 2 つの項に分けて囲んだ図。それぞれの項の値は書かれていない">
+      <rect x="60" y="34" width="60" height="40" rx="8" fill="none" stroke={accent} strokeWidth="1.8" />
+      <text x="90" y="62" fontSize="24" fill={stroke} textAnchor="middle" fontFamily="serif">15</text>
+      <text x="150" y="62" fontSize="24" fill={stroke} textAnchor="middle" fontFamily="serif">+</text>
+      <rect x="180" y="34" width="140" height="40" rx="8" fill="none" stroke={accent} strokeWidth="1.8" />
+      <text x="250" y="62" fontSize="24" fill={stroke} textAnchor="middle" fontFamily="serif">(−4) × 3</text>
+      <text x="90" y="94" fontSize="12" fill={accent} textAnchor="middle" fontWeight="700">項（持ち点）</text>
+      <text x="250" y="94" fontSize="12" fill={accent} textAnchor="middle" fontWeight="700">項（減点の合計）</text>
+      <text x="150" y="96" fontSize="13" fill={muted} textAnchor="middle">↑</text>
+      <text x="150" y="116" fontSize="11" fill={muted} textAnchor="middle">項どうしを「+」がつなぐ</text>
+    </svg>
+  );
+}
+
+/** 中学代数 系列4 step5：長方形の面積を 2 つに分ける（分配法則）。値は書かず □○△ のみ。 */
+export function Ms4Area() {
+  const stroke = "var(--foreground)";
+  const accent = "var(--accent)";
+  const muted = "var(--muted)";
+  return (
+    <svg viewBox="0 0 340 190" className="w-full h-auto" style={{ maxWidth: 340 }} role="img" aria-label="縦が △、横が □ と ○ に分かれた長方形。全体の面積 (□+○)×△ は、左の □×△ と右の ○×△ の和">
+      <rect x="50" y="40" width="150" height="100" fill="none" stroke={stroke} strokeWidth="1.5" />
+      <rect x="200" y="40" width="100" height="100" fill="none" stroke={stroke} strokeWidth="1.5" />
+      <text x="125" y="96" fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">□ × △</text>
+      <text x="250" y="96" fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">○ × △</text>
+      <text x="125" y="30" fontSize="15" fill={stroke} textAnchor="middle">□</text>
+      <text x="250" y="30" fontSize="15" fill={stroke} textAnchor="middle">○</text>
+      <text x="34" y="96" fontSize="15" fill={stroke} textAnchor="middle">△</text>
+      <line x1="50" y1="156" x2="300" y2="156" stroke={muted} strokeWidth="1" />
+      <line x1="50" y1="150" x2="50" y2="162" stroke={muted} strokeWidth="1" />
+      <line x1="300" y1="150" x2="300" y2="162" stroke={muted} strokeWidth="1" />
+      <text x="175" y="178" fontSize="13" fill={muted} textAnchor="middle">全体の横 = □ + ○</text>
+    </svg>
+  );
+}
+
+/** 中学代数 系列4 step10：負の数の入った魔方陣。ア と空いたますの数は書かない。 */
+export function Ms4Magic() {
+  const stroke = "var(--foreground)";
+  const accent = "var(--accent)";
+  const cells: string[][] = [
+    ["−4", "", "−8"],
+    ["ア", "−2", ""],
+    ["", "", "0"],
+  ];
+  const s = 56;
+  const ox = 30;
+  const oy = 14;
+  return (
+    <svg viewBox="0 0 228 200" className="w-full h-auto" style={{ maxWidth: 228 }} role="img" aria-label="3 行 3 列の魔方陣。1 行目は −4、空き、−8。2 行目は ア、−2、空き。3 行目は空き、空き、0">
+      {cells.map((row, r) =>
+        row.map((c, k) => (
+          <g key={`${r}-${k}`}>
+            <rect x={ox + k * s} y={oy + r * s} width={s} height={s} fill="none" stroke={stroke} strokeWidth="1.5" />
+            <text x={ox + k * s + s / 2} y={oy + r * s + s / 2 + 7} fontSize="20" fill={c === "ア" ? accent : stroke} textAnchor="middle" fontWeight={c === "ア" ? 700 : 400}>{c}</text>
+          </g>
+        )),
+      )}
+    </svg>
+  );
+}
+
 export function NumLineDistStep1() {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
@@ -14546,6 +14614,27 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <Ms3WestWalker />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS4_TERMS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms4Terms />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS4_AREA>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms4Area />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS4_MAGIC>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms4Magic />
             </div>
           );
         }
