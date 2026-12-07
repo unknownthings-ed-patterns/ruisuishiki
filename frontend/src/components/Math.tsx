@@ -3645,6 +3645,180 @@ export function Ms1AbsDistance() {
   );
 }
 
+/**
+ * 中学代数 系列2 用の共通部品：数直線上の移動の矢印。終点の数は書かず「?」にする。
+ * moves の row は矢印を置く段（0 が数直線のすぐ上、1 がその上）。
+ */
+function SignedMoveLine({
+  min,
+  max,
+  moves,
+  end,
+  numbered,
+  aria,
+}: {
+  min: number;
+  max: number;
+  moves: { from: number; to: number; label: string; row: number; tone: "pos" | "neg" }[];
+  end: number;
+  numbered: number[];
+  aria: string;
+}) {
+  const stroke = "var(--foreground)";
+  const accent = "var(--accent)";
+  const muted = "var(--muted)";
+  const left = 24;
+  const right = 376;
+  const unit = (right - left) / (max - min);
+  const x = (v: number) => left + (v - min) * unit;
+  const axisY = 120;
+  const rowY = (r: number) => axisY - 26 - r * 34;
+  const ticks: number[] = [];
+  for (let v = min; v <= max; v++) ticks.push(v);
+  const minus = (v: number) => (v < 0 ? `−${-v}` : `${v}`);
+  return (
+    <svg viewBox="0 0 400 160" className="w-full h-auto" style={{ maxWidth: 400 }} role="img" aria-label={aria}>
+      <line x1={left - 8} y1={axisY} x2={right + 12} y2={axisY} stroke={stroke} strokeWidth="1.5" />
+      <polyline points={`${right + 6},${axisY - 5} ${right + 12},${axisY} ${right + 6},${axisY + 5}`} fill="none" stroke={stroke} strokeWidth="1.2" />
+      {ticks.map((v) => (
+        <line key={v} x1={x(v)} y1={axisY - 4} x2={x(v)} y2={axisY + 4} stroke={v === 0 ? stroke : muted} strokeWidth={v === 0 ? 1.4 : 0.8} />
+      ))}
+      {numbered.map((v) => (
+        <text key={v} x={x(v)} y={axisY + 20} fontSize="12" fill={muted} textAnchor="middle">{minus(v)}</text>
+      ))}
+      {moves.map((m, i) => {
+        const y = rowY(m.row);
+        const dir = m.to > m.from ? 1 : -1;
+        const color = m.tone === "pos" ? accent : "#d9822b";
+        return (
+          <g key={i}>
+            <line x1={x(m.from)} y1={y} x2={x(m.to) - dir * 6} y2={y} stroke={color} strokeWidth="3" />
+            <polygon points={`${x(m.to)},${y} ${x(m.to) - dir * 9},${y - 5} ${x(m.to) - dir * 9},${y + 5}`} fill={color} />
+            <line x1={x(m.from)} y1={y} x2={x(m.from)} y2={axisY} stroke={muted} strokeWidth="0.7" strokeDasharray="3 3" />
+            <text x={(x(m.from) + x(m.to)) / 2} y={y - 7} fontSize="13" fill={color} textAnchor="middle" fontWeight="700">{m.label}</text>
+          </g>
+        );
+      })}
+      <line x1={x(end)} y1={rowY(0)} x2={x(end)} y2={axisY} stroke={muted} strokeWidth="0.7" strokeDasharray="3 3" />
+      <circle cx={x(end)} cy={axisY} r="4.5" fill={accent} />
+      <text x={x(end)} y={axisY + 36} fontSize="14" fill={accent} textAnchor="middle" fontWeight="700">?</text>
+    </svg>
+  );
+}
+
+/** 中学代数 系列2 step1：原点から正の向きに 2 回進む。終点は「?」。 */
+export function Ms2TwoMoves() {
+  return (
+    <SignedMoveLine
+      min={-2}
+      max={11}
+      moves={[
+        { from: 0, to: 4, label: "+4", row: 0, tone: "pos" },
+        { from: 4, to: 9, label: "+5", row: 0, tone: "pos" },
+      ]}
+      end={9}
+      numbered={[0]}
+      aria="数直線。原点から正の向きに 4 進み、そこからさらに正の向きに 5 進む。終点の数は書かれていない"
+    />
+  );
+}
+
+/** 中学代数 系列2 step3：正の向きに進んでから、負の向きに引き返す。終点は「?」。 */
+export function Ms2GoBack() {
+  return (
+    <SignedMoveLine
+      min={-2}
+      max={11}
+      moves={[
+        { from: 0, to: 9, label: "+9", row: 1, tone: "pos" },
+        { from: 9, to: 5, label: "−4", row: 0, tone: "neg" },
+      ]}
+      end={5}
+      numbered={[0]}
+      aria="数直線。原点から正の向きに 9 進み、そこから負の向きに 4 引き返す。終点の数は書かれていない"
+    />
+  );
+}
+
+/** 中学代数 系列2 step6：「+3 より 8 小さい」＝「+3 より −8 大きい」は同じ移動。終点は「?」。 */
+export function Ms2SubAsAdd() {
+  return (
+    <SignedMoveLine
+      min={-7}
+      max={5}
+      moves={[
+        { from: 0, to: 3, label: "+3", row: 1, tone: "pos" },
+        { from: 3, to: -5, label: "8 小さい ＝ −8 大きい", row: 0, tone: "neg" },
+      ]}
+      end={-5}
+      numbered={[0, 3]}
+      aria="数直線。原点から +3 の点へ進み、そこから負の向きに 8 進む。この移動は「8 小さい」とも「−8 大きい」とも読める。終点の数は書かれていない"
+    />
+  );
+}
+
+/**
+ * 中学代数 系列3 用の共通部品：東西の数直線と時刻。
+ * speed＝東向きを正とした時速（km）。数は 0 と「1 時間後」の位置だけ書き、ask の時刻は「?」にする。
+ */
+function WalkerLine({ speed, ask, aria }: { speed: number; ask: number; aria: string }) {
+  const stroke = "var(--foreground)";
+  const accent = "var(--accent)";
+  const muted = "var(--muted)";
+  const hours = [-3, -2, -1, 0, 1, 2, 3];
+  const cx = 200;
+  const step = 52; // 1 時間ぶんの移動の幅（px）
+  const x = (h: number) => cx + Math.sign(speed) * h * step;
+  const axisY = 110;
+  const timeLabel = (h: number) => (h === 0 ? "現在" : h > 0 ? `${h}時間後` : `${-h}時間前`);
+  const minus = (v: number) => (v < 0 ? `−${-v}` : `+${v}`);
+  const color = speed > 0 ? accent : "#d9822b";
+  const order = hours; // 時刻の早い順に矢印をつなぐ（西向きなら右から左へ）
+  return (
+    <svg viewBox="0 0 400 170" className="w-full h-auto" style={{ maxWidth: 400 }} role="img" aria-label={aria}>
+      <text x="14" y={axisY - 6} fontSize="13" fill={muted}>西</text>
+      <text x="374" y={axisY - 6} fontSize="13" fill={muted}>東</text>
+      <line x1="30" y1={axisY} x2="370" y2={axisY} stroke={stroke} strokeWidth="1.5" />
+      <polyline points={`364,${axisY - 5} 370,${axisY} 364,${axisY + 5}`} fill="none" stroke={stroke} strokeWidth="1.2" />
+      {hours.map((h) => (
+        <g key={h}>
+          <line x1={x(h)} y1={axisY - 4} x2={x(h)} y2={axisY + 4} stroke={h === 0 ? stroke : muted} strokeWidth={h === 0 ? 1.4 : 0.8} />
+          <text x={x(h)} y="30" fontSize="11" fill={h === ask ? accent : muted} textAnchor="middle" fontWeight={h === ask ? 700 : 400}>{timeLabel(h)}</text>
+          <line x1={x(h)} y1="36" x2={x(h)} y2={axisY - 6} stroke={muted} strokeWidth="0.6" strokeDasharray="2 3" />
+        </g>
+      ))}
+      {order.slice(0, -1).map((h, i) => {
+        const a = x(h);
+        const b = x(order[i + 1]);
+        const dir = b > a ? 1 : -1;
+        const y = axisY - 18;
+        return (
+          <g key={h}>
+            <line x1={a + dir * 3} y1={y} x2={b - dir * 7} y2={y} stroke={color} strokeWidth="2.5" />
+            <polygon points={`${b - dir * 1},${y} ${b - dir * 9},${y - 4} ${b - dir * 9},${y + 4}`} fill={color} />
+          </g>
+        );
+      })}
+      <text x={x(0)} y={axisY + 20} fontSize="12" fill={stroke} textAnchor="middle">0</text>
+      <text x={x(1)} y={axisY + 20} fontSize="12" fill={muted} textAnchor="middle">{minus(speed)}</text>
+      <text x={x(ask)} y={axisY + 22} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">?</text>
+      <text x="200" y={axisY + 50} fontSize="12" fill={color} textAnchor="middle" fontWeight="700">
+        {speed > 0 ? `東へ時速 ${speed} km（単位 km）` : `西へ時速 ${-speed} km（単位 km）`}
+      </text>
+    </svg>
+  );
+}
+
+/** 中学代数 系列3 step1：東へ時速 4 km の人。3 時間後の位置は「?」。 */
+export function Ms3EastWalker() {
+  return <WalkerLine speed={4} ask={3} aria="東西の数直線。東へ時速 4 km で歩く人の、3 時間前から 3 時間後までの位置。現在が 0、1 時間後が +4。3 時間後の位置は書かれていない" />;
+}
+
+/** 中学代数 系列3 step4：西へ時速 5 km の人。2 時間前の位置は「?」。 */
+export function Ms3WestWalker() {
+  return <WalkerLine speed={-5} ask={-2} aria="東西の数直線。西へ時速 5 km で歩く人の、3 時間前から 3 時間後までの位置。現在が 0、1 時間後が −5。2 時間前の位置は書かれていない" />;
+}
+
 export function NumLineDistStep1() {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
@@ -14337,6 +14511,41 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <Ms1AbsDistance />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS2_TWO_MOVES>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms2TwoMoves />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS2_GO_BACK>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms2GoBack />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS2_SUB_AS_ADD>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms2SubAsAdd />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS3_EAST_WALKER>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms3EastWalker />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS3_WEST_WALKER>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms3WestWalker />
             </div>
           );
         }

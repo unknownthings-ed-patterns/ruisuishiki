@@ -370,6 +370,8 @@ import {
 } from "./seriesMiddle";
 import {
   MA_SIGNED_NUMBER_SERIES,
+  MA_SIGNED_ADDSUB_SERIES,
+  MA_SIGNED_MULDIV_SERIES,
   MIDDLE_ALGEBRA_SERIES_LIST,
 } from "./seriesMiddleAlgebra";
 import {
@@ -1172,6 +1174,22 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     topicGroup: "正の数と負の数",
     shortDescription:
       "符号のついた数（0 を基準に見直す）— 小学校の 0 と数直線から出発。温度・東西・平均点との違いを符号で表し、絶対値と大小まで",
+  },
+  {
+    series: MA_SIGNED_ADDSUB_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "正の数と負の数",
+    shortDescription:
+      "正負の数の加法と減法（ひく＝向きを変えてたす）— 数直線の上の移動として、同じ符号・ちがう符号の和、負の数をひくと大きくなる理由、項の並びまで",
+  },
+  {
+    series: MA_SIGNED_MULDIV_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "正の数と負の数",
+    shortDescription:
+      "正負の数の乗法と除法（負×負はなぜ正か）— 速さ×時間で東西の移動を見直し、符号のきまりを場面から導く。累乗・逆数・基準との違いから平均まで",
   },
   /* 中学校数学（初期の試作） */
   {
