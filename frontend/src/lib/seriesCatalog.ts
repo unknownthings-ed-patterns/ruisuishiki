@@ -383,6 +383,11 @@ import { MA_EQ_LINEAR_SERIES } from "./seriesMiddleEq10";
 import { MA_EQ_LINEAR_APPLY_SERIES } from "./seriesMiddleEq11";
 import { MA_EQ_SIMUL_SERIES } from "./seriesMiddleEq12";
 import { MA_EQ_SIMUL_APPLY_SERIES } from "./seriesMiddleEq13";
+import { MA_FN_PROPORTION_SERIES } from "./seriesMiddleFn14";
+import { MA_FN_INVERSE_SERIES } from "./seriesMiddleFn15";
+import { MA_FN_LINEAR_SERIES } from "./seriesMiddleFn16";
+import { MA_FN_EQUATION_GRAPH_SERIES } from "./seriesMiddleFn17";
+import { MA_FN_LINEAR_APPLY_SERIES } from "./seriesMiddleFn18";
 import {
   PROOF_AM_GM_SERIES,
   PROOF_BINOMIAL_SERIES,
@@ -1278,7 +1283,47 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     subjectLabel: "中学校数学",
     topicGroup: "方程式",
     shortDescription:
-      "連立方程式の利用（等しい関係を 2 つ見つける）— 個数と代金・速さ・食塩水・増減の割合（何を文字に置くか）・3 元・位の数まで",
+      "連立方程式の利用（等しい関係を 2 つ見つける）— 個数と代金・速さ・食塩水・増減の割合（何を文字に置くか）・3 元・位の数まで。続く第4章 不等式は高校数学の「1次不等式（向きまで面倒を見る）」を歩く",
+  },
+  {
+    series: MA_FN_PROPORTION_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "1次関数",
+    shortDescription:
+      "関数と比例（商がいつも同じ）— 表から式へ、負の数への拡張、座標と対称な点、比例定数が負のとき「ともに増える」が崩れる理由まで",
+  },
+  {
+    series: MA_FN_INVERSE_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "1次関数",
+    shortDescription:
+      "反比例（積がいつも同じ）— 長方形の縦と横から式へ、負の数、比例定数が負のときの増え方、変化の割合が一定でないこと、比例との交点まで",
+  },
+  {
+    series: MA_FN_LINEAR_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "1次関数",
+    shortDescription:
+      "1次関数と変化の割合（倍は崩れても増え方は残る）— 変化の割合・傾きと切片・グラフ・2 点から式を求める（連立方程式との合流）・値域の端が入れかわる場合まで",
+  },
+  {
+    series: MA_FN_EQUATION_GRAPH_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "1次関数",
+    shortDescription:
+      "方程式のグラフ（解の集まりは直線）— 軸に平行な直線、連立方程式の解＝2 直線の交点、方眼に乗らない交点は式で求める、平行な 2 直線と解のない連立方程式まで",
+  },
+  {
+    series: MA_FN_LINEAR_APPLY_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "1次関数",
+    shortDescription:
+      "1次関数の利用（折れ線は直線のつなぎ合わせ）— 水そう・休みながら歩く・追いつく・動点と面積・3 直線の三角形・中点・面積を 2 等分する直線・料金プランまで",
   },
   /* 中学校数学（初期の試作）。旧「連立方程式 — 加減法」middle_simul_01 は系列12 へ吸収（SERIES_REDIRECTS） */
   {
@@ -2948,6 +2993,11 @@ export const ALL_STATIC_SERIES: LearnerSeries[] = [
   MA_EQ_LINEAR_APPLY_SERIES,
   MA_EQ_SIMUL_SERIES,
   MA_EQ_SIMUL_APPLY_SERIES,
+  MA_FN_PROPORTION_SERIES,
+  MA_FN_INVERSE_SERIES,
+  MA_FN_LINEAR_SERIES,
+  MA_FN_EQUATION_GRAPH_SERIES,
+  MA_FN_LINEAR_APPLY_SERIES,
   ...MIDDLE_SCHOOL_SERIES_LIST,
   ...ALGEBRA_2_SERIES_LIST,
   ...MATH3_FUNCTIONS_SERIES_LIST,

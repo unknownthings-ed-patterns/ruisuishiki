@@ -14,6 +14,11 @@ import { Ms10MoveTerm, Ms10ClearDenom, Ms10ExprVsEq, Ms10RatioCross } from "./fi
 import { Ms11Shares, Ms11Chase, Ms11Salt } from "./figuresMiddleEq11";
 import { Ms12Tables, Ms12Elim, Ms12Pairs, Ms12Subst } from "./figuresMiddleEq12";
 import { Ms13Slope, Ms13Mix, Ms13Years } from "./figuresMiddleEq13";
+import { Ms14Tank, Ms14Bike, Ms14Plane, Ms14Lines } from "./figuresMiddleFn14";
+import { Ms15Rect, Ms15Neg, Ms15Rate } from "./figuresMiddleFn15";
+import { Ms16Start, Ms16Stair, Ms16Range, Ms16Table } from "./figuresMiddleFn16";
+import { Ms17Points, Ms17Cross, Ms17Offgrid, Ms17Meet } from "./figuresMiddleFn17";
+import { Ms18Tank, Ms18Walk, Ms18Trap, Ms18AreaGraph } from "./figuresMiddleFn18";
 
 /**
  * 用語リンク：[用語名] と書かれた部分が、辞書に登録されていれば
@@ -14826,6 +14831,139 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <Ms13Years />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS14_TANK>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms14Tank />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS14_BIKE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms14Bike />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS14_PLANE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms14Plane />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS14_LINES>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms14Lines />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS15_RECT>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms15Rect />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS15_NEG>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms15Neg />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS15_RATE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms15Rate />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS16_START>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms16Start />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS16_STAIR>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms16Stair />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS16_RANGE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms16Range />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS16_TABLE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms16Table />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS17_POINTS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms17Points />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS17_CROSS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms17Cross />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS17_OFFGRID>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms17Offgrid />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS17_MEET>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms17Meet />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS18_TANK>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms18Tank />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS18_WALK>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms18Walk />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS18_TRAP>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms18Trap />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS18_AREA_GRAPH>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms18AreaGraph />
             </div>
           );
         }
