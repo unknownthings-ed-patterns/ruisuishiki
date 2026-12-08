@@ -5,6 +5,10 @@ import React, { useState } from "react";
 import { BlockMath, InlineMath } from "react-katex";
 import { GLOSSARY, type GlossaryEntry, type VerifyResult } from "@/lib/glossary";
 import { seriesHref } from "@/lib/seriesCatalog";
+import { Ms5Matches, Ms5Discount } from "./figuresMiddleExpr5";
+import { Ms6Terms, Ms6Area } from "./figuresMiddleExpr6";
+import { Ms7Slot, Ms7Regroup, Ms7TwoRoads } from "./figuresMiddleExpr7";
+import { Ms8Center, Ms8Digits, Ms8Path } from "./figuresMiddleExpr8";
 
 /**
  * 用語リンク：[用語名] と書かれた部分が、辞書に登録されていれば
@@ -14635,6 +14639,76 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <Ms4Magic />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS5_MATCHES>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms5Matches />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS5_DISCOUNT>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms5Discount />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS6_TERMS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms6Terms />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS6_AREA>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms6Area />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS7_SLOT>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms7Slot />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS7_REGROUP>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms7Regroup />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS7_TWO_ROADS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms7TwoRoads />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS8_CENTER>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms8Center />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS8_DIGITS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms8Digits />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS8_PATH>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms8Path />
             </div>
           );
         }

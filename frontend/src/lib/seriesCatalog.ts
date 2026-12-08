@@ -375,6 +375,10 @@ import {
   MA_SIGNED_FOUR_OPS_SERIES,
   MIDDLE_ALGEBRA_SERIES_LIST,
 } from "./seriesMiddleAlgebra";
+import { MA_EXPR_NOTATION_SERIES } from "./seriesMiddleExpr5";
+import { MA_EXPR_POLYNOMIAL_SERIES } from "./seriesMiddleExpr6";
+import { MA_EXPR_MONOMIAL_VALUE_SERIES } from "./seriesMiddleExpr7";
+import { MA_EXPR_EXPLAIN_SERIES } from "./seriesMiddleExpr8";
 import {
   PROOF_AM_GM_SERIES,
   PROOF_BINOMIAL_SERIES,
@@ -1199,6 +1203,38 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     topicGroup: "正の数と負の数",
     shortDescription:
       "四則の混じった計算と分配法則（式は項の和）— 計算の順序・かっこ・分配法則を「項」の見方でまとめる。わり算はどこまで配れるか、負の数の魔方陣まで。素因数分解は高校数学の「素数」「素因数分解と約数の設計図」の前半を歩く",
+  },
+  {
+    series: MA_EXPR_NOTATION_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "式の計算",
+    shortDescription:
+      "文字式の表し方（変わる数の位置に文字を置く）— マッチ棒の本数から式を作り、× や ÷ をはぶく約束、割引きや速さを文字で表すまで",
+  },
+  {
+    series: MA_EXPR_POLYNOMIAL_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "式の計算",
+    shortDescription:
+      "多項式の加法と減法（同類項は分配法則の逆読み）— 係数を符号ごと読み、まとめられる項とまとめられない項を見分ける。多項式をひくとき全部の符号が変わる理由まで",
+  },
+  {
+    series: MA_EXPR_MONOMIAL_VALUE_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "式の計算",
+    shortDescription:
+      "単項式の乗法・除法と式の値（簡単にしてから入れる）— 負の数を入れるときのかっこ、文字のままの乗除、先に式を整えると計算が軽くなる理由まで",
+  },
+  {
+    series: MA_EXPR_EXPLAIN_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "式の計算",
+    shortDescription:
+      "文字式で説明する（例ではなく文字で言い切る）— 連続する整数の和、偶数と奇数、位の数、道の長さ、数当てゲームのしかけを文字で説明する。例で確かめた予想が外れる場面も",
   },
   /* 中学校数学（初期の試作） */
   {
@@ -2863,6 +2899,10 @@ export const ALL_STATIC_SERIES: LearnerSeries[] = [
   ...TRIG_RATIO_SERIES_LIST,
   ...ALGEBRA_1_SERIES_LIST,
   ...MIDDLE_ALGEBRA_SERIES_LIST,
+  MA_EXPR_NOTATION_SERIES,
+  MA_EXPR_POLYNOMIAL_SERIES,
+  MA_EXPR_MONOMIAL_VALUE_SERIES,
+  MA_EXPR_EXPLAIN_SERIES,
   ...MIDDLE_SCHOOL_SERIES_LIST,
   ...ALGEBRA_2_SERIES_LIST,
   ...MATH3_FUNCTIONS_SERIES_LIST,
