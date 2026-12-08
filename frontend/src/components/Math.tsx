@@ -9,6 +9,11 @@ import { Ms5Matches, Ms5Discount } from "./figuresMiddleExpr5";
 import { Ms6Terms, Ms6Area } from "./figuresMiddleExpr6";
 import { Ms7Slot, Ms7Regroup, Ms7TwoRoads } from "./figuresMiddleExpr7";
 import { Ms8Center, Ms8Digits, Ms8Path } from "./figuresMiddleExpr8";
+import { Ms9Balance, Ms9BothPans } from "./figuresMiddleEq9";
+import { Ms10MoveTerm, Ms10ClearDenom, Ms10ExprVsEq, Ms10RatioCross } from "./figuresMiddleEq10";
+import { Ms11Shares, Ms11Chase, Ms11Salt } from "./figuresMiddleEq11";
+import { Ms12Tables, Ms12Elim, Ms12Pairs, Ms12Subst } from "./figuresMiddleEq12";
+import { Ms13Slope, Ms13Mix, Ms13Years } from "./figuresMiddleEq13";
 
 /**
  * 用語リンク：[用語名] と書かれた部分が、辞書に登録されていれば
@@ -14709,6 +14714,118 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <Ms8Path />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS9_BALANCE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms9Balance />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS9_BOTH_PANS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms9BothPans />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS10_MOVE_TERM>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms10MoveTerm />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS10_CLEAR_DENOM>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms10ClearDenom />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS10_EXPR_VS_EQ>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms10ExprVsEq />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS10_RATIO_CROSS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms10RatioCross />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS11_SHARES>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms11Shares />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS11_CHASE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms11Chase />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS11_SALT>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms11Salt />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS12_TABLES>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms12Tables />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS12_ELIM>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms12Elim />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS12_PAIRS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms12Pairs />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS12_SUBST>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms12Subst />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS13_SLOPE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms13Slope />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS13_MIX>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms13Mix />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS13_YEARS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms13Years />
             </div>
           );
         }

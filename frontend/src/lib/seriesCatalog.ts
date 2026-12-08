@@ -366,7 +366,6 @@ import {
   MIDDLE_COMBINATION_SERIES,
   MIDDLE_PYTHAGOREAN_SERIES,
   MIDDLE_SCHOOL_SERIES_LIST,
-  MIDDLE_SIMUL_SERIES,
 } from "./seriesMiddle";
 import {
   MA_SIGNED_NUMBER_SERIES,
@@ -379,6 +378,11 @@ import { MA_EXPR_NOTATION_SERIES } from "./seriesMiddleExpr5";
 import { MA_EXPR_POLYNOMIAL_SERIES } from "./seriesMiddleExpr6";
 import { MA_EXPR_MONOMIAL_VALUE_SERIES } from "./seriesMiddleExpr7";
 import { MA_EXPR_EXPLAIN_SERIES } from "./seriesMiddleExpr8";
+import { MA_EQ_BALANCE_SERIES } from "./seriesMiddleEq9";
+import { MA_EQ_LINEAR_SERIES } from "./seriesMiddleEq10";
+import { MA_EQ_LINEAR_APPLY_SERIES } from "./seriesMiddleEq11";
+import { MA_EQ_SIMUL_SERIES } from "./seriesMiddleEq12";
+import { MA_EQ_SIMUL_APPLY_SERIES } from "./seriesMiddleEq13";
 import {
   PROOF_AM_GM_SERIES,
   PROOF_BINOMIAL_SERIES,
@@ -1236,13 +1240,47 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     shortDescription:
       "文字式で説明する（例ではなく文字で言い切る）— 連続する整数の和、偶数と奇数、位の数、道の長さ、数当てゲームのしかけを文字で説明する。例で確かめた予想が外れる場面も",
   },
-  /* 中学校数学（初期の試作） */
   {
-    series: MIDDLE_SIMUL_SERIES,
+    series: MA_EQ_BALANCE_SERIES,
     subject: "middle",
     subjectLabel: "中学校数学",
-    shortDescription: "連立方程式 — 加減法",
+    topicGroup: "方程式",
+    shortDescription:
+      "等式の性質と方程式の解（式の値を逆にたどる）— 天びんから等式の性質へ。表で探せない解、両辺に文字がある式、両辺を x でわると解が消える理由まで",
   },
+  {
+    series: MA_EQ_LINEAR_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "方程式",
+    shortDescription:
+      "1次方程式の解き方（移項は等式の性質の省略）— 移項・かっこ・分母をはらう・小数・比例式。等号のない式で分母をはらうと何が起きるかまで",
+  },
+  {
+    series: MA_EQ_LINEAR_APPLY_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "方程式",
+    shortDescription:
+      "1次方程式の利用（1 つの量を 2 通りに表す）— 代金・過不足・追いつく速さ・食塩水・比・年齢。解が場面に合うかの確かめまで",
+  },
+  {
+    series: MA_EQ_SIMUL_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "方程式",
+    shortDescription:
+      "連立方程式（片方を消して 1 元に帰着）— 解の表・代入法・加減法・係数をそろえる・y について解く・A=B=C の形まで",
+  },
+  {
+    series: MA_EQ_SIMUL_APPLY_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "方程式",
+    shortDescription:
+      "連立方程式の利用（等しい関係を 2 つ見つける）— 個数と代金・速さ・食塩水・増減の割合（何を文字に置くか）・3 元・位の数まで",
+  },
+  /* 中学校数学（初期の試作）。旧「連立方程式 — 加減法」middle_simul_01 は系列12 へ吸収（SERIES_REDIRECTS） */
   {
     series: MIDDLE_PYTHAGOREAN_SERIES,
     subject: "middle",
@@ -2878,6 +2916,8 @@ export const SERIES_REDIRECTS: Record<string, string> = {
   /* ベクトル（数Ⅲ・C 第9章・背骨 §8 裁定 Q5 案1）：旧 2 系列を系列8「成分表示」・系列6「内積」へ吸収 */
   algebra2_vec_mag_01: "math3_vec_component_01",
   algebra2_dot_01: "math3_vec_dot_01",
+  /* 中学代数の鎖 第3章（背骨 docs/middle_equations_design.md）：旧試作を系列12 へ置き換え */
+  middle_simul_01: "middle_eq_simul_01",
 };
 
 /** 旧 seriesId なら現行 seriesId へ読み替える（なければそのまま返す）。 */
@@ -2903,6 +2943,11 @@ export const ALL_STATIC_SERIES: LearnerSeries[] = [
   MA_EXPR_POLYNOMIAL_SERIES,
   MA_EXPR_MONOMIAL_VALUE_SERIES,
   MA_EXPR_EXPLAIN_SERIES,
+  MA_EQ_BALANCE_SERIES,
+  MA_EQ_LINEAR_SERIES,
+  MA_EQ_LINEAR_APPLY_SERIES,
+  MA_EQ_SIMUL_SERIES,
+  MA_EQ_SIMUL_APPLY_SERIES,
   ...MIDDLE_SCHOOL_SERIES_LIST,
   ...ALGEBRA_2_SERIES_LIST,
   ...MATH3_FUNCTIONS_SERIES_LIST,
