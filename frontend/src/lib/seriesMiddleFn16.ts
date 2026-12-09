@@ -273,21 +273,21 @@ export const MA_FN_LINEAR_SERIES: LearnerSeries = {
       id: "step10",
       position: 10,
       questionText:
-        "1次関数 $y=-3x+4$ の定義域が $-1\\le x\\le 2$ のとき、値域は $\\square\\le y\\le\\bigcirc$ の形になります。$\\square$（$y$ がとる値のうち最も小さい値）はいくつでしょう？",
+        "1次関数 $y=-3x+4$ の $x$ の変域が $-1\\le x\\le 2$ のとき、$y$ の変域は $\\square\\le y\\le\\bigcirc$ の形になります。$\\square$（$y$ がとる値のうち最も小さい値）はいくつでしょう？",
       answer: -2,
       answerDisplay: "−2",
       unit: "",
-      unknownLabel: "□（値域の小さいほうの端）",
+      unknownLabel: "□（y の変域の小さいほうの端）",
       variationFromPrevious: "qualitative",
       compareWithStepId: "step3",
       hints: [
         {
           layer: 1,
-          text: "Step 3 と比べよう。$x$ の係数が負のとき、$x$ が増えると $y$ はどう動いた？ そのことは、値域の端を選ぶときに何を教えてくれる？",
+          text: "Step 3 と比べよう。$x$ の係数が負のとき、$x$ が増えると $y$ はどう動いた？ そのことは、$y$ の変域の端を選ぶときに何を教えてくれる？",
         },
         {
           layer: 2,
-          text: "Step 3 と変わったのは、$x$ が $2$ つの値でなく、範囲（[定義域]）で与えられていること。$y$ が小さくなるのは、$x$ が左右どちらの端のとき？",
+          text: "Step 3 と変わったのは、$x$ が $2$ つの値でなく、範囲（$x$ の変域）で与えられていること。$y$ が小さくなるのは、$x$ が左右どちらの端のとき？",
         },
         {
           layer: 3,

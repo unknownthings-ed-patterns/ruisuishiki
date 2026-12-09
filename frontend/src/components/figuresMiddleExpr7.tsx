@@ -124,3 +124,23 @@ export function Ms7TwoRoads() {
     </svg>
   );
 }
+
+/** 系列7 step9：重い値の入った式だけを置く。道の名前と「軽いほう」は図に書かない（解いたあとの derivation で Ms7TwoRoads を見せる）。 */
+export function Ms7Heavy() {
+  const stroke = "var(--foreground)";
+  const muted = "var(--muted)";
+  return (
+    <svg
+      viewBox="0 0 400 130"
+      className="w-full h-auto"
+      style={{ maxWidth: 400 }}
+      role="img"
+      aria-label="式 4(2x − 3y) − 2(4x − 5y) と、入れる値 x = 13/17、y = −7/2。式の値は書かれていない"
+    >
+      <rect x="90" y="14" width="220" height="40" rx="8" fill="none" stroke={stroke} strokeWidth="1.5" />
+      <text x="200" y="40" fontSize="18" fill={stroke} textAnchor="middle" fontFamily="serif">4(2x − 3y) − 2(4x − 5y)</text>
+      <text x="200" y="76" fontSize="13" fill={muted} textAnchor="middle">x = 13/17、y = −7/2</text>
+      <text x="200" y="112" fontSize="12" fill={muted} textAnchor="middle">この値を入れて計算するのは、重い？</text>
+    </svg>
+  );
+}

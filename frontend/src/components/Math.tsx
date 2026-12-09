@@ -7,7 +7,7 @@ import { GLOSSARY, type GlossaryEntry, type VerifyResult } from "@/lib/glossary"
 import { seriesHref } from "@/lib/seriesCatalog";
 import { Ms5Matches, Ms5Discount } from "./figuresMiddleExpr5";
 import { Ms6Terms, Ms6Area } from "./figuresMiddleExpr6";
-import { Ms7Slot, Ms7Regroup, Ms7TwoRoads } from "./figuresMiddleExpr7";
+import { Ms7Slot, Ms7Regroup, Ms7TwoRoads, Ms7Heavy } from "./figuresMiddleExpr7";
 import { Ms8Center, Ms8Digits, Ms8Path } from "./figuresMiddleExpr8";
 import { Ms9Balance, Ms9BothPans } from "./figuresMiddleEq9";
 import { Ms10MoveTerm, Ms10ClearDenom, Ms10ExprVsEq, Ms10RatioCross } from "./figuresMiddleEq10";
@@ -14693,6 +14693,9 @@ export function MathBody({ text }: { text: string }) {
               <Ms7Regroup />
             </div>
           );
+        }
+        if (trimmed === "<<MS7_HEAVY>>") {
+          return (<div key={i} className="my-6 flex justify-center"><Ms7Heavy /></div>);
         }
         if (trimmed === "<<MS7_TWO_ROADS>>") {
           return (

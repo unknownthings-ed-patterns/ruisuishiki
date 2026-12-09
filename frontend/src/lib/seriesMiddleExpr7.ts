@@ -263,7 +263,7 @@ export const MA_EXPR_MONOMIAL_VALUE_SERIES: LearnerSeries = {
         },
       ],
       formulaPreview: "4(2x−3y) − 2(4x−5y) = −2y = −2×(−7/2) = 7",
-      figureMarker: "<<MS7_TWO_ROADS>>",
+      figureMarker: "<<MS7_HEAVY>>",
     },
     {
       id: "step10",

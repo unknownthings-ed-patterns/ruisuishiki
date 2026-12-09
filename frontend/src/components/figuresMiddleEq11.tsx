@@ -72,8 +72,8 @@ export function Ms11Chase() {
   const muted = "var(--muted)";
   const x0 = 40;
   const xPark = 370;
-  const xHead = 130; // 弟が 10 分で進んだ地点（おおよそ）
-  const xMeet = 300; // 追いついた地点（おおよそ）
+  const xHead = 238; // 弟が 10 分で進んだ地点（600 m・1 km＝330px の縮尺）
+  const xMeet = 337; // 追いついた地点（900 m・同じ縮尺）
   const yB = 80; // 兄
   const yY = 150; // 弟
   const arrow = (x1: number, y: number, x2: number, color: string) => (
@@ -88,7 +88,7 @@ export function Ms11Chase() {
       className="w-full h-auto"
       style={{ maxWidth: 410 }}
       role="img"
-      aria-label="家から公園までの道を 2 本の線で表した図。上の線は兄で、分速 180 メートルの自転車で家から追いついた地点まで進み、かかった時間は ? 分。下の線は弟で、分速 60 メートルで先に 10 分歩き、そのあと ? 分歩いて同じ地点に着く。追いついた地点は公園より手前にある。追いつく時間と、その地点までの道のりは書かれていない"
+      aria-label="家から公園までの道を 2 本の線で表した図。上の線は兄で、分速 180 メートルの自転車で家から追いついた地点まで進み、かかった時間は ? 分。下の線は弟で、分速 60 メートルで先に 10 分歩き、そのあと ? 分歩いて同じ地点に着く。追いつく時間と、その地点までの道のりは書かれていない"
     >
       {/* 家・公園 */}
       <text x={x0} y="22" fontSize="13" fill={stroke} textAnchor="middle">家</text>

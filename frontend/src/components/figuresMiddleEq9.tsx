@@ -101,7 +101,7 @@ export function Ms9Balance() {
       />
       <BalanceFrame leftCx={leftCx} rightCx={rightCx} panY={panY} />
       <text x="200" y="22" fontSize="12" fill={muted} textAnchor="middle">つり合っている</text>
-      <text x="200" y="190" fontSize="12" fill={muted} textAnchor="middle">両方の皿から同じものを取りのぞいたら？</text>
+      <text x="200" y="190" fontSize="12" fill={muted} textAnchor="middle">缶 1 個は何 g？</text>
     </svg>
   );
 }
@@ -132,7 +132,7 @@ export function Ms9BothPans() {
       />
       <BalanceFrame leftCx={leftCx} rightCx={rightCx} panY={panY} />
       <text x="200" y="22" fontSize="12" fill={muted} textAnchor="middle">つり合っている</text>
-      <text x="200" y="190" fontSize="12" fill={muted} textAnchor="middle">両方の皿にある「同じもの」は、分銅だけ？</text>
+      <text x="200" y="190" fontSize="12" fill={muted} textAnchor="middle">缶 1 個は何 g？</text>
     </svg>
   );
 }
