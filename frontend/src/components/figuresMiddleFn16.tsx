@@ -99,8 +99,8 @@ export function Ms16Stair() {
       <circle cx={X(1)} cy={Y(-1)} r="3" fill={stroke} />
       {/* x = 2 の点線と「?」 */}
       <line x1={X(2)} y1={Y(-5.2)} x2={X(2)} y2={Y(4.2)} stroke={accent} strokeWidth="1.3" strokeDasharray="4 3" />
-      <rect x={X(2) + 6} y={Y(4.2) - 2} width={70} height={22} rx={5} fill="var(--background, #fff)" stroke={accent} strokeWidth="1.2" />
-      <text x={X(2) + 41} y={Y(4.2) + 13} fontSize="12" fill={accent} textAnchor="middle" fontWeight="700">ここの y は？</text>
+      <rect x={X(2) + 6} y={Y(4.2) - 2} width={86} height={22} rx={5} fill="var(--background, #fff)" stroke={accent} strokeWidth="1.2" />
+      <text x={X(2) + 49} y={Y(4.2) + 13} fontSize="12" fill={accent} textAnchor="middle" fontWeight="700">ここの y は？</text>
       <text x={115} y={306} fontSize="11" fill={muted} textAnchor="middle">y = 3x − 4：右へ 1 進むと、上へ 3</text>
       <text x={115} y={322} fontSize="11" fill={muted} textAnchor="middle">右へ 2 進んだら、どこに着く？</text>
     </svg>
