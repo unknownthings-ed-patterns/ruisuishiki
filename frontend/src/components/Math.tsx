@@ -19,6 +19,16 @@ import { Ms15Rect, Ms15Neg, Ms15Rate } from "./figuresMiddleFn15";
 import { Ms16Start, Ms16Stair, Ms16Range, Ms16Table } from "./figuresMiddleFn16";
 import { Ms17Points, Ms17Cross, Ms17Offgrid, Ms17Meet } from "./figuresMiddleFn17";
 import { Ms18Tank, Ms18Walk, Ms18Trap, Ms18AreaGraph } from "./figuresMiddleFn18";
+import { Ms23Sieve, Ms23Box, Ms23Moving } from "./figuresMiddleEq23";
+import { Ms19Strip, Ms19Digits, Ms19Square } from "./figuresMiddleExpr19";
+import { Ms24Roll, Ms24Half, Ms24Flip, Ms24Tiles, Ms24Open } from "./figuresMiddleQuad24";
+import { Ms25Domain, Ms25Cross, Ms25Chords, Ms25Speed } from "./figuresMiddleQuad25";
+import { Ms26Level, Ms26Slant, Ms26Touch, Ms26Share, Ms26TangentEx, Ms26Slide } from "./figuresMiddleQuad26";
+import { Ms27Band, Ms27Compare, Ms27Settle, Ms27Cumul } from "./figuresMiddleData27";
+import { Ms28Bag, Ms28Pond, Ms28Bias } from "./figuresMiddleData28";
+import { Ms20Square, Ms20Tilt, Ms20Meno, Ms20Squeeze, Ms20PlusMinus, Ms20RootSide } from "./figuresMiddleSqrt20";
+import { Ms21Area, Ms21Tile, Ms21Rationalize, Ms21RationalizeGloss } from "./figuresMiddleSqrt21";
+import { Ms22Squares, Ms22Rods, Ms22Area, Ms22Parts } from "./figuresMiddleSqrt22";
 
 /**
  * 用語リンク：[用語名] と書かれた部分が、辞書に登録されていれば
@@ -14967,6 +14977,300 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <Ms18AreaGraph />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS20_SQUARE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms20Square />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS20_TILT>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms20Tilt />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS20_MENO>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms20Meno />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS20_SQUEEZE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms20Squeeze />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS20_PLUSMINUS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms20PlusMinus />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS20_ROOTSIDE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms20RootSide />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS21_AREA>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms21Area />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS21_TILE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms21Tile />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS21_RATIONALIZE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms21Rationalize />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS21_RATIONALIZE_GLOSS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms21RationalizeGloss />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS22_SQUARES>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms22Squares />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS22_RODS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms22Rods />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS22_AREA>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms22Area />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS22_PARTS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms22Parts />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS19_STRIP>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms19Strip />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS19_DIGITS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms19Digits />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS19_SQUARE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms19Square />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS24_ROLL>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms24Roll />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS24_HALF>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms24Half />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS24_FLIP>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms24Flip />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS24_TILES>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms24Tiles />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS24_OPEN>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms24Open />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS25_DOMAIN>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms25Domain />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS25_CROSS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms25Cross />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS25_CHORDS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms25Chords />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS25_SPEED>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms25Speed />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS26_LEVEL>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms26Level />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS26_SLANT>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms26Slant />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS26_TOUCH>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms26Touch />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS26_SHARE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms26Share />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS26_TANGENT_EX>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms26TangentEx />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS26_SLIDE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms26Slide />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS27_BAND>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms27Band />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS27_COMPARE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms27Compare />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS27_SETTLE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms27Settle />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS27_CUMUL>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms27Cumul />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS28_BAG>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms28Bag />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS28_POND>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms28Pond />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS28_BIAS>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms28Bias />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS23_SIEVE>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms23Sieve />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS23_BOX>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms23Box />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS23_MOVING>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms23Moving />
             </div>
           );
         }

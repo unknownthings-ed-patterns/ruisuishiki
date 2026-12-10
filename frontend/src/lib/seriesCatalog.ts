@@ -388,6 +388,16 @@ import { MA_FN_INVERSE_SERIES } from "./seriesMiddleFn15";
 import { MA_FN_LINEAR_SERIES } from "./seriesMiddleFn16";
 import { MA_FN_EQUATION_GRAPH_SERIES } from "./seriesMiddleFn17";
 import { MA_FN_LINEAR_APPLY_SERIES } from "./seriesMiddleFn18";
+import { MA_EXPR_APPLY_SERIES } from "./seriesMiddleExpr19";
+import { MA_SQRT_SERIES } from "./seriesMiddleSqrt20";
+import { MA_SQRT_MULDIV_SERIES } from "./seriesMiddleSqrt21";
+import { MA_SQRT_ADDSUB_SERIES } from "./seriesMiddleSqrt22";
+import { MA_QUAD_EQ_APPLY_SERIES } from "./seriesMiddleEq23";
+import { MA_QUAD_FN_SERIES } from "./seriesMiddleQuad24";
+import { MA_QUAD_CHANGE_SERIES } from "./seriesMiddleQuad25";
+import { MA_QUAD_LINE_SERIES } from "./seriesMiddleQuad26";
+import { MA_RELFREQ_SERIES } from "./seriesMiddleData27";
+import { MA_SAMPLING_SERIES } from "./seriesMiddleData28";
 import {
   PROOF_AM_GM_SERIES,
   PROOF_BINOMIAL_SERIES,
@@ -1324,6 +1334,86 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     topicGroup: "1次関数",
     shortDescription:
       "1次関数の利用（折れ線は直線のつなぎ合わせ）— 水そう・休みながら歩く・追いつく・動点と面積・3 直線の三角形・中点・面積を 2 等分する直線・料金プランまで",
+  },
+  {
+    series: MA_EXPR_APPLY_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "式の計算（展開・因数分解）",
+    shortDescription:
+      "式の計算の利用（基準からのずれで見る）— 前に高校の「式の展開」「因数分解」を歩く。51×49・98²・85²−15² の速算、十の位が同じ 2 けたの積、和と積から x²+y²、規模で筆算が届かない差まで",
+  },
+  {
+    series: MA_SQRT_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "平方根",
+    shortDescription:
+      "平方根（2 乗すると a になる数）— 面積から正方形の 1 辺へ、平方根は 2 つ、書き切れない長さを 2 乗ではさむ、大小と整数の個数、対角線の正方形まで",
+  },
+  {
+    series: MA_SQRT_MULDIV_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "平方根",
+    shortDescription:
+      "根号を含む式の乗法と除法（2 乗して確かめる）— √a√b=√ab、平方数を外へ出す・中へ入れる、分母の有理化、√(1512n) が自然数になる最小の n まで",
+  },
+  {
+    series: MA_SQRT_ADDSUB_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "平方根",
+    shortDescription:
+      "根号を含む式の加法と減法（根号を 1 つの文字と見る）— √9+√16≠√25、同類項としてまとめる、展開・分母の有理化(2)・式の値、√11 の小数部分を式のまま持つまで。このあと高校の「数の拡張と小数」（循環小数・無理数）へ",
+  },
+  {
+    series: MA_QUAD_EQ_APPLY_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "2次方程式",
+    shortDescription:
+      "2次方程式の利用（どちらの解を残すか）— 前に高校の「2次方程式（積が0になる形へ）」「平方完成と解の公式」「判別式」を歩く。数・図形・箱・道幅・動点で、捨てる解と 2 つとも残る解、根号を含む答えまで",
+  },
+  {
+    series: MA_QUAD_FN_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "関数 y=ax²",
+    shortDescription:
+      "関数 y=ax²（y÷x² がいつも同じ数）— 斜面を転がる球の表から式へ、負の x と負の a、グラフの対称、円の面積と半径の倍率、制動距離まで",
+  },
+  {
+    series: MA_QUAD_CHANGE_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "関数 y=ax²",
+    shortDescription:
+      "y=ax² の値の変化（x=0 で折り返す）— 定義域が 0 をまたぐときの最小値、a<0 の最大値、値域から定義域の端、変化の割合が一定でないこと、1次関数との合流まで",
+  },
+  {
+    series: MA_QUAD_LINE_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "関数 y=ax²",
+    shortDescription:
+      "放物線と直線（交点は 2 次方程式の解）— 交点の座標、接する直線、三角形の面積、等積変形、面積を 2 等分する直線まで",
+  },
+  {
+    series: MA_RELFREQ_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "データの活用",
+    shortDescription:
+      "相対度数（全体を 1 とみてそろえる）— 前に高校の「度数分布表とヒストグラム」を歩く。人数のちがう集団を割合で比べる、累積度数・累積相対度数、実験の相対度数から確率へ。このあと「代表値」「四分位数と箱ひげ図」へ",
+  },
+  {
+    series: MA_SAMPLING_SERIES,
+    subject: "middle",
+    subjectLabel: "中学校数学",
+    topicGroup: "確率と標本調査",
+    shortDescription:
+      "標本調査（一部の割合から全体を見積もる）— 前に高校の「数え上げの基本」「積の法則と和の法則」「順列」「組合せ」「確率の定義」「場合の数との合流」「足し算と引き算（排反と余事象）」を歩く。袋の玉・印をつけた魚・標本平均・かたよった標本、自分で混ぜて数を見積もるまで",
   },
   /* 中学校数学（初期の試作）。旧「連立方程式 — 加減法」middle_simul_01 は系列12 へ吸収（SERIES_REDIRECTS） */
   {
@@ -2998,6 +3088,16 @@ export const ALL_STATIC_SERIES: LearnerSeries[] = [
   MA_FN_LINEAR_SERIES,
   MA_FN_EQUATION_GRAPH_SERIES,
   MA_FN_LINEAR_APPLY_SERIES,
+  MA_EXPR_APPLY_SERIES,
+  MA_SQRT_SERIES,
+  MA_SQRT_MULDIV_SERIES,
+  MA_SQRT_ADDSUB_SERIES,
+  MA_QUAD_EQ_APPLY_SERIES,
+  MA_QUAD_FN_SERIES,
+  MA_QUAD_CHANGE_SERIES,
+  MA_QUAD_LINE_SERIES,
+  MA_RELFREQ_SERIES,
+  MA_SAMPLING_SERIES,
   ...MIDDLE_SCHOOL_SERIES_LIST,
   ...ALGEBRA_2_SERIES_LIST,
   ...MATH3_FUNCTIONS_SERIES_LIST,
