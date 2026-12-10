@@ -73,7 +73,7 @@ export function Ms20Tilt() {
       <text x={ox + u * 2} y={oy - u * 2 + 5} fontSize="13" fill={stroke} textAnchor="middle" fontWeight="700">面積 10 cm²</text>
       {/* 1 辺の「?」（(1,0)-(4,1) の辺の外側） */}
       <text x={ox + u * 2.8} y={oy - u * 0.5 + 24} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">?</text>
-      <text x={ox + u * 4 + 8} y={oy + 4} fontSize="10" fill={muted}>1 目もり 1 cm</text>
+      <text x={ox + u * 4} y={oy - u * 4 - 7} fontSize="10" fill={muted} textAnchor="end">1 目もり 1 cm</text>
       <text x={160} y={232} fontSize="11" fill={muted} textAnchor="middle">1 辺を 2 乗すると 10。3 と 4 のあいだの、どのあたり？</text>
     </svg>
   );

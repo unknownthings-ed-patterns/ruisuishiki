@@ -271,8 +271,8 @@ export const MA_QUAD_FN_SERIES: LearnerSeries = {
       questionText:
         "自動車がブレーキをかけてから止まるまでに進む距離（制動距離）は、速さの $2$ 乗に比例するとします。ある自動車は、時速 $30$ km で走っているときの制動距離が $6$ m でした。同じ自動車の制動距離が $54$ m になるのは、時速何 km で走っているときでしょう？",
       answer: 90,
-      unit: "km",
-      unknownLabel: "時速",
+      unit: "km/時",
+      unknownLabel: "速さ（時速）",
       variationFromPrevious: "composite",
       compareWithStepId: "step9",
       hints: [

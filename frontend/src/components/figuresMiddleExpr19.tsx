@@ -116,7 +116,7 @@ export function Ms19Square() {
       <text x={x0 + X + Y / 2} y={y0 - 8} fontSize="13" fill={stroke} textAnchor="middle" fontStyle="italic" fontFamily="serif">y</text>
       <text x={x0 - 8} y={y0 + X / 2 + 4} fontSize="13" fill={stroke} textAnchor="end" fontStyle="italic" fontFamily="serif">x</text>
       <text x={x0 - 8} y={y0 + X + Y / 2 + 4} fontSize="13" fill={stroke} textAnchor="end" fontStyle="italic" fontFamily="serif">y</text>
-      <text x={160} y={y0 + X + Y + 32} fontSize="11" fill={muted} textAnchor="middle">大きな正方形の面積は、x + y がわかれば決まる。</text>
+      <text x={160} y={y0 + X + Y + 32} fontSize="11" fill={muted} textAnchor="middle">大きな正方形の面積は、何がわかれば決まる？</text>
       <text x={160} y={y0 + X + Y + 48} fontSize="11" fill={muted} textAnchor="middle">色のついた 2 つの正方形の面積の和は、どう言える？</text>
     </svg>
   );

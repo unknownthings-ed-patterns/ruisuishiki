@@ -117,12 +117,15 @@ export function Ms26Level() {
       role="img"
       aria-label="座標平面に、原点を通り上に開いた放物線 y イコール x の 2 乗と、y 座標が 4 の水平な直線がかかれている。2 つのグラフは左右に 1 つずつ、2 点で交わり、交点には白い丸とはてなだけがついていて、座標は書かれていない"
     >
-      <Axes b={b} yLabels={[4]} />
+      <Axes b={b} />
+      {/* y = 4 の目もりは、水平な直線と重ならないよう線の上に書く */}
+      <line x1={px(b, 0) - 3} y1={py(b, 4)} x2={px(b, 0) + 3} y2={py(b, 4)} stroke={stroke} strokeWidth="1" />
+      <text x={px(b, 0) - 6} y={py(b, 4) - 5} fontSize="10" fill={muted} textAnchor="end">4</text>
       <Parabola b={b} color={stroke} />
       <Line b={b} m={0} c={4} color={accent} />
       <Unknown b={b} x={-2} y={4} dx={-10} dy={-10} />
       <Unknown b={b} x={2} y={4} dx={10} dy={-10} />
-      <text x={px(b, 2.15)} y={py(b, 7.3)} fontSize="12" fill={stroke}>y = x²</text>
+      <text x={px(b, 1.45)} y={py(b, 7)} fontSize="12" fill={stroke}>y = x²</text>
       <text x={px(b, -3.1)} y={py(b, 4) + 16} fontSize="12" fill={accent}>y = 4</text>
       <text x={160} y={332} fontSize="11" fill={muted} textAnchor="middle">放物線の上にも、直線の上にもある点は？</text>
     </svg>
@@ -233,9 +236,9 @@ export function Ms26TangentEx() {
       <line x1={px(b, -1)} y1={py(b, 1)} x2={px(b, -1)} y2={py(b, 0)} stroke={muted} strokeWidth="1" strokeDasharray="4 3" />
       <line x1={px(b, -1)} y1={py(b, 1)} x2={px(b, 0)} y2={py(b, 1)} stroke={muted} strokeWidth="1" strokeDasharray="4 3" />
       <circle cx={px(b, -1)} cy={py(b, 1)} r={5} fill={accent} />
-      <text x={px(b, -1) + 8} y={py(b, 1) + 20} fontSize="11" fill={accent} fontWeight="700">接点 (−1, 1)</text>
+      <text x={px(b, -1) - 10} y={py(b, 1) + 18} fontSize="11" fill={accent} fontWeight="700" textAnchor="end">接点 (−1, 1)</text>
       <text x={px(b, 0.6)} y={py(b, 5.4)} fontSize="11" fill={stroke}>y = x²</text>
-      <text x={px(b, -2.9)} y={py(b, 5.6)} fontSize="11" fill={accent}>y = −2x − 1</text>
+      <text x={px(b, 1.0)} y={py(b, -2.6)} fontSize="11" fill={accent}>y = −2x − 1</text>
       <text x={165} y={322} fontSize="11" fill={muted} textAnchor="middle">横切らずに、1 点で触れる</text>
     </svg>
   );
@@ -265,7 +268,7 @@ export function Ms26Slide() {
       <polygon points={tri(P)} fill={stroke} fillOpacity="0.08" stroke={stroke} strokeWidth="1.8" />
       <polygon points={tri(Q)} fill={accent} fillOpacity="0.12" stroke={accent} strokeWidth="1.8" />
       {([
-        [A, "A", -6, 16],
+        [A, "A", -6, -7],
         [B, "B", 6, 16],
         [P, "P (1, 2)", -4, -8],
         [Q, "Q (3, 2)", 4, -8],

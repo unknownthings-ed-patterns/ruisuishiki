@@ -109,47 +109,47 @@ export function Ms23Moving() {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
   const muted = "var(--muted)";
-  const s = 13; // 1 cm = 13px
-  const ox = 50;
-  const oy = 200;
+  const s = 12; // 1 cm = 12px
+  const ox = 170;
+  const oy = 228;
   const X = (x: number) => ox + x * s;
   const Y = (y: number) => oy - y * s;
-  const A = [X(0), Y(12)];
+  const A = [X(0), Y(16)];
   const B = [X(0), Y(0)];
-  const C = [X(20), Y(0)];
-  // 描く位置は問う時刻とは別（出発して 3 秒後の位置）。
-  const P = [X(0), Y(9)];
-  const Q = [X(6), Y(0)];
+  const C = [X(6), Y(0)];
+  // 描く位置は問う時刻とは別（出発して 2 秒後の位置：AP = 4、BQ = 2）。
+  const P = [X(0), Y(12)];
+  const Q = [X(2), Y(0)];
   return (
     <svg
-      viewBox="0 0 360 260"
+      viewBox="0 0 360 330"
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
-      aria-label="直角三角形 ABC。角 B が直角で、縦の辺 AB は 12 センチ、横の辺 BC は 20 センチ。点 P は A から B へ辺 AB の上を毎秒 1 センチで、点 Q は B から C へ辺 BC の上を毎秒 2 センチで動く。いまは P が AB の途中、Q が BC の途中にあり、三角形 PBQ に色がついている。時刻と面積は書かれていない"
+      aria-label="直角三角形 ABC。角 B が直角で、縦の辺 AB は 16 センチ、横の辺 BC は 6 センチ。点 P は A から B へ辺 AB の上を毎秒 2 センチで、点 Q は B から C へ辺 BC の上を毎秒 1 センチで動く。いまは P が AB の途中、Q が BC の途中にあり、三角形 PBQ に色がついている。時刻と面積は書かれていない"
     >
       <polygon points={`${P[0]},${P[1]} ${B[0]},${B[1]} ${Q[0]},${Q[1]}`} fill={accent} opacity="0.2" />
       <polygon points={`${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}`} fill="none" stroke={stroke} strokeWidth="1.8" />
       <line x1={P[0]} y1={P[1]} x2={Q[0]} y2={Q[1]} stroke={accent} strokeWidth="1.8" />
       <polyline points={`${B[0] + 10},${B[1]} ${B[0] + 10},${B[1] - 10} ${B[0]},${B[1] - 10}`} fill="none" stroke={stroke} strokeWidth="1" />
-      <text x={A[0] - 12} y={A[1] + 4} fontSize="15" fill={stroke} textAnchor="middle" fontWeight="700">A</text>
+      <text x={A[0]} y={A[1] - 8} fontSize="15" fill={stroke} textAnchor="middle" fontWeight="700">A</text>
       <text x={B[0] - 12} y={B[1] + 6} fontSize="15" fill={stroke} textAnchor="middle" fontWeight="700">B</text>
       <text x={C[0] + 12} y={C[1] + 6} fontSize="15" fill={stroke} textAnchor="middle" fontWeight="700">C</text>
       <circle cx={P[0]} cy={P[1]} r="4.5" fill={accent} />
-      <text x={P[0] - 14} y={P[1] + 5} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">P</text>
+      <text x={P[0] - 10} y={P[1] + 5} fontSize="15" fill={accent} fontWeight="700" textAnchor="end">P</text>
       <circle cx={Q[0]} cy={Q[1]} r="4.5" fill={accent} />
-      <text x={Q[0]} y={Q[1] + 20} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">Q</text>
-      {/* 長さ */}
-      <text x={(A[0] + C[0]) / 2 + 18} y={(A[1] + C[1]) / 2 - 6} fontSize="12" fill={stroke}>AB = 12 cm</text>
-      <text x={(A[0] + C[0]) / 2 + 18} y={(A[1] + C[1]) / 2 + 10} fontSize="12" fill={stroke}>BC = 20 cm</text>
-      {/* 動く向き */}
-      <path d={`M ${A[0] + 18} ${A[1] + 4} L ${A[0] + 18} ${A[1] + 46}`} fill="none" stroke={muted} strokeWidth="1.4" strokeDasharray="5 3" />
-      <polygon points={`${A[0] + 18},${A[1] + 54} ${A[0] + 13},${A[1] + 45} ${A[0] + 23},${A[1] + 45}`} fill={muted} />
-      <text x={A[0] + 26} y={A[1] + 32} fontSize="11" fill={muted}>毎秒 1 cm</text>
-      <path d={`M ${B[0] + 4} ${B[1] + 32} L ${B[0] + 120} ${B[1] + 32}`} fill="none" stroke={muted} strokeWidth="1.4" strokeDasharray="5 3" />
-      <polygon points={`${B[0] + 128},${B[1] + 32} ${B[0] + 119},${B[1] + 27} ${B[0] + 119},${B[1] + 37}`} fill={muted} />
-      <text x={B[0] + 136} y={B[1] + 36} fontSize="11" fill={muted}>毎秒 2 cm</text>
-      <text x="180" y="254" fontSize="11" fill={muted} textAnchor="middle">
+      <text x={Q[0] + 7} y={Q[1] - 7} fontSize="15" fill={accent} fontWeight="700">Q</text>
+      {/* 辺 AB の長さ（左）と、P の動く向き（左のさらに外） */}
+      <text x={A[0] - 14} y={Y(5)} fontSize="12" fill={stroke} textAnchor="end">AB = 16 cm</text>
+      <path d={`M ${A[0] - 44} ${A[1] + 6} L ${A[0] - 44} ${A[1] + 62}`} fill="none" stroke={muted} strokeWidth="1.4" strokeDasharray="5 3" />
+      <polygon points={`${A[0] - 44},${A[1] + 70} ${A[0] - 49},${A[1] + 61} ${A[0] - 39},${A[1] + 61}`} fill={muted} />
+      <text x={A[0] - 52} y={A[1] + 38} fontSize="11" fill={muted} textAnchor="end">P は毎秒 2 cm</text>
+      {/* 辺 BC の長さ（下）と、Q の動く向き（下のさらに外） */}
+      <text x={(B[0] + C[0]) / 2} y={B[1] + 20} fontSize="12" fill={stroke} textAnchor="middle">BC = 6 cm</text>
+      <path d={`M ${B[0] + 2} ${B[1] + 40} L ${C[0]} ${B[1] + 40}`} fill="none" stroke={muted} strokeWidth="1.4" strokeDasharray="5 3" />
+      <polygon points={`${C[0] + 8},${B[1] + 40} ${C[0] - 1},${B[1] + 35} ${C[0] - 1},${B[1] + 45}`} fill={muted} />
+      <text x={C[0] + 14} y={B[1] + 44} fontSize="11" fill={muted}>Q は毎秒 1 cm</text>
+      <text x="180" y="316" fontSize="11" fill={muted} textAnchor="middle">
         P と Q が両方とも辺の上を動いていられるのは、いつまで？
       </text>
     </svg>

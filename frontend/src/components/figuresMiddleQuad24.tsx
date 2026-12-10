@@ -19,12 +19,12 @@ export function Ms24Roll() {
   const hw = 72;
   const cw = 50;
   const ch = 30;
-  const top = 128;
+  const top = 140;
   const ox = hx + hw;
   const cx = (k: number) => ox + k * cw + cw / 2;
   return (
     <svg
-      viewBox="0 0 380 270"
+      viewBox="0 0 380 284"
       className="w-full h-auto"
       style={{ maxWidth: 380 }}
       role="img"
@@ -37,9 +37,9 @@ export function Ms24Roll() {
       <polygon points="156,38 147,40 149,33" fill={accent} />
       {/* x の倍率（与えられた側だけ） */}
       <path d={`M ${cx(1)} ${top - 4} Q ${(cx(1) + cx(2)) / 2} ${top - 24} ${cx(2)} ${top - 4}`} fill="none" stroke={stroke} strokeWidth="1.2" />
-      <text x={(cx(1) + cx(2)) / 2} y={top - 22} fontSize="11" fill={stroke} textAnchor="middle">2 倍</text>
-      <path d={`M ${cx(1)} ${top - 4} Q ${(cx(1) + cx(3)) / 2} ${top - 46} ${cx(3)} ${top - 4}`} fill="none" stroke={stroke} strokeWidth="1.2" />
-      <text x={(cx(1) + cx(3)) / 2} y={top - 31} fontSize="11" fill={stroke} textAnchor="middle">3 倍</text>
+      <text x={(cx(1) + cx(2)) / 2} y={top - 18} fontSize="11" fill={stroke} textAnchor="middle">2 倍</text>
+      <path d={`M ${cx(1)} ${top - 4} Q ${(cx(1) + cx(3)) / 2} ${top - 80} ${cx(3)} ${top - 4}`} fill="none" stroke={stroke} strokeWidth="1.2" />
+      <text x={(cx(1) + cx(3)) / 2} y={top - 46} fontSize="11" fill={stroke} textAnchor="middle">3 倍</text>
       {["x（秒）", "y（m）"].map((h, r) => (
         <g key={h}>
           <rect x={hx} y={top + r * ch} width={hw} height={ch} fill="none" stroke={stroke} strokeWidth="1.2" />
@@ -64,7 +64,7 @@ export function Ms24Roll() {
       <text x={(cx(1) + cx(2)) / 2} y={top + 2 * ch + 32} fontSize="11" fill={accent} textAnchor="middle" fontWeight="700">? 倍</text>
       <path d={`M ${cx(1)} ${top + 2 * ch + 4} Q ${(cx(1) + cx(3)) / 2} ${top + 2 * ch + 46} ${cx(3)} ${top + 2 * ch + 4}`} fill="none" stroke={accent} strokeWidth="1.2" />
       <text x={(cx(1) + cx(3)) / 2} y={top + 2 * ch + 44} fontSize="11" fill={accent} textAnchor="middle" fontWeight="700">? 倍</text>
-      <text x={190} y={262} fontSize="12" fill={accent} textAnchor="middle" fontWeight="700">x が 2 倍、3 倍になると、y は何倍になっている？</text>
+      <text x={190} y={276} fontSize="12" fill={accent} textAnchor="middle" fontWeight="700">x が 2 倍、3 倍になると、y は何倍になっている？</text>
     </svg>
   );
 }
@@ -102,7 +102,7 @@ export function Ms24Half() {
       <line x1={ox} y1={oy + 6} x2={ox} y2={Y(10) - 10} stroke={stroke} strokeWidth="1.5" />
       <polygon points={`${ox},${Y(10) - 14} ${ox - 4},${Y(10) - 6} ${ox + 4},${Y(10) - 6}`} fill={stroke} />
       <text x={X(4) + 12} y={oy + 16} fontSize="14" fill={stroke} fontStyle="italic" fontFamily="serif">x</text>
-      <text x={ox + 8} y={Y(10) - 6} fontSize="14" fill={stroke} fontStyle="italic" fontFamily="serif">y</text>
+      <text x={ox - 16} y={Y(10) - 8} fontSize="14" fill={stroke} fontStyle="italic" fontFamily="serif">y</text>
       <text x={ox - 12} y={oy + 14} fontSize="12" fill={stroke}>O</text>
       {xt.filter((t) => t !== 0).map((t) => (
         <text key={`lx${t}`} x={X(t)} y={oy + 14} fontSize="10" fill={muted} textAnchor="middle">{fmt(t)}</text>
@@ -122,7 +122,7 @@ export function Ms24Half() {
   );
 }
 
-/** 系列24 step7：y=2x² と y=−2x² の 2 本の放物線（x=−2.1〜2.1）。目もりの数値は書かず、x=3 は枠の外。 */
+/** 系列24 step7：y=2x² と y=−2x² の 2 本の放物線（x=−2.1〜2.1）。2 本目の式は「?」（L2「y=−2x² はどちら？」を図が先に答えないため）。目もりの数値は書かず、x=3 は枠の外。 */
 export function Ms24Flip() {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
@@ -148,7 +148,7 @@ export function Ms24Flip() {
       className="w-full h-auto"
       style={{ maxWidth: 340 }}
       role="img"
-      aria-label="座標平面に 2 本の放物線。1 本は y イコール 2 x の 2 乗のグラフで、原点から上に開いている。もう 1 本は y イコール マイナス 2 x の 2 乗のグラフで、原点から下に開いている。目もりの数は書かれていない"
+      aria-label="座標平面に 2 本の放物線。1 本は y イコール 2 x の 2 乗のグラフで、原点から上に開いている。もう 1 本は原点から下に開いていて、式ははてなになっている。目もりの数は書かれていない"
     >
       <line x1={X(-4)} y1={oy} x2={X(4) + 8} y2={oy} stroke={stroke} strokeWidth="1.4" />
       <polygon points={`${X(4) + 12},${oy} ${X(4) + 4},${oy - 4} ${X(4) + 4},${oy + 4}`} fill={stroke} />
@@ -163,7 +163,7 @@ export function Ms24Flip() {
       <polyline points={curve(2)} fill="none" stroke={stroke} strokeWidth="2" />
       <polyline points={curve(-2)} fill="none" stroke={accent} strokeWidth="2" />
       <text x={X(1.25)} y={Y(9)} fontSize="13" fill={stroke} fontWeight="700">y = 2x²</text>
-      <text x={X(1.25)} y={Y(-9) + 6} fontSize="13" fill={accent} fontWeight="700">y = −2x²</text>
+      <text x={X(1.25)} y={Y(-9) + 6} fontSize="13" fill={accent} fontWeight="700">y = ?</text>
       <text x={170} y={310} fontSize="12" fill={accent} textAnchor="middle" fontWeight="700">2 本のグラフは、どんな位置にある？</text>
     </svg>
   );
@@ -248,10 +248,10 @@ export function Ms24Open() {
       <polyline points={curve(1)} fill="none" stroke={accent} strokeWidth="2" opacity="0.75" />
       <polyline points={curve(0.25)} fill="none" stroke={accent} strokeWidth="2" opacity="0.5" />
       <polyline points={curve(-1)} fill="none" stroke={stroke} strokeWidth="2" />
-      <text x={X(0.3)} y={Y(5.6) + 4} fontSize="11" fill={accent} fontWeight="700">4x²</text>
+      <text x={X(1.3)} y={Y(5.4)} fontSize="11" fill={accent} fontWeight="700">4x²</text>
       <text x={X(1.85)} y={Y(4.6)} fontSize="11" fill={accent} fontWeight="700">x²</text>
       <text x={X(3.9)} y={Y(3.4)} fontSize="11" fill={accent} fontWeight="700">(1/4)x²</text>
-      <text x={X(1.6)} y={Y(-3.8)} fontSize="11" fill={stroke} fontWeight="700">−x²</text>
+      <text x={X(0.4)} y={Y(-4.6)} fontSize="11" fill={stroke} fontWeight="700">−x²</text>
       <text x={X(-4.6)} y={Y(4.8)} fontSize="12" fill={accent} fontWeight="700">下に凸</text>
       <text x={X(-4.6)} y={Y(-4.2)} fontSize="12" fill={stroke} fontWeight="700">上に凸</text>
       <text x={170} y={292} fontSize="12" fill={muted} textAnchor="middle">比例定数の符号が開く向きを、</text>

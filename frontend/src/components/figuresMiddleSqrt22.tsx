@@ -139,8 +139,7 @@ export function Ms22Area() {
       ].map(([x, y], k) => (
         <text key={k} x={x} y={y + 6} fontSize="17" fill={stroke} textAnchor="middle">?</text>
       ))}
-      <text x={165} y={272} fontSize="11" fill={muted} textAnchor="middle">4 つの部分のうち、根号が残るのはどれ？ 消えるのはどれ？</text>
-      <text x={165} y={288} fontSize="11" fill={muted} textAnchor="middle">（a + 2）² の面積図と、何が同じ？</text>
+      <text x={165} y={280} fontSize="11" fill={muted} textAnchor="middle">4 つの部分のうち、根号が残るのはどれ？ 消えるのはどれ？</text>
     </svg>
   );
 }

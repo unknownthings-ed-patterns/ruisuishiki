@@ -2,7 +2,7 @@
 
 作成: Opus 5.5（2026-12-10）。素材: 数研出版『改訂版 体系数学2 代数編』第4章（pp.86〜111）の見開き写真（`~/ruisuishiki-refs/体系数学2 代数編/pages/p44〜p56.png`）と目録 `inventory_ch3_4.md`。形式は `docs/middle_functions_design.md`・`docs/middle_sqrt_design.md` を mirror。一覧は `docs/middle_algebra_chain_taikei2_2026-12-10.md`。
 
-**状態（2026-12-10）**：背骨のみ。
+**状態（2026-12-10）**：実装・公開済み（commit 81bcbaa・デプロイ成功）。実装で背骨から変えた点は各系列ファイル冒頭のコメントと実装担当の報告による（系列19 step10・系列20 step5/10・系列23 step4・系列25 step5/10 など）。Round 3 監査（Sonnet ×3）反映済み（裁定 `~/ruisuishiki-refs/audit_middle_taikei2_impl_disposition.md`。系列21 step6・系列22 step4/9・系列23 step6〜8・系列26 step9 の値を本との近さ・答えの重なりで変更。下の表の値は古いものがある＝ファイルが正）。先生の歩行は未。
 
 **具体値**：下の表の値はメインが本の例・練習・例題・確認・演習と照合して選んだオリジナル。実装担当は値を変えてよいが、変えたら機械で検算し、目録と照合する。
 

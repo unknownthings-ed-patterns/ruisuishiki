@@ -86,7 +86,7 @@ export function Ms21Tile() {
   );
 }
 
-/** 分数の図の共通部品。left の分数 = 分母と分子に同じ数 mul をかけた分数。 */
+/** 分数の図の部品（辞書用）。left の分数 = 分母と分子に同じ数 mul をかけた分数。 */
 function FractionMul(props: { num: string; den: string; mul: string; caption: [string, string]; aria: string }) {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
@@ -113,16 +113,30 @@ function FractionMul(props: { num: string; den: string; mul: string; caption: [s
   );
 }
 
-/** 系列21 step8：10/√5 の分母と分子に同じ数 □ をかける。□ が何かも、結果も書かない。 */
+/**
+ * 系列21 step8：10/√5 = a√5 という問題の形だけを描く。分母と分子に何かをかける手は描かない
+ * （その手を見つけるのが step8 の発見）。a の値も書かない。
+ */
 export function Ms21Rationalize() {
+  const stroke = "var(--foreground)";
+  const accent = "var(--accent)";
+  const muted = "var(--muted)";
   return (
-    <FractionMul
-      num="10"
-      den="√5"
-      mul="□"
-      caption={["分母と分子に同じ数 □ をかけても、大きさは変わらない。", "分母から根号が消える □ は？"]}
-      aria="分数 ルート 5 分の 10 が、分母と分子の両方に同じ数しかくをかけた分数と等しい、という式。しかくに入る数は書かれていない"
-    />
+    <svg
+      viewBox="0 0 320 170"
+      className="w-full h-auto"
+      style={{ maxWidth: 320 }}
+      role="img"
+      aria-label="分数 ルート 5 分の 10 が、a かけるルート 5 に等しい、という式。分子には根号がなく、分母にだけ根号がある。a の値は書かれていない"
+    >
+      <text x={110} y={58} fontSize="20" fill={stroke} textAnchor="middle">10</text>
+      <line x1={85} y1={68} x2={135} y2={68} stroke={stroke} strokeWidth="1.6" />
+      <text x={110} y={94} fontSize="20" fill={accent} textAnchor="middle" fontWeight="700">√5</text>
+      <text x={160} y={75} fontSize="20" fill={stroke} textAnchor="middle">=</text>
+      <text x={205} y={75} fontSize="20" fill={stroke} textAnchor="middle">a√5</text>
+      <text x={160} y={140} fontSize="11" fill={muted} textAnchor="middle">分母に根号のある分数を、a√5 の形にしたい。</text>
+      <text x={160} y={157} fontSize="11" fill={muted} textAnchor="middle">分母から根号をなくすには？</text>
+    </svg>
   );
 }
 

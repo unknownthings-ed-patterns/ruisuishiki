@@ -1,30 +1,26 @@
 /**
  * 中学代数 系列28「標本調査」の図（背骨 docs/middle_taikei2_singles_design.md 系列28）。
  * マーカー：<<MS28_BAG>>（step1）・<<MS28_POND>>（step4）・<<MS28_BIAS>>（step8）。
- * どの図にも、問うている値（白玉の数・魚の総数・全校の平均）と、
- * 取り出した中の白玉の数は書かない。割合の棒は区切りを入れず「?」のまま（高さ・長さで答えを持たせない）。
+ * どの図にも、問うている値（白玉の数・魚の総数・全校の平均）は書かない。
+ * 割合の棒は区切りを入れず「?」のまま（高さ・長さで答えを持たせない）。
+ * step1 のひとつかみは問題文の値どおり白 7・黒 13 で描く（与えられた値なので答えの漏れではない）。袋の中は見えない（色の割合を描かない）。
  */
 
-/** 系列28 step1：400 個の玉が入った袋と、そこから取り出したひとつかみ（20 個）。2 つの「白の割合」はどちらも「?」。 */
+/** 系列28 step1：中の見えない 400 個の袋と、取り出したひとつかみ（白 7・黒 13）。2 つの「白の割合」はどちらも「?」。 */
 export function Ms28Bag() {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
   const muted = "var(--muted)";
   const fill = "color-mix(in oklch, var(--accent) 10%, transparent)";
-  // 袋の中の模様の玉（数は数えさせない。白黒を交互に置くだけ）
-  const dots: { x: number; y: number; w: boolean }[] = [];
-  for (let r = 0; r < 5; r++) {
-    for (let c = 0; c < 6; c++) {
-      dots.push({ x: 52 + c * 19 + (r % 2) * 9, y: 78 + r * 19, w: (r + c) % 2 === 0 });
-    }
-  }
+  // ひとつかみの 20 個：白 7・黒 13（問題文の値）。白の位置は散らす
+  const whiteIdx = new Set([1, 4, 7, 10, 13, 15, 18]);
   return (
     <svg
       viewBox="0 0 400 250"
       className="w-full h-auto"
       style={{ maxWidth: 400 }}
       role="img"
-      aria-label="左に、白玉と黒玉が合わせて 400 個入った袋。よくまぜてある。右に、袋から取り出した 20 個のひとつかみ。下に 2 本の帯があり、上はひとつかみの中の白の割合、下は袋全体の白の割合で、どちらもはてなのまま"
+      aria-label="左に、白玉と黒玉が合わせて 400 個入った袋。よくまぜてあり、中は見えない。右に、袋から取り出した 20 個のひとつかみ。白玉が 7 個、黒玉が 13 個。下に 2 本の帯があり、上はひとつかみの中の白の割合、下は袋全体の白の割合で、どちらもはてなのまま"
     >
       {/* 袋 */}
       <path
@@ -34,9 +30,8 @@ export function Ms28Bag() {
         strokeWidth="1.5"
       />
       <path d="M 60 56 Q 100 44 140 56" fill="none" stroke={stroke} strokeWidth="1.5" />
-      {dots.map((d, k) => (
-        <circle key={k} cx={d.x} cy={d.y} r="6" fill={d.w ? "var(--background, #fff)" : stroke} stroke={stroke} strokeWidth="1" />
-      ))}
+      <text x={100} y={124} fontSize="28" fill={muted} textAnchor="middle" fontWeight="700">?</text>
+      <text x={100} y={148} fontSize="11" fill={muted} textAnchor="middle">中は見えない</text>
       <text x={100} y={30} fontSize="13" fill={stroke} textAnchor="middle" fontWeight="700">袋（全体）400 個</text>
       <text x={100} y={190} fontSize="11" fill={muted} textAnchor="middle">よくまぜてある</text>
       {/* 取り出す矢印 */}
@@ -47,11 +42,11 @@ export function Ms28Bag() {
       <circle cx={300} cy={110} r={46} fill="none" stroke={accent} strokeWidth="1.8" strokeDasharray="5 3" />
       {[0, 1, 2, 3].map((r) =>
         [0, 1, 2, 3, 4].map((c) => (
-          <circle key={`${r}-${c}`} cx={272 + c * 14} cy={89 + r * 14} r="4.5" fill="none" stroke={muted} strokeWidth="1" />
+          <circle key={`${r}-${c}`} cx={272 + c * 14} cy={89 + r * 14} r="4.5" fill={whiteIdx.has(r * 5 + c) ? "var(--background, #fff)" : stroke} stroke={stroke} strokeWidth="1" />
         )),
       )}
       <text x={300} y={30} fontSize="13" fill={accent} textAnchor="middle" fontWeight="700">ひとつかみ 20 個</text>
-      <text x={300} y={172} fontSize="11" fill={muted} textAnchor="middle">白はいくつあった？</text>
+      <text x={300} y={172} fontSize="11" fill={muted} textAnchor="middle">白 7 個・黒 13 個</text>
       {/* 2 本の割合の帯（区切りなし） */}
       {[
         { y: 200, label: "ひとつかみの白の割合" },
@@ -87,7 +82,7 @@ export function Ms28Pond() {
   ];
   return (
     <svg
-      viewBox="0 0 420 260"
+      viewBox="0 0 420 276"
       className="w-full h-auto"
       style={{ maxWidth: 420 }}
       role="img"
@@ -119,12 +114,12 @@ export function Ms28Pond() {
         </g>
       ))}
       <text x={386} y={230} fontSize="11" fill={accent} textAnchor="middle">同じ？</text>
-      <text x={210} y={256} fontSize="11" fill={muted} textAnchor="middle">わからないのが全体の数のとき、どちらの割合から何が言える？</text>
+      <text x={210} y={268} fontSize="11" fill={muted} textAnchor="middle">わからないのが全体の数のとき、どちらの割合から何が言える？</text>
     </svg>
   );
 }
 
-/** 系列28 step8：全校を運動部と文化部に分けた帯（幅は人数の比）。運動部の中だけに標本の輪。数は書かない。 */
+/** 系列28 step8：全校を運動部と文化部に分けた帯（幅は人数の比 2：3）。それぞれの部の中に標本の輪と、問題文の標本平均 50 分・30 分。全校の平均は「?」。 */
 export function Ms28Bias() {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
@@ -133,30 +128,39 @@ export function Ms28Bias() {
   const fillB = "color-mix(in oklch, var(--muted) 14%, transparent)";
   const x0 = 30;
   const w = 360;
-  const wA = (w * 2) / 5; // 運動部：文化部 ＝ 2：3（問題文の人数の比）
+  const wA = (w * 2) / 5; // 運動部：文化部 ＝ 120：180 ＝ 2：3（問題文の人数の比）
   const top = 60;
   const h = 70;
+  const cA = x0 + wA / 2;
+  const cB = x0 + wA + (w - wA) / 2;
   return (
     <svg
-      viewBox="0 0 420 230"
+      viewBox="0 0 420 240"
       className="w-full h-auto"
       style={{ maxWidth: 420 }}
       role="img"
-      aria-label="全校生徒を表す横長の帯。左の部分が運動部、右の部分が文化部で、文化部のほうが広い。運動部の部分の中だけに、標本を表す点線の輪がある。下に、この輪には文化部の生徒が一人も入っていないこと、そして輪の中の平均をそのまま全校の平均と言えるか、という問い"
+      aria-label="全校生徒を表す横長の帯。左の部分が運動部 120 人、右の部分が文化部 180 人で、帯の幅は人数の比になっていて文化部のほうが広い。それぞれの部分の中に標本を表す点線の輪があり、運動部の標本の平均は 50 分、文化部の標本の平均は 30 分。下に、全校の平均ははてな分。2 つの平均から全校の平均をどう出すか、帯の幅がちがうことに目を向ける問い"
     >
-      <text x={x0 + w / 2} y={30} fontSize="13" fill={stroke} textAnchor="middle" fontWeight="700">全校生徒</text>
+      <text x={x0 + w / 2} y={24} fontSize="13" fill={stroke} textAnchor="middle" fontWeight="700">全校生徒 300 人</text>
       <rect x={x0} y={top} width={wA} height={h} fill={fillA} stroke={stroke} strokeWidth="1.4" />
       <rect x={x0 + wA} y={top} width={w - wA} height={h} fill={fillB} stroke={stroke} strokeWidth="1.4" />
-      <text x={x0 + wA / 2} y={top - 8} fontSize="12" fill={stroke} textAnchor="middle">運動部</text>
-      <text x={x0 + wA + (w - wA) / 2} y={top - 8} fontSize="12" fill={stroke} textAnchor="middle">文化部</text>
-      {/* 運動部の中だけの標本 */}
-      <ellipse cx={x0 + wA / 2} cy={top + h / 2} rx={42} ry={22} fill="none" stroke={accent} strokeWidth="1.8" strokeDasharray="5 3" />
-      <text x={x0 + wA / 2} y={top + h / 2 + 4} fontSize="11" fill={accent} textAnchor="middle" fontWeight="700">標本</text>
+      <text x={cA} y={top - 8} fontSize="12" fill={stroke} textAnchor="middle">運動部 120 人</text>
+      <text x={cB} y={top - 8} fontSize="12" fill={stroke} textAnchor="middle">文化部 180 人</text>
+      {/* それぞれの部の中の標本 */}
+      {[
+        { cx: cA, label: "標本 50 分" },
+        { cx: cB, label: "標本 30 分" },
+      ].map((b) => (
+        <g key={b.label}>
+          <ellipse cx={b.cx} cy={top + h / 2} rx={46} ry={22} fill="none" stroke={accent} strokeWidth="1.8" strokeDasharray="5 3" />
+          <text x={b.cx} y={top + h / 2 + 4} fontSize="11" fill={accent} textAnchor="middle" fontWeight="700">{b.label}</text>
+        </g>
+      ))}
       {/* 全体のかっこ */}
       <path d={`M ${x0} ${top + h + 8} L ${x0} ${top + h + 16} L ${x0 + w} ${top + h + 16} L ${x0 + w} ${top + h + 8}`} fill="none" stroke={muted} strokeWidth="1.2" />
       <text x={x0 + w / 2} y={top + h + 34} fontSize="12" fill={muted} textAnchor="middle">全校の平均は ? 分</text>
-      <text x={210} y={200} fontSize="11" fill={muted} textAnchor="middle">この輪には、文化部の生徒が一人も入っていない</text>
-      <text x={210} y={218} fontSize="11" fill={muted} textAnchor="middle">輪の中の平均を、そのまま全校の平均と言える？</text>
+      <text x={210} y={206} fontSize="11" fill={muted} textAnchor="middle">帯の幅は、人数の比</text>
+      <text x={210} y={224} fontSize="11" fill={muted} textAnchor="middle">50 分と 30 分から、全校の平均はどう見積もる？</text>
     </svg>
   );
 }

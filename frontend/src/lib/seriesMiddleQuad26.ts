@@ -247,8 +247,8 @@ export const MA_QUAD_LINE_SERIES: LearnerSeries = {
       id: "step9",
       position: 9,
       questionText:
-        "前題の A、B を使います。$y$ 軸上で、直線 AB より上に点 P をとり、$\\triangle ABP$ の面積が $\\triangle OAB$ の面積と等しくなるようにします。P の $y$ 座標はいくつでしょう？",
-      answer: 6,
+        "前題の A、B を使います。$y$ 軸上で、直線 AB より上に点 P をとり、$\\triangle ABP$ の面積が $\\triangle OAB$ の面積の $2$ 倍になるようにします。P の $y$ 座標はいくつでしょう？",
+      answer: 9,
       unit: "",
       unknownLabel: "P の y 座標",
       variationFromPrevious: "composite",
@@ -264,16 +264,16 @@ export const MA_QUAD_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題の C$(0,\\ 3)$ を使うと、$\\triangle ABP$ も $y$ 軸で $\\triangle ACP$ と $\\triangle BCP$ に分けられ、面積は $\\dfrac12\\times\\mathrm{CP}\\times(1+3)=2\\times\\mathrm{CP}$。$\\triangle OAB$ は $2\\times\\mathrm{OC}=2\\times3=6$。等しいのは CP $=$ OC $=3$ のとき。P は C から上へ $3$ なので、$y$ 座標は $3+3=6$。答えは $6$。底辺 AB が共通なら、面積が等しいのは AB からの高さが等しいとき。O を通り AB に平行な直線 $y=2x$ と、P を通り AB に平行な直線 $y=2x+6$ は、直線 AB（$y=2x+3$）をはさんで同じ間隔にある。底辺を変えずに、頂点を底辺に平行に動かして面積を保つ見方を [等積変形] という。前題の面積と同じ $6$ になったのはこの値の組のたまたまで、P の $y$ 座標は「切片 $3$ の $2$ 倍」から来ている。",
+          text: "前題の C$(0,\\ 3)$ を使うと、$\\triangle ABP$ も $y$ 軸で $\\triangle ACP$ と $\\triangle BCP$ に分けられ、面積は $\\dfrac12\\times\\mathrm{CP}\\times(1+3)=2\\times\\mathrm{CP}$。$\\triangle OAB$ は $2\\times\\mathrm{OC}=2\\times3=6$ なので、その $2$ 倍は $12$。$2\\times\\mathrm{CP}=12$ から CP $=6$——CP が OC の $2$ 倍のとき。P は C から上へ $6$ なので、$y$ 座標は $3+6=9$。答えは $9$。底辺 AB が共通なら、面積の比は AB からの高さの比。O を通り AB に平行な直線 $y=2x$ は直線 AB（$y=2x+3$）から切片で $3$ 下、P を通り AB に平行な直線 $y=2x+9$ は切片で $6$ 上にあり、AB からの間隔がちょうど $2$ 倍。P をこの平行な直線の上でどこへ動かしても、底辺 AB と高さは変わらないので、面積は $12$ のまま。底辺を変えずに、頂点を底辺に平行に動かして面積を保つ見方を [等積変形] という。",
         },
       ],
-      formulaPreview: "CP = OC = 3 → P の y 座標 3 + 3 = 6",
+      formulaPreview: "2 × CP = 2 × 6 → CP = 6 → P の y 座標 3 + 6 = 9",
     },
     {
       id: "step10",
       position: 10,
       questionText:
-        "前題の A、B と原点 O について、$\\triangle OAB$ の面積を $2$ 等分する、原点を通る直線をひきます。この直線の傾きはいくつでしょう？",
+        "Step 8 と同じく、放物線 $y=x^2$ と直線 $y=2x+3$ の交点を、$x$ 座標が小さいほうから A、B とし、原点を O とします。$\\triangle OAB$ の面積を $2$ 等分する、原点を通る直線をひきます。この直線の傾きはいくつでしょう？",
       answer: 5,
       unit: "",
       unknownLabel: "直線の傾き",
@@ -286,7 +286,7 @@ export const MA_QUAD_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "前題と変わったのは、等しくしたい相手が別の三角形ではなく、$\\triangle OAB$ を分けたもう半分であること。原点を通る直線が辺 AB と交わる点を M とすると、$\\triangle OAM$ と $\\triangle OBM$ で共通なものは何？",
+          text: "前題と変わったのは、面積をくらべる相手が別の三角形ではなく、$\\triangle OAB$ を分けたもう半分であること。原点を通る直線が辺 AB と交わる点を M とすると、$\\triangle OAM$ と $\\triangle OBM$ で共通なものは何？",
         },
         {
           layer: 3,
@@ -348,7 +348,7 @@ $$\\triangle OAB=\\frac12\\times10\\times(2+5)=35$$
 
 **Step 9：等積変形——底辺を共通にして、頂点を平行に動かす**
 
-$\\triangle OAB$ と $\\triangle ABP$ は辺 AB が共通です。面積が等しいのは、AB からの高さが等しいとき。$y$ 軸の上で見れば、O と P は直線 AB との交点 C から同じ距離にあればよく、C$(0,\\ 3)$ から O まで $3$ なので、P は $(0,\\ 6)$。O を通り AB に平行な直線 $y=2x$ と、P を通り AB に平行な直線 $y=2x+6$ は、AB をはさんで同じ間隔です。このように、底辺を変えずに頂点を底辺に平行に動かして面積を保つ見方を [等積変形] といいます。
+$\\triangle OAB$ と $\\triangle ABP$ は辺 AB が共通です。底辺が共通なら、面積の比は AB からの高さの比。$y$ 軸の上で見れば、O と P の、直線 AB との交点 C からの距離の比になります。C$(0,\\ 3)$ から O まで $3$ なので、面積を $2$ 倍にするには C から上へ $6$、P は $(0,\\ 9)$。O を通り AB に平行な直線 $y=2x$ と、P を通り AB に平行な直線 $y=2x+9$ は、AB からの間隔が $1:2$ です。P をこの平行な直線の上でどこへ動かしても、底辺 AB と高さは変わらないので、面積は同じまま。このように、底辺を変えずに頂点を底辺に平行に動かして面積を保つ見方を [等積変形] といいます。
 
 **Step 10：中点で $2$ 等分**
 

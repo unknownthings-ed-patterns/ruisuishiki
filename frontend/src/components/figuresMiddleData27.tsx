@@ -81,7 +81,7 @@ export function Ms27Compare() {
   ];
   return (
     <svg
-      viewBox="0 0 380 220"
+      viewBox="0 0 380 232"
       className="w-full h-auto"
       style={{ maxWidth: 380 }}
       role="img"
@@ -118,8 +118,8 @@ export function Ms27Compare() {
       ))}
       <text x={bx} y={164} fontSize="10" fill={muted}>0</text>
       <text x={bx + BW} y={164} fontSize="10" fill={muted} textAnchor="middle">1</text>
-      <text x={190} y={196} fontSize="11" fill={muted} textAnchor="middle">棒が高いのは 2 年。では、帯に 8 マス・12 マスの色をぬると、</text>
-      <text x={190} y={212} fontSize="11" fill={muted} textAnchor="middle">色の部分が長いのはどっち？</text>
+      <text x={190} y={206} fontSize="11" fill={muted} textAnchor="middle">棒が高いのは 2 年。では、帯に 8 マス・12 マスの色をぬると、</text>
+      <text x={190} y={222} fontSize="11" fill={muted} textAnchor="middle">色の部分が長いのはどっち？</text>
     </svg>
   );
 }
@@ -139,7 +139,7 @@ export function Ms27Settle() {
   const left = 50;
   const step = 62;
   const base = 170;
-  const Y = (r: number) => base - (r - 0.5) * 900; // 0.5〜0.7 を拡大（値は書かない）
+  const Y = (r: number) => base - (r - 0.5) * 700; // 0.5〜0.7 を拡大（値は書かない）
   const X = (i: number) => left + 20 + i * step;
   return (
     <svg
@@ -150,8 +150,8 @@ export function Ms27Settle() {
       aria-label="画びょうを投げた回数を横軸に、上向きの相対度数を縦軸にとった折れ線。50 回、100 回、200 回、400 回、1000 回の 5 つの点を結ぶ。はじめは上下に大きくゆれ、回数が増えるとゆれが小さくなっていく。縦軸に目盛りの値は書かれていない。右はしの先に点線があり、落ち着いていく先ははてなのまま"
     >
       <line x1={left} y1={base} x2={left + 330} y2={base} stroke={stroke} strokeWidth="1.2" />
-      <line x1={left} y1={base} x2={left} y2={20} stroke={stroke} strokeWidth="1.2" />
-      <text x={left + 4} y={16} fontSize="11" fill={stroke}>上向きの相対度数</text>
+      <line x1={left} y1={base} x2={left} y2={26} stroke={stroke} strokeWidth="1.2" />
+      <text x={left - 6} y={16} fontSize="11" fill={stroke}>上向きの相対度数</text>
       <text x={left + 330} y={base + 32} fontSize="11" fill={stroke} textAnchor="end">投げた回数</text>
       {pts.map((p, i) => (
         <text key={p.n} x={X(i)} y={base + 16} fontSize="11" fill={muted} textAnchor="middle">{p.n}</text>
