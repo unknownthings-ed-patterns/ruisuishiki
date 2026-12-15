@@ -546,6 +546,6 @@ $r = 2$ なら $\\dfrac{n!}{2!(n-2)!} = \\dfrac{n(n-1)}{2}$ になります（�
 
 /* MIDDLE_SIMUL_SERIES（middle_simul_01）は中学代数 系列12 へ置き換え済み（SERIES_REDIRECTS） */
 export const MIDDLE_SCHOOL_SERIES_LIST: LearnerSeries[] = [
-  MIDDLE_PYTHAGOREAN_SERIES,
+  /* MIDDLE_PYTHAGOREAN_SERIES（middle_pythagorean_01）は中学幾何 系列45 へ置き換え済み（SERIES_REDIRECTS） */
   MIDDLE_COMBINATION_SERIES,
 ];
