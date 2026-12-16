@@ -363,7 +363,6 @@ import {
   CALC_TANGENT_SERIES,
 } from "./seriesCalculus";
 import {
-  MIDDLE_COMBINATION_SERIES,
   MIDDLE_SCHOOL_SERIES_LIST,
 } from "./seriesMiddle";
 import {
@@ -433,6 +432,7 @@ import type { LearnerSeries, VariationOp } from "./types";
 export type SeriesSubject =
   | "elementary"
   | "middle"
+  | "middle_geo"
   | "secondary"
   | "secondary2"
   | "secondary3"
@@ -444,6 +444,7 @@ export type SeriesSubject =
 export const SUBJECT_ORDER: SeriesSubject[] = [
   "elementary",
   "middle",
+  "middle_geo",
   "secondary",
   "secondary2",
   "secondary3",
@@ -455,7 +456,8 @@ export const SUBJECT_ORDER: SeriesSubject[] = [
 /** subject ごとのグループ見出し（subjectLabel と独立に持つ）。 */
 export const SUBJECT_GROUP_LABEL: Record<SeriesSubject, string> = {
   elementary: "小学校算数",
-  middle: "中学校数学",
+  middle: "中学校数学 代数編",
+  middle_geo: "中学校数学 幾何編",
   secondary: "高校数学Ⅰ・A",
   secondary2: "高校数学Ⅱ・B",
   secondary3: "高校数学Ⅲ・C",
@@ -1435,163 +1437,157 @@ export const STATIC_CATALOG: CatalogEntry[] = [
   },
   {
     series: MG_MOVE_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "平面図形",
     shortDescription:
       "平面図形の基礎と移動（動かしても変わらないもの）— ずらす・回す・裏返す。長さと角は変わらない。裏返しを 2 回つなぐと、ずらしや回転に化ける",
   },
   {
     series: MG_CONSTRUCTION_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "平面図形",
     shortDescription:
       "作図（等しい距離の集まり）— 垂直二等分線は 2 点から、角の二等分線は 2 辺から等しい距離の点の集まり。手順が正しい理由を値で確かめる",
   },
   {
     series: MG_SECTOR_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "平面図形",
     shortDescription:
       "おうぎ形の弧と面積（円の何分のいくつ）— 弧も面積も中心角の割合で決まる。中心角がわからなくても S＝½ℓr。正方形のまわりを回る円の中心の道のりまで",
   },
   {
     series: MG_SPACE_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "空間図形",
     shortDescription:
       "空間の位置関係と立体の見方（平行でも交わりもしない 2 直線）— ねじれの位置、展開図、回転体と切り口、正多面体の頂点と辺をつながり方から数える",
   },
   {
     series: MG_SOLID_MEASURE_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "空間図形",
     shortDescription:
       "立体の表面積と体積（錐はなぜ 1/3）— 柱から錐へ、そして球へ。円錐の表面積（側面はおうぎ形）、回転体、立方体の角を切り落とした立体まで",
   },
   {
     series: MG_ANGLES_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "図形の性質と合同",
     shortDescription:
       "平行線と角・多角形の角（180° を平行線から導く）— 対頂角・同位角・錯角、補助線、多角形の内角の和、辺の数によらない外角の和 360°",
   },
   {
     series: MG_CONGRUENCE_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "図形の性質と合同",
     shortDescription:
       "三角形の合同と証明のしくみ（3 つで形が決まる）— 合同条件と、決まらない組。「対応するから等しい」を証明の道具にする。2 つの正三角形がつくる角まで",
   },
   {
     series: MG_ISOSCELES_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "三角形と四角形",
     shortDescription:
       "二等辺三角形と直角三角形（定義から定理を生やす）— 底角、頂角の二等分線、逆と反例、直角三角形の合同条件、三角形の辺の長さの条件",
   },
   {
     series: MG_PARALLELOGRAM_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "三角形と四角形",
     shortDescription:
       "平行四辺形と特別な四角形（性質を逆に読むと条件になる）— 対辺・対角・対角線、平行四辺形になるための条件、逆が崩れる等脚台形、長方形・ひし形・正方形",
   },
   {
     series: MG_EQUAL_AREA_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "三角形と四角形",
     shortDescription:
       "平行線と面積（等積変形）— 頂点を平行線の上ですべらせても面積は変わらない。四角形を三角形に直し、面積を 2 等分する",
   },
   {
     series: MG_SIMILAR_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "相似",
     shortDescription:
       "相似な図形と相似条件（等しいを比が等しいにゆるめる）— 相似比、3 つの相似条件、直角三角形に隠れた相似。このあとに高校の「タンジェントと比」",
   },
   {
     series: MG_PARALLEL_RATIO_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "相似",
     shortDescription:
       "平行線と線分の比・中点連結定理（平行線は比を運ぶ）— 三角形・台形・平行四辺形の中の比、中点連結定理。このあと高校の「角の二等分線と比」「三角形の五心」（重心）へ",
   },
   {
     series: MG_AREA_RATIO_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "相似",
     shortDescription:
       "相似な図形の面積比と体積比（2 乗と 3 乗）— 相似比から面積・表面積・体積へ。高さが同じなら面積比は底辺の比。このあと高校の「チェバの定理」「メネラウスの定理」へ",
   },
   {
     series: MG_SIMILAR_APPLY_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "相似",
     shortDescription:
       "相似の利用（届かない長さに届く）— 地図の縮尺、床の鏡、小さな穴の箱、腕の先の定規、川幅。手の届く所に相似な小さい図形を作って測る",
   },
   {
     series: MG_INSCRIBED_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "円",
     shortDescription:
       "円周角の定理（なぜ中心角の半分か）— 二等辺三角形と外角から見つける。半円の円周角、弧と円周角、定理の逆。このあと高校の「円周角と中心角」「内接四角形と接弦定理」へ",
   },
   {
     series: MG_TANGENT_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "円",
     shortDescription:
       "円の接線と2つの円（接線は半径に垂直）— 接線の長さは等しい、内接円、2 つの円の位置関係と共通接線。このあと高校の「三角形の五心」「方べきの定理」へ",
   },
   {
     series: MG_PYTHAGORAS_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "三平方の定理",
     shortDescription:
       "三平方の定理（a²＋b²＝c²）— 方眼の正方形の面積から見つけ、2 通りに証明する。根号の残る長さ、定理の逆、斜辺がどれかわからない三角形",
   },
   {
     series: MG_PYTHAGORAS_PLANE_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "三平方の定理",
     shortDescription:
       "三平方の定理と平面図形（垂線 1 本で直角三角形を見つける）— 正三角形の高さ、座標の距離、円の弦と接線、特別な直角三角形、一般の三角形の高さ",
   },
   {
     series: MG_PYTHAGORAS_SPACE_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
+    subject: "middle_geo",
+    subjectLabel: "中学校数学 幾何編",
     topicGroup: "三平方の定理",
     shortDescription:
       "三平方の定理と空間図形（直角三角形を 2 回つなぐ）— 直方体の対角線、錐の高さと体積、展開図の最短距離、球の切り口、正四面体の高さ",
   },
-  /* 中学校数学（初期の試作）。旧「連立方程式 — 加減法」middle_simul_01 は系列12 へ、旧「ピタゴラスの定理」middle_pythagorean_01 は幾何 系列45 へ吸収（SERIES_REDIRECTS） */
-  {
-    series: MIDDLE_COMBINATION_SERIES,
-    subject: "middle",
-    subjectLabel: "中学校数学",
-    shortDescription: "組合せ C(n, 2) — 確率の基礎",
-  },
+  /* 中学校数学（初期の試作）はすべて置き換え済み：middle_simul_01 → 系列12、middle_pythagorean_01 → 幾何 系列45、middle_combination_01 → 高校 組合せ（SERIES_REDIRECTS） */
   /* === 高校数学Ⅱ・B（数Ⅱ の章順 → 数B の章順）=== */
   /* 数Ⅱ: 式と証明（池田本 第1章・数Ⅱ の先頭。背骨 docs/proof_series_design.md） */
   {
@@ -3219,6 +3215,8 @@ export const SERIES_REDIRECTS: Record<string, string> = {
   middle_simul_01: "middle_eq_simul_01",
   /* 中学幾何の鎖（背骨 docs/middle_geo_taikei2_design.md）：旧試作を系列45 へ置き換え */
   middle_pythagorean_01: "middle_geo_pythagoras_01",
+  /* 中学の試作「組合せ C(n, 2)」は高校 組合せ（数学ⅠA）へ置き換え */
+  middle_combination_01: "algebra1_count_comb_01",
 };
 
 /** 旧 seriesId なら現行 seriesId へ読み替える（なければそのまま返す）。 */

@@ -15170,7 +15170,7 @@ $$\\dfrac{a}{\\sin A} = 2R$$
 - [二項定理] — $(x+y)^n$ の展開の係数が、そのまま組合せの数になる
 - [二項係数] — 展開に並ぶ $_n\\mathrm{C}_r$ の呼び名
 - [パスカルの三角形] — 隣り合う $2$ つを足して組合せの数を作る三角形`,
-    relatedSeriesId: "middle_combination_01",
+    relatedSeriesId: "algebra1_count_comb_01",
   },
 
   積の法則: {
