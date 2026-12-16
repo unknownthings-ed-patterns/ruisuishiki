@@ -57,7 +57,7 @@ export function Ms34Cross() {
       <text x={O[0] - 6} y={O[1] - 10} fontSize="13" fill={stroke} textAnchor="end">O</text>
       <text x={l1x} y={l1y + 5} fontSize="14" fill={stroke} textAnchor="middle" fontWeight="700">63°</text>
       <text x={l2x} y={l2y + 5} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">?</text>
-      <text x={180} y={222} fontSize="11" fill={muted} textAnchor="middle">向かい合う 2 つの角。どちらも、となりの角と合わせると何度？</text>
+      <text x={180} y={222} fontSize="11" fill={muted} textAnchor="middle">63° の角と向かい合う角 ? は、何度？</text>
     </svg>
   );
 }
@@ -98,7 +98,7 @@ export function Ms34Parallel() {
       <text x={Q[0] + 6} y={Q[1] + 17} fontSize="12" fill={stroke}>Q</text>
       <text x={lpx + 4} y={lpy + 4} fontSize="13" fill={stroke} fontWeight="700">72°</text>
       <text x={lqx - 4} y={lqy + 4} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700" fontStyle="italic">x</text>
-      <text x={180} y={215} fontSize="11" fill={muted} textAnchor="middle">72° の角を、m のところへ写すと、どこに来る？</text>
+      <text x={180} y={215} fontSize="11" fill={muted} textAnchor="middle">ℓ∥m。P の 72° から、Q の x は決まる？</text>
     </svg>
   );
 }
@@ -146,7 +146,7 @@ export function Ms34Zigzag() {
       <text x={lax + 6} y={lay + 5} fontSize="13" fill={stroke} fontWeight="700">34°</text>
       <text x={lbx + 6} y={lby + 4} fontSize="13" fill={stroke} fontWeight="700">41°</text>
       <text x={lcx} y={lcy + 5} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700" fontStyle="italic">x</text>
-      <text x={200} y={222} fontSize="11" fill={muted} textAnchor="middle">C を通る線を 1 本足すと、x はどう分かれる？</text>
+      <text x={200} y={222} fontSize="11" fill={muted} textAnchor="middle">わかっているのは A と B の角だけ。折れ目の x は？</text>
     </svg>
   );
 }
@@ -188,7 +188,7 @@ export function Ms34Triangle() {
       <text x={lax} y={lay + 5} fontSize="13" fill={stroke} textAnchor="middle" fontWeight="700">47°</text>
       <text x={lbx + 4} y={lby + 5} fontSize="13" fill={stroke} fontWeight="700">68°</text>
       <text x={lcx + 6} y={lcy + 4} fontSize="15" fill={accent} fontWeight="700">?</text>
-      <text x={180} y={222} fontSize="11" fill={muted} textAnchor="middle">C で AB に平行な線を引くと、? はどう分かれる？</text>
+      <text x={180} y={222} fontSize="11" fill={muted} textAnchor="middle">わかっているのは ∠A と ∠B。外側の角 ? は何度？</text>
     </svg>
   );
 }
@@ -236,7 +236,7 @@ export function Ms34Walk() {
       })()}
       <circle cx={pts[0][0]} cy={pts[0][1]} r="2.2" fill={stroke} />
       <text x={pts[0][0]} y={pts[0][1] - 10} fontSize="11" fill={muted} textAnchor="middle">出発</text>
-      <text x={190} y={222} fontSize="11" fill={muted} textAnchor="middle">1 周してもとの向きにもどるまで、合わせて何度曲がる？</text>
+      <text x={190} y={222} fontSize="11" fill={muted} textAnchor="middle">どの頂点でも、曲がる角（外角）は 24°。何角形？</text>
     </svg>
   );
 }
@@ -270,12 +270,12 @@ export function Ms34HexSquare() {
       <polygon points={hex.map((p) => p.join(",")).join(" ")} fill={fillH} stroke={stroke} strokeWidth="1.6" />
       <polygon points={sq.map((p) => p.join(",")).join(" ")} fill={fillS} stroke={stroke} strokeWidth="1.6" />
       <path d={arc(A[0], A[1], 24, 120, 270)} fill="none" stroke={accent} strokeWidth="1.8" />
-      <text x={A[0] + 4} y={A[1] - 6} fontSize="12" fill={stroke}>A</text>
-      <text x={B[0] + 5} y={B[1] - 6} fontSize="12" fill={stroke}>B</text>
+      <text x={A[0] + 5} y={A[1] + 15} fontSize="12" fill={stroke}>A</text>
+      <text x={B[0] + 6} y={B[1] + 15} fontSize="12" fill={stroke}>B</text>
       <text x={lx} y={ly + 5} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">?</text>
       <text x={B[0] - a / 2} y={A[1] - 40} fontSize="11" fill={muted} textAnchor="middle">正六角形</text>
       <text x={B[0] - a / 2} y={A[1] + 37} fontSize="11" fill={muted} textAnchor="middle">正方形</text>
-      <text x={180} y={222} fontSize="11" fill={muted} textAnchor="middle">点 A のまわりを 1 周すると何度？ そのうち 2 つの図形がしめるのは？</text>
+      <text x={180} y={222} fontSize="11" fill={muted} textAnchor="middle">A のまわりで、どちらの図形にも入らない角 ? は？</text>
     </svg>
   );
 }
@@ -404,7 +404,8 @@ export function Ms34Split() {
       {R.map((p, i) => (
         <line key={i} x1={O[0]} y1={O[1]} x2={p[0]} y2={p[1]} stroke={accent} strokeWidth="1.4" />
       ))}
-      <circle cx={O[0]} cy={O[1]} r="9" fill="none" stroke={stroke} strokeWidth="1.2" />
+      <circle cx={O[0]} cy={O[1]} r="15" fill="none" stroke={muted} strokeWidth="1.2" strokeDasharray="3 3" />
+      <circle cx={O[0]} cy={O[1]} r="2.5" fill={stroke} />
       <text x={95} y={200} fontSize="12" fill={stroke} textAnchor="middle">180° × 3</text>
       <text x={268} y={200} fontSize="12" fill={stroke} textAnchor="middle">180° × 5 − 360°</text>
       <text x={180} y={222} fontSize="11" fill={muted} textAnchor="middle">分け方がちがっても、内角の和は同じになる？</text>

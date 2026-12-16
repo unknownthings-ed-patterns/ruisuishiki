@@ -101,8 +101,9 @@ export function Ms29Rotate() {
     const q: Pt = [p[0] + 13 * Math.cos((a * Math.PI) / 180), p[1] - 13 * Math.sin((a * Math.PI) / 180)];
     return <text x={q[0]} y={q[1] + 4} fontSize="13" fill={stroke} textAnchor="middle">{s}</text>;
   };
-  const midA = pol(34, aA - 35);
-  const midB = pol(48, aB - 35);
+  // 70° の文字は小さい弧（半径 22）と「?」の弧（半径 50）のあいだ、∠AOP の内側で線にかからない位置に置く
+  const midA = pol(33, 120);
+  const midB = pol(62, aB - 35);
   return (
     <svg
       viewBox="0 0 360 200"
@@ -118,8 +119,8 @@ export function Ms29Rotate() {
       <line x1={O[0]} y1={O[1]} x2={B[0]} y2={B[1]} stroke={muted} strokeWidth="1.1" strokeDasharray="4 3" />
       <line x1={O[0]} y1={O[1]} x2={Q[0]} y2={Q[1]} stroke={muted} strokeWidth="1.1" strokeDasharray="4 3" />
       <path d={arcPath(O, 22, aA, aA - 70)} fill="none" stroke={stroke} strokeWidth="1.2" />
-      <path d={arcPath(O, 36, aB, aB - 70)} fill="none" stroke={accent} strokeWidth="1.4" />
-      <text x={midA[0] + 4} y={midA[1] + 22} fontSize="11" fill={stroke} textAnchor="middle">70°</text>
+      <path d={arcPath(O, 50, aB, aB - 70)} fill="none" stroke={accent} strokeWidth="1.4" />
+      <text x={midA[0]} y={midA[1] + 4} fontSize="11" fill={stroke} textAnchor="middle">70°</text>
       <text x={midB[0]} y={midB[1] - 2} fontSize="14" fill={accent} textAnchor="middle" fontWeight="700">?</text>
       <circle cx={O[0]} cy={O[1]} r="2.6" fill={stroke} />
       <text x={O[0] + 4} y={O[1] + 16} fontSize="13" fill={stroke}>O</text>
@@ -339,8 +340,8 @@ export function Ms29Fold() {
       <text x={xl + 6} y={20} fontSize="14" fill={accent} fontStyle="italic">ℓ</text>
       <line x1={A[0]} y1={A[1]} x2={A1[0]} y2={A1[1]} stroke={stroke} strokeWidth="1.2" />
       <polyline points={`${xl + 9},${A[1]} ${xl + 9},${A[1] + 9} ${xl},${A[1] + 9}`} fill="none" stroke={stroke} strokeWidth="1" />
-      <text x={(A[0] + xl) / 2} y={A[1] - 6} fontSize="11" fill={stroke} textAnchor="middle">2.5 cm</text>
-      <text x={(A1[0] + xl) / 2} y={A[1] - 6} fontSize="11" fill={stroke} textAnchor="middle">2.5 cm</text>
+      <text x={(A[0] + xl) / 2} y={A[1] + 17} fontSize="11" fill={stroke} textAnchor="middle">2.5 cm</text>
+      <text x={(A1[0] + xl) / 2 + 4} y={A[1] + 17} fontSize="11" fill={stroke} textAnchor="middle">2.5 cm</text>
       <text x={A[0] - 14} y={A[1] + 4} fontSize="13" fill={stroke}>A</text>
       <text x={A1[0] + 5} y={A1[1] + 4} fontSize="13" fill={stroke}>A′</text>
       <text x={180} y={206} fontSize="11" fill={muted} textAnchor="middle">軸は AA′ を垂直に 2 等分する</text>

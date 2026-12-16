@@ -3,6 +3,7 @@
  * マーカー：<<MS43_DIAMETER>>（step1）・<<MS43_CENTER_INSIDE>>（step4）・<<MS43_CONVERSE>>（step9）・
  *           <<MS43_CIRCUM>>（step10）・<<MS43_THREE_CASES>>（derivation）・<<MS43_CONVERSE_IDEA>>（辞書「円周角の定理の逆」）。
  * step に置く図には、問うている値（∠BOA・∠AOB・∠BDC・∠OBC）を書かない。
+ * Round 4 監査（2026-12-16）：キャプションを条件の読み取りに、step4 の半径 OP（補助線）と等長の印・step10 の OC を外した。
  * 座標は条件から計算して置く（円周上の点は中心からの偏角 θ で置き、SVG では y を反転）：
  *   DIAMETER＝P 180°・A 0°・B 42°（∠OPB＝21° になる）。
  *   CENTER_INSIDE＝P −90°・A 138°・B 28°（∠OAP＝24°・∠OBP＝31°・∠AOB＝110°）。
@@ -36,23 +37,6 @@ function inside(v: Pt, p1: Pt, p2: Pt, d: number): Pt {
   const m: Pt = [a[0] + b[0], a[1] + b[1]];
   const l = Math.hypot(m[0], m[1]);
   return [v[0] + (m[0] / l) * d, v[1] + (m[1] / l) * d];
-}
-
-/** 線分の中央に、等しい長さの印を n 本置く。 */
-function Tick({ a, b, n = 1 }: { a: Pt; b: Pt; n?: number }) {
-  const [ux, uy] = unit(a, b);
-  const nx = -uy;
-  const ny = ux;
-  const mx = (a[0] + b[0]) / 2;
-  const my = (a[1] + b[1]) / 2;
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const off = (i - (n - 1) / 2) * 5;
-    const cx = mx + ux * off;
-    const cy = my + uy * off;
-    out.push(<line key={i} x1={cx - nx * 5} y1={cy - ny * 5} x2={cx + nx * 5} y2={cy + ny * 5} stroke={STROKE} strokeWidth="1.3" />);
-  }
-  return <g>{out}</g>;
 }
 
 /** 頂点 v で、v→p1 と v→p2 のあいだの角の弧（180° 未満）。 */
@@ -110,14 +94,12 @@ export function Ms43Diameter() {
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
-      aria-label="円 O と直径 PA。円周上の点 B と P、O を結ぶ。OP と OB に同じ長さの印。角 OPB は 21 度。角 BOA ははてなのまま"
+      aria-label="円 O と直径 PA。円周上の点 B と P、O を結ぶ。角 OPB は 21 度。角 BOA ははてなのまま"
     >
       <circle cx={O[0]} cy={O[1]} r={r} fill="none" stroke={STROKE} strokeWidth="1.5" />
       <Seg a={P} b={A} />
       <Seg a={P} b={B} />
       <Seg a={O} b={B} />
-      <Tick a={O} b={P} />
-      <Tick a={O} b={B} />
       <Arc v={P} p1={A} p2={B} r={30} />
       <Arc v={O} p1={A} p2={B} r={22} />
       <Val p={inside(P, A, B, 46)} t="21°" />
@@ -127,7 +109,7 @@ export function Ms43Diameter() {
       <Name p={P} t="P" c={O} />
       <Name p={A} t="A" c={O} />
       <Name p={B} t="B" c={O} />
-      <text x={180} y={232} fontSize="11" fill={MUTED} textAnchor="middle">OP と OB は同じ長さ。∠BOA は △OPB のどこの角？</text>
+      <text x={180} y={232} fontSize="11" fill={MUTED} textAnchor="middle">直径 PA と円周上の点 B。∠OPB = 21° のとき、∠BOA は？</text>
     </svg>
   );
 }
@@ -145,17 +127,13 @@ export function Ms43CenterInside() {
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
-      aria-label="円 O の周上に点 A、B、P。P は下、A は左上、B は右上。中心 O は角 APB の内側にある。O と A、B、P を結ぶ。角 OAP は 24 度、角 OBP は 31 度。角 AOB ははてなのまま"
+      aria-label="円 O の周上に点 A、B、P。P は下、A は左上、B は右上。中心 O は角 APB の内側にある。O と A、B を結ぶ。角 OAP は 24 度、角 OBP は 31 度。角 AOB ははてなのまま"
     >
       <circle cx={O[0]} cy={O[1]} r={r} fill="none" stroke={STROKE} strokeWidth="1.5" />
       <Seg a={P} b={A} />
       <Seg a={P} b={B} />
       <Seg a={O} b={A} color={MUTED} w={1.3} />
       <Seg a={O} b={B} color={MUTED} w={1.3} />
-      <Seg a={O} b={P} color={MUTED} w={1.3} dash="4 3" />
-      <Tick a={O} b={A} />
-      <Tick a={O} b={B} />
-      <Tick a={O} b={P} />
       <Arc v={A} p1={O} p2={P} r={26} />
       <Arc v={B} p1={O} p2={P} r={26} />
       <Arc v={O} p1={A} p2={B} r={18} />
@@ -167,7 +145,7 @@ export function Ms43CenterInside() {
       <Name p={P} t="P" c={O} />
       <Name p={A} t="A" c={O} />
       <Name p={B} t="B" c={O} />
-      <text x={180} y={243} fontSize="11" fill={MUTED} textAnchor="middle">直径がない。Step 1 の形をどこかに作れる？ ∠AOB は？</text>
+      <text x={180} y={243} fontSize="11" fill={MUTED} textAnchor="middle">中心 O は ∠APB の内側。∠OAP = 24°、∠OBP = 31°。∠AOB は？</text>
     </svg>
   );
 }
@@ -203,7 +181,7 @@ export function Ms43Converse() {
       <Name p={B} t="B" c={c} />
       <Name p={C} t="C" c={c} />
       <Name p={D} t="D" c={c} />
-      <text x={180} y={243} fontSize="11" fill={MUTED} textAnchor="middle">円はかかれていない。等しい 2 つの角は何を教える？ ∠BDC は？</text>
+      <text x={180} y={243} fontSize="11" fill={MUTED} textAnchor="middle">円はかかれていない。∠ABD = ∠ACD = 34°、∠BAC = 52°。∠BDC は？</text>
     </svg>
   );
 }
@@ -221,12 +199,11 @@ export function Ms43Circum() {
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
-      aria-label="円 O に内接する三角形 ABC。O と B、O と C を結ぶ。角 BAC は 64 度。角 OBC ははてなのまま"
+      aria-label="円 O に内接する三角形 ABC。O と B を結ぶ。角 BAC は 64 度。角 OBC ははてなのまま"
     >
       <circle cx={O[0]} cy={O[1]} r={r} fill="none" stroke={STROKE} strokeWidth="1.5" />
       <polygon points={[A, B, C].map((p) => `${p[0]},${p[1]}`).join(" ")} fill="none" stroke={STROKE} strokeWidth="1.5" />
       <Seg a={O} b={B} color={MUTED} w={1.3} />
-      <Seg a={O} b={C} color={MUTED} w={1.3} />
       <Arc v={A} p1={B} p2={C} r={26} />
       <Arc v={B} p1={O} p2={C} r={30} />
       <Val p={inside(A, B, C, 42)} t="64°" />

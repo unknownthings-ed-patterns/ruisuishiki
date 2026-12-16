@@ -59,17 +59,18 @@ function CuboidEdges({ P }: { P: Cub }) {
   );
 }
 
-function CuboidLabels({ P }: { P: Cub }) {
+function CuboidLabels({ P, thin = false }: { P: Cub; thin?: boolean }) {
+  // thin：上の面が薄い（奥行きが小さい）直方体では、B を BF と CG のあいだへ、H を左へずらして辺との重なりを避ける
   return (
     <g>
       {Tx(P.A, "A", -10, -4)}
-      {Tx(P.B, "B", 2, -8)}
+      {thin ? Tx(P.B, "B", 10, 16) : Tx(P.B, "B", 2, -8)}
       {Tx(P.C, "C", 9, -4)}
       {Tx(P.D, "D", -6, -8)}
       {Tx(P.E, "E", -10, 12)}
       {Tx(P.F, "F", 2, 16)}
       {Tx(P.G, "G", 11, 8)}
-      {Tx(P.H, "H", -11, 4)}
+      {thin ? Tx(P.H, "H", -14, -4) : Tx(P.H, "H", -11, 4)}
     </g>
   );
 }
@@ -83,12 +84,12 @@ export function Ms47Cuboid() {
       aria-label="たて 3 センチメートル、よこ 4 センチメートル、高さ 12 センチメートルの細長い直方体 ABCD-EFGH。上の面が ABCD で、A の真下が E。頂点 A から、いちばん遠い頂点 G へ、直方体の中を通る線分 AG がひいてあり、長さははてなのまま">
       <CuboidEdges P={P} />
       {Ln(P.A, P.G, { stroke: AC, strokeWidth: 2.4 })}
-      <CuboidLabels P={P} />
+      <CuboidLabels P={P} thin />
       {Tx(mid(P.E, P.F), "4 cm", 0, 18, { fontSize: "12" })}
       {Tx(mid(P.F, P.G), "3 cm", 30, 20, { fontSize: "12" })}
       {Tx(mid(P.A, P.E), "12 cm", -30, 4, { fontSize: "12" })}
       {Tx(m, "?", 14, 4, { fill: AC, fontSize: "16", fontWeight: "700" })}
-      <text x={180} y={262} fontSize="11" fill={MU} textAnchor="middle">AG を 1 辺にもつ直角三角形は、どこにある？</text>
+      <text x={180} y={262} fontSize="11" fill={MU} textAnchor="middle">たて 3 cm・よこ 4 cm・高さ 12 cm。対角線 AG は何 cm？</text>
     </svg>
   );
 }
@@ -117,12 +118,9 @@ export function Ms47CuboidAbc() {
 export function Ms47Pyramid() {
   const p = obl(95, 215, 20);
   const A = p(0, 0, 0), B = p(8, 0, 0), C = p(8, 0, 8), D = p(0, 0, 8), O = p(4, 7, 4), H = p(4, 0, 4);
-  const thin = { stroke: MU, strokeWidth: 0.9, strokeDasharray: "2 3" };
   return (
     <svg viewBox="0 0 360 260" className="w-full h-auto" style={{ maxWidth: 360 }} role="img"
-      aria-label="正四角錐 O-ABCD の見取図。底面は 1 辺 8 センチメートルの正方形 ABCD で、側面の辺 OA、OB、OC、OD はどれも 9 センチメートル。底面の対角線の交点 H に向かって、頂点 O から高さの線が点線でおりていて、長さははてなのまま">
-      {Ln(A, C, thin)}
-      {Ln(B, D, thin)}
+      aria-label="正四角錐 O-ABCD の見取図。底面は 1 辺 8 センチメートルの正方形 ABCD で、側面の辺 OA、OB、OC、OD はどれも 9 センチメートル。頂点 O から底面に垂線がおりていて、底面との交点が H。高さ OH ははてなのまま">
       {Ln(D, A, hidden)}
       {Ln(D, C, hidden)}
       {Ln(O, D, hidden)}
@@ -143,16 +141,16 @@ export function Ms47Pyramid() {
       {Tx(mid(B, C), "8 cm", 24, 12, { fontSize: "12" })}
       {Tx(mid(O, A), "9 cm", -22, 0, { fontSize: "12" })}
       {Tx(mid(O, H), "?", 10, 0, { fill: AC, fontSize: "16", fontWeight: "700" })}
-      <text x={180} y={252} fontSize="11" fill={MU} textAnchor="middle">高さ OH を 1 辺にもつ直角三角形は、どの平面の上にある？</text>
+      <text x={180} y={252} fontSize="11" fill={MU} textAnchor="middle">底面は 1 辺 8 cm の正方形、側面の辺はどれも 9 cm。高さ OH は？</text>
     </svg>
   );
 }
 
 /** 系列47 step8：1 辺 6 の立方体。A と G に点。中を通る対角線は「通れない」として薄く示す。表面の道は描かない。 */
 export function Ms47CubePath() {
-  const P = cuboid(100, 205, 26, 6, 6, 6);
+  const P = cuboid(100, 226, 26, 6, 6, 6);
   return (
-    <svg viewBox="0 0 360 260" className="w-full h-auto" style={{ maxWidth: 360 }} role="img"
+    <svg viewBox="0 0 360 282" className="w-full h-auto" style={{ maxWidth: 360 }} role="img"
       aria-label="1 辺 6 センチメートルの立方体 ABCD-EFGH。上の面が ABCD で、A の真下が E。頂点 A と、いちばん遠い頂点 G に点がある。立方体の中を通る線分 AG は薄い点線で、中は通れないと書いてある">
       <CuboidEdges P={P} />
       {Ln(P.A, P.G, { stroke: MU, strokeWidth: 1, strokeDasharray: "2 4" })}
@@ -160,8 +158,8 @@ export function Ms47CubePath() {
       <circle cx={P.G[0]} cy={P.G[1]} r="4" fill={AC} />
       <CuboidLabels P={P} />
       {Tx(mid(P.E, P.F), "6 cm", 0, 18, { fontSize: "12" })}
-      <text x={190} y={140} fontSize="11" fill={MU} textAnchor="middle">中は通れない</text>
-      <text x={180} y={252} fontSize="11" fill={MU} textAnchor="middle">表面の上だけで A から G へ——いちばん短い道は？</text>
+      <text x={210} y={204} fontSize="11" fill={MU} textAnchor="middle">中は通れない</text>
+      <text x={180} y={274} fontSize="11" fill={MU} textAnchor="middle">表面の上だけで A から G へ——いちばん短い道は？</text>
     </svg>
   );
 }

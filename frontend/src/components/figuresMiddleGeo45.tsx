@@ -14,7 +14,11 @@ function RightMark({ v, u1, u2, s = 11 }: { v: [number, number]; u1: [number, nu
   return <polyline points={`${p1[0]},${p1[1]} ${p2[0]},${p2[1]} ${p3[0]},${p3[1]}`} fill="none" stroke="var(--foreground)" strokeWidth="1" />;
 }
 
-/** 系列45 step1：方眼（1 目もり 1 cm）。直角をはさむ辺 3 と 1 の直角三角形 (1,0)(4,0)(4,1) と、斜めの辺の上の正方形 (1,0)(4,1)(3,4)(0,3)。面積は「?」。 */
+/**
+ * 系列45 step1：方眼（1 目もり 1 cm）。直角をはさむ辺 4 と 1 の直角三角形 (1,0)(5,0)(5,1) と、斜めの辺の上の正方形
+ * (1,0)(5,1)(4,5)(0,4)（辺のベクトル (4,1) と (−1,4)：長さの 2 乗はどちらも 17、内積 0）。面積は「?」。
+ * Round 4（2026-12-16）：系列「平方根」の面積 10（辺 1・3）と同じ図だったので辺 1・4 に変えた。
+ */
 export function Ms45Grid() {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
@@ -34,7 +38,7 @@ export function Ms45Grid() {
       className="w-full h-auto"
       style={{ maxWidth: 320 }}
       role="img"
-      aria-label="1 目もり 1 センチメートルの方眼。直角をはさむ 2 辺が 3 目もりと 1 目もりの直角三角形があり、その斜めの辺を 1 辺とする傾いた正方形がかいてある。正方形の面積ははてなのまま"
+      aria-label="1 目もり 1 センチメートルの方眼。直角をはさむ 2 辺が 4 目もりと 1 目もりの直角三角形があり、その斜めの辺を 1 辺とする傾いた正方形がかいてある。正方形の面積ははてなのまま"
     >
       {ks.map((k) => (
         <g key={k}>
@@ -42,14 +46,14 @@ export function Ms45Grid() {
           <line x1={X(0)} y1={Y(k)} x2={X(5)} y2={Y(k)} stroke={muted} strokeWidth="0.6" />
         </g>
       ))}
-      <polygon points={`${P(1, 0)} ${P(4, 1)} ${P(3, 4)} ${P(0, 3)}`} fill={fill} stroke={accent} strokeWidth="2" />
-      <polygon points={`${P(1, 0)} ${P(4, 0)} ${P(4, 1)}`} fill={tri} stroke={stroke} strokeWidth="1.6" />
-      <RightMark v={[X(4), Y(0)]} u1={[-1, 0]} u2={[0, -1]} s={9} />
-      <text x={X(2.5)} y={Y(0) + 16} fontSize="12" fill={stroke} textAnchor="middle">3 cm</text>
-      <text x={X(4) + 6} y={Y(0.5) + 4} fontSize="12" fill={stroke}>1 cm</text>
-      <text x={X(2)} y={Y(2) + 6} fontSize="16" fill={accent} textAnchor="middle" fontWeight="700">面積 ?</text>
-      <text x={X(5)} y={Y(5) - 6} fontSize="10" fill={muted} textAnchor="end">1 目もり 1 cm</text>
-      <text x={160} y={270} fontSize="11" fill={muted} textAnchor="middle">方眼の線にそった正方形で囲むと、何が見える？</text>
+      <polygon points={`${P(1, 0)} ${P(5, 1)} ${P(4, 5)} ${P(0, 4)}`} fill={fill} stroke={accent} strokeWidth="2" />
+      <polygon points={`${P(1, 0)} ${P(5, 0)} ${P(5, 1)}`} fill={tri} stroke={stroke} strokeWidth="1.6" />
+      <RightMark v={[X(5), Y(0)]} u1={[-1, 0]} u2={[0, -1]} s={9} />
+      <text x={X(3)} y={Y(0) + 16} fontSize="12" fill={stroke} textAnchor="middle">4 cm</text>
+      <text x={X(5) + 6} y={Y(0.5) + 4} fontSize="12" fill={stroke}>1 cm</text>
+      <text x={X(2.5)} y={Y(2.5) + 6} fontSize="16" fill={accent} textAnchor="middle" fontWeight="700">面積 ?</text>
+      <text x={X(5)} y={Y(5) - 6} fontSize="12" fill={muted} textAnchor="end">1 目もり 1 cm</text>
+      <text x={160} y={270} fontSize="11" fill={muted} textAnchor="middle">直角をはさむ辺は 4 cm と 1 cm。傾いた正方形の面積は？</text>
     </svg>
   );
 }
@@ -86,7 +90,7 @@ export function Ms45Irrational() {
       <text x={(B[0] + C[0]) / 2} y={C[1] + 18} fontSize="13" fill={stroke} textAnchor="middle">5 cm</text>
       <text x={C[0] + 8} y={(A[1] + C[1]) / 2 + 5} fontSize="13" fill={stroke}>2 cm</text>
       <text x={mx} y={my} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">? cm</text>
-      <text x={170} y={170} fontSize="11" fill={muted} textAnchor="middle">斜辺の上の正方形の面積はわかる。では、斜辺の長さは？</text>
+      <text x={170} y={170} fontSize="11" fill={muted} textAnchor="middle">直角をはさむ辺は 5 cm と 2 cm。斜辺の長さは？</text>
     </svg>
   );
 }

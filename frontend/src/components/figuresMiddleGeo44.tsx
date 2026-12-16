@@ -30,18 +30,6 @@ export function Ms44TwoTangents() {
   const aey = py + (ay - py) * ext;
   const bex = px + (bx - px) * ext;
   const bey = py + (by - py) * ext;
-  // 直角の印（A・B）
-  const sq = 9;
-  const unit = (x1: number, y1: number, x2: number, y2: number) => {
-    const l = Math.hypot(x2 - x1, y2 - y1);
-    return [(x2 - x1) / l, (y2 - y1) / l];
-  };
-  const [uaPx, uaPy] = unit(ax, ay, px, py);
-  const [uaOx, uaOy] = unit(ax, ay, ox, oy);
-  const [ubPx, ubPy] = unit(bx, by, px, py);
-  const [ubOx, ubOy] = unit(bx, by, ox, oy);
-  const right = (x: number, y: number, u1x: number, u1y: number, u2x: number, u2y: number) =>
-    `${x + sq * u1x},${y + sq * u1y} ${x + sq * (u1x + u2x)},${y + sq * (u1y + u2y)} ${x + sq * u2x},${y + sq * u2y}`;
   // ∠AOB の弧（P と反対側を回らず、P の側の角＝130°）
   const ra = 20;
   const aA = Math.atan2(-(ay - oy), ax - ox);
@@ -56,15 +44,13 @@ export function Ms44TwoTangents() {
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
-      aria-label="円 O と、円の外の点 P。P から円に 2 本の接線がひかれ、接点は上が A、下が B。P のところの角は 50 度。中心 O と A、O と B が半径で結ばれ、角 A O B ははてなのまま"
+      aria-label="円 O と、円の外の点 P。P から円に 2 本の接線がひかれ、接点は上が A、下が B。P のところの角は 50 度。中心 O と A、O と B が点線で結ばれ、角 A O B ははてなのまま"
     >
       <circle cx={ox} cy={oy} r={r} fill={fill} stroke={stroke} strokeWidth="1.5" />
       <line x1={px} y1={py} x2={aex} y2={aey} stroke={accent} strokeWidth="1.8" />
       <line x1={px} y1={py} x2={bex} y2={bey} stroke={accent} strokeWidth="1.8" />
       <line x1={ox} y1={oy} x2={ax} y2={ay} stroke={stroke} strokeWidth="1.3" strokeDasharray="4 3" />
       <line x1={ox} y1={oy} x2={bx} y2={by} stroke={stroke} strokeWidth="1.3" strokeDasharray="4 3" />
-      <polyline points={right(ax, ay, uaPx, uaPy, uaOx, uaOy)} fill="none" stroke={muted} strokeWidth="1" />
-      <polyline points={right(bx, by, ubPx, ubPy, ubOx, ubOy)} fill="none" stroke={muted} strokeWidth="1" />
       <path d={arcP} fill="none" stroke={stroke} strokeWidth="1.1" />
       <text x={px + rp + 6} y={py + 5} fontSize="12" fill={stroke}>50°</text>
       <path d={arcO} fill="none" stroke={accent} strokeWidth="1.3" />
@@ -75,7 +61,7 @@ export function Ms44TwoTangents() {
       <text x={px - 14} y={py + 5} fontSize="13" fill={stroke}>P</text>
       <text x={ax - 4} y={ay - 8} fontSize="13" fill={stroke}>A</text>
       <text x={bx - 4} y={by + 18} fontSize="13" fill={stroke}>B</text>
-      <text x={180} y={232} fontSize="11" fill={muted} textAnchor="middle">接点 A・B で、半径と接線はどんな角？——∠AOB は何度？</text>
+      <text x={180} y={232} fontSize="11" fill={muted} textAnchor="middle">PA・PB は接線、∠APB = 50°。∠AOB は何度？</text>
     </svg>
   );
 }
@@ -122,10 +108,10 @@ export function Ms44Incircle() {
       <text x={X(E[0]) - 4} y={Y(E[1]) + 16} fontSize="12" fill={stroke}>E</text>
       <text x={X(F[0]) + 6} y={Y(F[1]) + 4} fontSize="12" fill={stroke}>F</text>
       {/* 辺の長さ */}
-      <text x={X(3.6)} y={Y(3.9)} fontSize="12" fill={muted} textAnchor="middle">12 cm</text>
+      <text x={X(2.2)} y={Y(2.75)} fontSize="12" fill={muted} textAnchor="middle" transform={`rotate(-41.4 ${X(2.2)} ${Y(2.75)})`}>AB = 12 cm</text>
       <text x={X(3.2)} y={Y(0) + 18} fontSize="12" fill={muted} textAnchor="middle">10 cm</text>
       <text x={X(10.2)} y={Y(4.6)} fontSize="12" fill={muted}>8 cm</text>
-      <text x={165} y={258} fontSize="11" fill={muted} textAnchor="middle">頂点 A から出る 2 本の接線は？——AD は何 cm？</text>
+      <text x={165} y={258} fontSize="11" fill={muted} textAnchor="middle">内接円が AB に D で接する。AD は何 cm？</text>
     </svg>
   );
 }
@@ -144,6 +130,7 @@ export function Ms44InnerTouch() {
   const o2x = ox + 5 * u; // 検算：9 − 4 = 5
   const tx = ox + R;
   const big = (135 * Math.PI) / 180;
+  const small = (55 * Math.PI) / 180;
   return (
     <svg
       viewBox="0 0 340 250"
@@ -157,9 +144,9 @@ export function Ms44InnerTouch() {
       {/* 大きい円の半径（左上向き） */}
       <line x1={ox} y1={oy} x2={ox + R * Math.cos(big)} y2={oy - R * Math.sin(big)} stroke={stroke} strokeWidth="1.2" strokeDasharray="4 3" />
       <text x={ox + (R / 2) * Math.cos(big) + 22} y={oy - (R / 2) * Math.sin(big) - 2} fontSize="12" fill={stroke} textAnchor="middle">9 cm</text>
-      {/* 小さい円の半径 O′T */}
-      <line x1={o2x} y1={oy} x2={tx} y2={oy} stroke={accent} strokeWidth="1.2" strokeDasharray="4 3" />
-      <text x={(o2x + tx) / 2} y={oy - 7} fontSize="12" fill={accent} textAnchor="middle">4 cm</text>
+      {/* 小さい円の半径（右上向き。O′T の向きには書かない） */}
+      <line x1={o2x} y1={oy} x2={o2x + r * Math.cos(small)} y2={oy - r * Math.sin(small)} stroke={accent} strokeWidth="1.2" strokeDasharray="4 3" />
+      <text x={o2x + (r / 2) * Math.cos(small) - 16} y={oy - (r / 2) * Math.sin(small) - 2} fontSize="12" fill={accent} textAnchor="middle">4 cm</text>
       {/* OO′ */}
       <line x1={ox} y1={oy} x2={o2x} y2={oy} stroke={accent} strokeWidth="2.4" />
       <text x={(ox + o2x) / 2} y={oy + 20} fontSize="15" fill={accent} fontWeight="700" textAnchor="middle">?</text>
@@ -169,26 +156,29 @@ export function Ms44InnerTouch() {
       <text x={ox - 6} y={oy + 18} fontSize="13" fill={stroke} textAnchor="middle">O</text>
       <text x={o2x + 2} y={oy + 18} fontSize="13" fill={stroke} textAnchor="middle">O′</text>
       <text x={tx + 6} y={oy + 4} fontSize="13" fill={stroke}>T</text>
-      <text x={170} y={242} fontSize="11" fill={muted} textAnchor="middle">接点 T と 2 つの中心は、どう並ぶ？——OO′ は何 cm？</text>
+      <text x={170} y={242} fontSize="11" fill={muted} textAnchor="middle">円 O′ は円 O の内側で T に接する。OO′ は何 cm？</text>
     </svg>
   );
 }
 
-/** derivation・辞書「共通接線」：半径の異なる 2 つの円の 5 つの位置関係と、それぞれの共通接線。 */
+/**
+ * derivation・辞書「共通接線」：半径の異なる 2 つの円の 5 つの位置関係。
+ * 共通接線は ① だけに描く（共通接線とは何かの例）。②〜⑤ の本数は描かず、書かない＝step10（外接で何本か）の答えを
+ * 辞書の図が先に見せないため（Round 4 監査 C）。本数の対応は derivation の表にある。
+ */
 export function Ms44FivePositions() {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
-  const muted = "var(--muted)";
   const r1 = 28;
   const r2 = 15;
   const w = 132;
   const cy = 78;
   const cases = [
-    { d: 60, label: "① 外部", count: "4 本" },
-    { d: r1 + r2, label: "② 外接", count: "3 本" },
-    { d: 27, label: "③ 交わる", count: "2 本" },
-    { d: r1 - r2, label: "④ 内接", count: "1 本" },
-    { d: 5, label: "⑤ 内部", count: "0 本" },
+    { d: 60, label: "① 外部" },
+    { d: r1 + r2, label: "② 外接" },
+    { d: 27, label: "③ 交わる" },
+    { d: r1 - r2, label: "④ 内接" },
+    { d: 5, label: "⑤ 内部" },
   ];
   // 共通接線：単位法線 n、n·c1 − k = r1、n·c2 − k = ε r2（ε＝+1 で同じ側から、−1 ではさむ側から）
   const tangents = (x1: number, x2: number) => {
@@ -215,7 +205,7 @@ export function Ms44FivePositions() {
       className="w-full h-auto"
       style={{ maxWidth: 660 }}
       role="img"
-      aria-label="半径のちがう 2 つの円の、5 つの位置関係。左から、たがいに外部にあるとき共通接線は 4 本、外接するとき 3 本、2 点で交わるとき 2 本、内接するとき 1 本、一方が他方の内部にあるとき 0 本"
+      aria-label="半径のちがう 2 つの円の、5 つの位置関係。左から、たがいに外部にある、外接する、2 点で交わる、内接する、一方が他方の内部にある。いちばん左の図にだけ、2 つの円の両方に接する直線がかいてある"
     >
       <defs>
         {cases.map((_, i) => (
@@ -231,14 +221,13 @@ export function Ms44FivePositions() {
         return (
           <g key={i}>
             <g clipPath={`url(#ms44-five-clip-${i})`}>
-              {tangents(x1, x2).map((t, k) => (
+              {i === 0 && tangents(x1, x2).map((t, k) => (
                 <line key={k} x1={t.fx - 90 * t.dx} y1={t.fy - 90 * t.dy} x2={t.fx + 90 * t.dx} y2={t.fy + 90 * t.dy} stroke={accent} strokeWidth="1.2" />
               ))}
             </g>
             <circle cx={x1} cy={cy} r={r1} fill="none" stroke={stroke} strokeWidth="1.4" />
             <circle cx={x2} cy={cy} r={r2} fill="none" stroke={stroke} strokeWidth="1.4" />
-            <text x={mid} y={148} fontSize="12" fill={stroke} textAnchor="middle">{c.label}</text>
-            <text x={mid} y={22} fontSize="11" fill={muted} textAnchor="middle">共通接線 {c.count}</text>
+            <text x={mid} y={150} fontSize="15" fill={stroke} textAnchor="middle">{c.label}</text>
           </g>
         );
       })}

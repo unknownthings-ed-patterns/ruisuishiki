@@ -91,9 +91,9 @@ export function Ms37Angle() {
       <Label p={B} t="B" dx={-10} dy={14} />
       <Label p={C} t="C" dx={10} dy={14} />
       <Label p={D} t="D" dx={10} dy={-6} />
-      <Label p={A} t="118°" dx={18} dy={26} size={13} bold={false} />
+      <Label p={A} t="118°" dx={30} dy={30} size={13} bold={false} />
       <Label p={B} t="?" dx={40} dy={-8} color={ACCENT} size={16} />
-      <text x={180} y={220} fontSize="11" fill={MUTED} textAnchor="middle">平行な 2 辺にはさまれた、となりの角は？</text>
+      <text x={180} y={220} fontSize="11" fill={MUTED} textAnchor="middle">AD∥BC、AB∥DC、∠A＝118°。∠B は？</text>
     </svg>
   );
 }
@@ -123,35 +123,35 @@ export function Ms37Sides() {
       <Label p={B} t="?" dx={14} dy={-26} color={ACCENT} size={16} />
       <Label p={[(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]} t="6 cm" dx={-26} dy={4} size={12} bold={false} />
       <Label p={[(B[0] + C[0]) / 2, B[1]]} t="9 cm" dy={20} size={12} bold={false} />
-      <text x={180} y={222} fontSize="11" fill={MUTED} textAnchor="middle">「平行」とは書いていない。それでも ∠B は決まる？</text>
+      <text x={180} y={222} fontSize="11" fill={MUTED} textAnchor="middle">AB＝CD＝6 cm、AD＝BC＝9 cm、∠A＝70°。∠B は？</text>
     </svg>
   );
 }
 
-/** 系列37 step5：AD∥BC、AB＝DC、∠B＝65° で、平行四辺形でない四角形（等脚台形）。∠C は「?」。 */
+/** 系列37 step5：AD∥BC、AB＝DC、∠B＝73° で、平行四辺形でない四角形（等脚台形）。∠C は「?」。 */
 export function Ms37Trapezoid() {
   const u = 22;
   const B: Pt = [60, 170];
   const C: Pt = go(B, 0, 11 * u);
-  const A: Pt = go(B, 65, 5 * u);
-  const D: Pt = go(C, 115, 5 * u);
+  const A: Pt = go(B, 73, 5 * u);
+  const D: Pt = go(C, 107, 5 * u);
   return (
     <svg viewBox="0 0 360 225" className="w-full h-auto" style={{ maxWidth: 360 }} role="img"
-      aria-label="四角形 ABCD。辺 AD と辺 BC に平行の印、辺 AB と辺 DC に等しい長さの印。平行四辺形ではない形。角 B は 65 度、角 C ははてなのまま">
+      aria-label="四角形 ABCD。辺 AD と辺 BC に平行の印、辺 AB と辺 DC に等しい長さの印。平行四辺形ではない形。角 B は 73 度、角 C ははてなのまま">
       <polygon points={pts(A, B, C, D)} fill={FILL} stroke={ACCENT} strokeWidth="1.8" />
       <ParallelMark P={A} Q={D} />
       <ParallelMark P={B} Q={C} />
       <TickMark P={A} Q={B} />
       <TickMark P={D} Q={C} />
-      <path d={arcPath(B, 22, 0, 65)} fill="none" stroke={STROKE} strokeWidth="1.2" />
-      <path d={arcPath(C, 22, 115, 180)} fill="none" stroke={ACCENT} strokeWidth="1.5" />
+      <path d={arcPath(B, 22, 0, 73)} fill="none" stroke={STROKE} strokeWidth="1.2" />
+      <path d={arcPath(C, 22, 107, 180)} fill="none" stroke={ACCENT} strokeWidth="1.5" />
       <Label p={A} t="A" dx={-8} dy={-8} />
       <Label p={B} t="B" dx={-10} dy={14} />
       <Label p={C} t="C" dx={10} dy={14} />
       <Label p={D} t="D" dx={8} dy={-8} />
-      <Label p={B} t="65°" dx={42} dy={-8} size={13} bold={false} />
+      <Label p={B} t="73°" dx={42} dy={-8} size={13} bold={false} />
       <Label p={C} t="?" dx={-38} dy={-8} color={ACCENT} size={16} />
-      <text x={180} y={212} fontSize="11" fill={MUTED} textAnchor="middle">平行は 1 組、等しいのは別の 1 組。∠C は？</text>
+      <text x={180} y={212} fontSize="11" fill={MUTED} textAnchor="middle">AD∥BC、AB＝DC、∠B＝73°。平行四辺形でないとき ∠C は？</text>
     </svg>
   );
 }
@@ -249,13 +249,13 @@ export function Ms37Family() {
       <rect x={10} y={10} width={380} height={210} rx={14} fill="none" stroke={STROKE} strokeWidth="1.3" />
       <text x={26} y={32} fontSize="13" fill={STROKE} fontWeight="700">台形（1 組の対辺が平行）</text>
       <ellipse cx={160} cy={128} rx={125} ry={78} fill="color-mix(in oklch, var(--accent) 10%, transparent)" stroke={ACCENT} strokeWidth="1.6" />
-      <ellipse cx={300} cy={128} rx={80} ry={70} fill="none" stroke={MUTED} strokeWidth="1.6" strokeDasharray="6 3" />
-      <circle cx={222} cy={128} r={44} fill="none" stroke={STROKE} strokeWidth="1.4" />
+      <ellipse cx={285} cy={128} rx={85} ry={70} fill="none" stroke={MUTED} strokeWidth="1.6" strokeDasharray="6 3" />
+      <circle cx={195} cy={128} r={42} fill="none" stroke={STROKE} strokeWidth="1.4" />
       <text x={80} y={110} fontSize="13" fill={ACCENT} fontWeight="700" textAnchor="middle">平行四辺形</text>
-      <text x={335} y={110} fontSize="12" fill={MUTED} fontWeight="700" textAnchor="middle">等脚台形</text>
-      <text x={252} y={86} fontSize="12" fill={STROKE} fontWeight="700" textAnchor="middle">長方形</text>
-      <text x={199} y={133} fontSize="11" fill={STROKE} fontWeight="700" textAnchor="middle">ひし形</text>
-      <text x={244} y={133} fontSize="11" fill={STROKE} fontWeight="700" textAnchor="middle">正方形</text>
+      <text x={330} y={110} fontSize="12" fill={MUTED} fontWeight="700" textAnchor="middle">等脚台形</text>
+      <text x={262} y={133} fontSize="11" fill={STROKE} fontWeight="700" textAnchor="middle">長方形</text>
+      <text x={174} y={133} fontSize="11" fill={STROKE} fontWeight="700" textAnchor="middle">ひし形</text>
+      <text x={219} y={132} fontSize="10" fill={STROKE} fontWeight="700" textAnchor="middle">正方形</text>
       <text x={200} y={240} fontSize="11" fill={MUTED} textAnchor="middle">長方形＝平行四辺形と等脚台形の重なり、正方形＝長方形とひし形の重なり</text>
     </svg>
   );

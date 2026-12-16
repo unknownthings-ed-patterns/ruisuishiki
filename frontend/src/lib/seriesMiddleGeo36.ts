@@ -56,7 +56,7 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "$\\angle$B と $\\angle$C は折るとぴったり重なる。$3$ つの角の和から頂角を除いた残りを、その $2$ つで分け合っている。",
+          text: "$\\angle$B と $\\angle$C は、折るとぴったり重なる $2$ つの角。まだわかっていない角は、その $2$ つだけ。",
         },
         {
           layer: 3,
@@ -135,7 +135,7 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 1 と大きく変わったのは向き。Step 1 は「$2$ 辺が等しい」から角を求めた。今は角がわかっていて、辺を求める。$3$ つめの角 $\\angle$C は何度？",
+          text: "Step 1 と大きく変わったのは、角から辺へ進むこと。Step 1 は「$2$ 辺が等しい」から角を求めた。今は角しか手がかりがないのに、辺の長さを聞かれている。",
         },
         {
           layer: 3,
@@ -214,7 +214,7 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 5 と変わったのは、注目する $2$ つの三角形 AMP と BMQ が、どちらも直角三角形になったこと。それぞれの斜辺はどれ？ ほかに等しい角はある？",
+          text: "Step 5 と変わったのは、合同になりそうな $2$ つの三角形が、どちらも直角三角形になったこと。",
         },
         {
           layer: 3,

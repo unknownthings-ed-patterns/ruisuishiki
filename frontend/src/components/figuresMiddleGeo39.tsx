@@ -103,7 +103,7 @@ export function Ms39Pair() {
       <text x={b.C[0] + 8} y={b.C[1] + 14} fontSize="13" fill={STROKE} textAnchor="middle">F</text>
       <EdgeLabel a={s.B} b={s.A} off={-16} text="6 cm" />
       <EdgeLabel a={b.B} b={b.A} off={-18} text="? cm" color={ACCENT} bold />
-      <text x={200} y={188} fontSize="11" fill={MUTED} textAnchor="middle">相似比 2 : 5——DE は AB の何倍の長さ？</text>
+      <text x={200} y={188} fontSize="11" fill={MUTED} textAnchor="middle">△ABC と △DEF は相似で、相似比は 2 : 5。DE は何 cm？</text>
     </svg>
   );
 }
@@ -146,7 +146,7 @@ export function Ms39RightFoot() {
       <line x1={C[0]} y1={C[1] + 45} x2={C[0]} y2={C[1] + 55} stroke={MUTED} strokeWidth="1" />
       <rect x={(B[0] + C[0]) / 2 - 24} y={B[1] + 42} width={48} height={16} fill="var(--background)" />
       <text x={(B[0] + C[0]) / 2} y={B[1] + 54} fontSize="13" fill={STROKE} textAnchor="middle">10 cm</text>
-      <text x={180} y={18} fontSize="11" fill={MUTED} textAnchor="middle">BH を辺にもつ三角形は、△ABC と同じ形？</text>
+      <text x={180} y={18} fontSize="11" fill={MUTED} textAnchor="middle">∠A＝90°、AH と BC は垂直。BH は何 cm？</text>
     </svg>
   );
 }
@@ -181,7 +181,7 @@ export function Ms39Altitude() {
       <text x={(A[0] + H[0]) / 2} y={A[1] + 34} fontSize="13" fill={STROKE} textAnchor="middle">4 cm</text>
       <text x={(H[0] + B[0]) / 2} y={A[1] + 34} fontSize="13" fill={STROKE} textAnchor="middle">9 cm</text>
       <text x={H[0] + 14} y={(H[1] + C[1]) / 2 + 5} fontSize="15" fill={ACCENT} textAnchor="start" fontWeight="700">?</text>
-      <text x={180} y={252} fontSize="11" fill={MUTED} textAnchor="middle">直接は測れない高さ CH——まん中の 6.5 cm？</text>
+      <text x={180} y={252} fontSize="11" fill={MUTED} textAnchor="middle">∠C＝90°、CH と AB は垂直。CH は何 cm？</text>
     </svg>
   );
 }
@@ -234,7 +234,7 @@ export function Ms39Center() {
     [50, 10],
     [100, -25],
   ];
-  const k = 2.6;
+  const k = 2;
   const small = rel.map((r) => [O[0] + r[0], O[1] + r[1]] as Pt);
   const big = rel.map((r) => [O[0] + k * r[0], O[1] + k * r[1]] as Pt);
   const names = ["A", "B", "C"];

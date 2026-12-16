@@ -112,7 +112,7 @@ export function Ms40Triangle() {
       <Pname p={C} text="C" dx={9} dy={6} />
       <Pname p={D} text="D" dx={-10} />
       <Pname p={E} text="E" dx={10} />
-      <text x={175} y={252} fontSize="11" fill={MUTED} textAnchor="middle">単位は cm。DE は BC の何分のいくつ？</text>
+      <text x={175} y={252} fontSize="11" fill={MUTED} textAnchor="middle">単位は cm。DE と BC は平行。DE は何 cm？</text>
     </svg>
   );
 }
@@ -139,8 +139,8 @@ export function Ms40ThreeLines() {
       aria-label="横に平行な 3 本の直線、上から l、m、n。2 本の直線 p と q が、3 本を斜めに横切っている。p の上では、l と m のあいだが 3 センチ、m と n のあいだが 5 センチ。q の上では、l と m のあいだが 6 センチ、m と n のあいだは x">
       {[y1, y2, y3].map((y, i) => (
         <g key={i}>
-          <line x1={20} y1={y} x2={385} y2={y} stroke={STROKE} strokeWidth="1.3" />
-          <text x={392} y={y + 4} fontSize="13" fill={STROKE} fontStyle="italic">{["ℓ", "m", "n"][i]}</text>
+          <line x1={20} y1={y} x2={368} y2={y} stroke={STROKE} strokeWidth="1.3" />
+          <text x={376} y={y + 5} fontSize="13" fill={STROKE} fontStyle="italic">{["ℓ", "m", "n"][i]}</text>
         </g>
       ))}
       {(() => {
@@ -164,7 +164,7 @@ export function Ms40ThreeLines() {
       <SideLabel a={P2} b={P3} text="5" side={-1} off={12} />
       <SideLabel a={Q1} b={Q2} text="6" side={1} off={12} />
       <SideLabel a={Q2} b={Q3} text="x" side={1} off={12} color={ACCENT} bold />
-      <text x={200} y={232} fontSize="11" fill={MUTED} textAnchor="middle">単位は cm。三角形がなくても、比は運ばれる？</text>
+      <text x={200} y={232} fontSize="11" fill={MUTED} textAnchor="middle">単位は cm。ℓ・m・n は平行。x は何 cm？</text>
     </svg>
   );
 }
@@ -192,7 +192,7 @@ export function Ms40Midpoints() {
       <Pname p={C} text="C" dx={9} dy={6} />
       <Pname p={M} text="M" dx={-12} />
       <Pname p={N} text="N" dx={12} />
-      <text x={180} y={242} fontSize="11" fill={MUTED} textAnchor="middle">単位は cm。平行とは書いていない。それでも MN は決まる？</text>
+      <text x={180} y={242} fontSize="11" fill={MUTED} textAnchor="middle">単位は cm。M・N は中点。MN は何 cm？</text>
     </svg>
   );
 }
@@ -258,7 +258,7 @@ export function Ms40Parallelogram() {
       <Pname p={P} text="P" dx={-4} dy={20} />
       <text x={(P[0] + O[0]) / 2 + 4} y={(P[1] + O[1]) / 2 - 12} fontSize="14" fill={ACCENT} textAnchor="middle" fontWeight="700">?</text>
       <text x={D[0]} y={D[1] - 22} fontSize="12" fill={STROKE} textAnchor="end">BD＝18 cm</text>
-      <text x={190} y={232} fontSize="11" fill={MUTED} textAnchor="middle">AD と BM は平行。P は BD のどこにある？</text>
+      <text x={190} y={232} fontSize="11" fill={MUTED} textAnchor="middle">O は対角線の交点、M は BC の中点。PO は何 cm？</text>
     </svg>
   );
 }
@@ -294,7 +294,7 @@ export function Ms40Trapezoid() {
       <Pname p={E} text="E" dx={-11} dy={4} />
       <Pname p={F} text="F" dx={11} dy={4} />
       <Pname p={O} text="O" dy={20} />
-      <text x={170} y={252} fontSize="11" fill={MUTED} textAnchor="middle">単位は cm。EF は 6 と 12 のちょうどまん中？</text>
+      <text x={170} y={252} fontSize="11" fill={MUTED} textAnchor="middle">単位は cm。EF は O を通り、AD と平行。EF は何 cm？</text>
     </svg>
   );
 }

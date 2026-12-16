@@ -205,7 +205,7 @@ export function Ms35Trapezoid() {
       <text x={D[0] - 4} y={D[1] - 8} fontSize="13" fill={stroke}>D</text>
       <text x={B[0] - 12} y={B[1] + 12} fontSize="13" fill={stroke}>B</text>
       <text x={C[0] + 3} y={C[1] + 12} fontSize="13" fill={stroke}>C</text>
-      <text x={180} y={207} fontSize="11" fill={muted} textAnchor="middle">辺 BC は 2 つの三角形に共通。∠DCB は？</text>
+      <text x={180} y={207} fontSize="11" fill={muted} textAnchor="middle">AB＝DC、AC＝DB、∠ABC＝64°。∠DCB は？</text>
     </svg>
   );
 }
@@ -287,14 +287,14 @@ export function Ms35TwoEquilateral() {
       <polygon points={tri(E, C, D)} fill={fill} stroke={stroke} strokeWidth="1.6" />
       <line x1={B[0]} y1={B[1]} x2={E[0]} y2={E[1]} stroke={stroke} strokeWidth="1.5" />
       <line x1={A[0]} y1={A[1]} x2={D[0]} y2={D[1]} stroke={accent} strokeWidth="1.8" />
-      <text x={B[0] + (E[0] - B[0]) * 0.32} y={B[1] + (E[1] - B[1]) * 0.32 + 16} fontSize="12" fill={stroke} textAnchor="middle">11 cm</text>
+      <text x={B[0] + (E[0] - B[0]) * 0.4 + 4} y={B[1] + (E[1] - B[1]) * 0.4 + 20} fontSize="12" fill={stroke} textAnchor="middle">11 cm</text>
       <text x={A[0] + (D[0] - A[0]) * 0.3 + 10} y={A[1] + (D[1] - A[1]) * 0.3 - 8} fontSize="14" fill={accent} textAnchor="middle" fontWeight="700">?</text>
       <text x={A[0] - 4} y={A[1] - 8} fontSize="13" fill={stroke}>A</text>
       <text x={E[0] - 3} y={E[1] - 8} fontSize="13" fill={stroke}>E</text>
       <text x={B[0] - 12} y={B[1] + 14} fontSize="13" fill={stroke}>B</text>
       <text x={C[0] - 4} y={C[1] + 16} fontSize="13" fill={stroke}>C</text>
       <text x={D[0] + 3} y={D[1] + 14} fontSize="13" fill={stroke}>D</text>
-      <text x={180} y={207} fontSize="11" fill={muted} textAnchor="middle">BE と AD を辺にもつ三角形を探すと？</text>
+      <text x={180} y={207} fontSize="11" fill={muted} textAnchor="middle">正三角形が 2 つ。BE＝11 cm のとき、AD は？</text>
     </svg>
   );
 }
@@ -360,7 +360,7 @@ export function Ms35Bisector() {
   };
   const arcAOB = angleArc(O, Aend, Bend, 22);
   const arcPOR = angleArc(O, Aend, R, 52);
-  const lAOB = arcLabel(O, arcAOB.midAngle + 14, 36);
+  const lAOB = arcLabel(O, arcAOB.midAngle + 14, 58);
   const lPOR = arcLabel(O, arcPOR.midAngle, 64);
   return (
     <svg
@@ -395,7 +395,7 @@ export function Ms35Bisector() {
       <text x={R[0] + 6} y={R[1] - 6} fontSize="13" fill={stroke}>R</text>
       <text x={Aend[0] - 4} y={Aend[1] + 16} fontSize="13" fill={stroke}>A</text>
       <text x={Bend[0] + 6} y={Bend[1] + 4} fontSize="13" fill={stroke}>B</text>
-      <text x={180} y={207} fontSize="11" fill={muted} textAnchor="middle">線分 OR を共通にもつ 2 つの三角形は？</text>
+      <text x={180} y={207} fontSize="11" fill={muted} textAnchor="middle">OP＝OQ、PR＝QR、∠AOB＝58°。∠POR は？</text>
     </svg>
   );
 }
@@ -481,10 +481,10 @@ export function Ms35ProofFlow() {
       aria-label="左から右へ 3 つの箱が矢印でつながる。左の箱は仮定、はじめからわかっていること。まん中の箱は 2 つの三角形が合同。右の箱は結論、言いたいこと。1 本目の矢印の根拠は合同条件、2 本目の矢印の根拠は合同な図形の性質"
     >
       {box(8, 52, 96, "仮定", "わかっていること", false, "b1")}
-      {box(132, 52, 96, "△ ≡ △", "2 つの三角形が合同", true, "b2")}
+      {box(128, 52, 104, "△ ≡ △", "2 つの三角形が合同", true, "b2")}
       {box(256, 52, 96, "結論", "言いたいこと", false, "b3")}
-      {arrow(104, 132, 75, "合同条件", "a1")}
-      {arrow(228, 256, 75, "合同な図形の性質", "a2")}
+      {arrow(104, 128, 75, "合同条件", "a1")}
+      {arrow(232, 256, 75, "合同な図形の性質", "a2")}
       <text x={180} y={142} fontSize="11" fill={muted} textAnchor="middle">1 つ 1 つの矢印に、すでに正しいとわかった根拠をつける</text>
     </svg>
   );

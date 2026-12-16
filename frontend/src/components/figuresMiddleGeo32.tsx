@@ -86,12 +86,12 @@ export function Ms32Cuboid() {
       <CuboidBody P={P} />
       {L(P.A, P.B, { stroke: AC, strokeWidth: 3 })}
       <CuboidLabels P={P} />
-      <text x={180} y={220} fontSize="11" fill={MU} textAnchor="middle">辺 AB と同じ向きに走る辺は、どこにある？</text>
+      <text x={180} y={220} fontSize="11" fill={MU} textAnchor="middle">辺 AB と平行な辺は、何本？</text>
     </svg>
   );
 }
 
-/** 系列32 step2：直方体で直線 AB と直線 FG を延長して示す。交わる？ 平行？ と問う。 */
+/** 系列32 step2：直方体で直線 AB を延長して示す（ねじれの辺の例は描かない）。 */
 export function Ms32CuboidSkew() {
   const P = cuboidPts(60, 175, 34);
   const ext = (a: Pt, b: Pt, k: number): [Pt, Pt] => {
@@ -99,18 +99,15 @@ export function Ms32CuboidSkew() {
     return [[a[0] - dx * k, a[1] - dy * k], [b[0] + dx * k, b[1] + dy * k]];
   };
   const [ab1, ab2] = ext(P.A, P.B, 0.18);
-  const [fg1, fg2] = ext(P.F, P.G, 0.55);
   const lineDash = { stroke: AC, strokeWidth: 1.2, strokeDasharray: "2 3" };
   return (
     <svg viewBox="0 0 360 240" className="w-full h-auto" style={{ maxWidth: 360 }} role="img"
-      aria-label="前の問題と同じ直方体。辺 AB と辺 FG に色がつき、それぞれ両側に延ばした直線が点線でかいてある">
+      aria-label="前の問題と同じ直方体。辺 AB に色がつき、両側に延ばした直線が点線でかいてある">
       <CuboidBody P={P} />
       {L(ab1, ab2, lineDash)}
-      {L(fg1, fg2, lineDash)}
       {L(P.A, P.B, { stroke: AC, strokeWidth: 3 })}
-      {L(P.F, P.G, { stroke: AC, strokeWidth: 3 })}
       <CuboidLabels P={P} />
-      <text x={180} y={230} fontSize="11" fill={MU} textAnchor="middle">直線 AB と直線 FG——どこかで交わる？ 平行？</text>
+      <text x={180} y={230} fontSize="11" fill={MU} textAnchor="middle">直線 AB と、平行でも交わりもしない辺は、何本？</text>
     </svg>
   );
 }
@@ -133,7 +130,7 @@ export function Ms32HexPrism() {
   const nb = ["A", "B", "C", "D", "E", "F"];
   const nt = ["G", "H", "I", "J", "K", "L"];
   const off: Pt[] = [[-6, 16], [6, 16], [12, 4], [8, 2], [-8, 2], [-12, 4]];
-  const offT: Pt[] = [[-6, 16], [6, 16], [12, 4], [8, -5], [-8, -5], [-12, 4]];
+  const offT: Pt[] = [[10, 16], [6, 16], [12, 4], [8, -5], [-8, -5], [-12, 4]];
   return (
     <svg viewBox="0 20 360 255" className="w-full h-auto" style={{ maxWidth: 360 }} role="img"
       aria-label="正六角柱の見取図。下の底面は正六角形 ABCDEF で、辺 AB が手前。上の底面は GHIJKL で、A の真上が G、B の真上が H。見えない辺は点線。辺 AB に色がついている">
@@ -147,7 +144,7 @@ export function Ms32HexPrism() {
       {top.map((q, i) => (
         <text key={`nt${i}`} x={q[0] + offT[i][0]} y={q[1] + (i <= 1 ? -6 : offT[i][1])} fontSize="12" fill={FG} textAnchor="middle">{nt[i]}</text>
       ))}
-      <text x={180} y={266} fontSize="11" fill={MU} textAnchor="middle">直線 AB と同じ平面にのせられない辺は、どれ？</text>
+      <text x={180} y={266} fontSize="11" fill={MU} textAnchor="middle">直線 AB とねじれの位置にある辺は、何本？</text>
     </svg>
   );
 }
@@ -185,7 +182,7 @@ export function Ms32ConeCut() {
   const t = (40 * Math.PI) / 180;
   const rp: Pt = [cx + rx * Math.cos(t), cy + ry * Math.sin(t)];
   return (
-    <svg viewBox="0 60 360 214" className="w-full h-auto" style={{ maxWidth: 360 }} role="img"
+    <svg viewBox="0 60 360 222" className="w-full h-auto" style={{ maxWidth: 360 }} role="img"
       aria-label="円錐の見取図。底面の円の中心から手前へ半径がひかれ 8 センチメートル、頂点から中心まで高さ 5 センチメートル。頂点と底面の直径の両はしを結ぶ三角形の切り口に色がついている。切り口の底辺の長さははてなのまま">
       {/* 底面：奥半分は点線 */}
       <path d={`M ${left[0]} ${left[1]} A ${rx} ${ry} 0 0 1 ${right[0]} ${right[1]}`} fill="none" stroke={MU} strokeWidth="1" strokeDasharray="4 3" />
@@ -197,7 +194,7 @@ export function Ms32ConeCut() {
       <polygon points={`${apex[0]},${apex[1]} ${left[0]},${left[1]} ${right[0]},${right[1]}`} fill={FILL} stroke={AC} strokeWidth="2" />
       {/* 軸（高さ） */}
       {L(apex, [cx, cy], { stroke: FG, strokeWidth: 1, strokeDasharray: "3 3" })}
-      <text x={cx - 8} y={cy - 2 * u + 4} fontSize="12" fill={FG} textAnchor="end">5 cm</text>
+      <text x={cx - 12} y={cy - 3 * u + 4} fontSize="12" fill={FG} textAnchor="end">5 cm</text>
       {/* 半径（奥向き） */}
       {L([cx, cy], rp, { stroke: FG, strokeWidth: 1 })}
       <text x={(cx + rp[0]) / 2 + 4} y={(cy + rp[1]) / 2 + 16} fontSize="12" fill={FG} textAnchor="start">8 cm</text>
@@ -207,7 +204,7 @@ export function Ms32ConeCut() {
       {L(left, [left[0], cy + ry + 22], { stroke: AC, strokeWidth: 0.8, strokeDasharray: "2 2" })}
       {L(right, [right[0], cy + ry + 22], { stroke: AC, strokeWidth: 0.8, strokeDasharray: "2 2" })}
       <text x={cx} y={cy + ry + 34} fontSize="14" fill={AC} textAnchor="middle" fontWeight="700">切り口の底辺 ? cm</text>
-      <text x={180} y={264} fontSize="11" fill={MU} textAnchor="middle">軸をふくむ平面で切ると、どんな三角形が現れる？</text>
+      <text x={180} y={272} fontSize="11" fill={MU} textAnchor="middle">軸をふくむ平面で切ると、どんな三角形が現れる？</text>
     </svg>
   );
 }
@@ -232,7 +229,7 @@ export function Ms32TruncOct() {
       aria-label="正六角形と正方形がすき間なく組み合わさった立体の見取図。手前に正六角形が 4 つ、正方形が 3 つ見えている。裏側は見えない">
       {TO_HEX.map((pts, i) => <polygon key={`h${i}`} points={pts} fill={FILL} stroke={FG} strokeWidth="1.3" strokeLinejoin="round" />)}
       {TO_SQ.map((pts, i) => <polygon key={`s${i}`} points={pts} fill={FILL2} stroke={FG} strokeWidth="1.3" strokeLinejoin="round" />)}
-      <text x={170} y={268} fontSize="11" fill={MU} textAnchor="middle">裏側の辺まで、1 本ずつ数えきれる？</text>
+      <text x={170} y={268} fontSize="11" fill={MU} textAnchor="middle">正六角形 8 つと正方形 6 つ。辺の数は？</text>
     </svg>
   );
 }
@@ -304,11 +301,14 @@ export function Ms32Projection() {
   const u = 22, cx = 180;
   const baseY = 128;
   return (
-    <svg viewBox="0 0 360 250" className="w-full h-auto" style={{ maxWidth: 360 }} role="img"
+    <svg viewBox="0 0 360 262" className="w-full h-auto" style={{ maxWidth: 360 }} role="img"
       aria-label="上に立面図、下に平面図。立面図は底辺 4 センチメートル、高さ 5 センチメートルの二等辺三角形。平面図は半径 2 センチメートルの円で、中心に頂点を表す点がある。2 つの図のあいだに横線がある">
       <polygon points={`${cx},${baseY - 5 * u} ${cx - 2 * u},${baseY} ${cx + 2 * u},${baseY}`} fill={FILL} stroke={FG} strokeWidth="1.4" />
       {L([cx, baseY - 5 * u], [cx, baseY], { stroke: MU, strokeWidth: 1, strokeDasharray: "3 3" })}
-      <text x={cx - 4} y={baseY - 1.0 * u} fontSize="11" fill={FG} textAnchor="end">5 cm</text>
+      {L([cx + 2 * u + 14, baseY - 5 * u], [cx + 2 * u + 14, baseY], { stroke: FG, strokeWidth: 1 })}
+      {L([cx + 2 * u + 9, baseY - 5 * u], [cx + 2 * u + 19, baseY - 5 * u], { stroke: FG, strokeWidth: 1 })}
+      {L([cx + 2 * u + 9, baseY], [cx + 2 * u + 19, baseY], { stroke: FG, strokeWidth: 1 })}
+      <text x={cx + 2 * u + 24} y={baseY - 2.5 * u + 4} fontSize="11" fill={FG} textAnchor="start">5 cm</text>
       <text x={cx} y={baseY + 15} fontSize="12" fill={FG} textAnchor="middle">4 cm</text>
       <text x={cx - 2 * u - 12} y={baseY - 2.5 * u} fontSize="11" fill={MU} textAnchor="end">立面図</text>
       {L([60, baseY + 24], [300, baseY + 24], { stroke: MU, strokeWidth: 1 })}

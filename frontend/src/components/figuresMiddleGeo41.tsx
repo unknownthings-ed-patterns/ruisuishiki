@@ -45,7 +45,7 @@ export function Ms41Pair() {
       <text x={200} y={24} fontSize="14" fill={stroke} textAnchor="middle" fontWeight="700">相似比 3 : 5</text>
       <text x={bx1 + 2.5 * s1} y={by + 16} fontSize="11" fill={muted} textAnchor="middle">小さいほう</text>
       <text x={bx2 + 2.5 * s2} y={by + 16} fontSize="11" fill={muted} textAnchor="middle">大きいほう</text>
-      <text x={200} y={222} fontSize="11" fill={muted} textAnchor="middle">底辺も高さも 5/3 倍。面積は何倍になる？</text>
+      <text x={200} y={222} fontSize="11" fill={muted} textAnchor="middle">小さいほうの面積は 27 cm²。大きいほうは何 cm²？</text>
     </svg>
   );
 }
@@ -93,7 +93,7 @@ export function Ms41Cones() {
       <text x={100} y={cy - 3 * u - 12} fontSize="13" fill={stroke} textAnchor="middle" fontWeight="700">16 cm³</text>
       <text x={265} y={cy - 4.5 * u - 12} fontSize="16" fill={accent} textAnchor="middle" fontWeight="700">? cm³</text>
       <text x={190} y={24} fontSize="14" fill={stroke} textAnchor="middle" fontWeight="700">相似比 2 : 3</text>
-      <text x={190} y={232} fontSize="11" fill={muted} textAnchor="middle">半径も高さも 3/2 倍。体積は何倍になる？</text>
+      <text x={190} y={232} fontSize="11" fill={muted} textAnchor="middle">小さいほうの体積は 16 cm³。大きいほうは何 cm³？</text>
     </svg>
   );
 }
@@ -222,10 +222,11 @@ export function Ms41Cubes() {
       role="img"
       aria-label="左に 1 辺 1 の小さな立方体。右に、縦・横・高さとも 2 倍にした大きな立方体があり、見えている 3 つの面が小さな立方体と同じ大きさの目に区切られている"
     >
-      {cube(70, 110, 1, stroke, base)}
-      {cube(225, 60, 2, accent, fill)}
-      <line x1={112} y1={128} x2={150} y2={128} stroke={muted} strokeWidth="1.2" />
-      <polygon points="150,128 143,124 143,132" fill={muted} />
+      {/* 大きいほうの上面のてっぺん p(0,0,2) は y＝92−72＝20、底の p(2,2,0) は y＝92＋72＝164。小さいほうも底を 164 にそろえる */}
+      {cube(70, 128, 1, stroke, base)}
+      {cube(225, 92, 2, accent, fill)}
+      <line x1={112} y1={140} x2={150} y2={140} stroke={muted} strokeWidth="1.2" />
+      <polygon points="150,140 143,136 143,144" fill={muted} />
       <text x={170} y={212} fontSize="11" fill={muted} textAnchor="middle">縦・横・高さとも 2 倍——もとの立方体は何個入る？</text>
     </svg>
   );

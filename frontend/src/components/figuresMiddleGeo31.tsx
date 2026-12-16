@@ -66,7 +66,7 @@ export function Ms31Sector() {
       >
         ? cm
       </text>
-      <text x={180} y={242} fontSize="11" fill={muted} textAnchor="middle">この弧は、円周全体の何分のいくつ？</text>
+      <text x={180} y={242} fontSize="11" fill={muted} textAnchor="middle">半径 6 cm、中心角 60° のおうぎ形。弧の長さは？</text>
     </svg>
   );
 }
@@ -143,7 +143,7 @@ export function Ms31Strips() {
       {/* よこ＝? */}
       <line x1={leftEdge} y1={Yb + 16} x2={rightEdge} y2={Yb + 16} stroke={accent} strokeWidth="1.2" />
       <text x={(leftEdge + rightEdge) / 2} y={Yb + 32} fontSize="14" fill={accent} textAnchor="middle" fontWeight="700">?</text>
-      <text x={210} y={240} fontSize="11" fill={muted} textAnchor="middle">細かく切るほど長方形に近づく。よこの長さは、弧のどれだけ？</text>
+      <text x={210} y={240} fontSize="11" fill={muted} textAnchor="middle">細かく切って、互い違いに並べかえた。よこの長さは？</text>
     </svg>
   );
 }
@@ -185,7 +185,7 @@ export function Ms31Cut() {
       <polyline points={`${cx + 12},${cy} ${cx + 12},${cy - 12} ${cx},${cy - 12}`} fill="none" stroke={stroke} strokeWidth="1" />
       <text x={cx + 28} y={cy - 22} fontSize="11" fill={muted} textAnchor="middle">90°</text>
       <text x={cx + R / 2} y={cy + 16} fontSize="12" fill={stroke} textAnchor="middle">4 cm</text>
-      <text x={170} y={230} fontSize="11" fill={muted} textAnchor="middle">残った図形のまわりは、どんな線でできている？</text>
+      <text x={170} y={230} fontSize="11" fill={muted} textAnchor="middle">円から 90° のおうぎ形を切り取った。残りのまわりの長さは？</text>
     </svg>
   );
 }
@@ -229,7 +229,7 @@ export function Ms31Roll() {
         points={`${c1[0] + 40},${c1[1] - r - 10} ${c1[0] + 33},${c1[1] - r - 14} ${c1[0] + 33},${c1[1] - r - 6}`}
         fill={muted}
       />
-      <text x={170} y={252} fontSize="11" fill={muted} textAnchor="middle">角を回るあいだ、円の中心はどんな線を描く？</text>
+      <text x={170} y={252} fontSize="11" fill={muted} textAnchor="middle">円が正方形のまわりを 1 周する。中心が描く線の長さは？</text>
     </svg>
   );
 }
@@ -318,7 +318,7 @@ export function Ms31Parts() {
       <text x={cx + 40 * Math.cos(mid)} y={cy - 40 * Math.sin(mid) + 4} fontSize="11" fill={stroke} textAnchor="middle">中心角</text>
       <text x={cx + (R * 0.55) * Math.cos(a0) + 14} y={cy - (R * 0.55) * Math.sin(a0) + 10} fontSize="11" fill={stroke} textAnchor="start">半径</text>
       <text x={cx + (R + 16) * Math.cos(mid)} y={cy - (R + 16) * Math.sin(mid) + 4} fontSize="13" fill={accent} textAnchor="middle" fontWeight="700">弧</text>
-      <text x={cx + R * 0.86 * Math.cos(mid) + 4} y={cy - R * 0.86 * Math.sin(mid) + 18} fontSize="10" fill={muted} textAnchor="middle">弦</text>
+      <text x={cx + R * 0.86 * Math.cos(mid) + 4} y={cy - R * 0.86 * Math.sin(mid) + 18} fontSize="12" fill={stroke} textAnchor="middle">弦</text>
     </svg>
   );
 }

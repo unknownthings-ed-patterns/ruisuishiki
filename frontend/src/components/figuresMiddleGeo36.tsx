@@ -88,10 +88,9 @@ export function Ms36Apex() {
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
-      aria-label="AB と AC が等しい二等辺三角形 ABC。頂点 A の角は 46 度。頂点 B の角ははてなのまま。頂点 A から底辺へ、折り目の点線が引いてある"
+      aria-label="AB と AC が等しい二等辺三角形 ABC。頂点 A の角は 46 度。頂点 B の角ははてなのまま"
     >
       <polygon points={pts(A, B, C)} fill={FILL} stroke={STROKE} strokeWidth="1.6" />
-      <line x1={A[0]} y1={A[1]} x2={180} y2={B[1]} stroke={MUTED} strokeWidth="1.1" strokeDasharray="4 4" />
       <Tick a={A} b={B} n={2} />
       <Tick a={A} b={C} n={2} />
       <Arc v={A} p1={B} p2={C} r={26} />
@@ -101,7 +100,7 @@ export function Ms36Apex() {
       <text x={A[0]} y={A[1] - 8} fontSize="14" fill={STROKE} textAnchor="middle">A</text>
       <text x={B[0] - 10} y={B[1] + 6} fontSize="14" fill={STROKE} textAnchor="end">B</text>
       <text x={C[0] + 10} y={C[1] + 6} fontSize="14" fill={STROKE}>C</text>
-      <text x={180} y={222} fontSize="11" fill={MUTED} textAnchor="middle">点線で折ると、∠B と ∠C はどうなる？</text>
+      <text x={180} y={222} fontSize="11" fill={MUTED} textAnchor="middle">AB＝AC、頂角 46°。底角 ∠B は？</text>
     </svg>
   );
 }
@@ -132,7 +131,7 @@ export function Ms36TwoAngles() {
       <text x={A[0]} y={A[1] - 8} fontSize="14" fill={STROKE} textAnchor="middle">A</text>
       <text x={B[0] - 10} y={B[1] + 6} fontSize="14" fill={STROKE} textAnchor="end">B</text>
       <text x={C[0] + 10} y={C[1] + 6} fontSize="14" fill={STROKE}>C</text>
-      <text x={180} y={230} fontSize="11" fill={MUTED} textAnchor="middle">∠C は書かれていない。そこから辺について何が言える？</text>
+      <text x={180} y={230} fontSize="11" fill={MUTED} textAnchor="middle">∠A＝70°、∠B＝55°、AB＝9 cm。AC は？</text>
     </svg>
   );
 }
@@ -155,8 +154,6 @@ export function Ms36PerpPair() {
     >
       <line x1={30} y1={M[1]} x2={330} y2={M[1]} stroke={STROKE} strokeWidth="1.4" />
       <text x={334} y={M[1] + 4} fontSize="14" fill={STROKE} fontStyle="italic">ℓ</text>
-      <polygon points={pts(A, M, P)} fill={FILL} stroke="none" />
-      <polygon points={pts(B, M, Q)} fill={FILL} stroke="none" />
       <line x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} stroke={STROKE} strokeWidth="1.6" />
       <line x1={A[0]} y1={A[1]} x2={P[0]} y2={P[1]} stroke={ACCENT} strokeWidth="1.6" />
       <line x1={B[0]} y1={B[1]} x2={Q[0]} y2={Q[1]} stroke={ACCENT} strokeWidth="1.6" />
@@ -170,8 +167,8 @@ export function Ms36PerpPair() {
       <text x={B[0] + 10} y={B[1] + 6} fontSize="14" fill={STROKE}>B</text>
       <text x={P[0] - 4} y={P[1] + 18} fontSize="14" fill={STROKE} textAnchor="end">P</text>
       <text x={Q[0] + 4} y={Q[1] - 8} fontSize="14" fill={STROKE}>Q</text>
-      <text x={M[0] + 8} y={M[1] + 18} fontSize="14" fill={STROKE}>M</text>
-      <text x={180} y={244} fontSize="11" fill={MUTED} textAnchor="middle">色のついた 2 つの直角三角形は、合同と言える？</text>
+      <text x={M[0] + 12} y={M[1] + 18} fontSize="14" fill={STROKE}>M</text>
+      <text x={180} y={244} fontSize="11" fill={MUTED} textAnchor="middle">M は AB の中点。AP＝6 cm のとき、BQ は？</text>
     </svg>
   );
 }
@@ -237,7 +234,7 @@ export function Ms36Bisector() {
       <text x={B[0] - 10} y={B[1] + 6} fontSize="14" fill={STROKE} textAnchor="end">B</text>
       <text x={C[0] + 10} y={C[1] + 6} fontSize="14" fill={STROKE}>C</text>
       <text x={D[0]} y={D[1] + 18} fontSize="14" fill={STROKE} textAnchor="middle">D</text>
-      <text x={180} y={230} fontSize="11" fill={MUTED} textAnchor="middle">左の △ABD と右の △ACD——どの 3 つが等しい？</text>
+      <text x={180} y={230} fontSize="11" fill={MUTED} textAnchor="middle">AB＝AC、AD は頂角の二等分線。BD と CD は？</text>
     </svg>
   );
 }

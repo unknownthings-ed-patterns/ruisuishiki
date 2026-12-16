@@ -86,7 +86,7 @@ export function Ms46Equilateral() {
       <EdgeLabel a={A} b={C} d={-16} text="6 cm" />
       <text x={(B[0] + H[0]) / 2} y={oy + 20} fontSize="13" fill={STROKE} textAnchor="middle">6 cm</text>
       <text x={A[0] + 14} y={(A[1] + H[1]) / 2 + 5} fontSize="16" fill={ACCENT} fontWeight="700">?</text>
-      <text x={180} y={250} fontSize="11" fill={MUTED} textAnchor="middle">垂線 AH で 2 つに分けると、どんな三角形ができる？</text>
+      <text x={180} y={250} fontSize="11" fill={MUTED} textAnchor="middle">1 辺 6 cm の正三角形。高さ AH は何 cm？</text>
     </svg>
   );
 }
@@ -99,28 +99,29 @@ export function Ms46Chord() {
   const H: Pt = [O[0], O[1] + 5 * u];
   const A: Pt = [O[0] - 12 * u, H[1]];
   const B: Pt = [O[0] + 12 * u, H[1]];
+  const RAD: Pt = [O[0] + r * Math.cos((140 * Math.PI) / 180), O[1] - r * Math.sin((140 * Math.PI) / 180)];
   return (
     <svg
       viewBox="0 0 360 250"
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
-      aria-label="中心 O の円。弦 AB があり、O から AB に垂線 OH がひいてある。OH は 5 センチメートル、半径 OA は 13 センチメートル。弦 AB の長さははてなのまま"
+      aria-label="中心 O の円。弦 AB があり、O から AB に垂線 OH がひいてある。OH は 5 センチメートル、円の半径は 13 センチメートル。弦 AB の長さははてなのまま"
     >
       <circle cx={O[0]} cy={O[1]} r={r} fill="none" stroke={STROKE} strokeWidth="1.5" />
-      <polygon points={`${O[0]},${O[1]} ${A[0]},${A[1]} ${H[0]},${H[1]}`} fill={FILL} stroke="none" />
       <line x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} stroke={STROKE} strokeWidth="1.8" />
-      <line x1={O[0]} y1={O[1]} x2={A[0]} y2={A[1]} stroke={STROKE} strokeWidth="1.3" />
+      {/* 半径は OA の向きでなく、左上の別の向きに書く（OA を結ぶのは学習者の仕事） */}
+      <line x1={O[0]} y1={O[1]} x2={RAD[0]} y2={RAD[1]} stroke={STROKE} strokeWidth="1.3" strokeDasharray="4 3" />
       <line x1={O[0]} y1={O[1]} x2={H[0]} y2={H[1]} stroke={ACCENT} strokeWidth="1.6" strokeDasharray="5 3" />
       <RightMark v={H} p1={B} p2={O} s={8} />
       <Dot p={O} label="O" dy={-8} />
       <Dot p={A} label="A" dx={-10} dy={4} />
       <Dot p={B} label="B" dx={10} dy={4} />
       <Dot p={H} label="H" dx={8} dy={17} />
-      <EdgeLabel a={A} b={O} d={-12} text="13 cm" />
+      <EdgeLabel a={RAD} b={O} d={14} text="13 cm" />
       <text x={O[0] + 6} y={(O[1] + H[1]) / 2 + 5} fontSize="13" fill={ACCENT}>5 cm</text>
       <text x={(A[0] + B[0]) / 2 - 40} y={H[1] + 22} fontSize="15" fill={ACCENT} textAnchor="middle" fontWeight="700">AB = ?</text>
-      <text x={180} y={242} fontSize="11" fill={MUTED} textAnchor="middle">円の中の直角三角形は、どの 3 点でできている？</text>
+      <text x={180} y={242} fontSize="11" fill={MUTED} textAnchor="middle">半径 13 cm、中心から弦までの距離 OH = 5 cm。弦 AB は？</text>
     </svg>
   );
 }
@@ -141,7 +142,7 @@ export function Ms46Height() {
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
-      aria-label="三角形 ABC。AB は 10 センチメートル、CA は 17 センチメートル、BC は 21 センチメートル。頂点 A から BC に垂線 AH がひいてあり、H で直角。BH の長さと高さ AH ははてなのまま"
+      aria-label="三角形 ABC。AB は 10 センチメートル、CA は 17 センチメートル、BC は 21 センチメートル。頂点 A から BC に垂線 AH がひいてあり、H で直角。高さ AH ははてなのまま"
     >
       <polygon points={`${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}`} fill={FILL} stroke={STROKE} strokeWidth="1.6" />
       <line x1={A[0]} y1={A[1]} x2={H[0]} y2={H[1]} stroke={ACCENT} strokeWidth="1.8" strokeDasharray="6 4" />
@@ -154,9 +155,8 @@ export function Ms46Height() {
       <EdgeLabel a={A} b={C} d={-16} text="17 cm" />
       <text x={(H[0] + C[0]) / 2} y={oy + 36} fontSize="13" fill={STROKE} textAnchor="middle">21 cm</text>
       <line x1={B[0]} y1={oy + 26} x2={C[0]} y2={oy + 26} stroke={MUTED} strokeWidth="0.9" />
-      <text x={(B[0] + H[0]) / 2} y={oy + 18} fontSize="13" fill={ACCENT} textAnchor="middle" fontStyle="italic">x</text>
       <text x={A[0] + 8} y={(A[1] + H[1]) / 2 + 5} fontSize="16" fill={ACCENT} fontWeight="700">?</text>
-      <text x={180} y={oy + 60} fontSize="11" fill={MUTED} textAnchor="middle">H は BC のどこ？ 2 つの直角三角形に共通な辺は？</text>
+      <text x={180} y={oy + 60} fontSize="11" fill={MUTED} textAnchor="middle">AB = 10 cm、CA = 17 cm、BC = 21 cm。高さ AH は？</text>
     </svg>
   );
 }
@@ -236,7 +236,7 @@ export function Ms46Coord() {
       <line x1={R[0]} y1={R[1]} x2={Q[0]} y2={Q[1]} stroke={STROKE} strokeWidth="1.3" strokeDasharray="5 3" />
       <line x1={P[0]} y1={P[1]} x2={Q[0]} y2={Q[1]} stroke={ACCENT} strokeWidth="2" />
       <RightMark v={R} p1={P} p2={Q} s={8} />
-      <Dot p={P} label="P(1, 1)" dx={-6} dy={18} />
+      <Dot p={P} label="P(1, 1)" dx={-22} dy={-8} />
       <Dot p={Q} label="Q(4, 5)" dx={0} dy={-9} />
       <text x={(P[0] + R[0]) / 2} y={R[1] + 16} fontSize="12" fill={STROKE} textAnchor="middle">4 − 1 = 3</text>
       <text x={R[0] + 6} y={(R[1] + Q[1]) / 2 + 4} fontSize="12" fill={STROKE}>5 − 1 = 4</text>

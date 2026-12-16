@@ -77,7 +77,7 @@ export function Ms33Prism() {
       <text x={rx + 22} y={ry + 6} fontSize="13" fill={stroke} textAnchor="start">5 cm</text>
       <text x={hx + 8} y={hy + 4} fontSize="13" fill={stroke} textAnchor="start">6 cm</text>
       <text x={300} y={60} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">体積は？</text>
-      <text x={180} y={240} fontSize="11" fill={muted} textAnchor="middle">底面と同じ正方形を、高さの分だけ重ねると？</text>
+      <text x={180} y={240} fontSize="11" fill={muted} textAnchor="middle">底面は 1 辺 5 cm の正方形、高さ 6 cm。体積は？</text>
     </svg>
   );
 }
@@ -136,9 +136,9 @@ export function Ms33Pyramid() {
       })}
       <text x={(bx0 + bx1) / 2} y={by0 + 18} fontSize="13" fill={stroke} textAnchor="middle">5 cm</text>
       <text x={rx + 22} y={ry + 6} fontSize="13" fill={stroke} textAnchor="start">5 cm</text>
-      <text x={cx + 6} y={(ty + cy) / 2 + 22} fontSize="13" fill={accent} textAnchor="start">6 cm</text>
+      <text x={cx - 6} y={(ty + cy) / 2 + 14} fontSize="13" fill={accent} textAnchor="end" stroke="var(--background)" strokeWidth="4" paintOrder="stroke">6 cm</text>
       <text x={300} y={60} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">体積は？</text>
-      <text x={180} y={240} fontSize="11" fill={muted} textAnchor="middle">同じ底面・同じ高さの柱の、何分のいくつ？</text>
+      <text x={180} y={240} fontSize="11" fill={muted} textAnchor="middle">前題の柱と、底面も高さも同じ正四角錐。体積は？</text>
     </svg>
   );
 }
@@ -184,7 +184,7 @@ export function Ms33ConeNet() {
       <text x={cx} y={cy + 70} fontSize="12" fill={muted} textAnchor="middle">側面</text>
       <text x={cx + 50} y={ccy + 20} fontSize="12" fill={muted} textAnchor="start">底面</text>
       <text x={300} y={40} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">表面積は？</text>
-      <text x={180} y={234} fontSize="11" fill={muted} textAnchor="middle">おうぎ形の弧と、底面の円周の長さは？</text>
+      <text x={180} y={234} fontSize="11" fill={muted} textAnchor="middle">底面の半径 3 cm、母線 11 cm の円錐の展開図。表面積は？</text>
     </svg>
   );
 }
@@ -238,18 +238,14 @@ export function Ms33Spin() {
   const top = 30;
   const bot = top + 9 * u; // 192
   const right = ax + 4 * u; // 232
-  const left = ax - 4 * u;
   return (
     <svg
       viewBox="0 0 360 250"
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
-      aria-label="直角三角形。直角をはさむ 2 辺は、たて 9 センチメートルと、よこ 4 センチメートル。たての辺を延ばした直線が回転の軸で、三角形がそのまわりを 1 回転する矢印がある。うすい点線で、回ってできる立体の輪郭がかいてある。体積ははてなのまま"
+      aria-label="直角三角形。直角をはさむ 2 辺は、たて 9 センチメートルと、よこ 4 センチメートル。たての辺を延ばした直線が回転の軸で、三角形がそのまわりを 1 回転する矢印がある。回ってできる立体はかいていない。体積ははてなのまま"
     >
-      {/* 回ってできる立体の輪郭（うすい点線） */}
-      <line x1={ax} y1={top} x2={left} y2={bot} stroke={muted} strokeWidth="0.9" strokeDasharray="3 3" />
-      <ellipse cx={ax} cy={bot} rx={4 * u} ry={14} fill="none" stroke={muted} strokeWidth="0.9" strokeDasharray="3 3" />
       {/* 軸 */}
       <line x1={ax} y1={top - 18} x2={ax} y2={bot + 30} stroke={stroke} strokeWidth="1" strokeDasharray="8 3 2 3" />
       <text x={ax} y={top - 22} fontSize="11" fill={muted} textAnchor="middle">軸</text>
@@ -262,7 +258,7 @@ export function Ms33Spin() {
       <path d={`M ${ax - 26} ${top + 34} A 26 7 0 1 0 ${ax + 22} ${top + 30}`} fill="none" stroke={accent} strokeWidth="1.3" />
       <polygon points={`${ax + 22},${top + 30} ${ax + 14},${top + 26} ${ax + 16},${top + 35}`} fill={accent} />
       <text x={300} y={70} fontSize="15" fill={accent} textAnchor="middle" fontWeight="700">体積は？</text>
-      <text x={180} y={244} fontSize="11" fill={muted} textAnchor="middle">底面の半径はどれ？ 高さはどれ？</text>
+      <text x={180} y={244} fontSize="11" fill={muted} textAnchor="middle">9 cm の辺をふくむ直線を軸に、1 回転させる。体積は？</text>
     </svg>
   );
 }
@@ -344,7 +340,7 @@ export function Ms33CutCube() {
       <text x={hx + 8} y={hy + 4} fontSize="13" fill={stroke} textAnchor="start">6 cm</text>
       <text x={50} y={36} fontSize="14" fill={accent} textAnchor="middle" fontWeight="700">残りの</text>
       <text x={50} y={54} fontSize="14" fill={accent} textAnchor="middle" fontWeight="700">体積は？</text>
-      <text x={180} y={244} fontSize="11" fill={muted} textAnchor="middle">切り落とす角の 1 つは、どんな立体？</text>
+      <text x={180} y={244} fontSize="11" fill={muted} textAnchor="middle">8 つの角を、辺の中点を通る平面で切り落とす。残りの体積は？</text>
     </svg>
   );
 }
@@ -412,10 +408,11 @@ export function Ms33Split() {
   const prismEdges = ["AB", "BC", "CA", "DE", "EF", "FD", "AD", "BE", "CF"];
   const label = (Pf: (p: P3) => [number, number], n: string) => {
     const [x, y] = Pf(V[n]);
-    const dx = n === "A" || n === "D" ? -10 : n === "C" || n === "F" ? 6 : 8;
-    const dy = n === "D" || n === "F" || n === "E" ? -5 : 14;
+    // C は奥の下の頂点。下に置くと辺 AB に重なるので、辺 CF の右・辺 BC の上に置く
+    const dx = n === "A" || n === "D" ? -10 : n === "C" ? 9 : n === "F" ? 6 : 8;
+    const dy = n === "D" || n === "F" || n === "E" ? -5 : n === "C" ? -4 : 14;
     return (
-      <text key={n} x={x + dx} y={y + dy} fontSize="11" fill={stroke} textAnchor="middle">{n}</text>
+      <text key={n} x={x + dx} y={y + dy} fontSize="12" fill={stroke} textAnchor="middle">{n}</text>
     );
   };
   return (

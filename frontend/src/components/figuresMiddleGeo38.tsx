@@ -66,17 +66,14 @@ export function Ms38Slide() {
         strokeDasharray="6 4"
       />
       <line x1={A.x} y1={A.y} x2={B.x} y2={B.y} stroke={stroke} strokeWidth="2.4" />
-      <text x={140} y={140} fontSize="12" fill={stroke} textAnchor="middle" fontWeight="700">18 cm²</text>
+      <text x={155} y={162} fontSize="12" fill={stroke} textAnchor="middle" fontWeight="700">18 cm²</text>
       <text x={222} y={130} fontSize="16" fill={accent} textAnchor="middle" fontWeight="700">?</text>
-      {/* P → Q の矢印 */}
-      <line x1={P.x + 10} y1={P.y - 16} x2={Q.x - 12} y2={Q.y - 16} stroke={muted} strokeWidth="1.2" />
-      <polygon points={`${Q.x - 10},${Q.y - 16} ${Q.x - 18},${Q.y - 20} ${Q.x - 18},${Q.y - 12}`} fill={muted} />
       <Pt x={P.x} y={P.y} label="P" dx={-10} dy={-6} />
       <Pt x={Q.x} y={Q.y} label="Q" dx={10} dy={-6} />
       <Pt x={A.x} y={A.y} label="A" dy={18} />
       <Pt x={B.x} y={B.y} label="B" dy={18} />
       <text x={190} y={228} fontSize="11" fill={muted} textAnchor="middle">
-        P を ℓ の上で Q へすべらせると、何が変わって、何が変わらない？
+        ℓ∥m。△PAB＝18 cm² のとき、△QAB は？
       </text>
     </svg>
   );
@@ -122,7 +119,7 @@ export function Ms38Trapezoid() {
       <Pt x={O.x} y={O.y} label="O" dx={0} dy={-9} />
       <text x={175} y={30} fontSize="12" fill={stroke} textAnchor="middle">△ABC ＝ 30 cm²</text>
       <text x={175} y={232} fontSize="11" fill={muted} textAnchor="middle">
-        △DOC だけを見ても測れない。どの三角形と比べる？
+        AD∥BC、△ABC＝30 cm²、△OBC＝18 cm²。△DOC は？
       </text>
     </svg>
   );
@@ -172,7 +169,7 @@ export function Ms38Quad() {
       <Pt x={D.x} y={D.y} label="D" dx={6} dy={-8} />
       <Pt x={E.x} y={E.y} label="E" dx={0} dy={17} />
       <text x={175} y={250} fontSize="11" fill={muted} textAnchor="middle">
-        四角形 ABCD と面積の等しい三角形は、どこにある？
+        DE∥AC。四角形 ABCD の面積は？
       </text>
     </svg>
   );
@@ -232,7 +229,7 @@ export function Ms38Inner() {
   const B = { x: X(0), y: Y(0) };
   const C = { x: X(8), y: Y(0) };
   const D = { x: X(11), y: Y(7) };
-  const P = { x: X(5), y: Y(3) };
+  const P = { x: X(5.2), y: Y(1.8) };
   return (
     <svg
       viewBox="0 0 360 262"
@@ -252,8 +249,8 @@ export function Ms38Inner() {
       {[A, B, C, D].map((V, i) => (
         <line key={i} x1={P.x} y1={P.y} x2={V.x} y2={V.y} stroke={accent} strokeWidth="1.2" />
       ))}
-      <text x={X(2.6)} y={Y(3.4)} fontSize="13" fill={accent} textAnchor="middle" fontWeight="700">?</text>
-      <text x={X(8.3)} y={Y(3.4)} fontSize="13" fill={accent} textAnchor="middle" fontWeight="700">?</text>
+      <text x={X(2.7)} y={Y(3.0)} fontSize="13" fill={accent} textAnchor="middle" fontWeight="700">?</text>
+      <text x={X(8.1)} y={Y(3.0)} fontSize="13" fill={accent} textAnchor="middle" fontWeight="700">?</text>
       <Pt x={A.x} y={A.y} label="A" dx={-6} dy={-7} />
       <Pt x={B.x} y={B.y} label="B" dx={-8} dy={14} />
       <Pt x={C.x} y={C.y} label="C" dx={6} dy={15} />
@@ -261,7 +258,7 @@ export function Ms38Inner() {
       <Pt x={P.x} y={P.y} label="P" dx={0} dy={-9} />
       <text x={180} y={232} fontSize="12" fill={stroke} textAnchor="middle">平行四辺形 ABCD ＝ 56 cm²</text>
       <text x={180} y={252} fontSize="11" fill={muted} textAnchor="middle">
-        P を動かすと、2 つの三角形の面積の和は変わる？
+        △PAB と △PCD の面積の和は？
       </text>
     </svg>
   );

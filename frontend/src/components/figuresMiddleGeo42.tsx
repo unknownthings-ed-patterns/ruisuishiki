@@ -63,7 +63,7 @@ export function Ms42Map() {
       <text x={180} y={108} fontSize="12" fill={stroke} textAnchor="middle" fontWeight="700">地図の上で 6 cm</text>
       <text x={330} y={36} fontSize="12" fill={stroke} textAnchor="end" fontWeight="700">縮尺 1/500</text>
       <text x={180} y={214} fontSize="11" fill={muted} textAnchor="middle">
-        実際の P から Q までは ? m——地図の 1 cm は、実際の何 cm？
+        実際の P から Q までは何 m？
       </text>
     </svg>
   );
@@ -85,7 +85,7 @@ export function Ms42Mirror() {
       className="w-full h-auto"
       style={{ maxWidth: 420 }}
       role="img"
-      aria-label="平らな地面の左に人が立ち、目の高さは 1.5 メートル。目の真下から 2 メートルの所に鏡、鏡から 30 メートル先に塔のもとがある。塔のてっぺんから来た光が鏡ではね返って目に届く。鏡のところの 2 つの角は等しい。塔の高さははてなのまま"
+      aria-label="平らな地面の左に人が立ち、目の高さは 1.5 メートル。目の真下から 2 メートルの所に鏡、鏡から 30 メートル先に塔のもとがある。塔のてっぺんから来た光が鏡ではね返って目に届く。鏡のところの 2 つの角は等しい。塔の高さははてなのまま。左上の点線の枠に、人と鏡のあたりを拡大した図がある"
     >
       {/* 地面 */}
       <line x1={20} y1={F.y} x2={405} y2={F.y} stroke={stroke} strokeWidth="1.4" />
@@ -109,12 +109,40 @@ export function Ms42Mirror() {
       <Pt x={M.x} y={M.y} label="M" dx={2} dy={16} />
       <Pt x={B.x} y={B.y} label="B" dx={12} dy={16} />
       <Pt x={T.x} y={T.y} label="T" dx={12} dy={-4} />
-      <text x={E.x - 8} y={E.y - 14} fontSize="11" fill={stroke} textAnchor="middle">1.5 m</text>
-      <text x={(F.x + M.x) / 2} y={F.y + 30} fontSize="11" fill={stroke} textAnchor="middle">2 m</text>
+      {/* 左はしの拡大（1 m＝22 画素。枠は塔への光の線にかからない位置）。f(0,0)・e(0,1.5)・m(2,0)、塔へ向かう光は傾き 22.5/30＝1.5/2 */}
+      {(() => {
+        const k = 22;
+        const fx = 62;
+        const fy = 140;
+        const f = { x: fx, y: fy };
+        const e = { x: fx, y: fy - 1.5 * k };
+        const m = { x: fx + 2 * k, y: fy };
+        const t = { x: m.x + 2 * k, y: fy - 1.5 * k };
+        return (
+          <g>
+            <rect x={25} y={56} width={140} height={124} fill="none" stroke={muted} strokeWidth="1" strokeDasharray="4 3" />
+            <text x={31} y={70} fontSize="10" fill={muted}>左はしの拡大</text>
+            <line x1={35} y1={fy} x2={158} y2={fy} stroke={stroke} strokeWidth="1.2" />
+            <line x1={f.x} y1={f.y} x2={e.x} y2={e.y} stroke={stroke} strokeWidth="2" />
+            <circle cx={e.x} cy={e.y - 4} r="4" fill="none" stroke={stroke} strokeWidth="1.4" />
+            <line x1={m.x - 7} y1={m.y} x2={m.x + 7} y2={m.y} stroke={accent} strokeWidth="4" />
+            <line x1={e.x} y1={e.y} x2={m.x} y2={m.y} stroke={accent} strokeWidth="1.4" />
+            <line x1={m.x} y1={m.y} x2={t.x} y2={t.y} stroke={accent} strokeWidth="1.4" />
+            <path d={`M ${m.x - 18} ${m.y} A 18 18 0 0 1 ${m.x - 14.4} ${m.y - 10.8}`} fill="none" stroke={accent} strokeWidth="1.2" />
+            <path d={`M ${m.x + 18} ${m.y} A 18 18 0 0 0 ${m.x + 14.4} ${m.y - 10.8}`} fill="none" stroke={accent} strokeWidth="1.2" />
+            <RightMark x={f.x} y={f.y} ux={1} uy={0} vx={0} vy={-1} s={7} />
+            <text x={e.x - 8} y={e.y + 4} fontSize="12" fill={stroke} textAnchor="end" fontWeight="700">E</text>
+            <text x={f.x - 8} y={f.y + 16} fontSize="12" fill={stroke} textAnchor="end" fontWeight="700">F</text>
+            <text x={m.x} y={m.y + 18} fontSize="12" fill={stroke} textAnchor="middle" fontWeight="700">M</text>
+            <text x={f.x - 8} y={(f.y + e.y) / 2 + 4} fontSize="11" fill={stroke} textAnchor="end">1.5 m</text>
+            <text x={(f.x + m.x) / 2} y={f.y + 30} fontSize="11" fill={stroke} textAnchor="middle">2 m</text>
+          </g>
+        );
+      })()}
       <text x={(M.x + B.x) / 2} y={F.y + 16} fontSize="12" fill={stroke} textAnchor="middle">30 m</text>
       <text x={T.x - 20} y={(T.y + B.y) / 2} fontSize="16" fill={accent} textAnchor="end" fontWeight="700">?</text>
       <text x={210} y={22} fontSize="11" fill={muted} textAnchor="middle">
-        塔と相似な小さい三角形は、どこにある？
+        鏡ではね返った塔のてっぺんの光が、目に届く。塔の高さは何 m？
       </text>
     </svg>
   );
@@ -164,7 +192,7 @@ export function Ms42Pinhole() {
       <text x={back + 6} y={H.y + 4} fontSize="11" fill={stroke} textAnchor="start">4 cm</text>
       <text x={210} y={218} fontSize="10" fill={muted} textAnchor="middle">（図の長さの割合は、実際とはちがう）</text>
       <text x={210} y={238} fontSize="11" fill={muted} textAnchor="middle">
-        穴をはさんだ 2 つの三角形——どこが等しい？
+        奥の面に映った像の長さは 4 cm。旗ざおの高さは何 m？
       </text>
     </svg>
   );
@@ -214,7 +242,7 @@ export function Ms42River() {
       <text x={C.x + 10} y={(C.y + D.y) / 2 + 8} fontSize="12" fill={stroke} textAnchor="start">8 m</text>
       <text x={T.x - 14} y={(T.y + A.y) / 2} fontSize="16" fill={accent} textAnchor="end" fontWeight="700">?</text>
       <text x={210} y={282} fontSize="11" fill={muted} textAnchor="middle">
-        向こう岸には行けない。こちら岸のどこに、相似な三角形がある？
+        向こう岸には行けない。川幅 TA は何 m？
       </text>
     </svg>
   );
