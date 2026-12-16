@@ -52,7 +52,7 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
       hints: [
         {
           layer: 1,
-          text: "[二等辺三角形] を、等しい $2$ 辺 AB と AC が重なるように折ると、残りの $2$ つの角 $\\angle$B と $\\angle$C はどんな関係になる？ そして、三角形の $3$ つの角を合わせると何度だった？",
+          text: "[二等辺三角形] を、等しい $2$ 辺 AB と AC が重なるように折ると、残りの $2$ つの角 $\\angle$B と $\\angle$C はどんな関係になる？ そして、三角形の $3$ つの [内角] を合わせると何度だった？",
         },
         {
           layer: 2,

@@ -315,7 +315,7 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
 
 <<MS39_PAIR>>
 
-一方の図形を拡大または縮小したものが、もう一方と 合同 になるとき、$2$ つの図形は **相似** であるといい、記号 $\\backsim$ を使って $\\triangle ABC\\backsim\\triangle DEF$ と書きます（合同 の $\\equiv$ と同じく、対応する頂点を同じ順に並べる）。裏返して重なる場合も相似に入れます。
+一方の図形を拡大または縮小したものが、もう一方と [合同] になるとき、$2$ つの図形は **相似** であるといい、記号 $\\backsim$ を使って $\\triangle ABC\\backsim\\triangle DEF$ と書きます（合同 の $\\equiv$ と同じく、対応する頂点を同じ順に並べる）。裏返して重なる場合も相似に入れます。
 
 相似な図形では
 
