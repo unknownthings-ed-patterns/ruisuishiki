@@ -397,6 +397,15 @@ import { MA_QUAD_LINE_SERIES } from "./seriesMiddleQuad26";
 import { MA_RELFREQ_SERIES } from "./seriesMiddleData27";
 import { MA_SAMPLING_SERIES } from "./seriesMiddleData28";
 import { MG_MOVE_SERIES } from "./seriesMiddleGeo29";
+import {
+  E1_COUNT_SERIES,
+  E1_TEEN_SERIES,
+  E1_ADDITION_SERIES,
+  E1_SUBTRACTION_SERIES,
+  E1_CARRY_SERIES,
+  E1_BORROW_SERIES,
+  ELEMENTARY_1_NUMBER_SERIES_LIST,
+} from "./seriesElementary1Number";
 import { MG_CONSTRUCTION_SERIES } from "./seriesMiddleGeo30";
 import { MG_SECTOR_SERIES } from "./seriesMiddleGeo31";
 import { MG_SPACE_SERIES } from "./seriesMiddleGeo32";
@@ -430,7 +439,10 @@ import { STATISTICS_SERIES_LIST } from "./seriesStats";
 import type { LearnerSeries, VariationOp } from "./types";
 
 export type SeriesSubject =
-  | "elementary"
+  | "elem_number"
+  | "elem_measure"
+  | "elem_geo"
+  | "elem_data"
   | "middle"
   | "middle_geo"
   | "secondary"
@@ -442,7 +454,10 @@ export type SeriesSubject =
 
 /** subject の表示順（カタログでこの順に並べる）。 */
 export const SUBJECT_ORDER: SeriesSubject[] = [
-  "elementary",
+  "elem_number",
+  "elem_measure",
+  "elem_geo",
+  "elem_data",
   "middle",
   "middle_geo",
   "secondary",
@@ -455,7 +470,11 @@ export const SUBJECT_ORDER: SeriesSubject[] = [
 
 /** subject ごとのグループ見出し（subjectLabel と独立に持つ）。 */
 export const SUBJECT_GROUP_LABEL: Record<SeriesSubject, string> = {
-  elementary: "小学校算数",
+  // 小学校は学習指導要領の4領域の鎖で分ける（2026-12-18 裁定・docs/elementary_backbone_chains_2026-12-18.md §7-5）
+  elem_number: "小学校算数 数と計算",
+  elem_measure: "小学校算数 測定・変化と関係",
+  elem_geo: "小学校算数 図形",
+  elem_data: "小学校算数 データの活用",
   middle: "中学校数学 代数編",
   middle_geo: "中学校数学 幾何編",
   secondary: "高校数学Ⅰ・A",
@@ -488,131 +507,168 @@ export type CatalogEntry = {
 };
 
 export const STATIC_CATALOG: CatalogEntry[] = [
-  /* === 小学校5年・東京書籍順 === */
+  /* === 小学校（4領域の鎖。1年 A 数と計算の核6系列＋5年の既存20系列・2〜4・6年は docs/elementary_backbone_chains_2026-12-18.md の順で足す）=== */
+  /* 1年「数と計算」の核（背骨 docs/elementary_e1_number_design.md・2026-12-18） */
+  {
+    series: E1_COUNT_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "1年 かずと 1たい1",
+  },
+  {
+    series: E1_TEEN_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "1年 10より おおきい かず",
+  },
+  {
+    series: E1_ADDITION_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "1年 あわせて・ふえると（たしざん）",
+  },
+  {
+    series: E1_SUBTRACTION_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "1年 のこりは・ちがいは（ひきざん）",
+  },
+  {
+    series: E1_CARRY_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "1年 くりあがりの ある たしざん",
+  },
+  {
+    series: E1_BORROW_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "1年 くりさがりの ある ひきざん",
+  },
   {
     series: E5_DECIMAL_PLACE_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "1. 整数と小数（位の関係）",
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "5年 整数と小数（位の関係）",
   },
   {
     series: E5_VOLUME_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "2. 直方体の体積",
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "5年 直方体の体積",
   },
   {
     series: E5_PROPORTION_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "3. 比例の入り口",
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "5年 比例の入り口",
   },
   {
     series: E5_DECIMAL_MULT_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "4. 小数のかけ算",
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "5年 小数のかけ算",
   },
   {
     series: E5_DECIMAL_DIV_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    topicGroup: "5. 小数のわり算",
-    shortDescription: "5-1. 小数でわることの意味",
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    topicGroup: "5年 小数のわり算",
+    shortDescription: "5年 小数でわることの意味",
   },
   {
     series: E5_DECIMAL_DIV_ALGORITHM_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    topicGroup: "5. 小数のわり算",
-    shortDescription: "5-2. 小数の除法の考え方と筆算形式",
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    topicGroup: "5年 小数のわり算",
+    shortDescription: "5年 小数の除法の考え方と筆算形式",
   },
   {
     series: E5_DECIMAL_DIV_PURE_DECIMAL_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    topicGroup: "5. 小数のわり算",
-    shortDescription: "5-3. 純小数でわるときの商と被除数の関係",
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    topicGroup: "5年 小数のわり算",
+    shortDescription: "5年 純小数でわるときの商と被除数の関係",
   },
   {
     series: E5_DECIMAL_DIV_ROUNDING_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    topicGroup: "5. 小数のわり算",
-    shortDescription: "5-4. 商を概数で表すときの処理",
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    topicGroup: "5年 小数のわり算",
+    shortDescription: "5年 商を概数で表すときの処理",
   },
   {
     series: E5_DECIMAL_DIV_REMAINDER_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    topicGroup: "5. 小数のわり算",
-    shortDescription: "5-5. 余りの小数点の位置",
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    topicGroup: "5年 小数のわり算",
+    shortDescription: "5年 余りの小数点の位置",
   },
   {
     series: E5_LCM_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "6. 整数の見方（最小公倍数）",
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "5年 整数の見方（最小公倍数）",
   },
   {
     series: E5_FRACTION_ADD_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "7. 分数のたし算（通分）",
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "5年 分数のたし算（通分）",
   },
   {
     series: E5_MEAN_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "8. 平均",
+    subject: "elem_data",
+    subjectLabel: "小学校算数 データの活用",
+    shortDescription: "5年 平均",
   },
   {
     series: E5_SPEED_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "9. 速さ（単位量あたり）",
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "5年 速さ（単位量あたり）",
   },
   {
     series: E5_POLYGON_ANGLE_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "10. 多角形の角",
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "5年 多角形の角",
   },
   {
     series: E5_CONGRUENT_FIGURES_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "11. 合同な図形 — 対応する辺・角",
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "5年 合同な図形 — 対応する辺・角",
   },
   {
     series: RATIO_BASIC_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "12. 割合の入り口",
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "5年 割合の入り口",
   },
   {
     series: E5_CIRCUMFERENCE_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "13. 円周の長さ",
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "5年 円周の長さ",
   },
   {
     series: E5_TRIANGLE_AREA_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "14. 三角形の面積",
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "5年 三角形の面積",
   },
   {
     series: E5_PARALLELOGRAM_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "15. 平行四辺形の面積",
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "5年 平行四辺形の面積",
   },
   {
     series: E5_TRAPEZOID_AREA_SERIES,
-    subject: "elementary",
-    subjectLabel: "小5・東京書籍",
-    shortDescription: "16. 台形の面積",
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "5年 台形の面積",
   },
   /* === 高校数学Ⅰ・A（数Ⅰ の章順 → 数A の章順）=== */
   /* 数Ⅰ: 数と式（池田『入門問題精講』第1章の節順。背骨 docs/numbers_expressions_series_design.md） */
@@ -3231,6 +3287,7 @@ export function findStaticSeries(seriesId: string): LearnerSeries | null {
 }
 
 export const ALL_STATIC_SERIES: LearnerSeries[] = [
+  ...ELEMENTARY_1_NUMBER_SERIES_LIST,
   ...ELEMENTARY_5_SERIES_LIST,
   RATIO_BASIC_SERIES,
   ...NUMBERS_EXPRESSIONS_SERIES_LIST,

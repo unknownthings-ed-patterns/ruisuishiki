@@ -48,6 +48,7 @@ import { Ms28Bag, Ms28Pond, Ms28Bias } from "./figuresMiddleData28";
 import { Ms20Square, Ms20Tilt, Ms20Meno, Ms20Squeeze, Ms20PlusMinus, Ms20RootSide } from "./figuresMiddleSqrt20";
 import { Ms21Area, Ms21Tile, Ms21Rationalize, Ms21RationalizeGloss } from "./figuresMiddleSqrt21";
 import { Ms22Squares, Ms22Rods, Ms22Area, Ms22Parts } from "./figuresMiddleSqrt22";
+import { E1_FIGURES } from "./figuresElementary1";
 
 /**
  * 用語リンク：[用語名] と書かれた部分が、辞書に登録されていれば
@@ -55,14 +56,14 @@ import { Ms22Squares, Ms22Rods, Ms22Area, Ms22Parts } from "./figuresMiddleSqrt2
  *
  * 辞書にない用語はそのまま素通し（リンクなし）で表示。
  */
-function TermLink({ term }: { term: string }) {
+function TermLink({ term, display }: { term: string; display?: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [easyOpen, setEasyOpen] = useState(false);
   const entry = GLOSSARY[term];
 
   // 辞書にない用語はそのまま素通し（角括弧は外す）
   if (!entry) {
-    return <>{term}</>;
+    return <>{display ?? term}</>;
   }
 
   return (
@@ -77,7 +78,7 @@ function TermLink({ term }: { term: string }) {
           aria-expanded={open}
           aria-label={`用語の説明：${term}`}
         >
-          {term}
+          {display ?? term}
         </button>
         {open && (
           <span
@@ -280,6 +281,37 @@ function EasyExplanationModal({
 }
 
 /**
+ * ふりがな記法 `{漢字|よみ}` を <ruby> に変換する（2026-12-18 小学校算数で新設）。
+ * 小学生向け系列は「その学年までに習う漢字」で書き、上の学年の漢字を算数用語として
+ * 使うときは教科書と同じくふりがなを付ける（docs/elementary_backbone_chains_2026-12-18.md §4・§7）。
+ * 学年チェック scripts/check_grade_kanji.py はこの記法の字を未習扱いしない。
+ */
+const RUBY_RE = /\{([^{}|\n]+)\|([^{}|\n]+)\}/g;
+export function stripRuby(text: string): string {
+  return text.replace(RUBY_RE, "$1");
+}
+function renderRuby(text: string, keyPrefix: string): React.ReactNode[] {
+  if (!text.includes("{")) return [text];
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let k = 0;
+  RUBY_RE.lastIndex = 0;
+  while ((match = RUBY_RE.exec(text)) !== null) {
+    if (match.index > lastIndex) parts.push(text.slice(lastIndex, match.index));
+    parts.push(
+      <ruby key={`${keyPrefix}r${k++}`}>
+        {match[1]}
+        <rt style={{ fontSize: "0.55em" }}>{match[2]}</rt>
+      </ruby>
+    );
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) parts.push(text.slice(lastIndex));
+  return parts;
+}
+
+/**
  * 文字列中の **強調** 部分を <strong> に変換し、その断片を返す。
  * 用語 [...] は TermLink に置換する。
  * MathText の中で使う。
@@ -294,15 +326,20 @@ function renderTermLinks(text: string, keyPrefix: string): React.ReactNode[] {
   let keyCounter = 0;
   while ((match = regex.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      parts.push(text.slice(lastIndex, match.index));
+      parts.push(...renderRuby(text.slice(lastIndex, match.index), `${keyPrefix}a${keyCounter}`));
     }
     parts.push(
-      <TermLink key={`${keyPrefix}t${keyCounter++}`} term={match[1]} />
+      <TermLink
+        key={`${keyPrefix}t${keyCounter}`}
+        term={stripRuby(match[1])}
+        display={match[1].includes("{") ? renderRuby(match[1], `${keyPrefix}d${keyCounter}`) : undefined}
+      />
     );
+    keyCounter++;
     lastIndex = match.index + match[0].length;
   }
   if (lastIndex < text.length) {
-    parts.push(text.slice(lastIndex));
+    parts.push(...renderRuby(text.slice(lastIndex), `${keyPrefix}z`));
   }
   return parts;
 }
@@ -13932,6 +13969,15 @@ export function MathBody({ text }: { text: string }) {
       {paragraphs.map((p, i) => {
         const trimmed = p.trim();
         // 特殊マーカー：図
+        // 小学校1年（figuresElementary1.tsx の E1_FIGURES 表で引く・2026-12-18）
+        const E1Figure = trimmed.startsWith("<<E1_") ? E1_FIGURES[trimmed] : undefined;
+        if (E1Figure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E1Figure />
+            </div>
+          );
+        }
         if (trimmed === "<<PARABOLA_UP>>") {
           return (
             <div key={i} className="my-6 flex justify-center">

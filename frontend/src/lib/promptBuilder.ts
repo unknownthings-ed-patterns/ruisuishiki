@@ -81,6 +81,8 @@ ${context.label}（${context.id}）
 
 function getAudienceLabel(unit: string): string {
   switch (unit) {
+    case "elementary_1":
+      return "小学1年生";
     case "ratio_5th":
     case "elementary_5":
       return "小学5年生";
