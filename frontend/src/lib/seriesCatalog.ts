@@ -404,8 +404,24 @@ import {
   E1_SUBTRACTION_SERIES,
   E1_CARRY_SERIES,
   E1_BORROW_SERIES,
+  E1_COMPOSE_SERIES,
+  E1_HUNDRED_SERIES,
   ELEMENTARY_1_NUMBER_SERIES_LIST,
 } from "./seriesElementary1Number";
+import {
+  E2_THREE_DIGIT_SERIES,
+  E2_FOUR_DIGIT_SERIES,
+  E2_COLUMN_SERIES,
+  E2_COLUMN_HUNDREDS_SERIES,
+  E2_PART_WHOLE_SERIES,
+  ELEMENTARY_2_NUMBER_SERIES_LIST,
+} from "./seriesElementary2Number";
+import {
+  E2_MULT_MEANING_SERIES,
+  E2_TIMES_TABLE_SERIES,
+  E2_HALF_SERIES,
+  ELEMENTARY_2_MULT_SERIES_LIST,
+} from "./seriesElementary2Mult";
 import { MG_CONSTRUCTION_SERIES } from "./seriesMiddleGeo30";
 import { MG_SECTOR_SERIES } from "./seriesMiddleGeo31";
 import { MG_SPACE_SERIES } from "./seriesMiddleGeo32";
@@ -507,7 +523,7 @@ export type CatalogEntry = {
 };
 
 export const STATIC_CATALOG: CatalogEntry[] = [
-  /* === 小学校（4領域の鎖。1年 A 数と計算の核6系列＋5年の既存20系列・2〜4・6年は docs/elementary_backbone_chains_2026-12-18.md の順で足す）=== */
+  /* === 小学校（4領域の鎖。1年 A 数と計算の8系列＋2年 A1・A2 の5系列＋5年の既存20系列・3〜4・6年は docs/elementary_backbone_chains_2026-12-18.md の順で足す）=== */
   /* 1年「数と計算」の核（背骨 docs/elementary_e1_number_design.md・2026-12-18） */
   {
     series: E1_COUNT_SERIES,
@@ -516,10 +532,22 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     shortDescription: "1年 かずと 1たい1",
   },
   {
+    series: E1_COMPOSE_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "1年 いくつと いくつ",
+  },
+  {
     series: E1_TEEN_SERIES,
     subject: "elem_number",
     subjectLabel: "小学校算数 数と計算",
     shortDescription: "1年 10より おおきい かず",
+  },
+  {
+    series: E1_HUNDRED_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "1年 おおきい かず（100より おおきい かずまで）",
   },
   {
     series: E1_ADDITION_SERIES,
@@ -544,6 +572,55 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     subject: "elem_number",
     subjectLabel: "小学校算数 数と計算",
     shortDescription: "1年 くりさがりの ある ひきざん",
+  },
+  /* 2年「数と計算」A1・A2（背骨 docs/elementary_e2_number_design.md・2026-12-18） */
+  {
+    series: E2_THREE_DIGIT_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "2年 3けたの数",
+  },
+  {
+    series: E2_FOUR_DIGIT_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "2年 4けたの数",
+  },
+  {
+    series: E2_COLUMN_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "2年 たし算・ひき算のひっ算",
+  },
+  {
+    series: E2_COLUMN_HUNDREDS_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "2年 3けたのひっ算",
+  },
+  {
+    series: E2_PART_WHOLE_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "2年 たし算とひき算（図で考える）",
+  },
+  {
+    series: E2_MULT_MEANING_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "2年 かけ算の いみ",
+  },
+  {
+    series: E2_TIMES_TABLE_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "2年 九九を つくる",
+  },
+  {
+    series: E2_HALF_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "2年 分数（半分）",
   },
   {
     series: E5_DECIMAL_PLACE_SERIES,
@@ -3288,6 +3365,8 @@ export function findStaticSeries(seriesId: string): LearnerSeries | null {
 
 export const ALL_STATIC_SERIES: LearnerSeries[] = [
   ...ELEMENTARY_1_NUMBER_SERIES_LIST,
+  ...ELEMENTARY_2_NUMBER_SERIES_LIST,
+  ...ELEMENTARY_2_MULT_SERIES_LIST,
   ...ELEMENTARY_5_SERIES_LIST,
   RATIO_BASIC_SERIES,
   ...NUMBERS_EXPRESSIONS_SERIES_LIST,

@@ -327,6 +327,13 @@ export default function Play() {
   const step = series.steps[stepIndex];
   const totalSteps = series.steps.length;
   const isLast = stepIndex === totalSteps - 1;
+  /**
+   * 低学年モード（2026-12-18）：小学1・2年の系列では、画面の枠の言葉も
+   * その学年の表記（ひらがな・分かち書き）にする。小学生が一人で歩けるように
+   * （docs/elementary_backbone_chains_2026-12-18.md §4）。
+   */
+  const kid = /^elementary_[12]$/.test(series.unit ?? "");
+  const t = (adult: string, child: string) => (kid ? child : adult);
 
   // 入力補助 UI の出し分け（無指定＝従来の素の数値入力・ローフロア維持）。
   const affordances = step.inputAffordances ?? [];
@@ -744,7 +751,7 @@ export default function Play() {
           >
             {totalSteps} 問すべて解けました。
             <br />
-            気づいたことはありましたか？
+            {t("気づいたことはありましたか？", "きづいた ことは あったかな？")}
           </p>
 
           {/* 公式の景色（系列に derivation がある時のみ） */}
@@ -764,7 +771,7 @@ export default function Play() {
                 }}
               >
                 <span className="text-accent mr-2">▸</span>
-                公式の景色 — この公式はどこから？
+                {t("公式の景色 — この公式はどこから？", "かんがえかたの けしき")}
               </summary>
               <div
                 className="mt-6 text-foreground/85"
@@ -784,7 +791,7 @@ export default function Play() {
               className="font-serif text-foreground"
               style={{ fontSize: "16px", letterSpacing: "0.08em" }}
             >
-              じぶんの問題をつくってみよう（かけたらでOK）
+              {t("じぶんの問題をつくってみよう（かけたらでOK）", "じぶんの もんだいを つくって みよう（かけたら OK）")}
             </h2>
             <div
               className="mt-4 flex flex-wrap gap-2"
@@ -845,7 +852,7 @@ export default function Play() {
               className="inline-flex items-center justify-center min-w-[160px] px-10 py-4 rounded-lg bg-accent text-background"
               style={{ letterSpacing: "0.2em" }}
             >
-              もう一度
+              {t("もう一度", "もう いちど")}
             </button>
             <Link
               href={catalogFocusHref(series.id)}
@@ -854,7 +861,7 @@ export default function Play() {
               className="inline-flex items-center justify-center min-w-[160px] px-10 py-4 rounded-lg border border-accent text-accent"
               style={{ letterSpacing: "0.2em" }}
             >
-              系列カタログ
+              {t("系列カタログ", "もんだいの いちらん")}
             </Link>
           </div>
         </div>
@@ -942,7 +949,7 @@ export default function Play() {
                 className="block text-muted mb-1"
                 style={{ fontSize: "10px", letterSpacing: "0.25em" }}
               >
-                中心の問い
+                {t("中心の問い", "かんがえたい こと")}
               </span>
               <p
                 className="text-foreground"
@@ -1032,7 +1039,7 @@ export default function Play() {
                   style={{ fontSize: "16px", letterSpacing: "0.08em" }}
                   htmlFor="qual-note"
                 >
-                  まえの問題と、なにがかわった？（ひとことでOK）
+                  {t("まえの問題と、なにがかわった？（ひとことでOK）", "まえの もんだいと、なにが かわった？（ひとことで OK）")}
                 </label>
                 <textarea
                   id="qual-note"
@@ -1048,7 +1055,7 @@ export default function Play() {
                   className="mt-4 inline-flex items-center justify-center rounded-lg bg-accent px-6 py-2.5 text-background transition-transform duration-150 hover:scale-[1.02]"
                   style={{ fontSize: "13px", letterSpacing: "0.15em" }}
                 >
-                  たねあかしを見る
+                  {t("たねあかしを見る", "たねあかしを みる")}
                 </button>
               </section>
             )}
@@ -1077,13 +1084,13 @@ export default function Play() {
                   className="mt-4 text-foreground/85 text-center"
                   style={{ fontSize: "14px", lineHeight: 2 }}
                 >
-                  ここまでの問題はすべて
+                  {t("ここまでの問題はすべて", "ここまでの もんだいは みんな")}
                   <br />
                   <span className="font-serif">
                     「<MathText text={series.revelationLabel ?? "同じ仕組み"} />」
                   </span>
                   <br />
-                  という同じ仕組みでした。
+                  {t("という同じ仕組みでした。", "と いう おなじ しくみでした。")}
                 </p>
                 <ol
                   className="mt-6 flex flex-col gap-2.5 max-w-sm mx-auto tnum"
@@ -1175,7 +1182,7 @@ export default function Play() {
                         className="text-muted"
                         style={{ fontSize: "11px", letterSpacing: "0.2em" }}
                       >
-                        前の問題
+                        {t("前の問題", "まえの もんだい")}
                       </span>
                       <p
                         className="mt-1.5 text-foreground/85"
@@ -1214,7 +1221,7 @@ export default function Play() {
                 >
                   それでもよくわからない時は →{" "}
                   <span className="underline underline-offset-2" style={{ textDecorationStyle: "dotted" }}>
-                    公式の景色（考え方）を見てみる
+                    {t("公式の景色（考え方）を見てみる", "かんがえかたの けしきを みて みる")}
                   </span>
                 </button>
               )}
@@ -1233,7 +1240,7 @@ export default function Play() {
                   className="font-serif text-foreground"
                   style={{ fontSize: "18px", letterSpacing: "0.08em" }}
                 >
-                  公式の景色 — 考え方
+                  {t("公式の景色 — 考え方", "かんがえかたの けしき")}
                 </span>
                 <span
                   className="text-muted shrink-0"
@@ -1266,7 +1273,7 @@ export default function Play() {
                 className="inline-flex items-center justify-center px-6 py-2.5 rounded-lg border border-accent text-accent transition-colors duration-150 hover:bg-accent-soft/40"
                 style={{ letterSpacing: "0.15em", fontSize: "13px" }}
               >
-                ← 問題に戻る
+                {t("← 問題に戻る", "← もんだいに もどる")}
               </button>
               <button
                 type="button"
@@ -1274,7 +1281,7 @@ export default function Play() {
                 className="inline-flex items-center justify-center px-6 py-2.5 rounded-lg bg-accent text-background transition-transform duration-150 hover:scale-[1.02]"
                 style={{ letterSpacing: "0.15em", fontSize: "13px" }}
               >
-                {isLast ? "おわりへ →" : "次の問題へ →"}
+                {isLast ? "おわりへ →" : t("次の問題へ →", "つぎの もんだいへ →")}
               </button>
             </section>
           )}
@@ -1434,8 +1441,8 @@ export default function Play() {
                   role="status"
                 >
                   {attempts >= 2 && step.compareWithStepId !== null
-                    ? "まえの問題ではうまくいった。なにがおなじで、なにがちがうか、もういちどくらべてみよう。"
-                    : "ちがうみたい。ヒントを見るか、もう一度考えてみよう。"}
+                    ? t("まえの問題ではうまくいった。なにがおなじで、なにがちがうか、もういちどくらべてみよう。", "まえの もんだいでは うまく いった。なにが おなじで、なにが ちがうか、もう いちど くらべて みよう。")
+                    : t("ちがうみたい。ヒントを見るか、もう一度考えてみよう。", "ちがう みたい。ヒントを みるか、もう いちど かんがえて みよう。")}
                 </p>
               )}
 
@@ -1448,7 +1455,7 @@ export default function Play() {
                     style={{ letterSpacing: "0.15em", fontSize: "13px" }}
                     aria-label="前の問題へ戻る"
                   >
-                    ← 前へ
+                    {t("← 前へ", "← まえへ")}
                   </button>
                 )}
                 <button
@@ -1457,7 +1464,7 @@ export default function Play() {
                   className="inline-flex items-center justify-center px-7 py-2.5 rounded-lg bg-accent text-background disabled:opacity-40 disabled:cursor-not-allowed transition-transform duration-150 hover:scale-[1.02]"
                   style={{ letterSpacing: "0.15em" }}
                 >
-                  答えを送る
+                  {t("答えを送る", "こたえる")}
                 </button>
                 {hintsOpened < 3 && (
                   <button
@@ -1476,7 +1483,7 @@ export default function Play() {
                   style={{ letterSpacing: "0.15em", fontSize: "13px" }}
                   aria-label="この問題をスキップして次へ進む"
                 >
-                  スキップ →
+                  {t("スキップ →", "とばす →")}
                 </button>
               </div>
             </form>
@@ -1511,7 +1518,7 @@ export default function Play() {
                     style={{ letterSpacing: "0.15em", fontSize: "13px" }}
                     aria-label="前の問題へ戻る"
                   >
-                    ← 前へ
+                    {t("← 前へ", "← まえへ")}
                   </button>
                 )}
                 <button
@@ -1520,7 +1527,7 @@ export default function Play() {
                   className="inline-flex items-center justify-center px-8 py-2.5 rounded-lg border border-accent text-accent transition-colors duration-150 hover:bg-accent-soft/40 ml-auto"
                   style={{ letterSpacing: "0.15em" }}
                 >
-                  {isLast ? "おわりへ" : "次の問題へ →"}
+                  {isLast ? "おわりへ" : t("次の問題へ →", "つぎの もんだいへ →")}
                 </button>
               </div>
             </section>
@@ -1555,7 +1562,7 @@ export default function Play() {
                     style={{ letterSpacing: "0.15em", fontSize: "13px" }}
                     aria-label="前の問題へ戻る"
                   >
-                    ← 前へ
+                    {t("← 前へ", "← まえへ")}
                   </button>
                 )}
                 <button
@@ -1564,7 +1571,7 @@ export default function Play() {
                   className="inline-flex items-center justify-center px-8 py-2.5 rounded-lg bg-accent text-background transition-transform duration-150 hover:scale-[1.02] ml-auto"
                   style={{ letterSpacing: "0.15em" }}
                 >
-                  {isLast ? "おわりへ" : "次の問題へ →"}
+                  {isLast ? "おわりへ" : t("次の問題へ →", "つぎの もんだいへ →")}
                 </button>
               </div>
             </section>

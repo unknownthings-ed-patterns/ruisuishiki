@@ -426,6 +426,116 @@ export function E1BorrowEleven() {
   );
 }
 
+/* ===================== e1_compose_01 ===================== */
+
+/** compose step1：ぜんぶで 6こ。みえて いる 2こ と、てで かくした ところ（かくれた かずは かかない）。 */
+export function E1ComposeHide() {
+  return (
+    <Frame w={340} h={110} label="おはじきが全部で6こ。左に2こ見えていて、右側は手でかくされている" caption="かくれて いるのは なんこ？">
+      <Label x={170} y={14} text="ぜんぶで 6こ" anchor="middle" />
+      <Row n={2} x0={60} y={62} gap={34} r={12} fill={RED} />
+      <path
+        d="M 130 92 C 120 60 132 34 160 30 C 176 22 196 24 206 34 C 222 26 244 30 250 44 C 270 44 282 60 278 78 C 284 92 270 100 256 98 L 140 100 Z"
+        fill="color-mix(in oklch, var(--accent-warm) 45%, transparent)"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <Label x={205} y={66} text="て" anchor="middle" />
+    </Frame>
+  );
+}
+
+/** compose step5・derivation：10 この わけかたを ならべる（あか 1・2・3 と しろ 9・8・7、さいごの だんは あか 6・しろ ？）。 */
+export function E1ComposeLadder() {
+  const rows = [1, 2, 3];
+  const g = 24;
+  return (
+    <Frame w={380} h={170} label="10このおはじきの分け方を4だん並べている。1だんめは赤1こと白9こ、2だんめは赤2こと白8こ、3だんめは赤3こと白7こ。4だんめは赤6こで、白ははてな" caption="あかが 6この とき、しろは なんこ？">
+      {rows.map((a, k) => (
+        <g key={k}>
+          <Row n={a} x0={40} y={22 + k * 32} gap={g} r={8} fill={RED} />
+          <Row n={10 - a} x0={40 + a * g} y={22 + k * 32} gap={g} r={8} fill={WHITE} />
+        </g>
+      ))}
+      <Row n={6} x0={40} y={22 + 3 * 32} gap={g} r={8} fill={RED} />
+      <text x={40 + 6 * g + 10} y={22 + 3 * 32 + 7} fontSize="20" fill={INK} fontWeight="700">?</text>
+    </Frame>
+  );
+}
+
+/** compose step7：10 こを あか 4・しろ 6 に わけた ところ（かえた あとの しろは かかない）。 */
+export function E1ComposeMove() {
+  return (
+    <Frame w={340} h={70} label="おはじきが10こ横に並んでいる。左の4こが赤、右の6こが白" caption="あかを 7こに すると、しろは なんこ？">
+      <Row n={4} x0={30} y={30} gap={31} r={11} fill={RED} />
+      <Row n={6} x0={30 + 4 * 31} y={30} gap={31} r={11} fill={WHITE} />
+    </Frame>
+  );
+}
+
+/* ===================== e1_hundred_01 ===================== */
+
+/** 10 この まとまり（たてに 10 こ ならべて わくで かこむ）。 */
+function TenBar({ x, y, fill = RED, r = 5 }: { x: number; y: number; fill?: string; r?: number }) {
+  const gap = r * 2 + 2;
+  return (
+    <g>
+      <rect x={x - r - 3} y={y - r - 3} width={2 * r + 6} height={gap * 10 + 4} rx={4} fill="none" stroke={INK} strokeWidth="1.4" />
+      {Array.from({ length: 10 }, (_, i) => (
+        <Dot key={i} c={[x, y + i * gap]} r={r} fill={fill} />
+      ))}
+    </g>
+  );
+}
+
+/** hundred step1：10 の まとまり 4 つ ＋ ばら 6 こ。 */
+export function E1HundredBundles() {
+  return (
+    <Frame w={360} h={150} label="10こずつかこんだまとまりが4つと、ばらのおはじきが6こ" caption="ぜんぶで なんこ？">
+      {Array.from({ length: 4 }, (_, i) => <TenBar key={i} x={30 + i * 28} y={14} />)}
+      {Array.from({ length: 6 }, (_, i) => (
+        <Dot key={`b${i}`} c={[180 + (i % 3) * 30, 50 + Math.floor(i / 3) * 34]} r={9} fill={RED} />
+      ))}
+    </Frame>
+  );
+}
+
+/** hundred step4・derivation・辞書「くらい」：じゅうの くらい／いちの くらい の ひょうに 47 と 74。 */
+export function E1HundredSwap() {
+  const cw = 92;
+  const table = (x: number, tens: string, ones: string) => (
+    <g>
+      <rect x={x} y={14} width={cw * 2} height={28} fill="color-mix(in oklch, var(--accent) 12%, transparent)" stroke={INK} strokeWidth="1.3" />
+      <rect x={x} y={42} width={cw * 2} height={46} fill="none" stroke={INK} strokeWidth="1.3" />
+      <line x1={x + cw} y1={14} x2={x + cw} y2={88} stroke={INK} strokeWidth="1.3" />
+      <text x={x + cw / 2} y={33} fontSize="12" fill={INK} textAnchor="middle">じゅうの くらい</text>
+      <text x={x + cw * 1.5} y={33} fontSize="12" fill={INK} textAnchor="middle">いちの くらい</text>
+      <text x={x + cw / 2} y={76} fontSize="28" fill={INK} textAnchor="middle" fontWeight="700">{tens}</text>
+      <text x={x + cw * 1.5} y={76} fontSize="28" fill={INK} textAnchor="middle" fontWeight="700">{ones}</text>
+    </g>
+  );
+  return (
+    <Frame w={420} h={100} label="左の表は、じゅうのくらいが4、いちのくらいが7。右の表は、じゅうのくらいが7、いちのくらいが4" caption="10の まとまりは なんこ ちがう？">
+      {table(14, "4", "7")}
+      {table(222, "7", "4")}
+    </Frame>
+  );
+}
+
+/** hundred step6：10 の まとまり 9 つ ＋ ばら 9 こ ＋ ふえる 1 こ（？）。 */
+export function E1HundredNinetyNine() {
+  return (
+    <Frame w={420} h={150} label="10こずつかこんだまとまりが9つと、ばらのおはじきが9こ。その横に、点線の丸で、もう1こふえるおはじき" caption="もう 1こ ふえると、ぜんぶで いくつ？">
+      {Array.from({ length: 9 }, (_, i) => <TenBar key={i} x={22 + i * 24} y={14} />)}
+      {Array.from({ length: 9 }, (_, i) => (
+        <Dot key={`b${i}`} c={[262 + (i % 3) * 26, 34 + Math.floor(i / 3) * 30]} r={9} fill={RED} />
+      ))}
+      <circle cx={370} cy={64} r={11} fill="none" stroke={ACCENT} strokeWidth="2" strokeDasharray="4 3" />
+      <text x={370} y={69} fontSize="12" fill={ACCENT} textAnchor="middle" fontWeight="700">+1</text>
+    </Frame>
+  );
+}
+
 /** マーカー → 図。Math.tsx の MathBody がこの表を引く。 */
 export const E1_FIGURES: Record<string, () => ReactElement> = {
   "<<E1_COUNT_CHAIRS>>": E1CountChairs,
@@ -448,4 +558,10 @@ export const E1_FIGURES: Record<string, () => ReactElement> = {
   "<<E1_CARRY_SMALL_BIG>>": E1CarrySmallBig,
   "<<E1_BORROW_FIFTEEN>>": E1BorrowFifteen,
   "<<E1_BORROW_ELEVEN>>": E1BorrowEleven,
+  "<<E1_COMPOSE_HIDE>>": E1ComposeHide,
+  "<<E1_COMPOSE_LADDER>>": E1ComposeLadder,
+  "<<E1_COMPOSE_MOVE>>": E1ComposeMove,
+  "<<E1_HUNDRED_BUNDLES>>": E1HundredBundles,
+  "<<E1_HUNDRED_SWAP>>": E1HundredSwap,
+  "<<E1_HUNDRED_NINETYNINE>>": E1HundredNinetyNine,
 };

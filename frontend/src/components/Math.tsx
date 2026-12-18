@@ -49,6 +49,8 @@ import { Ms20Square, Ms20Tilt, Ms20Meno, Ms20Squeeze, Ms20PlusMinus, Ms20RootSid
 import { Ms21Area, Ms21Tile, Ms21Rationalize, Ms21RationalizeGloss } from "./figuresMiddleSqrt21";
 import { Ms22Squares, Ms22Rods, Ms22Area, Ms22Parts } from "./figuresMiddleSqrt22";
 import { E1_FIGURES } from "./figuresElementary1";
+import { E2_FIGURES } from "./figuresElementary2";
+import { E2M_FIGURES } from "./figuresElementary2Mult";
 
 /**
  * 用語リンク：[用語名] と書かれた部分が、辞書に登録されていれば
@@ -13975,6 +13977,24 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <E1Figure />
+            </div>
+          );
+        }
+        // 小学校2年（figuresElementary2.tsx の E2_FIGURES 表で引く・2026-12-18）
+        const E2Figure = trimmed.startsWith("<<E2_") ? E2_FIGURES[trimmed] : undefined;
+        if (E2Figure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E2Figure />
+            </div>
+          );
+        }
+        // 小学校2年 かけ算・分数（figuresElementary2Mult.tsx の E2M_FIGURES 表で引く・2026-12-18）
+        const E2MFigure = trimmed.startsWith("<<E2M_") ? E2M_FIGURES[trimmed] : undefined;
+        if (E2MFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E2MFigure />
             </div>
           );
         }
