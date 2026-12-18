@@ -49,6 +49,7 @@ import { Ms20Square, Ms20Tilt, Ms20Meno, Ms20Squeeze, Ms20PlusMinus, Ms20RootSid
 import { Ms21Area, Ms21Tile, Ms21Rationalize, Ms21RationalizeGloss } from "./figuresMiddleSqrt21";
 import { Ms22Squares, Ms22Rods, Ms22Area, Ms22Parts } from "./figuresMiddleSqrt22";
 import { E1_FIGURES } from "./figuresElementary1";
+import { splitHissan } from "./Hissan";
 import { E2_FIGURES } from "./figuresElementary2";
 import { E2M_FIGURES } from "./figuresElementary2Mult";
 import { E3_FIGURES } from "./figuresElementary3";
@@ -398,6 +399,16 @@ function renderMathAndTerms(
  * アスタリスクがそのまま学習者に見えてしまう。
  */
 export function MathText({ text }: { text: string }) {
+  // 筆算マーカー <<HISSAN 38+7>> を縦の筆算に（Hissan.tsx・2026-12-19）
+  if (text.includes("<<HISSAN")) {
+    return (
+      <>
+        {splitHissan(text).map((seg, i) =>
+          seg.kind === "text" ? <MathText key={`ht${i}`} text={seg.text} /> : seg.node,
+        )}
+      </>
+    );
+  }
   const parts: React.ReactNode[] = [];
   const regex = /\*\*([^*\n]+)\*\*/g;
   let lastIndex = 0;

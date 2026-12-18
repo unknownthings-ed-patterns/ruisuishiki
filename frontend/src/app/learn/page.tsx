@@ -80,6 +80,22 @@ function groupKeyForSeries(
   return null;
 }
 
+/**
+ * 小学校算数は「小学校算数」を大見出しにし、学習指導要領の4領域（数と計算／
+ * 測定・変化と関係／図形／データの活用）を折りたためる中見出しにする（2026-12-19）。
+ * 折りたたみキーは `${subject}|__domain`。
+ */
+const ELEM_HEADING = "小学校算数";
+function isElemSubject(subject: SeriesSubject): boolean {
+  return subject.startsWith("elem_");
+}
+function domainGroupKey(subject: SeriesSubject): string {
+  return `${subject}|__domain`;
+}
+function domainLabel(subject: SeriesSubject): string {
+  return SUBJECT_GROUP_LABEL[subject].replace(/^小学校算数\s*/, "");
+}
+
 /** topicGroup ごとにまとめる（順序は入力順を維持）。 */
 function groupByTopic(
   entries: CatalogWithProgress[],
@@ -204,6 +220,13 @@ export default function LearnIndex() {
       const allGroupKeys = new Set<string>();
       const groupsWithInProgress = new Set<string>();
       for (const item of withProgress) {
+        if (isElemSubject(item.entry.subject)) {
+          const dk = domainGroupKey(item.entry.subject);
+          allGroupKeys.add(dk);
+          if (item.resumeIndex > 0 && item.resumeIndex < item.total) {
+            groupsWithInProgress.add(dk);
+          }
+        }
         const tg = item.entry.topicGroup;
         if (!tg) continue;
         const key = `${item.entry.subject}|${tg}`;
@@ -236,6 +259,10 @@ export default function LearnIndex() {
         urlFocus,
       );
       if (focusGroup) resolvedCollapsed.delete(focusGroup);
+      const focusEntry = withProgress.find((it) => it.entry.series.id === urlFocus);
+      if (focusEntry && isElemSubject(focusEntry.entry.subject)) {
+        resolvedCollapsed.delete(domainGroupKey(focusEntry.entry.subject));
+      }
     }
     setFocusId(urlFocus);
     setCollapsedGroups(resolvedCollapsed);
@@ -497,21 +524,9 @@ export default function LearnIndex() {
               if (!grouped.has(key)) grouped.set(key, []);
               grouped.get(key)!.push(item);
             }
-            return SUBJECT_ORDER.filter((s) => grouped.has(s)).map(
-              (subject) => {
-                const entriesInSubject = grouped.get(subject)!;
-                const byTopic = groupByTopic(entriesInSubject);
-                return (
-                  <section key={subject} className="flex flex-col gap-4">
-                    <h2
-                      className="text-foreground"
-                      style={{
-                        fontSize: "13px",
-                        letterSpacing: "0.3em",
-                      }}
-                    >
-                      {SUBJECT_GROUP_LABEL[subject]}
-                    </h2>
+            const renderBody = (subject: SeriesSubject) => {
+              const byTopic = groupByTopic(grouped.get(subject)!);
+              return (
                     <div className="flex flex-col gap-3">
                       {byTopic.map(({ topicGroup, items }) => {
                         if (!topicGroup) {
@@ -605,10 +620,88 @@ export default function LearnIndex() {
                         );
                       })}
                     </div>
-                  </section>
-                );
-              },
+              );
+            };
+            const heading = (label: string) => (
+              <h2
+                className="text-foreground"
+                style={{
+                  fontSize: "13px",
+                  letterSpacing: "0.3em",
+                }}
+              >
+                {label}
+              </h2>
             );
+            const present = SUBJECT_ORDER.filter((s) => grouped.has(s));
+            const elemSubjects = present.filter(isElemSubject);
+            const out: React.ReactNode[] = [];
+            for (const subject of present) {
+              if (isElemSubject(subject)) {
+                if (subject !== elemSubjects[0]) continue;
+                out.push(
+                  <section key="elem" className="flex flex-col gap-4">
+                    {heading(ELEM_HEADING)}
+                    <div className="flex flex-col gap-4">
+                      {elemSubjects.map((es) => {
+                        const dk = domainGroupKey(es);
+                        const collapsed = collapsedGroups.has(dk);
+                        const items = grouped.get(es)!;
+                        const totalSteps = items.reduce((a, it) => a + it.total, 0);
+                        const doneSteps = items.reduce(
+                          (a, it) => a + Math.min(it.resumeIndex, it.total),
+                          0,
+                        );
+                        return (
+                          <div key={dk} id={catalogGroupDomId(dk)} className="flex flex-col gap-3">
+                            <button
+                              type="button"
+                              onClick={() => toggleGroup(dk)}
+                              className="flex items-center justify-between gap-3 text-left py-2 -mx-2 px-2 rounded-md hover:bg-surface/60 transition-colors border-b border-border"
+                              aria-expanded={!collapsed}
+                              aria-controls={`domain-${es}`}
+                            >
+                              <span className="flex items-baseline gap-3 min-w-0">
+                                <span
+                                  aria-hidden
+                                  className="text-muted"
+                                  style={{
+                                    fontSize: "10px",
+                                    display: "inline-block",
+                                    transform: collapsed ? "rotate(-90deg)" : "rotate(0deg)",
+                                    transition: "transform 150ms ease",
+                                  }}
+                                >
+                                  ▼
+                                </span>
+                                <span
+                                  className="text-foreground"
+                                  style={{ fontSize: "13px", letterSpacing: "0.2em" }}
+                                >
+                                  {domainLabel(es)}
+                                </span>
+                              </span>
+                              <span className="text-muted tnum shrink-0" style={{ fontSize: "11px" }}>
+                                {items.length} 系列・{doneSteps}/{totalSteps} 問
+                              </span>
+                            </button>
+                            {!collapsed && <div id={`domain-${es}`}>{renderBody(es)}</div>}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </section>,
+                );
+                continue;
+              }
+              out.push(
+                <section key={subject} className="flex flex-col gap-4">
+                  {heading(SUBJECT_GROUP_LABEL[subject])}
+                  {renderBody(subject)}
+                </section>,
+              );
+            }
+            return out;
           })()
         )}
 
