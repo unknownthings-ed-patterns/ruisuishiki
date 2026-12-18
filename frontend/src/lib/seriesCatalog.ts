@@ -422,6 +422,21 @@ import {
   E2_HALF_SERIES,
   ELEMENTARY_2_MULT_SERIES_LIST,
 } from "./seriesElementary2Mult";
+import {
+  E3_TIMES_EXTEND_SERIES,
+  E3_DIVISION_SERIES,
+  E3_REMAINDER_SERIES,
+  E3_MULT_COLUMN_SERIES,
+  ELEMENTARY_3_MULT_SERIES_LIST,
+} from "./seriesElementary3Mult";
+import {
+  E3_TEN_THOUSAND_SERIES,
+  E3_COLUMN_MENTAL_SERIES,
+  E3_DECIMAL_SERIES,
+  E3_FRACTION_SERIES,
+  E3_BOX_EQUATION_SERIES,
+  ELEMENTARY_3_NUMBER_SERIES_LIST,
+} from "./seriesElementary3Number";
 import { MG_CONSTRUCTION_SERIES } from "./seriesMiddleGeo30";
 import { MG_SECTOR_SERIES } from "./seriesMiddleGeo31";
 import { MG_SPACE_SERIES } from "./seriesMiddleGeo32";
@@ -621,6 +636,62 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     subject: "elem_number",
     subjectLabel: "小学校算数 数と計算",
     shortDescription: "2年 分数（半分）",
+  },
+  /* 3年「数と計算」（背骨 docs/elementary_e3_number_design.md・2026-12-19）。鎖の順＝大きい数→筆算・暗算→（A3 かけ算・わり算 4本＝seriesElementary3Mult.ts はここに入る）→小数→分数→□の式 */
+  {
+    series: E3_TEN_THOUSAND_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "3年 大きい数のしくみ",
+  },
+  {
+    series: E3_COLUMN_MENTAL_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "3年 大きい数の筆算・暗算",
+  },
+  /* 3年 A3 かけ算・わり算（背骨 docs/elementary_e3_mult_design.md） */
+  {
+    series: E3_TIMES_EXTEND_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "3年 九九を広げる",
+  },
+  {
+    series: E3_DIVISION_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "3年 わり算",
+  },
+  {
+    series: E3_REMAINDER_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "3年 あまりのあるわり算",
+  },
+  {
+    series: E3_MULT_COLUMN_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "3年 かけ算の筆算",
+  },
+  {
+    series: E3_DECIMAL_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "3年 小数",
+  },
+  {
+    series: E3_FRACTION_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "3年 分数",
+  },
+  {
+    series: E3_BOX_EQUATION_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "3年 □を使った式",
   },
   {
     series: E5_DECIMAL_PLACE_SERIES,
@@ -3367,6 +3438,8 @@ export const ALL_STATIC_SERIES: LearnerSeries[] = [
   ...ELEMENTARY_1_NUMBER_SERIES_LIST,
   ...ELEMENTARY_2_NUMBER_SERIES_LIST,
   ...ELEMENTARY_2_MULT_SERIES_LIST,
+  ...ELEMENTARY_3_MULT_SERIES_LIST,
+  ...ELEMENTARY_3_NUMBER_SERIES_LIST,
   ...ELEMENTARY_5_SERIES_LIST,
   RATIO_BASIC_SERIES,
   ...NUMBERS_EXPRESSIONS_SERIES_LIST,

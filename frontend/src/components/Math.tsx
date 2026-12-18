@@ -51,6 +51,8 @@ import { Ms22Squares, Ms22Rods, Ms22Area, Ms22Parts } from "./figuresMiddleSqrt2
 import { E1_FIGURES } from "./figuresElementary1";
 import { E2_FIGURES } from "./figuresElementary2";
 import { E2M_FIGURES } from "./figuresElementary2Mult";
+import { E3_FIGURES } from "./figuresElementary3";
+import { E3M_FIGURES } from "./figuresElementary3Mult";
 
 /**
  * 用語リンク：[用語名] と書かれた部分が、辞書に登録されていれば
@@ -13995,6 +13997,25 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <E2MFigure />
+            </div>
+          );
+        }
+        // 小学校3年「数と計算」（figuresElementary3.tsx の E3_FIGURES 表で引く・2026-12-19）
+        // 3年かけ算・わり算の "<<E3M_" は "<<E3_" で始まらない（4文字目が M）ので、この分岐には入らない
+        const E3Figure = trimmed.startsWith("<<E3_") ? E3_FIGURES[trimmed] : undefined;
+        if (E3Figure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E3Figure />
+            </div>
+          );
+        }
+        // 小学校3年 かけ算・わり算（figuresElementary3Mult.tsx の E3M_FIGURES 表で引く・2026-12-19）
+        const E3MFigure = trimmed.startsWith("<<E3M_") ? E3M_FIGURES[trimmed] : undefined;
+        if (E3MFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E3MFigure />
             </div>
           );
         }
