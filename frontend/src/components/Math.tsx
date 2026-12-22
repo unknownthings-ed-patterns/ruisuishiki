@@ -59,6 +59,8 @@ import { E4M_FIGURES } from "./figuresElementary4Mult";
 import { E5D_FIGURES } from "./figuresElementary5Decimal";
 import { E5R_FIGURES } from "./figuresElementary5Division";
 import { E5F_FIGURES } from "./figuresElementary5Fraction";
+import { E5A_FIGURES } from "./figuresElementary5Area";
+import { E5G_FIGURES } from "./figuresElementary5Solid";
 import { E4G_FIGURES } from "./figuresElementary4Geo";
 import { E3G_FIGURES } from "./figuresElementary3Geo";
 import { E2G_FIGURES } from "./figuresElementary2Geo";
@@ -13762,6 +13764,24 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <E4GFigure />
+            </div>
+          );
+        }
+        // 小学校5年 体積・角・合同・円（figuresElementary5Solid.tsx・2026-12-23）
+        const E5GFigure = trimmed.startsWith("<<E5G_") ? E5G_FIGURES[trimmed] : undefined;
+        if (E5GFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E5GFigure />
+            </div>
+          );
+        }
+        // 小学校5年 面積・角柱（figuresElementary5Area.tsx・2026-12-23）
+        const E5AFigure = trimmed.startsWith("<<E5A_") ? E5A_FIGURES[trimmed] : undefined;
+        if (E5AFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E5AFigure />
             </div>
           );
         }

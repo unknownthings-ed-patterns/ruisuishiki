@@ -347,21 +347,26 @@ import {
   ELEMENTARY_5_FRACTION_SERIES_LIST,
 } from "./seriesElementary5Fraction";
 import {
-  E5_VOLUME_SERIES,
-  E5_POLYGON_ANGLE_SERIES,
-  E5_CONGRUENT_FIGURES_SERIES,
-  E5_CIRCUMFERENCE_SERIES,
-  E5_TRIANGLE_AREA_SERIES,
-  E5_PARALLELOGRAM_SERIES,
-  E5_TRAPEZOID_AREA_SERIES,
-  ELEMENTARY_5_GEO_SERIES_LIST,
-} from "./seriesElementary5Geo";
-import {
   E5_PROPORTION_SERIES,
   E5_CHANGE2_SERIES,
   E5_MEAN_SERIES,
   ELEMENTARY_5_RELATION_SERIES_LIST,
 } from "./seriesElementary5Relation";
+import {
+  E5_VOLUME_SERIES,
+  E5_POLYGON_ANGLE_SERIES,
+  E5_CONGRUENT_FIGURES_SERIES,
+  E5_CIRCUMFERENCE_SERIES,
+  E5_REGULAR_POLYGON_SERIES,
+  ELEMENTARY_5_SOLID_SERIES_LIST,
+} from "./seriesElementary5Solid";
+import {
+  E5_PARALLELOGRAM_SERIES,
+  E5_TRIANGLE_AREA_SERIES,
+  E5_TRAPEZOID_AREA_SERIES,
+  E5_PRISM_SERIES,
+  ELEMENTARY_5_AREA_SERIES_LIST,
+} from "./seriesElementary5Area";
 import {
   E1_SHAPES_SERIES,
   ELEMENTARY_1_GEO_SERIES_LIST,
@@ -1004,10 +1009,10 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     shortDescription: "5年 円周の長さ",
   },
   {
-    series: E5_TRIANGLE_AREA_SERIES,
+    series: E5_REGULAR_POLYGON_SERIES,
     subject: "elem_geo",
     subjectLabel: "小学校算数 図形",
-    shortDescription: "5年 三角形の面積",
+    shortDescription: "5年 正多角形",
   },
   {
     series: E5_PARALLELOGRAM_SERIES,
@@ -1016,10 +1021,22 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     shortDescription: "5年 平行四辺形の面積",
   },
   {
+    series: E5_TRIANGLE_AREA_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "5年 三角形の面積",
+  },
+  {
     series: E5_TRAPEZOID_AREA_SERIES,
     subject: "elem_geo",
     subjectLabel: "小学校算数 図形",
     shortDescription: "5年 台形の面積",
+  },
+  {
+    series: E5_PRISM_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "5年 角柱と円柱",
   },
   /* 変化と関係 4〜6年（背骨 docs/elementary_relation_design.md・2026-12-23） */
   {
@@ -3709,7 +3726,8 @@ export const ALL_STATIC_SERIES: LearnerSeries[] = [
   ...ELEMENTARY_5_DECIMAL_SERIES_LIST,
   ...ELEMENTARY_5_DIVISION_SERIES_LIST,
   ...ELEMENTARY_5_FRACTION_SERIES_LIST,
-  ...ELEMENTARY_5_GEO_SERIES_LIST,
+  ...ELEMENTARY_5_SOLID_SERIES_LIST,
+  ...ELEMENTARY_5_AREA_SERIES_LIST,
   ...ELEMENTARY_4_RELATION_SERIES_LIST,
   ...ELEMENTARY_5_RELATION_SERIES_LIST,
   ...ELEMENTARY_1_GEO_SERIES_LIST,
