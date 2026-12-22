@@ -59,6 +59,10 @@ import { E4M_FIGURES } from "./figuresElementary4Mult";
 import { E5D_FIGURES } from "./figuresElementary5Decimal";
 import { E5R_FIGURES } from "./figuresElementary5Division";
 import { E5F_FIGURES } from "./figuresElementary5Fraction";
+import { E6C_FIGURES } from "./figuresElementary6Relation";
+import { E5U_FIGURES } from "./figuresElementary5Rate";
+import { E5C_FIGURES } from "./figuresElementary5Relation";
+import { E4C_FIGURES } from "./figuresElementary4Relation";
 import { E6F_FIGURES } from "./figuresElementary6Fraction";
 import { E6N_FIGURES } from "./figuresElementary6Number";
 
@@ -13692,6 +13696,42 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <E6FFigure />
+            </div>
+          );
+        }
+        // 小学校4年 変化と関係（figuresElementary4Relation.tsx・2026-12-23）
+        const E4CFigure = trimmed.startsWith("<<E4C_") ? E4C_FIGURES[trimmed] : undefined;
+        if (E4CFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E4CFigure />
+            </div>
+          );
+        }
+        // 小学校5年 比例・変わり方（figuresElementary5Relation.tsx・2026-12-23）
+        const E5CFigure = trimmed.startsWith("<<E5C_") ? E5C_FIGURES[trimmed] : undefined;
+        if (E5CFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E5CFigure />
+            </div>
+          );
+        }
+        // 小学校5年 単位量・速さ・割合（figuresElementary5Rate.tsx・2026-12-23）
+        const E5UFigure = trimmed.startsWith("<<E5U_") ? E5U_FIGURES[trimmed] : undefined;
+        if (E5UFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E5UFigure />
+            </div>
+          );
+        }
+        // 小学校6年 比・比例と反比例（figuresElementary6Relation.tsx・2026-12-23）
+        const E6CFigure = trimmed.startsWith("<<E6C_") ? E6C_FIGURES[trimmed] : undefined;
+        if (E6CFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E6CFigure />
             </div>
           );
         }

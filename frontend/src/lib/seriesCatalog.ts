@@ -358,10 +358,25 @@ import {
 } from "./seriesElementary5Geo";
 import {
   E5_PROPORTION_SERIES,
+  E5_CHANGE2_SERIES,
   E5_MEAN_SERIES,
-  E5_SPEED_SERIES,
   ELEMENTARY_5_RELATION_SERIES_LIST,
 } from "./seriesElementary5Relation";
+import {
+  E4_TIMES_COMPARE_SERIES,
+  E4_CHANGE_SERIES,
+  ELEMENTARY_4_RELATION_SERIES_LIST,
+} from "./seriesElementary4Relation";
+import {
+  E5_PER_UNIT_SERIES,
+  E5_SPEED_SERIES,
+  ELEMENTARY_5_RATE_SERIES_LIST,
+} from "./seriesElementary5Rate";
+import {
+  E6_RATIO_SERIES,
+  E6_PROPORTION_INVERSE_SERIES,
+  ELEMENTARY_6_RELATION_SERIES_LIST,
+} from "./seriesElementary6Relation";
 import {
   E6_LETTERS_SERIES,
   E6_FRACTION_INT_SERIES,
@@ -927,11 +942,36 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     subjectLabel: "小学校算数 図形",
     shortDescription: "5年 台形の面積",
   },
+  /* 変化と関係 4〜6年（背骨 docs/elementary_relation_design.md・2026-12-23） */
+  {
+    series: E4_TIMES_COMPARE_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "4年 倍の見方",
+  },
+  {
+    series: E4_CHANGE_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "4年 変わり方",
+  },
   {
     series: E5_PROPORTION_SERIES,
     subject: "elem_measure",
     subjectLabel: "小学校算数 測定・変化と関係",
     shortDescription: "5年 比例の入り口",
+  },
+  {
+    series: E5_CHANGE2_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "5年 変わり方（2）",
+  },
+  {
+    series: E5_PER_UNIT_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "5年 単位量あたりの大きさ",
   },
   {
     series: E5_SPEED_SERIES,
@@ -943,7 +983,19 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     series: RATIO_BASIC_SERIES,
     subject: "elem_measure",
     subjectLabel: "小学校算数 測定・変化と関係",
-    shortDescription: "5年 {割合|わりあい}の入り口",
+    shortDescription: "5年 {割合|わりあい}",
+  },
+  {
+    series: E6_RATIO_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "6年 比",
+  },
+  {
+    series: E6_PROPORTION_INVERSE_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "6年 比例と反比例",
   },
   {
     series: E5_MEAN_SERIES,
@@ -3579,7 +3631,10 @@ export const ALL_STATIC_SERIES: LearnerSeries[] = [
   ...ELEMENTARY_5_DIVISION_SERIES_LIST,
   ...ELEMENTARY_5_FRACTION_SERIES_LIST,
   ...ELEMENTARY_5_GEO_SERIES_LIST,
+  ...ELEMENTARY_4_RELATION_SERIES_LIST,
   ...ELEMENTARY_5_RELATION_SERIES_LIST,
+  ...ELEMENTARY_5_RATE_SERIES_LIST,
+  ...ELEMENTARY_6_RELATION_SERIES_LIST,
   ...ELEMENTARY_6_NUMBER_SERIES_LIST,
   ...ELEMENTARY_6_FRACTION_SERIES_LIST,
   RATIO_BASIC_SERIES,
