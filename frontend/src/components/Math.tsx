@@ -54,6 +54,8 @@ import { E2_FIGURES } from "./figuresElementary2";
 import { E2M_FIGURES } from "./figuresElementary2Mult";
 import { E3_FIGURES } from "./figuresElementary3";
 import { E3M_FIGURES } from "./figuresElementary3Mult";
+import { E4_FIGURES } from "./figuresElementary4";
+import { E4M_FIGURES } from "./figuresElementary4Mult";
 
 /**
  * 用語リンク：[用語名] と書かれた部分が、辞書に登録されていれば
@@ -14027,6 +14029,24 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <E3MFigure />
+            </div>
+          );
+        }
+        // 小学校4年 数と計算（figuresElementary4.tsx・2026-12-23）
+        const E4Figure = trimmed.startsWith("<<E4_") ? E4_FIGURES[trimmed] : undefined;
+        if (E4Figure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E4Figure />
+            </div>
+          );
+        }
+        // 小学校4年 数と計算（figuresElementary4Mult.tsx・2026-12-23）
+        const E4MFigure = trimmed.startsWith("<<E4M_") ? E4M_FIGURES[trimmed] : undefined;
+        if (E4MFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E4MFigure />
             </div>
           );
         }

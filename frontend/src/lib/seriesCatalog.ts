@@ -437,6 +437,20 @@ import {
   E3_BOX_EQUATION_SERIES,
   ELEMENTARY_3_NUMBER_SERIES_LIST,
 } from "./seriesElementary3Number";
+import {
+  E4_OKU_CHO_SERIES,
+  E4_ROUNDING_SERIES,
+  E4_DECIMAL_PLACE_SERIES,
+  E4_FRACTION_SERIES,
+  ELEMENTARY_4_NUMBER_SERIES_LIST,
+} from "./seriesElementary4Number";
+import {
+  E4_DIV_COLUMN1_SERIES,
+  E4_DIV_COLUMN2_SERIES,
+  E4_ORDER_RULES_SERIES,
+  E4_DECIMAL_INT_SERIES,
+  ELEMENTARY_4_MULT_SERIES_LIST,
+} from "./seriesElementary4Mult";
 import { MG_CONSTRUCTION_SERIES } from "./seriesMiddleGeo30";
 import { MG_SECTOR_SERIES } from "./seriesMiddleGeo31";
 import { MG_SPACE_SERIES } from "./seriesMiddleGeo32";
@@ -692,6 +706,55 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     subject: "elem_number",
     subjectLabel: "小学校算数 数と計算",
     shortDescription: "3年 □を使った式",
+  },
+  /* 4年「数と計算」（背骨 docs/elementary_e4_number_design.md・elementary_e4_mult_design.md・2026-12-23） */
+  {
+    series: E4_OKU_CHO_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "4年 1億より大きい数",
+  },
+  {
+    series: E4_DIV_COLUMN1_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "4年 わり算の筆算（1けたでわる）",
+  },
+  {
+    series: E4_DIV_COLUMN2_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "4年 わり算の筆算（2けたでわる）",
+  },
+  {
+    series: E4_ROUNDING_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "4年 がい数",
+  },
+  {
+    series: E4_ORDER_RULES_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "4年 計算のきまり",
+  },
+  {
+    series: E4_DECIMAL_PLACE_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "4年 小数のしくみ",
+  },
+  {
+    series: E4_DECIMAL_INT_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "4年 小数×整数・小数÷整数",
+  },
+  {
+    series: E4_FRACTION_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "4年 1より大きい分数",
   },
   {
     series: E5_DECIMAL_PLACE_SERIES,
@@ -3440,6 +3503,8 @@ export const ALL_STATIC_SERIES: LearnerSeries[] = [
   ...ELEMENTARY_2_MULT_SERIES_LIST,
   ...ELEMENTARY_3_MULT_SERIES_LIST,
   ...ELEMENTARY_3_NUMBER_SERIES_LIST,
+  ...ELEMENTARY_4_NUMBER_SERIES_LIST,
+  ...ELEMENTARY_4_MULT_SERIES_LIST,
   ...ELEMENTARY_5_SERIES_LIST,
   RATIO_BASIC_SERIES,
   ...NUMBERS_EXPRESSIONS_SERIES_LIST,
