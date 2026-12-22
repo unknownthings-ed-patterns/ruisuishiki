@@ -1,5 +1,6 @@
 "use client";
 
+import { MathText } from "@/components/Math";
 import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
 import {
@@ -189,7 +190,7 @@ export default function TeachIndex() {
                           className="mt-1.5 text-muted truncate"
                           style={{ fontSize: "13px" }}
                         >
-                          {s.subtitle}
+                          <MathText text={s.subtitle} />
                         </p>
                       </div>
                       <div className="flex flex-col items-end gap-1 shrink-0">

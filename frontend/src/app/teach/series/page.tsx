@@ -218,7 +218,7 @@ export default function SeriesPreview() {
             className="text-muted"
             style={{ fontSize: "14px", lineHeight: 2 }}
           >
-            {series.subtitle}
+            <MathText text={series.subtitle} />
           </p>
         </header>
 
