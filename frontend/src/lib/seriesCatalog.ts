@@ -349,9 +349,57 @@ import {
 import {
   E5_PROPORTION_SERIES,
   E5_CHANGE2_SERIES,
-  E5_MEAN_SERIES,
   ELEMENTARY_5_RELATION_SERIES_LIST,
 } from "./seriesElementary5Relation";
+import {
+  E6_SYMMETRY_SERIES,
+  E6_SCALE_SERIES,
+  E6_CIRCLE_AREA_SERIES,
+  E6_PRISM_VOLUME_SERIES,
+  E6_ESTIMATE_SERIES,
+  ELEMENTARY_6_GEO_SERIES_LIST,
+} from "./seriesElementary6Geo";
+import {
+  E1_COMPARE_SERIES,
+  E1_CLOCK_SERIES,
+  ELEMENTARY_1_MEASURE_SERIES_LIST,
+} from "./seriesElementary1Measure";
+import {
+  E2_LENGTH_SERIES,
+  E2_VOLUME_UNIT_SERIES,
+  E2_METER_SERIES,
+  ELEMENTARY_2_MEASURE_SERIES_LIST,
+} from "./seriesElementary2Measure";
+import {
+  E2_TIME_SERIES,
+  E2_GRAPH_TABLE_SERIES,
+  ELEMENTARY_2_TIME_SERIES_LIST,
+} from "./seriesElementary2Time";
+import {
+  E3_KM_WEIGHT_SERIES,
+  E3_TIME_SERIES,
+  ELEMENTARY_3_MEASURE_SERIES_LIST,
+} from "./seriesElementary3Measure";
+import {
+  E3_MULT_COLUMN2_SERIES,
+  ELEMENTARY_3_MULT2_SERIES_LIST,
+} from "./seriesElementary3Mult2";
+import {
+  E3_BAR_GRAPH_SERIES,
+  E4_LINE_GRAPH_SERIES,
+  ELEMENTARY_3_DATA_SERIES_LIST,
+  ELEMENTARY_4_DATA_SERIES_LIST,
+} from "./seriesElementary34Data";
+import {
+  E5_MEAN_SERIES,
+  E5_RATIO_GRAPH_SERIES,
+  ELEMENTARY_5_DATA_SERIES_LIST,
+} from "./seriesElementary5Data";
+import {
+  E6_DATA_SERIES,
+  E6_COUNTING_SERIES,
+  ELEMENTARY_6_DATA_SERIES_LIST,
+} from "./seriesElementary6Data";
 import {
   E5_VOLUME_SERIES,
   E5_POLYGON_ANGLE_SERIES,
@@ -621,7 +669,7 @@ export type CatalogEntry = {
 };
 
 export const STATIC_CATALOG: CatalogEntry[] = [
-  /* === 小学校（4領域の鎖。1年 A 数と計算の8系列＋2年 A1・A2 の5系列＋5年の既存20系列・3〜4・6年は docs/elementary_backbone_chains_2026-12-18.md の順で足す）=== */
+  /* === 小学校（1〜6年・4領域の鎖。背骨 docs/elementary_backbone_chains_2026-12-18.md）=== */
   /* 1年「数と計算」の核（背骨 docs/elementary_e1_number_design.md・2026-12-18） */
   {
     series: E1_COUNT_SERIES,
@@ -757,6 +805,12 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     subject: "elem_number",
     subjectLabel: "小学校算数 数と計算",
     shortDescription: "3年 かけ算の筆算",
+  },
+  {
+    series: E3_MULT_COLUMN2_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "3年 かけ算の筆算（2けたをかける）",
   },
   {
     series: E3_DECIMAL_SERIES,
@@ -928,8 +982,7 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     subjectLabel: "小学校算数 数と計算",
     shortDescription: "6年 分数の倍",
   },
-  /* 5年 図形・変化と関係・データの活用（2026-12-23 に5年生の言葉へ書き直し。10問への拡張は各鎖を作るとき） */
-  /* 1〜4年「図形」（背骨 docs/elementary_geometry_design.md・2026-12-23） */
+  /* 1〜5年「図形」（背骨 docs/elementary_geometry_design.md・2026-12-23） */
   {
     series: E1_SHAPES_SERIES,
     subject: "elem_geo",
@@ -1038,6 +1091,86 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     subjectLabel: "小学校算数 図形",
     shortDescription: "5年 角柱と円柱",
   },
+  /* 6年「図形」（背骨 docs/elementary_geometry_design.md・2026-12-23） */
+  {
+    series: E6_SYMMETRY_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "6年 対しょうな図形",
+  },
+  {
+    series: E6_SCALE_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "6年 拡大図と縮図",
+  },
+  {
+    series: E6_CIRCLE_AREA_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "6年 円の面積",
+  },
+  {
+    series: E6_PRISM_VOLUME_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "6年 角柱と円柱の体積",
+  },
+  {
+    series: E6_ESTIMATE_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "6年 およその面積と体積",
+  },
+  /* 1〜3年「測定」（背骨 docs/elementary_data_measure_design.md・2026-12-23） */
+  {
+    series: E1_COMPARE_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "1年 くらべかた",
+  },
+  {
+    series: E1_CLOCK_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "1年 とけい",
+  },
+  {
+    series: E2_LENGTH_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "2年 長さの たんい",
+  },
+  {
+    series: E2_VOLUME_UNIT_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "2年 水の かさ",
+  },
+  {
+    series: E2_METER_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "2年 長い ものの 長さ",
+  },
+  {
+    series: E2_TIME_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "2年 時こくと時間",
+  },
+  {
+    series: E3_KM_WEIGHT_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "3年 重さと長い道のり",
+  },
+  {
+    series: E3_TIME_SERIES,
+    subject: "elem_measure",
+    subjectLabel: "小学校算数 測定・変化と関係",
+    shortDescription: "3年 時間の計算",
+  },
   /* 変化と関係 4〜6年（背骨 docs/elementary_relation_design.md・2026-12-23） */
   {
     series: E4_TIMES_COMPARE_SERIES,
@@ -1093,11 +1226,48 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     subjectLabel: "小学校算数 測定・変化と関係",
     shortDescription: "6年 比例と反比例",
   },
+  /* データの活用 2〜6年（背骨 docs/elementary_data_measure_design.md・2026-12-23） */
+  {
+    series: E2_GRAPH_TABLE_SERIES,
+    subject: "elem_data",
+    subjectLabel: "小学校算数 データの活用",
+    shortDescription: "2年 グラフとひょう",
+  },
+  {
+    series: E3_BAR_GRAPH_SERIES,
+    subject: "elem_data",
+    subjectLabel: "小学校算数 データの活用",
+    shortDescription: "3年 ぼうグラフと表",
+  },
+  {
+    series: E4_LINE_GRAPH_SERIES,
+    subject: "elem_data",
+    subjectLabel: "小学校算数 データの活用",
+    shortDescription: "4年 折れ線グラフと表",
+  },
   {
     series: E5_MEAN_SERIES,
     subject: "elem_data",
     subjectLabel: "小学校算数 データの活用",
     shortDescription: "5年 平均",
+  },
+  {
+    series: E5_RATIO_GRAPH_SERIES,
+    subject: "elem_data",
+    subjectLabel: "小学校算数 データの活用",
+    shortDescription: "5年 帯グラフと円グラフ",
+  },
+  {
+    series: E6_DATA_SERIES,
+    subject: "elem_data",
+    subjectLabel: "小学校算数 データの活用",
+    shortDescription: "6年 データの調べ方",
+  },
+  {
+    series: E6_COUNTING_SERIES,
+    subject: "elem_data",
+    subjectLabel: "小学校算数 データの活用",
+    shortDescription: "6年 並べ方と組み合わせ方",
   },
   /* === 高校数学Ⅰ・A（数Ⅰ の章順 → 数A の章順）=== */
   /* 数Ⅰ: 数と式（池田『入門問題精講』第1章の節順。背骨 docs/numbers_expressions_series_design.md） */
@@ -3739,6 +3909,16 @@ export const ALL_STATIC_SERIES: LearnerSeries[] = [
   ...ELEMENTARY_6_RELATION_SERIES_LIST,
   ...ELEMENTARY_6_NUMBER_SERIES_LIST,
   ...ELEMENTARY_6_FRACTION_SERIES_LIST,
+  ...ELEMENTARY_6_GEO_SERIES_LIST,
+  ...ELEMENTARY_1_MEASURE_SERIES_LIST,
+  ...ELEMENTARY_2_MEASURE_SERIES_LIST,
+  ...ELEMENTARY_2_TIME_SERIES_LIST,
+  ...ELEMENTARY_3_MEASURE_SERIES_LIST,
+  ...ELEMENTARY_3_MULT2_SERIES_LIST,
+  ...ELEMENTARY_3_DATA_SERIES_LIST,
+  ...ELEMENTARY_4_DATA_SERIES_LIST,
+  ...ELEMENTARY_5_DATA_SERIES_LIST,
+  ...ELEMENTARY_6_DATA_SERIES_LIST,
   RATIO_BASIC_SERIES,
   ...NUMBERS_EXPRESSIONS_SERIES_LIST,
   ...FUNCTIONS_GRAPHS_SERIES_LIST,

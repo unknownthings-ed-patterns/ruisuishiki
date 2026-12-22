@@ -59,6 +59,11 @@ import { E4M_FIGURES } from "./figuresElementary4Mult";
 import { E5D_FIGURES } from "./figuresElementary5Decimal";
 import { E5R_FIGURES } from "./figuresElementary5Division";
 import { E5F_FIGURES } from "./figuresElementary5Fraction";
+import { E6D_FIGURES } from "./figuresElementary56Data";
+import { E3T_FIGURES } from "./figuresElementary34Data";
+import { E2T_FIGURES } from "./figuresElementary2Measure";
+import { E1T_FIGURES } from "./figuresElementary1Measure";
+import { E6G_FIGURES } from "./figuresElementary6Geo";
 import { E5A_FIGURES } from "./figuresElementary5Area";
 import { E5G_FIGURES } from "./figuresElementary5Solid";
 import { E4G_FIGURES } from "./figuresElementary4Geo";
@@ -13782,6 +13787,51 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <E5AFigure />
+            </div>
+          );
+        }
+        // 小学校6年 図形（figuresElementary6Geo.tsx・2026-12-23）
+        const E6GFigure = trimmed.startsWith("<<E6G_") ? E6G_FIGURES[trimmed] : undefined;
+        if (E6GFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E6GFigure />
+            </div>
+          );
+        }
+        // 小学校1・2年 くらべかた・時こく・グラフ（figuresElementary1Measure.tsx・2026-12-23）
+        const E1TFigure = trimmed.startsWith("<<E1T_") ? E1T_FIGURES[trimmed] : undefined;
+        if (E1TFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E1TFigure />
+            </div>
+          );
+        }
+        // 小学校2・3年 長さ・かさ・重さ・時間（figuresElementary2Measure.tsx・2026-12-23）
+        const E2TFigure = trimmed.startsWith("<<E2T_") ? E2T_FIGURES[trimmed] : undefined;
+        if (E2TFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E2TFigure />
+            </div>
+          );
+        }
+        // 小学校3・4年 筆算(2)・グラフ（figuresElementary34Data.tsx・2026-12-23）
+        const E3TFigure = trimmed.startsWith("<<E3T_") ? E3T_FIGURES[trimmed] : undefined;
+        if (E3TFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E3TFigure />
+            </div>
+          );
+        }
+        // 小学校5・6年 データの活用（figuresElementary56Data.tsx・2026-12-23）
+        const E6DFigure = trimmed.startsWith("<<E6D_") ? E6D_FIGURES[trimmed] : undefined;
+        if (E6DFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E6DFigure />
             </div>
           );
         }
