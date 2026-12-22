@@ -59,6 +59,9 @@ import { E4M_FIGURES } from "./figuresElementary4Mult";
 import { E5D_FIGURES } from "./figuresElementary5Decimal";
 import { E5R_FIGURES } from "./figuresElementary5Division";
 import { E5F_FIGURES } from "./figuresElementary5Fraction";
+import { E4G_FIGURES } from "./figuresElementary4Geo";
+import { E3G_FIGURES } from "./figuresElementary3Geo";
+import { E2G_FIGURES } from "./figuresElementary2Geo";
 import { E6C_FIGURES } from "./figuresElementary6Relation";
 import { E5U_FIGURES } from "./figuresElementary5Rate";
 import { E5C_FIGURES } from "./figuresElementary5Relation";
@@ -13732,6 +13735,33 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <E6CFigure />
+            </div>
+          );
+        }
+        // 小学校1・2年 図形（figuresElementary2Geo.tsx・2026-12-23）
+        const E2GFigure = trimmed.startsWith("<<E2G_") ? E2G_FIGURES[trimmed] : undefined;
+        if (E2GFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E2GFigure />
+            </div>
+          );
+        }
+        // 小学校3・4年 円・三角形・角（figuresElementary3Geo.tsx・2026-12-23）
+        const E3GFigure = trimmed.startsWith("<<E3G_") ? E3G_FIGURES[trimmed] : undefined;
+        if (E3GFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E3GFigure />
+            </div>
+          );
+        }
+        // 小学校4年 図形（figuresElementary4Geo.tsx・2026-12-23）
+        const E4GFigure = trimmed.startsWith("<<E4G_") ? E4G_FIGURES[trimmed] : undefined;
+        if (E4GFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E4GFigure />
             </div>
           );
         }

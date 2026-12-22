@@ -363,6 +363,30 @@ import {
   ELEMENTARY_5_RELATION_SERIES_LIST,
 } from "./seriesElementary5Relation";
 import {
+  E1_SHAPES_SERIES,
+  ELEMENTARY_1_GEO_SERIES_LIST,
+} from "./seriesElementary1Geo";
+import {
+  E2_POLYGONS_SERIES,
+  E2_BOX_SERIES,
+  ELEMENTARY_2_GEO_SERIES_LIST,
+} from "./seriesElementary2Geo";
+import {
+  E3_CIRCLE_SERIES,
+  E3_TRIANGLES_SERIES,
+  ELEMENTARY_3_GEO_SERIES_LIST,
+} from "./seriesElementary3Geo";
+import {
+  E4_ANGLE_SERIES,
+  ELEMENTARY_4_ANGLE_SERIES_LIST,
+} from "./seriesElementary4Angle";
+import {
+  E4_PARALLEL_SERIES,
+  E4_CUBOID_SERIES,
+  E4_AREA_SERIES,
+  ELEMENTARY_4_GEO_SERIES_LIST,
+} from "./seriesElementary4Geo";
+import {
   E4_TIMES_COMPARE_SERIES,
   E4_CHANGE_SERIES,
   ELEMENTARY_4_RELATION_SERIES_LIST,
@@ -900,6 +924,61 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     shortDescription: "6年 分数の倍",
   },
   /* 5年 図形・変化と関係・データの活用（2026-12-23 に5年生の言葉へ書き直し。10問への拡張は各鎖を作るとき） */
+  /* 1〜4年「図形」（背骨 docs/elementary_geometry_design.md・2026-12-23） */
+  {
+    series: E1_SHAPES_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "1年 かたち",
+  },
+  {
+    series: E2_POLYGONS_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "2年 三角形と四角形",
+  },
+  {
+    series: E2_BOX_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "2年 はこの形",
+  },
+  {
+    series: E3_CIRCLE_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "3年 円と球",
+  },
+  {
+    series: E3_TRIANGLES_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "3年 三角形と角",
+  },
+  {
+    series: E4_ANGLE_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "4年 角の大きさ",
+  },
+  {
+    series: E4_PARALLEL_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "4年 垂直・平行と四角形",
+  },
+  {
+    series: E4_CUBOID_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "4年 直方体と立方体",
+  },
+  {
+    series: E4_AREA_SERIES,
+    subject: "elem_geo",
+    subjectLabel: "小学校算数 図形",
+    shortDescription: "4年 面積",
+  },
   {
     series: E5_VOLUME_SERIES,
     subject: "elem_geo",
@@ -3633,6 +3712,11 @@ export const ALL_STATIC_SERIES: LearnerSeries[] = [
   ...ELEMENTARY_5_GEO_SERIES_LIST,
   ...ELEMENTARY_4_RELATION_SERIES_LIST,
   ...ELEMENTARY_5_RELATION_SERIES_LIST,
+  ...ELEMENTARY_1_GEO_SERIES_LIST,
+  ...ELEMENTARY_2_GEO_SERIES_LIST,
+  ...ELEMENTARY_3_GEO_SERIES_LIST,
+  ...ELEMENTARY_4_ANGLE_SERIES_LIST,
+  ...ELEMENTARY_4_GEO_SERIES_LIST,
   ...ELEMENTARY_5_RATE_SERIES_LIST,
   ...ELEMENTARY_6_RELATION_SERIES_LIST,
   ...ELEMENTARY_6_NUMBER_SERIES_LIST,

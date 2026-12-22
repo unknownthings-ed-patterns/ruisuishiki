@@ -4,7 +4,7 @@
 
 **状態**：§7 の5点は **2026-12-18 岩井「そのまま進めて」＝推奨どおり確定**。
 
-**実装状況（2026-12-23）**：A 数と計算は1年8・2年8・3年9・4年8・5年11・6年5系列＝52系列（`elementary_e1_*`〜`elementary_e6_*_design.md`）。4年の並びは 億と兆 → わり算の筆算(1)(2) → がい数 → 計算のきまり → 小数のしくみ → 小数×÷整数 → 分数。5年は「数と計算」11系列（`elementary_e5_number_design.md`）と、ほかの領域11系列の言葉の書き直し（10問への拡張は各鎖で）。A の鎖は6年まで通った。C2 も4〜6年の9系列が通った（`elementary_relation_design.md`）。残り＝B（`elementary_geometry_design.md`・実装中）・D・C1。3年の2けた×2けたの筆算は未着手。
+**実装状況（2026-12-23）**：A 数と計算は1年8・2年8・3年9・4年8・5年11・6年5系列＝52系列（`elementary_e1_*`〜`elementary_e6_*_design.md`）。4年の並びは 億と兆 → わり算の筆算(1)(2) → がい数 → 計算のきまり → 小数のしくみ → 小数×÷整数 → 分数。5年は「数と計算」11系列（`elementary_e5_number_design.md`）と、ほかの領域11系列の言葉の書き直し（10問への拡張は各鎖で）。A の鎖は6年まで通った。C2 も4〜6年の9系列が通った（`elementary_relation_design.md`）。B は1〜4年の9系列が通った（`elementary_geometry_design.md`・5・6年は実装中）。残り＝D・C1・3年の2けた×2けたの筆算（`elementary_data_measure_design.md`・実装中）。
 
 ---
 
