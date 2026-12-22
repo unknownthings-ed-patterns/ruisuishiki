@@ -59,6 +59,8 @@ import { E4M_FIGURES } from "./figuresElementary4Mult";
 import { E5D_FIGURES } from "./figuresElementary5Decimal";
 import { E5R_FIGURES } from "./figuresElementary5Division";
 import { E5F_FIGURES } from "./figuresElementary5Fraction";
+import { E6F_FIGURES } from "./figuresElementary6Fraction";
+import { E6N_FIGURES } from "./figuresElementary6Number";
 
 /**
  * 用語リンク：[用語名] と書かれた部分が、辞書に登録されていれば
@@ -13672,6 +13674,24 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <E4Figure />
+            </div>
+          );
+        }
+        // 小学校6年 数と計算（figuresElementary6Number.tsx・2026-12-23）
+        const E6NFigure = trimmed.startsWith("<<E6N_") ? E6N_FIGURES[trimmed] : undefined;
+        if (E6NFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E6NFigure />
+            </div>
+          );
+        }
+        // 小学校6年 分数の乗除（figuresElementary6Fraction.tsx・2026-12-23）
+        const E6FFigure = trimmed.startsWith("<<E6F_") ? E6F_FIGURES[trimmed] : undefined;
+        if (E6FFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E6FFigure />
             </div>
           );
         }

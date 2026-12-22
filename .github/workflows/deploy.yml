@@ -40,7 +40,13 @@ jobs:
       - name: Build (static export)
         env:
           NODE_ENV: production
-        run: npm run build
+        # Google Fonts の取得がときどき失敗して build が落ちる（コードとは無関係）ので、間をあけてやり直す
+        run: |
+          for i in 1 2 3 4; do
+            npm run build && exit 0
+            echo "build failed (attempt $i)"; sleep 30
+          done
+          exit 1
 
       - name: Add .nojekyll
         run: touch out/.nojekyll

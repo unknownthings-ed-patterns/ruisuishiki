@@ -92,6 +92,8 @@ function getAudienceLabel(unit: string): string {
     case "ratio_5th":
     case "elementary_5":
       return "小学5年生";
+    case "elementary_6":
+      return "小学6年生";
     case "middle":
       return "中学生";
     case "algebra_1":

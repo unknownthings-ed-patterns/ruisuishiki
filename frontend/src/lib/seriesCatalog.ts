@@ -363,6 +363,17 @@ import {
   ELEMENTARY_5_RELATION_SERIES_LIST,
 } from "./seriesElementary5Relation";
 import {
+  E6_LETTERS_SERIES,
+  E6_FRACTION_INT_SERIES,
+  E6_FRACTION_TIMES_SERIES,
+  ELEMENTARY_6_NUMBER_SERIES_LIST,
+} from "./seriesElementary6Number";
+import {
+  E6_FRACTION_MULT_SERIES,
+  E6_FRACTION_DIV_SERIES,
+  ELEMENTARY_6_FRACTION_SERIES_LIST,
+} from "./seriesElementary6Fraction";
+import {
   CALCULUS_SERIES_LIST,
   CALC_AREA_APP_SERIES,
   CALC_AREA_SERIES,
@@ -841,6 +852,37 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     subject: "elem_number",
     subjectLabel: "小学校算数 数と計算",
     shortDescription: "5年 分数のたし算とひき算（通分・約分）",
+  },
+  /* 6年「数と計算」（背骨 docs/elementary_e6_number_design.md・2026-12-23） */
+  {
+    series: E6_LETTERS_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "6年 文字と式",
+  },
+  {
+    series: E6_FRACTION_INT_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "6年 分数と整数のかけ算・わり算",
+  },
+  {
+    series: E6_FRACTION_MULT_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "6年 分数のかけ算",
+  },
+  {
+    series: E6_FRACTION_DIV_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "6年 分数のわり算",
+  },
+  {
+    series: E6_FRACTION_TIMES_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "6年 分数の倍",
   },
   /* 5年 図形・変化と関係・データの活用（2026-12-23 に5年生の言葉へ書き直し。10問への拡張は各鎖を作るとき） */
   {
@@ -3538,6 +3580,8 @@ export const ALL_STATIC_SERIES: LearnerSeries[] = [
   ...ELEMENTARY_5_FRACTION_SERIES_LIST,
   ...ELEMENTARY_5_GEO_SERIES_LIST,
   ...ELEMENTARY_5_RELATION_SERIES_LIST,
+  ...ELEMENTARY_6_NUMBER_SERIES_LIST,
+  ...ELEMENTARY_6_FRACTION_SERIES_LIST,
   RATIO_BASIC_SERIES,
   ...NUMBERS_EXPRESSIONS_SERIES_LIST,
   ...FUNCTIONS_GRAPHS_SERIES_LIST,
