@@ -731,9 +731,9 @@ export default function Play() {
             <span
               className="text-muted truncate"
               style={{ fontSize: "12px", letterSpacing: "0.08em" }}
-              title={series.title}
+              title={series.title.replace(/\$/g, "")}
             >
-              {series.title}
+              <MathText text={series.title} />
             </span>
           </div>
         </nav>
@@ -921,9 +921,9 @@ export default function Play() {
           <span
             className="text-muted truncate"
             style={{ fontSize: "12px", letterSpacing: "0.08em" }}
-            title={series.title}
+            title={series.title.replace(/\$/g, "")}
           >
-            {series.title}
+            <MathText text={series.title} />
           </span>
         </div>
       </nav>

@@ -184,7 +184,7 @@ export default function TeachIndex() {
                           className="font-serif text-foreground truncate"
                           style={{ fontSize: "17px", letterSpacing: "0.04em" }}
                         >
-                          {s.title}
+                          <MathText text={s.title} />
                         </p>
                         <p
                           className="mt-1.5 text-muted truncate"

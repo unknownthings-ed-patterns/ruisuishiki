@@ -212,7 +212,7 @@ export default function SeriesPreview() {
             className="font-serif text-foreground"
             style={{ fontSize: "clamp(28px, 3vw, 36px)", letterSpacing: "0.06em" }}
           >
-            {series.title}
+            <MathText text={series.title} />
           </h1>
           <p
             className="text-muted"
