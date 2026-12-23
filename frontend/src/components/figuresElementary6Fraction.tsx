@@ -102,14 +102,14 @@ function DoubleLine({ max, marks, topName, bottomName }: { max: number; marks: M
 /** mult step1：1m が 4/5kg の鉄のぼう。1/3m のところが □。 */
 export function E6FMultRod() {
   return (
-    <Frame w={440} h={152} label="上に重さ、下に長さをそろえた2本の数直線。長さ1メートルの真上が5分の4キログラム。0と1の間の3分の1メートルの真上が、求める重さで四角" caption="1mを1とみると、□kgはどれだけにあたる？">
+    <Frame w={440} h={152} label="上に重さ、下に長さをそろえた2本の数直線。長さ1メートルの真上が5分の4キログラム。0と1の間の3分の1メートルの真上が、求める重さではてなマーク" caption="1mを1とみると、？kgはどれだけにあたる？">
       <DoubleLine
         max={1.1}
         topName="重さ(kg)"
         bottomName="長さ(m)"
         marks={[
           { at: 0, top: "0", bottom: "0" },
-          { at: 1 / 3, top: "□", bottom: ["1", "3"], ask: true },
+          { at: 1 / 3, top: "？", bottom: ["1", "3"], ask: true },
           { at: 1, top: ["4", "5"], bottom: "1", key: true },
         ]}
       />
@@ -157,7 +157,7 @@ export function E6FMultSquare() {
 /** div step1：1/3m が 2/7kg のパイプ。1m のところが □。 */
 export function E6FDivPipe() {
   return (
-    <Frame w={440} h={152} label="上に重さ、下に長さをそろえた2本の数直線。長さ3分の1メートルの真上が7分の2キログラム。3分の1より右にある1メートルの真上が、求める重さで四角" caption="1mは、わかっている長さの何こ分？">
+    <Frame w={440} h={152} label="上に重さ、下に長さをそろえた2本の数直線。長さ3分の1メートルの真上が7分の2キログラム。3分の1より右にある1メートルの真上が、求める重さではてなマーク" caption="1mは、わかっている長さの何こ分？">
       <DoubleLine
         max={1.1}
         topName="重さ(kg)"
@@ -165,7 +165,7 @@ export function E6FDivPipe() {
         marks={[
           { at: 0, top: "0", bottom: "0" },
           { at: 1 / 3, top: ["2", "7"], bottom: ["1", "3"], key: true },
-          { at: 1, top: "□", bottom: "1", ask: true },
+          { at: 1, top: "？", bottom: "1", ask: true },
         ]}
       />
     </Frame>

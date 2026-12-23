@@ -415,7 +415,7 @@ export const E2_GRAPH_TABLE_SERIES: LearnerSeries = {
       unit: "人",
       unknownLabel: "まだ 書いて いない 人数",
       variationFromPrevious: "inverse",
-      compareWithStepId: "step8",
+      compareWithStepId: "step6",
       hints: [
         { layer: 1, text: "これまでの もんだいと くらべて みよう。ひょうの 数を つかうのは 同じ。きかれて いる 人は、何が ちがう？" },
         { layer: 2, text: "かわったのは、ひょうの 中に いない 人を きかれて いる こと。ひょうの 合計と 組の 人数は、同じに なる？" },

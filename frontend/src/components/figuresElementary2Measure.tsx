@@ -157,11 +157,11 @@ export function E2TVolumeCups() {
   const u = 20;
   const base = 124;
   return (
-    <Frame w={360} h={150} label="太さが同じ2しゅるいのコップ。左は、あをはかった2デシリットルのコップ。右は、いをはかった5デシリットルのコップで、水の高さは左のコップより高い" caption="1ぱい分は、どちらも 同じ？">
+    <Frame w={360} h={150} label="太さが同じ2しゅるいのコップ。左は、アをはかった2デシリットルのコップ。右は、イをはかった5デシリットルのコップで、水の高さは左のコップより高い" caption="1ぱい分は、どちらも 同じ？">
       <Cup x={80} y={base - 2 * u} w={56} h={2 * u} level={1} />
       <Cup x={224} y={base - 5 * u} w={56} h={5 * u} level={1} />
-      <T x={108} y={base + 19} text="あの コップ 2dL" />
-      <T x={252} y={base + 19} text="いの コップ 5dL" />
+      <T x={108} y={base + 19} text="アの コップ 2dL" />
+      <T x={252} y={base + 19} text="イの コップ 5dL" />
     </Frame>
   );
 }
@@ -325,9 +325,9 @@ export function E2TKgClay() {
   const big = r * 2; // 4 つ分の広さ
   const clay = { fill: WARM, stroke: INK, strokeWidth: 1.4 };
   return (
-    <Frame w={440} h={150} label="左に、600グラムのねん土のかたまりが1つ。まん中に、それを同じ重さに分けた4つの丸いねん土。右に、そのうち3つを細長くのばしたものと、丸いままの1つ" caption="形がかわると、何がかわって、何がかわらない？">
+    <Frame w={440} h={150} label="左に、800グラムのねん土のかたまりが1つ。まん中に、それを同じ重さに分けた4つの丸いねん土。右に、そのうち3つを細長くのばしたものと、丸いままの1つ" caption="形がかわると、何がかわって、何がかわらない？">
       <circle cx={52} cy={76} r={big} {...clay} />
-      <T x={52} y={81} text="600g" size={14} />
+      <T x={52} y={81} text="800g" size={14} />
       <T x={52} y={136} text="はじめ" size={12} color={MUTED} />
       <T x={114} y={82} text="→" size={20} />
       {[[156, 54], [200, 54], [156, 98], [200, 98]].map(([x, y]) => (

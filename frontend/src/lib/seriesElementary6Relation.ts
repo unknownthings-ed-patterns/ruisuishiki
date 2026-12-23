@@ -376,7 +376,7 @@ export const E6_PROPORTION_INVERSE_SERIES: LearnerSeries = {
       questionText: "$y$ は $x$ に反比例していて、$x$ が8のとき $y$ は4.5です。$y$ が7.2のとき、$x$ はいくつ？",
       answer: 5,
       unit: "",
-      unknownLabel: "yが12のときのx",
+      unknownLabel: "yが7.2のときのx",
       variationFromPrevious: "inverse",
       compareWithStepId: "step6",
       hints: [

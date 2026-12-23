@@ -288,10 +288,10 @@ export function E5URatioBands() {
 /** ratio step9：0.8 の真上が960円、1 の真上が □円。 */
 export function E5URatioBack() {
   return (
-    <Frame w={440} h={122} label="上にねだん、下に倍をそろえた2本の数直線。0.8の真上が960円。1の真上が、求めるねだんで四角" caption="□円は、960円の右にある？ 左にある？">
+    <Frame w={440} h={122} label="上にねだん、下に倍をそろえた2本の数直線。960円の真下は、いくつにあたるかがわからないので、はてなマーク。その右の1の真上が、求めるねだんで四角" caption="960円は、もとのねだんを1とみると、いくつにあたる？">
       <DoubleLine x0={104} len={280} tail={26} y1={36} y2={84} top="ねだん(円)" bottom="倍" marks={[
         { at: 0, up: "0", down: "0" },
-        { at: 0.8, up: "960", down: "0.8", color: RED },
+        { at: 0.8, up: "960", down: "？", color: RED },
         { at: 1, up: "□", down: "1", color: BLUE },
       ]} />
     </Frame>
