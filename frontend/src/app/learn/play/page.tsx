@@ -1012,10 +1012,25 @@ export default function Play() {
               </p>
               {/* 問題理解の足場図（Step 1 や 質的変化のステップだけに置く、
                   フェードアウトする足場のパタン）。答えは見せず、配置・関係だけを示す。 */}
-              {step.figureMarker && (
+              {step.figureMarker && !step.figureFolded && (
                 <div className="mt-5 -mx-2 sm:-mx-4">
                   <MathBody text={step.figureMarker} />
                 </div>
+              )}
+              {/* 図形の系列：まず自分で図をかいてみる。つまったら開く */}
+              {step.figureMarker && step.figureFolded && (
+                <details key={step.id} className="group mt-5">
+                  <summary
+                    className="inline-flex min-h-11 cursor-pointer list-none items-center rounded-lg border border-border px-4 text-foreground transition-colors hover:border-accent hover:text-accent [&::-webkit-details-marker]:hidden"
+                    style={{ fontSize: "14px", letterSpacing: "0.05em" }}
+                  >
+                    <span className="group-open:hidden">図を見る</span>
+                    <span className="hidden group-open:inline">図を閉じる</span>
+                  </summary>
+                  <div className="-mx-2 sm:-mx-4">
+                    <MathBody text={step.figureMarker} />
+                  </div>
+                </details>
               )}
               <ProblemInkLayer resetKey={`${series.id}:${step.id}`} />
             </section>
@@ -1190,6 +1205,9 @@ export default function Play() {
                       >
                         <MathText text={comparedStep.questionText} />
                       </p>
+                      {series.showComparedFigure && comparedStep.figureMarker && (
+                        <MathBody text={comparedStep.figureMarker} />
+                      )}
                       <p
                         className="mt-2 text-muted tnum"
                         style={{ fontSize: "13px", letterSpacing: "0.05em" }}

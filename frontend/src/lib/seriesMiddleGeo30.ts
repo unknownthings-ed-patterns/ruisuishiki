@@ -28,6 +28,7 @@ import type { LearnerSeries } from "./types";
 /** MA30: 作図（等しい距離の集まり）。 */
 export const MG_CONSTRUCTION_SERIES: LearnerSeries = {
   id: "middle_geo_construction_01",
+  showComparedFigure: true,
   title: "作図（等しい距離の集まり）",
   subtitle:
     "定規とコンパスだけで、垂直二等分線・角の二等分線・垂線を描く——その手順が正しいのはなぜか。$2$ 点から等しい距離、$2$ 辺から等しい距離を手がかりに、交わる $2$ 直線の山場まで $10$ 問。",
@@ -69,7 +70,7 @@ export const MG_CONSTRUCTION_SERIES: LearnerSeries = {
       id: "step2",
       position: 2,
       questionText:
-        "前題の三角形 PAB のまわりの長さ（周の長さ）は何 cm でしょう？",
+        "図のように、長さ $10$ cm の線分 AB の垂直二等分線の上に点 P をとると、PA $=13$ cm でした。三角形 PAB のまわりの長さ（周の長さ）は何 cm でしょう？",
       answer: 36,
       unit: "cm",
       unknownLabel: "△PAB の周の長さ",
@@ -90,6 +91,7 @@ export const MG_CONSTRUCTION_SERIES: LearnerSeries = {
         },
       ],
       formulaPreview: "13 + 13 + 10 = 36",
+      figureMarker: "<<MGS_30_2>>",
     },
     {
       id: "step3",
@@ -170,6 +172,8 @@ export const MG_CONSTRUCTION_SERIES: LearnerSeries = {
         },
       ],
       formulaPreview: "PH = PK → OP は角の二等分線 → 74° ÷ 2 = 37°",
+      figureMarker: "<<MGS_30_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -196,6 +200,8 @@ export const MG_CONSTRUCTION_SERIES: LearnerSeries = {
         },
       ],
       formulaPreview: "I は ∠B の二等分線の上 → AB との距離 = BC との距離 = 3 cm",
+      figureMarker: "<<MGS_30_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -222,6 +228,8 @@ export const MG_CONSTRUCTION_SERIES: LearnerSeries = {
         },
       ],
       formulaPreview: "60° + (90° − 60°) ÷ 2 = 60° + 15° = 75°",
+      figureMarker: "<<MGS_30_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -248,6 +256,8 @@ export const MG_CONSTRUCTION_SERIES: LearnerSeries = {
         },
       ],
       formulaPreview: "15° × 2 × 2 = 60°",
+      figureMarker: "<<MGS_30_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",

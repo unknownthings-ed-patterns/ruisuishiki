@@ -66,13 +66,21 @@ export type LearnerStep = {
    * 「フェードアウトする足場」のパタンに従い、Step 1 や質的変化のステップだけに
    * 置いて、慣れたら図なしで型を抽象的に扱えるように設計する。
    * 答えは見せず、配置・関係だけを示すこと（自得を裏切らない）。
+   * 例外：図形の系列では図が問題文の一部なので、全 step に図を用意する（figureFolded を参照）。
    */
   figureMarker?: string;
+  /**
+   * true なら図を閉じておき、「図を見る」ボタンで開く（図形の系列用・2026-12-23）。
+   * 文から自分で図をかく機会を残しつつ、つまったらすぐ見られるようにする。
+   */
+  figureFolded?: boolean;
 };
 
 /** 学習者が歩く系列。 */
 export type LearnerSeries = {
   id: string;
+  /** true なら、ヒント1の「前の問題」カードに、その問題の図も出す（図形の系列用）。 */
+  showComparedFigure?: boolean;
   title: string;
   subtitle: string;
   /** 文型ID（'P1'等。子どもには出さない）。 */

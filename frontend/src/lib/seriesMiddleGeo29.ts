@@ -34,6 +34,7 @@ import type { LearnerSeries } from "./types";
 /** MA29: 平面図形の基礎と移動（ずらす・回す・裏返す）。 */
 export const MG_MOVE_SERIES: LearnerSeries = {
   id: "middle_geo_move_01",
+  showComparedFigure: true,
   title: "平面図形の基礎と移動",
   subtitle:
     "ずらす・回す・裏返す——形と大きさを変えずに図形を動かすと、長さと角は変わらない。では、裏返しを $2$ 回つなぐと何が起きる？ 平行な軸と交わる軸で確かめる $10$ 問。",
@@ -75,7 +76,7 @@ export const MG_MOVE_SERIES: LearnerSeries = {
       id: "step2",
       position: 2,
       questionText:
-        "前題と同じ平行移動で、$\\angle ABC=47°$ のとき、$\\angle PQR$ は何度でしょう？",
+        "図のように、$\\triangle ABC$ を、点 A が点 P に移るように平行移動して、$\\triangle PQR$ をつくりました（A→P、B→Q、C→R）。$\\angle ABC=47°$ のとき、$\\angle PQR$ は何度でしょう？",
       answer: 47,
       unit: "°",
       unknownLabel: "∠PQR の大きさ",
@@ -96,6 +97,7 @@ export const MG_MOVE_SERIES: LearnerSeries = {
         },
       ],
       formulaPreview: "∠PQR = ∠ABC = 47°",
+      figureMarker: "<<MGS_29_2>>",
     },
     {
       id: "step3",
@@ -149,6 +151,8 @@ export const MG_MOVE_SERIES: LearnerSeries = {
         },
       ],
       formulaPreview: "AD = A′D = 3 cm、AA′ ⊥ ℓ → AA′ = 2 × 3 = 6 cm",
+      figureMarker: "<<MGS_29_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
@@ -176,6 +180,8 @@ export const MG_MOVE_SERIES: LearnerSeries = {
         },
       ],
       formulaPreview: "AA′ = 2 × (A と ℓ の距離) → 11 ÷ 2 = 11/2 cm",
+      figureMarker: "<<MGS_29_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -202,6 +208,8 @@ export const MG_MOVE_SERIES: LearnerSeries = {
         },
       ],
       formulaPreview: "P = 1 → P′ = −1 → P″ = 5 + 6 = 11、PP″ = 10 = 2 × 5",
+      figureMarker: "<<MGS_29_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -234,7 +242,7 @@ export const MG_MOVE_SERIES: LearnerSeries = {
       id: "step8",
       position: 8,
       questionText:
-        "前題と同じように、点 O で交わる $2$ 直線 $\\ell$、$m$ で、$m$ は $\\ell$ を O のまわりに反時計回りに $48°$ 回した位置にあります。$\\ell$、$m$ の順に対称移動を続けた移動を、O を中心とする $1$ 回の反時計回りの回転移動とみるとき、その回転の角は何度でしょう？",
+        "図のように、点 O で交わる $2$ 直線 $\\ell$、$m$ があり、$m$ は $\\ell$ を O のまわりに反時計回りに $48°$ 回した位置にあります。図形を $\\ell$ を対称の軸として対称移動し、続けて $m$ を対称の軸として対称移動します（図では、図形の上の $1$ 点 P が、$\\ell$ で P′ に、$m$ で P″ に移っています）。この $2$ 回の移動を、O を回転の中心とする $1$ 回の反時計回りの回転移動とみるとき、その回転の角は何度でしょう？",
       answer: 96,
       unit: "°",
       unknownLabel: "回転の角",
@@ -255,6 +263,7 @@ export const MG_MOVE_SERIES: LearnerSeries = {
         },
       ],
       formulaPreview: "回転の角 = 2 × 48° = 96°",
+      figureMarker: "<<MGS_29_8>>",
     },
     {
       id: "step9",
@@ -281,6 +290,8 @@ export const MG_MOVE_SERIES: LearnerSeries = {
         },
       ],
       formulaPreview: "交わる角 = 150° ÷ 2 = 75°",
+      figureMarker: "<<MGS_29_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",

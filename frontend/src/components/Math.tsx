@@ -48,6 +48,7 @@ import { Ms28Bag, Ms28Pond, Ms28Bias } from "./figuresMiddleData28";
 import { Ms20Square, Ms20Tilt, Ms20Meno, Ms20Squeeze, Ms20PlusMinus, Ms20RootSide } from "./figuresMiddleSqrt20";
 import { Ms21Area, Ms21Tile, Ms21Rationalize, Ms21RationalizeGloss } from "./figuresMiddleSqrt21";
 import { Ms22Squares, Ms22Rods, Ms22Area, Ms22Parts } from "./figuresMiddleSqrt22";
+import { MG_STEP_FIGURES } from "./figuresMiddleGeoSteps";
 import { E1_FIGURES } from "./figuresElementary1";
 import { splitHissan } from "./Hissan";
 import { E2_FIGURES } from "./figuresElementary2";
@@ -13637,6 +13638,15 @@ export function MathBody({ text }: { text: string }) {
       {paragraphs.map((p, i) => {
         const trimmed = p.trim();
         // 特殊マーカー：図
+        // 中学幾何の各 step の図（figuresMiddleGeoSteps.tsx・2026-12-23）
+        const MgStepFigure = trimmed.startsWith("<<MGS_") ? MG_STEP_FIGURES[trimmed] : undefined;
+        if (MgStepFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <MgStepFigure />
+            </div>
+          );
+        }
         // 小学校1年（figuresElementary1.tsx の E1_FIGURES 表で引く・2026-12-18）
         const E1Figure = trimmed.startsWith("<<E1_") ? E1_FIGURES[trimmed] : undefined;
         if (E1Figure) {
