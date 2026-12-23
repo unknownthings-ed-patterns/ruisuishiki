@@ -100,7 +100,7 @@ export const E3_TIMES_EXTEND_SERIES: LearnerSeries = {
       compareWithStepId: "step3",
       hints: [
         { layer: 1, text: "前の問題とくらべてみよう。何が同じで、何がちがう？" },
-        { layer: 2, text: "かわったのは、だんと分け方だけ。8の5つ分と、8の2つ分は、それぞれいくつ？" },
+        { layer: 2, text: "かわったのは、だんと分け方と、分けたかけ算の答えが書いてないこと。8の5つ分と、8の2つ分は、それぞれいくつ？" },
         { layer: 3, text: "$8\\times5=40$、$8\\times2=16$。あわせて $40+16=56$。答えは56。分けるところがかわっても、分けてたせばもとの答えになる。" },
       ],
       formulaPreview: "$8\\times7=40+16=56$",
@@ -198,7 +198,7 @@ export const E3_TIMES_EXTEND_SERIES: LearnerSeries = {
       unit: "",
       unknownLabel: "$3\\times14$ の答え",
       variationFromPrevious: "composite",
-      compareWithStepId: "step9",
+      compareWithStepId: "step8",
       hints: [
         { layer: 1, text: "これまでの問題とくらべてみよう。分ける道と入れかえる道、どこが同じで、どこがちがう？" },
         { layer: 2, text: "かわったのは、かける数のほうが10より大きいこと。2つの道で、同じ答えになる？" },
@@ -363,7 +363,7 @@ export const E3_DIVISION_SERIES: LearnerSeries = {
       compareWithStepId: "step5",
       hints: [
         { layer: 1, text: "前の問題とくらべてみよう。こんどは、どんな数が出てくる？" },
-        { layer: 2, text: "かわったのは、わられる数が0になったこと。4人分あわせて0こになる1人分は、何こ？" },
+        { layer: 2, text: "かわったのは、1人分のほうを聞かれていて、わられる数が0であること。4人分あわせて0こになる1人分は、何こ？" },
         { layer: 3, text: "1人分を□ことすると $\\square\\times4=0$。九九を広げたときの $0\\times4=0$ から、□は0。$0\\div4=0$。答えは0こ。「0こは分けられない」のではなく、「1人分が0こ」。0をわっても答えは0。わり算はかけ算の□を見つける計算なので、0のときもかけ算で見つかる。" },
       ],
       formulaPreview: "$0\\div4=0$（$0\\times4=0$）",
@@ -380,7 +380,7 @@ export const E3_DIVISION_SERIES: LearnerSeries = {
       compareWithStepId: "step6",
       hints: [
         { layer: 1, text: "前の問題とくらべてみよう。2年の[分数]と、わり算。何が同じ？" },
-        { layer: 2, text: "かわったのは、「何cmずつ」ではなく「四分の一」と言っていること。同じ長さに4つに分けるのは、4人に同じ数ずつ分けるのとにている？" },
+        { layer: 2, text: "かわったのは、「1人分」ではなく「四分の一」と言っていること。同じ長さに4つに分けるのは、4人に同じ数ずつ分けるのとにている？" },
         { layer: 3, text: "同じ長さに4つに分けた1つ分なので、1人分をもとめるわり算と同じ。$\\square\\times4=32$、4のだんで $4\\times8=32$。$32\\div4=8$。答えは8cm。たしかめると、8cmの4つ分（4ばい）で32cm。**もとの大きさの $\\frac{1}{4}$ は、もとの大きさを4でわればもとめられる**。" },
       ],
       formulaPreview: "$32\\div4=8$（32cmの $\\frac{1}{4}$）",
@@ -587,8 +587,8 @@ export const E3_REMAINDER_SERIES: LearnerSeries = {
     {
       id: "step6",
       position: 6,
-      questionText: "画用紙が38まいあります。6人に同じ数ずつ配ります。1人分は何まいになりますか。",
-      answer: 6,
+      questionText: "画用紙が45まいあります。6人に同じ数ずつ、できるだけ多く配ります。1人分は何まいになりますか。",
+      answer: 7,
       unit: "まい",
       unknownLabel: "1人分の画用紙",
       variationFromPrevious: "same",
@@ -596,9 +596,9 @@ export const E3_REMAINDER_SERIES: LearnerSeries = {
       hints: [
         { layer: 1, text: "前の問題とくらべてみよう。何が同じで、何がちがう？" },
         { layer: 2, text: "かわったのは、1人分を聞いていること。6人に1まいずつ配っていくと、何回配れる？" },
-        { layer: 3, text: "1人分を□まいとすると、6人分で $\\square\\times6$ まい。6のだんで38をこえない一番大きい答えは $6\\times6=36$。1人分は6まいで、$38-36=2$ で2まいあまる。$38\\div6=6$ あまり $2$。答えは6まい。1人分をもとめるときも、あまりはわる数より小さい（2まいでは、6人にもう1まいずつ配れない）。" },
+        { layer: 3, text: "1人分を□まいとすると、6人分で $\\square\\times6$ まい。6のだんで45をこえない一番大きい答えは $6\\times7=42$。1人分は7まいで、$45-42=3$ で3まいあまる。$45\\div6=7$ あまり $3$。答えは7まい。1人分をもとめるときも、あまりはわる数より小さい（3まいでは、6人にもう1まいずつ配れない）。" },
       ],
-      formulaPreview: "$38\\div6=6$ あまり $2$",
+      formulaPreview: "$45\\div6=7$ あまり $3$",
     },
     {
       id: "step7",
@@ -757,7 +757,7 @@ export const E3_MULT_COLUMN_SERIES: LearnerSeries = {
       compareWithStepId: "step1",
       hints: [
         { layer: 1, text: "前の問題とくらべてみよう。何が同じで、何がちがう？" },
-        { layer: 2, text: "かわったのは、数だけ。60は10がいくつ？ その4つ分では、10がいくつになる？" },
+        { layer: 2, text: "かわったのは、お話がなくなって式だけになったことと、数。60は10がいくつ？ その4つ分では、10がいくつになる？" },
         { layer: 3, text: "60は10が6こ。4つ分では10が $6\\times4=24$ こ。10が24こで240。答えは240。九九の答えが2けたになっても、10をもとにする考えは同じ。" },
       ],
       formulaPreview: "10が $6\\times4=24$ こ ＝ 240",

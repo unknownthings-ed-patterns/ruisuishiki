@@ -189,7 +189,7 @@ export const E1_ORDER_SERIES: LearnerSeries = {
       unit: "にん",
       unknownLabel: "あいだの こ",
       variationFromPrevious: "composite",
-      compareWithStepId: "step9",
+      compareWithStepId: "step8",
       hints: [
         { layer: 1, text: "これまでの もんだいと くらべて みよう。れつを わけて かんがえるのは おなじ。わける ところは、なにが ちがう？" },
         { layer: 2, text: "かわったのは、まえからと うしろからの、2つの ばしょが でて くる こと。まるを 15こ かいて、2りの ばしょに しるしを つけると、れつは いくつに わかれる？" },
@@ -208,7 +208,7 @@ export const E1_ORDER_SERIES: LearnerSeries = {
 
 - **5にん**：あつまりの おおきさ。5にん みんなの こと
 - **まえから 5ばんめ**：1つの ばしょ。そこに いるのは 1にん
-- どちらの はしから かぞえたかで、おなじ こでも なんばんめかは かわる
+- どちらの はしから かぞえたかで、おなじ こでも なんばんめかは かわる ことが ある
 
 「なんばんめ」は、そのままでは たしたり ひいたり できません。「まえから 5ばんめ」を「そこまでで 5にん」に いいかえると、けいさんできます。
 
