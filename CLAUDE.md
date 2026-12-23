@@ -38,7 +38,7 @@
 3. `推理式指導算術MVP仕様書（第3弾）.md`（第3弾・実装仕様書）
 4. `推理式指導算術実装フェーズからの還流（第4弾）.md`（第4弾・レビュー所見＋動的生成と手書き実装のピボット調整＋ヒント drift の教訓）
 
-これら3文書とコードに齟齬があれば、**文書が正**。コードが文書と違うことをしているなら、コード修正か文書修正のどちらかを判断する必要がある。
+これら4文書とコードに齟齬があれば、**文書が正**。コードが文書と違うことをしているなら、コード修正か文書修正のどちらかを判断する必要がある。
 
 ## 中核原則（実装の判断軸）
 
@@ -125,77 +125,33 @@
 ### コミット前の機械チェック（最重要）
 
 ```bash
-# 0) ヒント3層の「比較の指さし」準拠を機械監査（最優先）
-python3 scripts/audit_hints.py                  # 全系列の準拠率と要修正系列の一覧
-python3 scripts/audit_hints.py seriesAdvanced.ts # 特定ファイルのみ。対象系列が ✅(L1違反=0) か確認
-# ↑ ドリフト一括是正の手順とお手本・残タスクは docs/hint_rewrite_handoff.md（Opus 引き継ぎ）
-
-# 1) ヒント Layer 1 の比較指さし検証（新規系列の hints のうち、step1 以外）
-grep -nE 'layer: 1' src/lib/seriesAdvanced.ts | head  # 該当 Layer 1 を目視で「前題と」「比べてみよう」「何が同じ／違う」のいずれかが含まれることを確認
-
-# 2) 辞書 3 セクション audit（meaning / scenes / relatedTerms）
-python3 -c "import re; ..."  # feedback_glossary_series_content_philosophy.md の audit スクリプトを使う
-
-# 3) MathText 経由の描画 audit
-grep -nE '\{(entry|series|step)\.[a-zA-Z]+\}' src/app/learn/ src/components/  # authored 文字列の直書きがないか
-
-# 4) 5 オペレータが全部入っているか
-grep -nE 'variationFromPrevious: "(inverse|plus_alpha)"' src/lib/seriesAdvanced.ts  # 逆と＋αが含まれているか
-
-# 5) 下付き・特殊記法は既存系列の実績記法に揃える（nCr は $_n\mathrm{C}_r$。$__ の二重下線は KaTeX 二重下付きエラー）
-grep -n '\$__' src/lib/series*.ts src/lib/glossary.ts  # ヒット 0 であること
-
-# 6) 丸めた小数を答えさせていないか（判定は TOL=1e-6 厳密。「約」「四捨五入」で答えを作らない）
-#    条件つき例外（統計的な推測ユニット。詳細は backbone の C1 追補8）：
-#      ○ 整数の檻（「条件を満たす最小の人数・個数・題数」＝丸めではなく檻なので厳密）
-#      ○ 一意に決まる有限小数の丸め（丸める前の値が厳密で、questionText が丸める位置を明記）
-#      ○ 「四捨五入せず、そのままの小数で答えてください」（いちばん安全）
-#      × 中間で丸めさせる型・丸め方の順序で結果が変わる型
-grep -nE '四捨五入|およそ.*答え|約 ?[0-9]+\.[0-9]+ ?(と答|で答)' src/lib/series*.ts
-
-# 7) 辞書のキーに「・」を含むなら引用符で囲む（JS 識別子に使えない文字）
-#    npx tsc --noEmit は通ってしまい、npm run build ではじめて落ちる——build まで必ず走らせる
-grep -nE '^  [^"'"'"' ][^:]*・[^:]*: \{' src/lib/glossary.ts   # ヒット 0 であること
-
-# 8) 設計用語が学習者に露出していないか（derivation の定型見出し「ここが胚細胞」だけは例外）
-grep -nE '必然性の1問|合流 ?step|材料置換|オペレータ|C1[0-9]|Q[1-8]' src/lib/series*.ts
-
-# 9) 数式の外に素の角括弧 [ ] を書いていないか（用語リンクに食われて角括弧が消える）
-#    評価の角括弧 [F(x)]_a^b を書きたいときは、必ず $...$ / $$...$$ の中に入れる。
-#    formulaPreview は素のテキストなので、角括弧を使わない書き方にする
-python3 -c "
-import re,sys
-s=open('src/lib/seriesCalculus.ts',encoding='utf-8').read()   # ← 対象ファイル
-g=set(re.findall(r'^  \"?([^\s\":]+)\"?: \{', open('src/lib/glossary.ts',encoding='utf-8').read(), re.M))
-bad=set()
-for f in re.findall(r'(?:formulaPreview|questionText|text):\s*\n?\s*\"((?:[^\"\\\\]|\\\\.)*)\"', s):
-    t=re.sub(r'\\\$\\\$[^\\\$\n]*\\\$\\\$','',f.replace('\\\\n','\n')); t=re.sub(r'\\\$[^\\\$\n]*\\\$','',t)
-    bad|={m for m in re.findall(r'\[([^\[\]\n]{1,20})\]',t) if m not in g}
-print('数式の外にある、辞書に無い [ ]:', sorted(bad) or 'なし')"
-
-# 10) 辞書のキーが数字で始まるなら引用符で囲む（「6分の1公式」等。JS 識別子に使えない）
-grep -nE '^  [0-9][^:]*: \{' src/lib/glossary.ts   # ヒット 0 であること
-
-# 11) 背骨の辞書節で「既存」と書いた語が本当に実在するか（新規／更新の振り分け確認）
-#     引用符つきキー（"1対1の対応" など数字始まり・「・」入り）も拾う形で引くこと。
-#     ?" を落とすと既存語を「新規」と誤判定する（C16 の修正・2026-08-24）
-for t in 用語1 用語2; do printf "%s:%s " "$t" "$(grep -cE "^  \"?${t}\"?: \{" src/lib/glossary.ts)"; done
-
-# 12) derivation（バッククォート）の中に、未エスケープの ${ が無いか
-#    ${}_n\mathrm{C}_r のような記法を derivation に書くと ${ が JS のテンプレート補間と
-#    衝突して tsc が TS1109 で落ちる。questionText（二重引用符）では通るので気づきにくい。
-#    回避は \${} とエスケープするか、$\;{}_n\mathrm{C}_r$ と間に何か挟む。
-python3 -c "
-import re,sys
-s=open('src/lib/seriesXxx.ts',encoding='utf-8').read()   # ← 対象ファイル
-print('derivation 内の未エスケープ \${:', len(re.findall(r'(?<!\\\\)\\\$\{', s)))"
-
-# 13) 本文が書いた「計算の内訳」の和が合っているか（quality_bar の 層7）
-#    formulaPreview と L3 に「a + b + c = S」型の式を書いたら、左辺を実際に足して照合する。
-#    answer の検算では絶対に見つからない種類の欠陥（実例：0 + 8 + 75 + 49 = 140 と書いていた）
+python3 scripts/precommit_audit.py seriesXxx.ts      # 新しく書いた系列を指定（[4][9] がゲートになる）
+python3 scripts/precommit_audit.py                   # 全系列スイープ（既存の積み残しの棚卸し）
+python3 scripts/precommit_audit.py --terms 中点 内分   # 背骨で「既存」と書いた辞書語の実在確認（11）
+cd frontend && npm run build && npm test             # tsc だけでは落ちない型がある。build まで必ず走らせる
 ```
 
-これらを通してから commit / push する。
+`NG` が 0 になり、`要目視` の項目を自分の目で確かめてから commit / push する。
+**13 本のチェックの実体は `scripts/precommit_audit.py`**（何をどう見るかはスクリプト内のコメントが正）。
+チェックを足すときは、下の表とスクリプトの両方を更新する。
+
+守っている原則（スクリプトが見ているもの）:
+
+| # | 何を守るか | 落ちるとどうなるか |
+|---|---|---|
+| 0,1 | ヒント Layer 1 は「比較の指さし」。解説・公式名・部分計算・答えの示唆を出さない | 中核ふるまいの裏切り（第2弾§10・第3弾§6.3.2） |
+| 2 | 辞書は 3 セクション（meaning / scenes / relatedTerms）。短い用語でも省略しない | 「ストブだから省略」は 2026-06-22 に指摘された逸脱 |
+| 3 | authored 文字列は MathText / MathBody を通す | 裸の `$` が学習者に見える |
+| 4 | 5 オペレータを **各系列に最低 1 問ずつ**（系列単位の確認は目視） | 変化の型が痩せる |
+| 5,7,10 | `$__` を使わない／辞書キーの「・」と数字始まりは引用符で囲む | KaTeX 二重下付きエラー／`tsc` は通るのに `build` で落ちる |
+| 6 | 丸めた小数を答えさせない（判定は TOL=1e-6 厳密）。例外＝整数の檻／一意に決まる有限小数の丸め（`questionText` に位置を明記）／「四捨五入せず」の明示。中間で丸めさせる型・丸め方の順序で結果が変わる型は不可（C1 追補8） | 正しい答えが弾かれる |
+| 8 | 設計用語を学習者に見せない（`derivation` の定型見出し「ここが胚細胞」だけ例外） | F1 |
+| 9 | 数式の外に素の角括弧を書かない（評価の `[F(x)]_a^b` は必ず `$...$` の中へ。`formulaPreview` は素のテキストなので角括弧を使わない書き方にする） | 用語リンクに食われて角括弧が消える |
+| 11 | 背骨で「既存」と書いた辞書語が実在するか。引用符つきキー（`"1対1の対応"` 等）も拾う | 既存語を「新規」と誤判定する（C16 の修正・2026-08-24） |
+| 12 | `derivation` の中の `${` はエスケープする（`\${}` か `$\;{}_n\mathrm{C}_r$ と間を空ける） | `tsc` が TS1109 で落ちる。`questionText` では通るので気づきにくい |
+| 13 | 本文に書いた「a + b + c = S」型の内訳の和を実際に足して照合する | `answer` の検算では絶対に見つからない欠陥（実例：`0 + 8 + 75 + 49 = 140` と書いていた） |
+
+ドリフト一括是正の手順・お手本・残タスクは `docs/hint_rewrite_handoff.md`（Opus 引き継ぎ）。
 
 **authored 文字列がどの経路で描画されるか**（2026-08-15 に 2 件の漏れを修正して確定）：
 
