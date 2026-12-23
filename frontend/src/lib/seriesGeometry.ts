@@ -21,6 +21,7 @@ import type { LearnerSeries } from "./types";
 /** GEO1: 角の二等分線と比（角の情報が辺の比に翻訳される）。 */
 export const GEO_BISECTOR_SERIES: LearnerSeries = {
   id: "algebra1_geo_bisector_01",
+  showComparedFigure: true,
   title: "角の二等分線と比",
   subtitle:
     "数Ⅰ・A 図形の性質より — 角を半分に切ると向かいの辺が辺の比で切れる。平行線と比から外角・面積比まで $10$ 問。",
@@ -52,11 +53,12 @@ export const GEO_BISECTOR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$DE \\parallel BC$ なので $AD : DB = AE : EC$。$4 : 6 = 6 : EC$ だから $EC = \\dfrac{6 \\times 6}{4} = 9$。平行線があると、片方の辺の切られ方（比）が、もう片方の辺にそっくり乗り移る——この「比を運ぶ」働きが、この系列ぜんぶの土台になる。",
+          text: "$DE \\parallel BC$ なので、左の辺の比 $4 : 6$ が、図の赤い矢印のように右の辺へ移る。$AD : DB = AE : EC$、つまり $4 : 6 = 6 : EC$。だから $EC = \\dfrac{6 \\times 6}{4} = 9$。平行線があると、片方の辺の切られ方（比）が、もう片方の辺にそっくり乗り移る——この「比を運ぶ」働きが、この系列ぜんぶの土台になる。",
+          figure: "<<HGH_algebra1_geo_bisector_01_1>>",
         },
       ],
       formulaPreview: "DE∥BC → AD:DB = AE:EC → 4:6 = 6:EC → EC = 9",
-      figureMarker: "<<GEO_PARA_RATIO>>",
+      figureMarker: "<<HGS_algebra1_geo_bisector_01_1>>",
     },
     {
       id: "step2",
@@ -79,10 +81,13 @@ export const GEO_BISECTOR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ $AD : DB = AE : EC$。$15 : DB = 10 : 4$ だから $DB = \\dfrac{15 \\times 4}{10} = 6$。どちら向きにも同じ式で写せる——比の関係は双方向の翻訳になっている。",
+          text: "前題と同じ $AD : DB = AE : EC$。今度は図の赤い矢印のように、右の辺の $10 : 4$ を左の辺へ運ぶ。$15 : DB = 10 : 4$ だから $DB = \\dfrac{15 \\times 4}{10} = 6$。どちら向きにも同じ式で写せる——比の関係は双方向の翻訳になっている。",
+          figure: "<<HGH_algebra1_geo_bisector_01_2>>",
         },
       ],
       formulaPreview: "AD:DB = AE:EC → 15:DB = 10:4 → DB = 6",
+      figureMarker: "<<HGS_algebra1_geo_bisector_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -106,11 +111,12 @@ export const GEO_BISECTOR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "角の二等分線の性質：$BP : PC = AB : AC$。$B$ を端に持つ $BP$ の相方は $B$ につながる辺 $AB$、$C$ を端に持つ $PC$ の相方は $C$ につながる辺 $AC$。だから $BP : PC = 8 : 6 = 4 : 3$、分数で $\\dfrac{BP}{PC} = \\dfrac{4}{3}$。角を半分に切った情報が、辺の比に翻訳された——ここがこの系列の質的な転換点。",
+          text: "平行線がないなら、自分でかき足す。図の赤い線のように、$C$ を通り $AP$ に平行な直線を引き、$BA$ の延長との交点を $D$ とする。平行だから $\\angle ADC = \\angle BAP$（同位角）、$\\angle ACD = \\angle PAC$（錯角）。$AP$ は二等分線で $\\angle BAP = \\angle PAC$ なので、点の印の $4$ つの角はぜんぶ等しい。すると三角形 $ACD$ は二等辺三角形で、$AD = AC = 6$。平行線は比を運ぶから $BP : PC = BA : AD$。$AD$ を $AC$ に置きかえると、角の二等分線の性質 $BP : PC = AB : AC$ になる。$B$ を端に持つ $BP$ の相方は $B$ につながる辺 $AB$、$C$ を端に持つ $PC$ の相方は $C$ につながる辺 $AC$。だから $BP : PC = 8 : 6 = 4 : 3$、分数で $\\dfrac{BP}{PC} = \\dfrac{4}{3}$。角を半分に切った情報が、辺の比に翻訳された——ここがこの系列の質的な転換点。",
+          figure: "<<HGH_algebra1_geo_bisector_01_3>>",
         },
       ],
       formulaPreview: "BP:PC = AB:AC = 8:6 = 4:3",
-      figureMarker: "<<GEO_BISECTOR>>",
+      figureMarker: "<<HGS_algebra1_geo_bisector_01_3>>",
     },
     {
       id: "step4",
@@ -134,10 +140,13 @@ export const GEO_BISECTOR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ $BP : PC = AB : AC = 9 : 12 = 3 : 4$。よって $\\dfrac{BP}{PC} = \\dfrac{3}{4}$。今度は $P$ が $BC$ の真ん中より $B$ 寄りになる——二等分線は**短い辺の側**に寄る。比の向きは「端の頂点につながる辺が相方」で確かめられる。",
+          text: "図の同じ色どうしが相方：赤は $B$ につながる $BP$ と $AB$、青は $C$ につながる $PC$ と $AC$。前題と同じ $BP : PC = AB : AC = 9 : 12 = 3 : 4$。よって $\\dfrac{BP}{PC} = \\dfrac{3}{4}$。今度は $P$ が $BC$ の真ん中（図の点線）より $B$ 寄りになる——二等分線は**短い辺の側**に寄る。比の向きは「端の頂点につながる辺が相方」で確かめられる。",
+          figure: "<<HGH_algebra1_geo_bisector_01_4>>",
         },
       ],
       formulaPreview: "BP:PC = AB:AC = 9:12 = 3:4",
+      figureMarker: "<<HGS_algebra1_geo_bisector_01_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
@@ -160,10 +169,13 @@ export const GEO_BISECTOR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$BP : PC = AB : AC$ より $5 : 2 = AB : 6$。だから $AB = \\dfrac{6 \\times 5}{2} = 15$。前題までと同じ $1$ 本の関係式が、向きを変えるだけで「辺の長さを言い当てる」道具にもなる——翻訳は逆向きにも使える。",
+          text: "図の赤い矢印のように、今度は $BC$ の上の比を $2$ 辺へ写す。$BP : PC = AB : AC$ より $5 : 2 = AB : 6$。だから $AB = \\dfrac{6 \\times 5}{2} = 15$。前題までと同じ $1$ 本の関係式が、向きを変えるだけで「辺の長さを言い当てる」道具にもなる——翻訳は逆向きにも使える。",
+          figure: "<<HGH_algebra1_geo_bisector_01_5>>",
         },
       ],
       formulaPreview: "BP:PC = AB:AC → 5:2 = AB:6 → AB = 15",
+      figureMarker: "<<HGS_algebra1_geo_bisector_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -186,10 +198,13 @@ export const GEO_BISECTOR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$BP : PC = AB : AC = 12 : 8 = 3 : 2$。$BC = 15$ を $3 : 2$ に配分して $BP = 15 \\times \\dfrac{3}{3+2} = 9$。比が出れば、全体の長さを掛けるだけで実際の長さに降りられる——「比 → 実長」への一段が加わった。",
+          text: "$BP : PC = AB : AC = 12 : 8 = 3 : 2$。$BC = 15$ を $3 : 2$ に配分する。図のように $15$ を $3 + 2 = 5$ 等分すると $1$ つぶんは $3$ で、$BP$ は赤い $3$ つぶん。式なら $BP = 15 \\times \\dfrac{3}{3+2} = 9$。比が出れば、全体の長さを掛けるだけで実際の長さに降りられる——「比 → 実長」への一段が加わった。",
+          figure: "<<HGH_algebra1_geo_bisector_01_6>>",
         },
       ],
       formulaPreview: "BP:PC = 12:8 = 3:2 → BP = 15 × 3/5 = 9",
+      figureMarker: "<<HGS_algebra1_geo_bisector_01_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -213,11 +228,12 @@ export const GEO_BISECTOR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "外角の二等分線の性質：$BQ : QC = AB : AC = 9 : 6 = 3 : 2$（$Q$ は $BC$ を $3 : 2$ に外分）。分数で $\\dfrac{BQ}{QC} = \\dfrac{3}{2}$。内角なら [内分]、外角なら [外分]——半分に切る角を取り替えると、分点が辺の内から外へ飛び出すが、比の式は $1$ 文字も変わらない。",
+          text: "Step 3 と同じ手が使える。図の赤い線のように、$C$ を通り $AQ$ に平行な直線を引き、$AB$ との交点を $D$ とする。平行だから、$\\angle ADC$ は外角の上の半分と等しく（同位角）、$\\angle ACD$ は下の半分 $\\angle QAC$ と等しい（錯角）。半分どうしは等しいので $\\angle ADC = \\angle ACD$。だから $AD = AC = 6$。平行線は比を運ぶから $BQ : QC = BA : AD$。これが外角の二等分線の性質：$BQ : QC = AB : AC = 9 : 6 = 3 : 2$（$Q$ は $BC$ を $3 : 2$ に外分）。分数で $\\dfrac{BQ}{QC} = \\dfrac{3}{2}$。内角なら [内分]、外角なら [外分]——半分に切る角を取り替えると、分点が辺の内から外へ飛び出すが、比の式は $1$ 文字も変わらない。",
+          figure: "<<HGH_algebra1_geo_bisector_01_7>>",
         },
       ],
       formulaPreview: "外角の二等分線 → BQ:QC = AB:AC = 9:6 = 3:2（外分）",
-      figureMarker: "<<GEO_BISECTOR_EXT>>",
+      figureMarker: "<<HGS_algebra1_geo_bisector_01_7>>",
     },
     {
       id: "step8",
@@ -241,10 +257,13 @@ export const GEO_BISECTOR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$BQ : QC = AB : AC = 10 : 4 = 5 : 2$。よって $\\dfrac{BQ}{QC} = \\dfrac{5}{2}$。ちなみに $AB = AC$（二等辺）だと外角の二等分線は $BC$ と平行になり、$Q$ が存在しない——比が $1 : 1$ の外分がありえないことと対応している。",
+          text: "図の赤い平行線で、前題と同じく $AD = AC = 4$。$BQ : QC = BA : AD = AB : AC = 10 : 4 = 5 : 2$。よって $\\dfrac{BQ}{QC} = \\dfrac{5}{2}$。ちなみに $AB = AC$（二等辺）だと外角の二等分線は $BC$ と平行になり、$Q$ が存在しない——比が $1 : 1$ の外分がありえないことと対応している。",
+          figure: "<<HGH_algebra1_geo_bisector_01_8>>",
         },
       ],
       formulaPreview: "BQ:QC = AB:AC = 10:4 = 5:2",
+      figureMarker: "<<HGS_algebra1_geo_bisector_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -267,10 +286,13 @@ export const GEO_BISECTOR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "内角：$BP : PC = 6 : 3 = 2 : 1$ だから $PC = 6 \\times \\dfrac{1}{3} = 2$。外角：$BQ : QC = 2 : 1$ の外分なので $BQ = BC + CQ$ より $CQ = BC = 6$。よって $PQ = PC + CQ = 2 + 6 = 8$。内分点と外分点——$2$ つの翻訳を同じ直線の上で組み合わせて、初めて届く長さ。",
+          text: "内角：$BP : PC = 6 : 3 = 2 : 1$ だから $PC = 6 \\times \\dfrac{1}{3} = 2$。外角：$BQ : QC = 2 : 1$ の外分なので $BQ = 2CQ$。$BQ = BC + CQ$ だから $BC + CQ = 2CQ$、つまり $CQ = BC = 6$。図の赤い $2$ 本を $C$ でつないで $PQ = PC + CQ = 2 + 6 = 8$。内分点と外分点——$2$ つの翻訳を同じ直線の上で組み合わせて、初めて届く長さ。",
+          figure: "<<HGH_algebra1_geo_bisector_01_9>>",
         },
       ],
       formulaPreview: "PC = 2（内分）・CQ = 6（外分） → PQ = 2 + 6 = 8",
+      figureMarker: "<<HGS_algebra1_geo_bisector_01_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -294,10 +316,13 @@ export const GEO_BISECTOR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "高さが共通なので $\\dfrac{\\triangle ABP}{\\triangle APC} = \\dfrac{BP}{PC} = \\dfrac{AB}{AC} = \\dfrac{7}{5}$。つまり $\\dfrac{7}{5}$ 倍。「底辺の比 ＝ 面積の比」という乗り換えは、次の系列（チェバの定理）で証明の主役になる——角の比が辺の比になり、辺の比が面積の比になる。翻訳の鎖はまだ先へ続く。",
+          text: "図の赤い点線のように、$A$ から下ろした高さは $2$ つの三角形に共通。だから $\\dfrac{\\triangle ABP}{\\triangle APC} = \\dfrac{BP}{PC} = \\dfrac{AB}{AC} = \\dfrac{7}{5}$。つまり $\\dfrac{7}{5}$ 倍。「底辺の比 ＝ 面積の比」という乗り換えは、次の系列（チェバの定理）で証明の主役になる——角の比が辺の比になり、辺の比が面積の比になる。翻訳の鎖はまだ先へ続く。",
+          figure: "<<HGH_algebra1_geo_bisector_01_10>>",
         },
       ],
       formulaPreview: "高さ共通 → S(ABP):S(APC) = BP:PC = AB:AC = 7:5",
+      figureMarker: "<<HGS_algebra1_geo_bisector_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 角をちょうど半分に切っただけなのに、なぜ**向かいの辺**まで『となりの $2$ 辺の比』のとおりに切れてしまう？ 角の情報は、どうやって長さの比に翻訳される？
@@ -369,6 +394,7 @@ $BP : PC = 4 : 3$ と分かっても、$BP$ が $4$ cm とは限りません。�
 /** GEO2: チェバの定理（一周の不変量）。 */
 export const GEO_CEVA_SERIES: LearnerSeries = {
   id: "geo_ceva_01",
+  showComparedFigure: true,
   title: "チェバの定理",
   subtitle:
     "数Ⅰ・A 図形の性質より — 三角形の中の $1$ 点が $3$ 辺の切られ方を『積 $= 1$』で縛る。面積比の入口からチェバの定理・内心の存在まで $10$ 問。",
@@ -401,11 +427,12 @@ export const GEO_CEVA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "頂点 $A$ が共通で、底辺 $BD$・$DC$ が同じ直線 $BC$ 上にあるので、$2$ つの三角形の高さは等しい。高さが同じ三角形どうしの面積の比は底辺の比そのもの：$\\dfrac{\\triangle ABD}{\\triangle ADC} = \\dfrac{BD}{DC} = \\dfrac{3}{5}$。つまり $\\dfrac{3}{5}$ 倍。『高さが共通なら面積の比 ＝ 底辺の比』——この $1$ 枚の部品が、これから三角形の中を一周する式の土台になる。",
+          text: "頂点 $A$ が共通で、底辺 $BD$・$DC$ が同じ直線 $BC$ 上にあるので、$2$ つの三角形の高さは等しい（図の赤い点線）。高さが同じ三角形どうしの面積の比は底辺の比そのもの：$\\dfrac{\\triangle ABD}{\\triangle ADC} = \\dfrac{BD}{DC} = \\dfrac{3}{5}$。つまり $\\dfrac{3}{5}$ 倍。『高さが共通なら面積の比 ＝ 底辺の比』——この $1$ 枚の部品が、これから三角形の中を一周する式の土台になる。",
+          figure: "<<HGH_geo_ceva_01_1>>",
         },
       ],
       formulaPreview: "高さ共通 → S(ABD):S(ADC) = BD:DC = 3:5",
-      figureMarker: "<<GEO_AREA_RATIO>>",
+      figureMarker: "<<HGS_geo_ceva_01_1>>",
     },
     {
       id: "step2",
@@ -429,11 +456,12 @@ export const GEO_CEVA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "三角形の中で $3$ 本の線が $1$ 点で交わるとき、$3$ つの辺の分けられ方は『一周すると比の積が $1$』という $1$ 本の式で縛られる（[チェバの定理]）。頂点 $A$ から辺づたいに寄り道して一周する：$A \\to F \\to B \\to D \\to C \\to E \\to A$。通る順に『手前 : 奥』の比を並べて $\\dfrac{AF}{FB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} = 1$。ここに $\\dfrac{2}{3} \\cdot \\dfrac{5}{6} \\cdot \\dfrac{CE}{EA} = 1$ を入れる。$\\dfrac{2}{3} \\cdot \\dfrac{5}{6} = \\dfrac{10}{18}$ だから $\\dfrac{CE}{EA} = \\dfrac{18}{10} = \\dfrac{9}{5}$。$2$ 辺の切られ方さえ決まれば $3$ 本目は自動で決まる——これが『$1$ 点で交わる』ことの正体で、この系列の核心の転換点。",
+          text: "三角形の中で $3$ 本の線が $1$ 点で交わるとき、$3$ つの辺の分けられ方は『一周すると比の積が $1$』という $1$ 本の式で縛られる（[チェバの定理]）。図の赤い矢印のように、頂点 $A$ から辺づたいに寄り道して一周する：$A \\to F \\to B \\to D \\to C \\to E \\to A$。通る順に『手前 : 奥』の比を並べて $\\dfrac{AF}{FB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} = 1$。ここに $\\dfrac{2}{3} \\cdot \\dfrac{5}{6} \\cdot \\dfrac{CE}{EA} = 1$ を入れる。$\\dfrac{2}{3} \\cdot \\dfrac{5}{6} = \\dfrac{10}{18}$ だから $\\dfrac{CE}{EA} = \\dfrac{18}{10} = \\dfrac{9}{5}$。$2$ 辺の切られ方さえ決まれば $3$ 本目は自動で決まる——これが『$1$ 点で交わる』ことの正体で、この系列の核心の転換点。",
+          figure: "<<HGH_geo_ceva_01_2>>",
         },
       ],
       formulaPreview: "AF/FB · BD/DC · CE/EA = 1 → 2/3 · 5/6 · CE/EA = 1 → CE/EA = 9/5",
-      figureMarker: "<<GEO_CEVA>>",
+      figureMarker: "<<HGS_geo_ceva_01_2>>",
     },
     {
       id: "step3",
@@ -457,10 +485,13 @@ export const GEO_CEVA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ一周の式：$\\dfrac{3}{5} \\cdot \\dfrac{4}{7} \\cdot \\dfrac{CE}{EA} = 1$。$\\dfrac{3}{5} \\cdot \\dfrac{4}{7} = \\dfrac{12}{35}$ だから $\\dfrac{CE}{EA} = \\dfrac{35}{12}$。数が変わっても、一周の型が同じなら手は $1$ つ——比の積が $1$ に戻る縛りは、辺の長さの具体値に左右されない。",
+          text: "図の赤い矢印の順に、前題と同じ一周の式：$\\dfrac{3}{5} \\cdot \\dfrac{4}{7} \\cdot \\dfrac{CE}{EA} = 1$。$\\dfrac{3}{5} \\cdot \\dfrac{4}{7} = \\dfrac{12}{35}$ だから $\\dfrac{CE}{EA} = \\dfrac{35}{12}$。数が変わっても、一周の型が同じなら手は $1$ つ——比の積が $1$ に戻る縛りは、辺の長さの具体値に左右されない。",
+          figure: "<<HGH_geo_ceva_01_3>>",
         },
       ],
       formulaPreview: "3/5 · 4/7 · CE/EA = 1 → CE/EA = 35/12",
+      figureMarker: "<<HGS_geo_ceva_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -484,10 +515,13 @@ export const GEO_CEVA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "一周の式 $\\dfrac{AF}{FB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} = 1$ に $\\dfrac{5}{8} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{2}{3} = 1$。$\\dfrac{5}{8} \\cdot \\dfrac{2}{3} = \\dfrac{10}{24} = \\dfrac{5}{12}$ なので $\\dfrac{BD}{DC} = \\dfrac{12}{5}$。$3$ つの比のうちどれが空いていても、残り $2$ つから一意に決まる——$1$ 本の式が $3$ つの比を互いに縛り合っている証拠。",
+          text: "図の赤い矢印で一周すると、空いているのは $2$ 番目の $BD : DC$。一周の式 $\\dfrac{AF}{FB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} = 1$ に $\\dfrac{5}{8} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{2}{3} = 1$。$\\dfrac{5}{8} \\cdot \\dfrac{2}{3} = \\dfrac{10}{24} = \\dfrac{5}{12}$ なので $\\dfrac{BD}{DC} = \\dfrac{12}{5}$。$3$ つの比のうちどれが空いていても、残り $2$ つから一意に決まる——$1$ 本の式が $3$ つの比を互いに縛り合っている証拠。",
+          figure: "<<HGH_geo_ceva_01_4>>",
         },
       ],
       formulaPreview: "5/8 · BD/DC · 2/3 = 1 → BD/DC = 12/5",
+      figureMarker: "<<HGS_geo_ceva_01_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
@@ -511,10 +545,13 @@ export const GEO_CEVA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$3$ 本が $1$ 点で交わる条件そのものが『一周の積 $= 1$』（チェバの定理は逆向きにも成り立つ）。$\\dfrac{AF}{FB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} = 1$ に $\\dfrac{AF}{FB} \\cdot \\dfrac{3}{1} \\cdot \\dfrac{5}{6} = 1$。$\\dfrac{3}{1} \\cdot \\dfrac{5}{6} = \\dfrac{15}{6} = \\dfrac{5}{2}$ だから $\\dfrac{AF}{FB} = \\dfrac{2}{5}$。同じ式が、切られ方を読む道具にも、$1$ 点で交わらせる設計図にもなる——縛りは前向きにも後ろ向きにも使える。",
+          text: "$3$ 本が $1$ 点で交わる条件そのものが『一周の積 $= 1$』（チェバの定理は逆向きにも成り立つ）。$\\dfrac{AF}{FB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} = 1$ に $\\dfrac{AF}{FB} \\cdot \\dfrac{3}{1} \\cdot \\dfrac{5}{6} = 1$。$\\dfrac{3}{1} \\cdot \\dfrac{5}{6} = \\dfrac{15}{6} = \\dfrac{5}{2}$ だから $\\dfrac{AF}{FB} = \\dfrac{2}{5}$。$F$ をここに置くと、図の赤い $CF$ が $AD$ と $BE$ の交点を通る。同じ式が、切られ方を読む道具にも、$1$ 点で交わらせる設計図にもなる——縛りは前向きにも後ろ向きにも使える。",
+          figure: "<<HGH_geo_ceva_01_5>>",
         },
       ],
       formulaPreview: "AF/FB · 3/1 · 5/6 = 1 → AF/FB = 2/5",
+      figureMarker: "<<HGS_geo_ceva_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -538,10 +575,13 @@ export const GEO_CEVA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "中点だから $AF : FB = 1 : 1$、長さから $BD : DC = 4 : 7$。一周の式 $\\dfrac{AF}{FB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} = 1$ に $\\dfrac{1}{1} \\cdot \\dfrac{4}{7} \\cdot \\dfrac{CE}{EA} = 1$ を入れて $\\dfrac{CE}{EA} = \\dfrac{7}{4}$。手がかりが比の顔をしていなくても、$1 : 1$ や長さの比に読み替えれば同じ式に乗る——一周の縛りは、情報の見た目を選ばない。",
+          text: "中点だから $AF : FB = 1 : 1$、長さから $BD : DC = 4 : 7$。図の赤い矢印の順に、一周の式 $\\dfrac{AF}{FB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} = 1$ に $\\dfrac{1}{1} \\cdot \\dfrac{4}{7} \\cdot \\dfrac{CE}{EA} = 1$ を入れて $\\dfrac{CE}{EA} = \\dfrac{7}{4}$。手がかりが比の顔をしていなくても、$1 : 1$ や長さの比に読み替えれば同じ式に乗る——一周の縛りは、情報の見た目を選ばない。",
+          figure: "<<HGH_geo_ceva_01_6>>",
         },
       ],
       formulaPreview: "中点 → AF/FB = 1/1・BD/DC = 4/7 → CE/EA = 7/4",
+      figureMarker: "<<HGS_geo_ceva_01_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -565,10 +605,13 @@ export const GEO_CEVA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "中点は各辺を $1 : 1$ に分けるので $AF : FB = BD : DC = CE : EA = 1 : 1$。一周の積は $\\dfrac{1}{1} \\cdot \\dfrac{1}{1} \\cdot \\dfrac{1}{1} = 1$。積が $1$ になる ＝ $3$ 本の中線は必ず $1$ 点で交わる（この点が重心）。特別な数値を選んだわけでもないのに一周が $1$ に戻る——中線がいつでも $1$ 点に集まることが、式 $1$ 本で保証される。",
+          text: "中点は各辺を $1 : 1$ に分けるので $AF : FB = BD : DC = CE : EA = 1 : 1$。図の赤い矢印の順にかけると、一周の積は $\\dfrac{1}{1} \\cdot \\dfrac{1}{1} \\cdot \\dfrac{1}{1} = 1$。積が $1$ になる ＝ $3$ 本の中線は必ず $1$ 点で交わる（図の赤い点。この点が重心）。特別な数値を選んだわけでもないのに一周が $1$ に戻る——中線がいつでも $1$ 点に集まることが、式 $1$ 本で保証される。",
+          figure: "<<HGH_geo_ceva_01_7>>",
         },
       ],
       formulaPreview: "1/1 · 1/1 · 1/1 = 1（中線は 1 点で交わる＝重心）",
+      figureMarker: "<<HGS_geo_ceva_01_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -592,10 +635,13 @@ export const GEO_CEVA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず step1 の部品：三角形 $AFC$ と $FBC$ は頂点 $C$ を共有し、底辺 $AF$・$FB$ が直線 $AB$ 上にあるので高さが共通。だから $\\dfrac{\\triangle AFC}{\\triangle FBC} = \\dfrac{AF}{FB} = \\dfrac{2}{7}$。これで比が取り出せた。一周の式 $\\dfrac{AF}{FB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} = 1$ に $\\dfrac{2}{7} \\cdot \\dfrac{5}{6} \\cdot \\dfrac{CE}{EA} = 1$、$\\dfrac{2}{7} \\cdot \\dfrac{5}{6} = \\dfrac{10}{42} = \\dfrac{5}{21}$ なので $\\dfrac{CE}{EA} = \\dfrac{21}{5}$。面積の直接追跡では届かないところに、面積比 → 辺比 → 一周の縛りという $2$ 段の乗り換えだけが道を作る——ここでこそ一周の式が本当に働く。",
+          text: "まず step1 の部品：三角形 $AFC$ と $FBC$ は頂点 $C$ を共有し、底辺 $AF$・$FB$ が直線 $AB$ 上にあるので高さが共通（図の赤い点線）。だから $\\dfrac{\\triangle AFC}{\\triangle FBC} = \\dfrac{AF}{FB} = \\dfrac{2}{7}$。これで比が取り出せた。あとは赤い矢印の順に、一周の式 $\\dfrac{AF}{FB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} = 1$ に $\\dfrac{2}{7} \\cdot \\dfrac{5}{6} \\cdot \\dfrac{CE}{EA} = 1$、$\\dfrac{2}{7} \\cdot \\dfrac{5}{6} = \\dfrac{10}{42} = \\dfrac{5}{21}$ なので $\\dfrac{CE}{EA} = \\dfrac{21}{5}$。面積の直接追跡では届かないところに、面積比 → 辺比 → 一周の縛りという $2$ 段の乗り換えだけが道を作る——ここでこそ一周の式が本当に働く。",
+          figure: "<<HGH_geo_ceva_01_8>>",
         },
       ],
       formulaPreview: "面積比 → AF/FB = 2/7 → 2/7 · 5/6 · CE/EA = 1 → CE/EA = 21/5",
+      figureMarker: "<<HGS_geo_ceva_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -619,10 +665,13 @@ export const GEO_CEVA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "長さから $BD : DC = 1 : 4$。一周の式 $\\dfrac{AF}{FB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} = 1$ に $\\dfrac{5}{8} \\cdot \\dfrac{1}{4} \\cdot \\dfrac{CE}{EA} = 1$、$\\dfrac{5}{8} \\cdot \\dfrac{1}{4} = \\dfrac{5}{32}$ だから $\\dfrac{CE}{EA} = \\dfrac{32}{5}$。ここで止めると誤答になる——聞かれたのは $\\dfrac{EA}{EC}$ だから、上下をそろえて $\\dfrac{EA}{EC} = \\dfrac{5}{32}$。一周を機械的に唱えて $\\dfrac{CE}{EA}$ と $\\dfrac{EA}{EC}$ を取り違えるのが、この定理の定番のつまずき。『$A$ から寄り道して一周し、通る順に手前 : 奥』に立ち返れば、どちらの向きか毎回その場で決められる。",
+          text: "長さから $BD : DC = 2 : 8 = 1 : 4$。一周の式 $\\dfrac{AF}{FB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} = 1$ に $\\dfrac{5}{8} \\cdot \\dfrac{1}{4} \\cdot \\dfrac{CE}{EA} = 1$、$\\dfrac{5}{8} \\cdot \\dfrac{1}{4} = \\dfrac{5}{32}$ だから $\\dfrac{CE}{EA} = \\dfrac{32}{5}$。ここで止めると誤答になる——図の赤い矢印は $C \\to E \\to A$ と進むのに、聞かれたのは $\\dfrac{EA}{EC}$ だから、上下をそろえて $\\dfrac{EA}{EC} = \\dfrac{5}{32}$。一周を機械的に唱えて $\\dfrac{CE}{EA}$ と $\\dfrac{EA}{EC}$ を取り違えるのが、この定理の定番のつまずき。『$A$ から寄り道して一周し、通る順に手前 : 奥』に立ち返れば、どちらの向きか毎回その場で決められる。",
+          figure: "<<HGH_geo_ceva_01_9>>",
         },
       ],
       formulaPreview: "5/8 · 1/4 · CE/EA = 1 → CE/EA = 32/5 → EA/EC = 5/32",
+      figureMarker: "<<HGS_geo_ceva_01_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -646,10 +695,13 @@ export const GEO_CEVA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$AF$ と $FB$ を切っているのは頂点 $C$ の二等分線。系列 $1$ の [角の二等分線] の性質より、それは向かいの辺 $AB$ を **となりの $2$ 辺の比** に切るので $AF : FB = CA : CB = 4 : 5$、つまり $\\dfrac{AF}{FB} = \\dfrac{4}{5}$。\n\n残り $2$ つも同じように書けます：頂点 $A$ → $BD : DC = AB : AC = 3 : 4$、頂点 $B$ → $CE : EA = BC : BA = 5 : 3$。一周の積は $\\dfrac{4}{5} \\cdot \\dfrac{3}{4} \\cdot \\dfrac{5}{3} = 1$ ——**分子と分母が順ぐりに約分されて、辺の長さが何であっても必ず $1$ に戻る**。だから角の二等分線 $3$ 本も必ず $1$ 点で交わり、その点が内心です。\n\n中心の問いに引きつければ——一周の縛りは、線が交わることを **保証する側** にも使える。ここでは系列 $1$ の道具が $3$ つの比を書き、この系列の道具がその比たちを $1$ 本の式で縛りました。",
+          text: "$AF$ と $FB$ を切っているのは頂点 $C$ の二等分線（図の赤い線）。系列 $1$ の [角の二等分線] の性質より、それは向かいの辺 $AB$ を **となりの $2$ 辺の比** に切るので $AF : FB = CA : CB = 4 : 5$、つまり $\\dfrac{AF}{FB} = \\dfrac{4}{5}$。\n\n残り $2$ つも同じように書けます：頂点 $A$ → $BD : DC = AB : AC = 3 : 4$、頂点 $B$ → $CE : EA = BC : BA = 5 : 3$。一周の積は $\\dfrac{4}{5} \\cdot \\dfrac{3}{4} \\cdot \\dfrac{5}{3} = 1$ ——**分子と分母が順ぐりに約分されて、辺の長さが何であっても必ず $1$ に戻る**。だから角の二等分線 $3$ 本も必ず $1$ 点で交わり、その点が内心です。\n\n中心の問いに引きつければ——一周の縛りは、線が交わることを **保証する側** にも使える。ここでは系列 $1$ の道具が $3$ つの比を書き、この系列の道具がその比たちを $1$ 本の式で縛りました。",
+          figure: "<<HGH_geo_ceva_01_10>>",
         },
       ],
       formulaPreview: "頂点 C の二等分線 → AF:FB = CA:CB = 4:5 → 4/5（一周の積 4/5·3/4·5/3 = 1 で検算）",
+      figureMarker: "<<HGS_geo_ceva_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 三角形の中に点を $1$ つ打つだけで、なぜ $3$ つの辺の切られ方が『比の積 $= 1$』という $1$ 本の式で縛られてしまう？ 頂点から寄り道して一周すると、比の積はどこへ戻る？
@@ -723,6 +775,7 @@ $$\\dfrac{\\triangle ACO}{\\triangle BCO} \\cdot \\dfrac{\\triangle ABO}{\\trian
 /** GEO3: メネラウスの定理（点でなく1本の直線が横切っても、同じ一周の式が成り立つ）。 */
 export const GEO_MENELAUS_SERIES: LearnerSeries = {
   id: "geo_menelaus_01",
+  showComparedFigure: true,
   title: "メネラウスの定理",
   subtitle:
     "数Ⅰ・A 図形の性質より — 三角形を横切る $1$ 本の直線も、チェバと同じ『一周で積が $1$』の式に従う。基本形から線分の比・重心・総合まで $10$ 問。",
@@ -755,11 +808,12 @@ export const GEO_MENELAUS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "[メネラウスの定理]：$\\dfrac{AD}{DB} \\cdot \\dfrac{BF}{FC} \\cdot \\dfrac{CE}{EA} = 1$。値を入れると $\\dfrac{1}{3} \\cdot \\dfrac{BF}{FC} \\cdot \\dfrac{5}{2} = 1$ なので $\\dfrac{BF}{FC} = \\dfrac{3}{1} \\cdot \\dfrac{2}{5} = \\dfrac{6}{5}$。チェバのときと同じ一周の型が、三角形を横切る直線にもそっくり当てはまった——分点 $F$ が辺 $BC$ の外（延長上）に出ても、式は $1$ 文字も変わらない。ここが中心の問いへの最初の答え。",
+          text: "[メネラウスの定理]：図の赤い矢印のとおり $A \\to D \\to B \\to F \\to C \\to E \\to A$ と一周し、各辺で「前半 $:$ 後半」の分数を掛けると、$\\dfrac{AD}{DB} \\cdot \\dfrac{BF}{FC} \\cdot \\dfrac{CE}{EA} = 1$。値を入れると $\\dfrac{1}{3} \\cdot \\dfrac{BF}{FC} \\cdot \\dfrac{5}{2} = 1$ なので $\\dfrac{BF}{FC} = \\dfrac{3}{1} \\cdot \\dfrac{2}{5} = \\dfrac{6}{5}$。$F$ は辺 $BC$ の外（延長上）の遠くにあり、矢印は $B$ から $F$ まで行って $C$ へ戻ってくる。それでも、チェバのときと同じ一周の型が、三角形を横切る直線にそっくり当てはまり、式は $1$ 文字も変わらない。ここが中心の問いへの最初の答え。",
+          figure: "<<HGH_geo_menelaus_01_1>>",
         },
       ],
       formulaPreview: "(AD/DB)(BF/FC)(CE/EA) = 1 → (1/3)(BF/FC)(5/2) = 1 → BF/FC = 6/5",
-      figureMarker: "<<GEO_MENELAUS>>",
+      figureMarker: "<<HGS_geo_menelaus_01_1>>",
     },
     {
       id: "step2",
@@ -783,10 +837,13 @@ export const GEO_MENELAUS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ $\\dfrac{AD}{DB} \\cdot \\dfrac{BF}{FC} \\cdot \\dfrac{CE}{EA} = 1$。$\\dfrac{2}{5} \\cdot \\dfrac{BF}{FC} \\cdot \\dfrac{4}{5} = 1$ だから $\\dfrac{BF}{FC} = \\dfrac{5}{2} \\cdot \\dfrac{5}{4} = \\dfrac{25}{8}$。値が変わっても一周の型は不動——公式を覚え直す必要はなく、巡り方さえ再建できれば同じ道具が何度でも効く。",
+          text: "図の赤い矢印を回る順は前題と同じで、$\\dfrac{AD}{DB} \\cdot \\dfrac{BF}{FC} \\cdot \\dfrac{CE}{EA} = 1$。$\\dfrac{2}{5} \\cdot \\dfrac{BF}{FC} \\cdot \\dfrac{4}{5} = 1$ だから $\\dfrac{BF}{FC} = \\dfrac{5}{2} \\cdot \\dfrac{5}{4} = \\dfrac{25}{8}$。値が変わっても一周の型は不動——公式を覚え直す必要はなく、巡り方さえ再建できれば同じ道具が何度でも効く。",
+          figure: "<<HGH_geo_menelaus_01_2>>",
         },
       ],
       formulaPreview: "(2/5)(BF/FC)(4/5) = 1 → BF/FC = 25/8",
+      figureMarker: "<<HGS_geo_menelaus_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -810,10 +867,13 @@ export const GEO_MENELAUS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$3$ 点が一直線に並ぶ条件はメネラウスの積 $\\dfrac{AD}{DB} \\cdot \\dfrac{BF}{FC} \\cdot \\dfrac{CE}{EA} = 1$。$\\dfrac{2}{5} \\cdot \\dfrac{5}{4} \\cdot \\dfrac{CE}{EA} = 1$ より $\\dfrac{CE}{EA} = 2$、つまり $\\dfrac{AE}{EC} = \\dfrac{1}{2}$。同じ一周の式が、向きを変えるだけで「一直線に並ぶ条件」を言い当てる道具にもなる——メネラウスは決定と判定の両方に効く。",
+          text: "$3$ 点が一直線（図の緑の直線）に並ぶ条件は、赤い矢印の一周の積 $\\dfrac{AD}{DB} \\cdot \\dfrac{BF}{FC} \\cdot \\dfrac{CE}{EA} = 1$。$\\dfrac{2}{5} \\cdot \\dfrac{5}{4} \\cdot \\dfrac{CE}{EA} = 1$ より $\\dfrac{CE}{EA} = 2$、つまり $\\dfrac{AE}{EC} = \\dfrac{1}{2}$。同じ一周の式が、向きを変えるだけで「一直線に並ぶ条件」を言い当てる道具にもなる——メネラウスは決定と判定の両方に効く。",
+          figure: "<<HGH_geo_menelaus_01_3>>",
         },
       ],
       formulaPreview: "(2/5)(5/4)(CE/EA) = 1 → CE/EA = 2 → AE/EC = 1/2",
+      figureMarker: "<<HGS_geo_menelaus_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -837,10 +897,13 @@ export const GEO_MENELAUS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "一周の式から $\\dfrac{1}{3} \\cdot \\dfrac{BF}{FC} \\cdot \\dfrac{5}{6} = 1$ なので $\\dfrac{BF}{FC} = \\dfrac{18}{5}$。$F$ は $C$ の外だから $BF = CB + CF$。$\\dfrac{CB + CF}{CF} = \\dfrac{18}{5}$ を整理すると $5\\,CB = 13\\,CF$、よって $\\dfrac{CF}{CB} = \\dfrac{5}{13}$。比だけでは「切られ方の形」しか分からないが、辺 $CB$ を基準に取り直すと、外へどれだけはみ出したかまで言える——外分点は辺の外にありながら、ちゃんと辺の長さと結びついている。",
+          text: "図の赤い矢印の一周から $\\dfrac{1}{3} \\cdot \\dfrac{BF}{FC} \\cdot \\dfrac{5}{6} = 1$ なので $\\dfrac{BF}{FC} = \\dfrac{18}{5}$。$F$ は $C$ の外だから $BF = CB + CF$。$\\dfrac{CB + CF}{CF} = \\dfrac{18}{5}$ を整理すると $5\\,CB = 13\\,CF$、よって $\\dfrac{CF}{CB} = \\dfrac{5}{13}$。図の底辺で見ると、$BF$ の $18$ から $CF$ の $5$ を引いた残り $13$ が $CB$（太い赤線）。比だけでは「切られ方の形」しか分からないが、辺 $CB$ を基準に取り直すと、外へどれだけはみ出したかまで言える——外分点は辺の外にありながら、ちゃんと辺の長さと結びついている。",
+          figure: "<<HGH_geo_menelaus_01_4>>",
         },
       ],
       formulaPreview: "BF/FC = 18/5・BF = CB + CF → 5·CB = 13·CF → CF/CB = 5/13",
+      figureMarker: "<<HGS_geo_menelaus_01_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
@@ -864,11 +927,12 @@ export const GEO_MENELAUS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "三角形 $ADC$ を、直線 $BPE$ が横切ると見る。一周 $A \\to D \\to C \\to A$ で $\\dfrac{AP}{PD} \\cdot \\dfrac{DB}{BC} \\cdot \\dfrac{CE}{EA} = 1$。$BD : DC = 1 : 3$ より $BC = 4$、$DB = 1$ だから $\\dfrac{DB}{BC} = \\dfrac{1}{4}$、$\\dfrac{CE}{EA} = \\dfrac{5}{2}$。よって $\\dfrac{AP}{PD} = \\dfrac{4}{1} \\cdot \\dfrac{2}{5} = \\dfrac{8}{5}$。交点が線分を分ける比は、「求めたい線分を辺に持つ三角形」と「残りを結ぶ直線」を選べば、同じ一周の式で必ず出せる——舞台の選び方が、この段の質的な新しさ。",
+          text: "図の青い三角形 $ADC$ を、緑の直線 $BPE$ が横切ると見る。赤い矢印の一周 $A \\to D \\to C \\to A$（分点 $P$・$B$・$E$ に寄り道）で $\\dfrac{AP}{PD} \\cdot \\dfrac{DB}{BC} \\cdot \\dfrac{CE}{EA} = 1$。辺 $DC$ の分点は延長上の $B$ で、$BD : DC = 1 : 3$ より $BC = 4$、$DB = 1$ だから $\\dfrac{DB}{BC} = \\dfrac{1}{4}$、$\\dfrac{CE}{EA} = \\dfrac{5}{2}$。よって $\\dfrac{AP}{PD} = \\dfrac{4}{1} \\cdot \\dfrac{2}{5} = \\dfrac{8}{5}$。交点が線分を分ける比は、「求めたい線分を辺に持つ三角形」と「残りを結ぶ直線」を選べば、同じ一周の式で必ず出せる——舞台の選び方が、この段の質的な新しさ。",
+          figure: "<<HGH_geo_menelaus_01_5>>",
         },
       ],
       formulaPreview: "△ADC を直線BPEが横切る → (AP/PD)(DB/BC)(CE/EA) = 1 → AP/PD = 8/5",
-      figureMarker: "<<GEO_MENELAUS_PICK>>",
+      figureMarker: "<<HGS_geo_menelaus_01_5>>",
     },
     {
       id: "step6",
@@ -892,10 +956,13 @@ export const GEO_MENELAUS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "三角形 $BEC$ を、直線 $APD$ が横切ると見る。一周 $B \\to E \\to C \\to B$ で $\\dfrac{BP}{PE} \\cdot \\dfrac{EA}{AC} \\cdot \\dfrac{CD}{DB} = 1$。$AE : EC = 6 : 5$ より $\\dfrac{EA}{AC} = \\dfrac{6}{11}$、$BD : DC = 2 : 5$ より $\\dfrac{CD}{DB} = \\dfrac{5}{2}$。よって $\\dfrac{BP}{PE} = \\dfrac{11}{6} \\cdot \\dfrac{2}{5} = \\dfrac{11}{15}$。同じ図でも、求める線分に合わせて舞台の三角形を選び替えるだけ——道具は $1$ つ、選び方が変わるだけだと分かる。",
+          text: "図の青い三角形 $BEC$ を、緑の直線 $APD$ が横切ると見る。赤い矢印の一周 $B \\to E \\to C \\to B$（分点 $P$・$A$・$D$ に寄り道）で $\\dfrac{BP}{PE} \\cdot \\dfrac{EA}{AC} \\cdot \\dfrac{CD}{DB} = 1$。今度の延長上の分点は $A$。$AE : EC = 6 : 5$ より $\\dfrac{EA}{AC} = \\dfrac{6}{11}$、$BD : DC = 2 : 5$ より $\\dfrac{CD}{DB} = \\dfrac{5}{2}$。よって $\\dfrac{BP}{PE} = \\dfrac{11}{6} \\cdot \\dfrac{2}{5} = \\dfrac{11}{15}$。同じ図でも、求める線分に合わせて舞台の三角形を選び替えるだけ——道具は $1$ つ、選び方が変わるだけだと分かる。",
+          figure: "<<HGH_geo_menelaus_01_6>>",
         },
       ],
       formulaPreview: "△BEC を直線APDが横切る → (BP/PE)(EA/AC)(CD/DB) = 1 → BP/PE = 11/15",
+      figureMarker: "<<HGS_geo_menelaus_01_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -919,10 +986,13 @@ export const GEO_MENELAUS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まずチェバ：$\\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} \\cdot \\dfrac{AF}{FB} = 1$ より $\\dfrac{6}{5} \\cdot \\dfrac{5}{4} \\cdot \\dfrac{AF}{FB} = 1$、$\\dfrac{AF}{FB} = \\dfrac{2}{3}$。次にメネラウス：三角形 $BCF$ を直線 $A$–$P$–$D$ が横切ると見て $\\dfrac{CP}{PF} \\cdot \\dfrac{FA}{AB} \\cdot \\dfrac{BD}{DC} = 1$。$AF : FB = 2 : 3$ より $\\dfrac{FA}{AB} = \\dfrac{2}{5}$、$\\dfrac{BD}{DC} = \\dfrac{6}{5}$。よって $\\dfrac{CP}{PF} = \\dfrac{5}{2} \\cdot \\dfrac{5}{6} = \\dfrac{25}{12}$。チェバ（一周で $1$ 点を保証）とメネラウス（一周で線分を分ける）は、同じ一周の型の表と裏——$2$ つを順に使うと、点と線分の情報が一気につながる。",
+          text: "まずチェバ（図の①）：$\\dfrac{BD}{DC} \\cdot \\dfrac{CE}{EA} \\cdot \\dfrac{AF}{FB} = 1$ より $\\dfrac{6}{5} \\cdot \\dfrac{5}{4} \\cdot \\dfrac{AF}{FB} = 1$、$\\dfrac{AF}{FB} = \\dfrac{2}{3}$。次にメネラウス（図の②）：青い三角形 $BCF$ を緑の直線 $APD$ が横切ると見て、赤い矢印の一周 $C \\to F \\to B \\to C$（分点 $P$・$A$・$D$ に寄り道）で $\\dfrac{CP}{PF} \\cdot \\dfrac{FA}{AB} \\cdot \\dfrac{BD}{DC} = 1$。$AF : FB = 2 : 3$ より $\\dfrac{FA}{AB} = \\dfrac{2}{5}$、$\\dfrac{BD}{DC} = \\dfrac{6}{5}$。よって $\\dfrac{CP}{PF} = \\dfrac{5}{2} \\cdot \\dfrac{5}{6} = \\dfrac{25}{12}$。チェバ（一周で $1$ 点を保証）とメネラウス（一周で線分を分ける）は、同じ一周の型の表と裏——$2$ つを順に使うと、点と線分の情報が一気につながる。",
+          figure: "<<HGH_geo_menelaus_01_7>>",
         },
       ],
       formulaPreview: "チェバ → AF/FB = 2/3 → メネラウス △BCF → CP/PF = 25/12",
+      figureMarker: "<<HGS_geo_menelaus_01_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -946,10 +1016,13 @@ export const GEO_MENELAUS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$1$ 回目：三角形 $ABC$ を直線 $DEG$ が横切ると見て $\\dfrac{AD}{DB} \\cdot \\dfrac{BE}{EC} \\cdot \\dfrac{CG}{GA} = 1$。$\\dfrac{2}{5} \\cdot \\dfrac{6}{5} \\cdot \\dfrac{CG}{GA} = 1$ より $\\dfrac{CG}{GA} = \\dfrac{25}{12}$。$2$ 回目：同じ三角形 $ABC$ を直線 $GHK$ が横切ると見て $\\dfrac{AH}{HB} \\cdot \\dfrac{BK}{KC} \\cdot \\dfrac{CG}{GA} = 1$。$\\dfrac{1}{3} \\cdot \\dfrac{BK}{KC} \\cdot \\dfrac{25}{12} = 1$ より $\\dfrac{BK}{KC} = 3 \\cdot \\dfrac{12}{25} = \\dfrac{36}{25}$。$1$ 回のメネラウスでは絶対に届かない比が、前半の外分点 $G$ を橋にして初めて出る——一周の型を鎖のようにつなぐと、遠くの比まで運べる。",
+          text: "$1$ 回目（図の①）：青い三角形 $ABC$ を緑の直線 $DEG$ が横切ると見て、赤い矢印の一周で $\\dfrac{AD}{DB} \\cdot \\dfrac{BE}{EC} \\cdot \\dfrac{CG}{GA} = 1$。$\\dfrac{2}{5} \\cdot \\dfrac{6}{5} \\cdot \\dfrac{CG}{GA} = 1$ より $\\dfrac{CG}{GA} = \\dfrac{25}{12}$。$2$ 回目（図の②）：同じ三角形 $ABC$ を、今度は緑の直線 $GHK$ が横切ると見て $\\dfrac{AH}{HB} \\cdot \\dfrac{BK}{KC} \\cdot \\dfrac{CG}{GA} = 1$。$\\dfrac{1}{3} \\cdot \\dfrac{BK}{KC} \\cdot \\dfrac{25}{12} = 1$ より $\\dfrac{BK}{KC} = 3 \\cdot \\dfrac{12}{25} = \\dfrac{36}{25}$。$1$ 回のメネラウスでは絶対に届かない比が、前半の外分点 $G$ を橋にして初めて出る——一周の型を鎖のようにつなぐと、遠くの比まで運べる。",
+          figure: "<<HGH_geo_menelaus_01_8>>",
         },
       ],
       formulaPreview: "①△ABC×直線DEG → CG/GA = 25/12 → ②△ABC×直線GHK → BK/KC = 36/25",
+      figureMarker: "<<HGS_geo_menelaus_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -973,10 +1046,13 @@ export const GEO_MENELAUS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "三角形 $AMC$ を直線 $BGN$ が横切ると見て $\\dfrac{AG}{GM} \\cdot \\dfrac{MB}{BC} \\cdot \\dfrac{CN}{NA} = 1$。$M$ は $BC$ の中点で $B$ は $M$ の外側だから $\\dfrac{MB}{BC} = \\dfrac{1}{2}$、$N$ は中点だから $\\dfrac{CN}{NA} = 1$。よって $\\dfrac{AG}{GM} \\cdot \\dfrac{1}{2} \\cdot 1 = 1$、$\\dfrac{AG}{GM} = 2$、つまり $AG : GM = 2 : 1$。「重心は中線を $2 : 1$ に分ける」という有名な事実が、メネラウスの関節 $1$ つから出てくる——公式として覚えなくても、一周の型から再建できる。",
+          text: "図の青い三角形 $AMC$ を緑の直線 $BGN$ が横切ると見て、赤い矢印の一周で $\\dfrac{AG}{GM} \\cdot \\dfrac{MB}{BC} \\cdot \\dfrac{CN}{NA} = 1$。$M$ は $BC$ の中点で $B$ は $M$ の外側だから $\\dfrac{MB}{BC} = \\dfrac{1}{2}$、$N$ は中点だから $\\dfrac{CN}{NA} = 1$。よって $\\dfrac{AG}{GM} \\cdot \\dfrac{1}{2} \\cdot 1 = 1$、$\\dfrac{AG}{GM} = 2$、つまり $AG : GM = 2 : 1$。「重心は中線を $2 : 1$ に分ける」という有名な事実が、メネラウスの関節 $1$ つから出てくる——公式として覚えなくても、一周の型から再建できる。",
+          figure: "<<HGH_geo_menelaus_01_9>>",
         },
       ],
       formulaPreview: "△AMC を直線BGNが横切る → (AG/GM)(1/2)(1) = 1 → AG:GM = 2:1",
+      figureMarker: "<<HGS_geo_menelaus_01_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -992,7 +1068,7 @@ export const GEO_MENELAUS_SERIES: LearnerSeries = {
       hints: [
         {
           layer: 1,
-          text: "この系列の総仕上げ。$3$ 本が $1$ 点で交わる図（[チェバの定理]）、交点が線分を分ける比（メネラウス）、そして底辺の比が面積の比になる乗り換え（[角の二等分線] の系列でやった「高さが同じなら面積比 $=$ 底辺の比」）——$3$ つの道具を鎖でつなぐと、面積までたどり着けそうだ。まず $P$ が中線 $AD$ をどう分けるかから始めると？",
+          text: "この系列の総仕上げ。$3$ 本が $1$ 点で交わる図（[チェバの定理]）、交点が線分を分ける比（メネラウス）、そして底辺の比が面積の比になる乗り換え（[角の二等分線] の系列でやった「高さが同じなら面積比 $=$ 底辺の比」）——$3$ つの道具を鎖でつなぐと、面積までたどり着けそうだ。まず $P$ が線分 $AD$ をどう分けるかから始めると？",
         },
         {
           layer: 2,
@@ -1000,10 +1076,13 @@ export const GEO_MENELAUS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "メネラウス（三角形 $ADC$ を直線 $BPE$ が横切る）で $\\dfrac{AP}{PD} \\cdot \\dfrac{DB}{BC} \\cdot \\dfrac{CE}{EA} = 1$。$BD : DC = 1 : 3$ より $\\dfrac{DB}{BC} = \\dfrac{1}{4}$、$\\dfrac{CE}{EA} = \\dfrac{5}{4}$ だから $\\dfrac{AP}{PD} = 4 \\cdot \\dfrac{4}{5} = \\dfrac{16}{5}$、よって $\\dfrac{AP}{AD} = \\dfrac{16}{21}$。面積の乗り換え：$\\dfrac{\\triangle APC}{\\triangle ABC} = \\dfrac{AP}{AD} \\cdot \\dfrac{DC}{BC} = \\dfrac{16}{21} \\cdot \\dfrac{3}{4} = \\dfrac{4}{7}$。つまり $\\dfrac{4}{7}$ 倍。角 $\\to$ 辺の比 $\\to$ 一周の積 $\\to$ 面積——この単元の翻訳の鎖が、$1$ 問の中で最後までつながった。",
+          text: "まずメネラウス（図の①、青い三角形 $ADC$ を緑の直線 $BPE$ が横切る）で $\\dfrac{AP}{PD} \\cdot \\dfrac{DB}{BC} \\cdot \\dfrac{CE}{EA} = 1$。$BD : DC = 1 : 3$ より $\\dfrac{DB}{BC} = \\dfrac{1}{4}$、$\\dfrac{CE}{EA} = \\dfrac{5}{4}$ だから $\\dfrac{AP}{PD} = 4 \\cdot \\dfrac{4}{5} = \\dfrac{16}{5}$、よって $\\dfrac{AP}{AD} = \\dfrac{16}{21}$。次に面積の乗り換え（図の②）。三角形 $ADC$ は三角形 $ABC$ の $\\dfrac{DC}{BC} = \\dfrac{3}{4}$、赤い三角形 $APC$ はそのまた $\\dfrac{AP}{AD} = \\dfrac{16}{21}$ なので、$\\dfrac{\\triangle APC}{\\triangle ABC} = \\dfrac{AP}{AD} \\cdot \\dfrac{DC}{BC} = \\dfrac{16}{21} \\cdot \\dfrac{3}{4} = \\dfrac{4}{7}$。つまり $\\dfrac{4}{7}$ 倍。角 $\\to$ 辺の比 $\\to$ 一周の積 $\\to$ 面積——この単元の翻訳の鎖が、$1$ 問の中で最後までつながった。",
+          figure: "<<HGH_geo_menelaus_01_10>>",
         },
       ],
       formulaPreview: "メネラウス AP:PD = 16/5 → AP/AD = 16/21 → △APC/△ABC = (16/21)(3/4) = 4/7",
+      figureMarker: "<<HGS_geo_menelaus_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 点ではなく $1$ 本の**直線**が三角形を横切るときも、なぜチェバと同じ『一周の比の積 $= 1$』が成り立つ？ 分点は辺の外へはみ出すのに、式は $1$ 文字も変わらない——それはなぜ？
@@ -1071,6 +1150,7 @@ $BF : FC = 6 : 5$ と分かっても、$BF$ が $6$ cm とは限りません。�
 /** GEO4: 三角形の五心（心＝「等しい距離」の言い換えどうしの交点）。 */
 export const GEO_CENTERS_SERIES: LearnerSeries = {
   id: "geo_centers_01",
+  showComparedFigure: true,
   title: "三角形の五心",
   subtitle:
     "数Ⅰ・A 図形の性質より — 三角形の『中心』はなぜ 5 つもある？ 外心・内心・重心を「等しい距離の言い換え」から $10$ 問。",
@@ -1102,11 +1182,12 @@ export const GEO_CENTERS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "外心 $O$ は $3$ 頂点から等距離だから $OA = OB = OC$。とくに $OB = OC$ なので三角形 $OBC$ は二等辺三角形。二等辺三角形の底角は等しいので $\\angle OCB = \\angle OBC = 34°$。「外心＝外接円の中心」という**名前だけ**では手が出ないが、「頂点から等距離」と**言い換えた**とたん、二等辺三角形の底角という道が開く——これがこの系列ぜんぶの入口。",
+          text: "外心 $O$ は $3$ 頂点から等距離だから $OA = OB = OC$。とくに $OB = OC$（図の赤い $2$ 本）なので、色をつけた三角形 $OBC$ は二等辺三角形。二等辺三角形の底角は等しいので $\\angle OCB = \\angle OBC = 34°$。「外心＝外接円の中心」という**名前だけ**では手が出ないが、「頂点から等距離」と**言い換えた**とたん、二等辺三角形の底角という道が開く——これがこの系列ぜんぶの入口。",
+          figure: "<<HGH_geo_centers_01_1>>",
         },
       ],
       formulaPreview: "OB = OC（等距離）→ 二等辺三角形 → ∠OCB = ∠OBC = 34°",
-      figureMarker: "<<GEO_CIRCUMCENTER>>",
+      figureMarker: "<<HGS_geo_centers_01_1>>",
     },
     {
       id: "step2",
@@ -1129,10 +1210,13 @@ export const GEO_CENTERS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$OA = OB = OC$ だから三角形 $OAB$・$OAC$・$OBC$ はどれも二等辺。$\\angle OAB = \\angle OBA = a$、$\\angle OAC = \\angle OCA = b$ とおくと $\\angle A = a + b$。二等辺三角形の外角を追うと $\\angle BOC = 2a + 2b = 2(a + b) = 2\\angle A$。だから $\\angle BOC = 2 \\times 44 = 88$。中心の角は頂点の角のちょうど $2$ 倍——「等距離」から生まれた $3$ つの二等辺三角形が、この $2$ 倍を作っている。",
+          text: "$OA = OB = OC$（図の赤い $3$ 本）だから三角形 $OAB$・$OAC$・$OBC$ はどれも二等辺。$\\angle OAB = \\angle OBA = a$、$\\angle OAC = \\angle OCA = b$ とおくと $\\angle A = a + b$。図の点線のように $AO$ を延ばすと、二等辺三角形の外角が $O$ のところに $2a$ と $2b$ で並び、$\\angle BOC = 2a + 2b = 2(a + b) = 2\\angle A$。だから $\\angle BOC = 2 \\times 44 = 88$。中心の角は頂点の角のちょうど $2$ 倍——「等距離」から生まれた $3$ つの二等辺三角形が、この $2$ 倍を作っている。",
+          figure: "<<HGH_geo_centers_01_2>>",
         },
       ],
       formulaPreview: "∠BOC = 2∠A = 2 × 44 = 88",
+      figureMarker: "<<HGS_geo_centers_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -1155,10 +1239,13 @@ export const GEO_CENTERS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ $\\angle BOC = 2\\angle A = 2 \\times 52 = 104$。頂点の角が変わっても「中心は $2$ 倍」の関係は動かない——外心の等距離が保証する不変の関係。",
+          text: "図の赤い $3$ 本は前題と同じく等しいので、$\\angle BOC = 2\\angle A = 2 \\times 52 = 104$。頂点の角が変わっても「中心は $2$ 倍」の関係は動かない——外心の等距離が保証する不変の関係。",
+          figure: "<<HGH_geo_centers_01_3>>",
         },
       ],
       formulaPreview: "∠BOC = 2∠A = 2 × 52 = 104",
+      figureMarker: "<<HGS_geo_centers_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -1181,11 +1268,12 @@ export const GEO_CENTERS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$I$ は角の二等分線の交点だから $\\angle IBC = \\dfrac{\\angle B}{2}$、$\\angle ICB = \\dfrac{\\angle C}{2}$。三角形 $IBC$ で $\\angle BIC = 180° - \\dfrac{\\angle B + \\angle C}{2}$。$\\angle B + \\angle C = 180° - \\angle A$ なので $\\angle BIC = 180° - \\dfrac{180° - \\angle A}{2} = 90° + \\dfrac{\\angle A}{2} = 90 + 38 = 128$。外心では「等距離 → 垂直二等分線」、内心では「等距離 → 角の二等分線」——同じ『等しい距離』の言い換えが別の道具に化ける、ここが質的な転換点。",
+          text: "$I$ は角の二等分線の交点だから、図の ○ は $\\angle IBC = \\dfrac{\\angle B}{2}$、× は $\\angle ICB = \\dfrac{\\angle C}{2}$。色をつけた三角形 $IBC$ で $\\angle BIC = 180° - \\dfrac{\\angle B + \\angle C}{2}$。$\\angle B + \\angle C = 180° - \\angle A$ なので $\\angle BIC = 180° - \\dfrac{180° - \\angle A}{2} = 90° + \\dfrac{\\angle A}{2} = 90 + 38 = 128$。外心では「等距離 → 垂直二等分線」、内心では「等距離（図の点線 $3$ 本）→ 角の二等分線」——同じ『等しい距離』の言い換えが別の道具に化ける、ここが質的な転換点。",
+          figure: "<<HGH_geo_centers_01_4>>",
         },
       ],
       formulaPreview: "∠BIC = 90° + ∠A/2 = 90 + 38 = 128",
-      figureMarker: "<<GEO_INCENTER>>",
+      figureMarker: "<<HGS_geo_centers_01_4>>",
     },
     {
       id: "step5",
@@ -1208,10 +1296,13 @@ export const GEO_CENTERS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ $\\angle BIC = 90° + \\dfrac{\\angle A}{2} = 90 + 50 = 140$。$\\angle A$ が鈍角でも内心は必ず三角形の内側にあり、式はそのまま成り立つ——「$90°$ ＋ 頂点の半分」は常に $90°$ より大きい、つまり $\\angle BIC$ はいつも鈍角。",
+          text: "図の ○ と × は前題と同じく $\\angle B$・$\\angle C$ の半分ずつなので、$\\angle BIC = 90° + \\dfrac{\\angle A}{2} = 90 + 50 = 140$。$\\angle A$ が鈍角でも内心は必ず三角形の内側にあり、式はそのまま成り立つ——「$90°$ ＋ 頂点の半分」は常に $90°$ より大きい、つまり $\\angle BIC$ はいつも鈍角。",
+          figure: "<<HGH_geo_centers_01_5>>",
         },
       ],
       formulaPreview: "∠BIC = 90° + ∠A/2 = 90 + 50 = 140",
+      figureMarker: "<<HGS_geo_centers_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -1234,10 +1325,13 @@ export const GEO_CENTERS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "角の二等分線の性質から $BD : DC = AB : AC$。$6 : 3 = AB : 4$ だから $AB = 4 \\times \\dfrac{6}{3} = 8$。角の二等分線の系列で「辺 → 比」に使った関係を、ここでは「比 → 辺」と逆から引いた——内心を追う道は、前の系列の道具をそのまま逆走する。",
+          text: "角の二等分線の性質から $BD : DC = AB : AC$。図の赤い $2$ 本 $BD$ と $AB$ は、どちらもとなりの $DC$・$AC$ の同じ倍になっている。$6 : 3 = AB : 4$ だから $AB = 4 \\times \\dfrac{6}{3} = 8$。角の二等分線の系列で「辺 → 比」に使った関係を、ここでは「比 → 辺」と逆から引いた——内心を追う道は、前の系列の道具をそのまま逆走する。",
+          figure: "<<HGH_geo_centers_01_6>>",
         },
       ],
       formulaPreview: "BD:DC = AB:AC → 6:3 = AB:4 → AB = 8",
+      figureMarker: "<<HGS_geo_centers_01_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -1261,10 +1355,13 @@ export const GEO_CENTERS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず $BD : DC = AB : AC = 8 : 4 = 2 : 1$、$BC = 9$ を配分して $BD = 6$。次に、三角形 $ABD$ で $BI$ は $\\angle B$ の二等分線（$I$ は内心だから）なので、角の二等分線の性質がもう一度効いて $AI : ID = AB : BD = 8 : 6 = 4 : 3$。分数で $\\dfrac{AI}{ID} = \\dfrac{4}{3}$（これは $(AB + AC) : BC = 12 : 9$ とも一致する）。角の二等分線の性質を続けて $2$ 回乗り換えると、内心が二等分線 $AD$ を分ける比まで届く——言い換えの連鎖が、そのまま解法の道になる。",
+          text: "まず $BD : DC = AB : AC = 8 : 4 = 2 : 1$、$BC = 9$ を配分して $BD = 6$。次に、図の色をつけた三角形 $ABD$ で、赤い $BI$ は $\\angle B$ の二等分線（$I$ は内心だから）なので、角の二等分線の性質がもう一度効いて $AI : ID = AB : BD = 8 : 6 = 4 : 3$。分数で $\\dfrac{AI}{ID} = \\dfrac{4}{3}$（これは $(AB + AC) : BC = 12 : 9$ とも一致する）。角の二等分線の性質を続けて $2$ 回乗り換えると、内心が二等分線 $AD$ を分ける比まで届く——言い換えの連鎖が、そのまま解法の道になる。",
+          figure: "<<HGH_geo_centers_01_7>>",
         },
       ],
       formulaPreview: "BD = 6 → AI:ID = AB:BD = 8:6 = 4:3",
+      figureMarker: "<<HGS_geo_centers_01_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -1288,11 +1385,12 @@ export const GEO_CENTERS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "重心は中線を $2 : 1$ に分ける（頂点から中点へ $AG : GM = 2 : 1$）。だから $GM$ は $GA$ の $\\dfrac{1}{2}$。中線を組み合わせて一周の比をたどると（メネラウスの道でも確かめられる）必ずこの $2 : 1$ が出る——外心・内心が「等距離」から生まれたのに対し、重心は「中点＝$1 : 1$ の内分」を $3$ 本束ねた交点。同じ『言い換え』の家族の $3$ 人目。",
+          text: "重心は中線を $2 : 1$ に分ける（頂点から中点へ $AG : GM = 2 : 1$、図の赤い②と青い①）。だから $GM$ は $GA$ の $\\dfrac{1}{2}$。中線を組み合わせて一周の比をたどると（メネラウスの道でも確かめられる）必ずこの $2 : 1$ が出る——外心・内心が「等距離」から生まれたのに対し、重心は「中点＝$1 : 1$ の内分」を $3$ 本束ねた交点。同じ『言い換え』の家族の $3$ 人目。",
+          figure: "<<HGH_geo_centers_01_8>>",
         },
       ],
       formulaPreview: "重心は中線を 2:1 に分ける → GM = GA × 1/2",
-      figureMarker: "<<GEO_CENTROID>>",
+      figureMarker: "<<HGS_geo_centers_01_8>>",
     },
     {
       id: "step9",
@@ -1315,10 +1413,13 @@ export const GEO_CENTERS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$AG : GM = 2 : 1$ だから、$AM$ を $3$ 等分したうちの $2$ つ分が $AG$。$AG = 15 \\times \\dfrac{2}{3} = 10$（$GM = 5$）。比が分かれば、全体の長さを掛けるだけで実際の長さに降りられる——外心・内心で角を出したのと同じ「言い換え → 数値」の流れ。",
+          text: "$AG : GM = 2 : 1$ だから、図のように $AM$ を $3$ 等分したうちの $2$ つ分（赤）が $AG$。$AG = 15 \\times \\dfrac{2}{3} = 10$（$GM = 5$）。比が分かれば、全体の長さを掛けるだけで実際の長さに降りられる——外心・内心で角を出したのと同じ「言い換え → 数値」の流れ。",
+          figure: "<<HGH_geo_centers_01_9>>",
         },
       ],
       formulaPreview: "AG:GM = 2:1 → AG = 15 × 2/3 = 10",
+      figureMarker: "<<HGS_geo_centers_01_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -1341,10 +1442,13 @@ export const GEO_CENTERS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\angle BOC = 2\\angle A$ だったので、$76 = 2\\angle A$ から $\\angle A = 38$。そこから $\\angle BIC = 90 + \\dfrac{38}{2} = 109$ 度。\n\n**「$O$ は内部にある」の一句が効いている**——これが無いと、$\\angle A = 142°$ の三角形でも $\\angle BOC$ は $76°$ になり（このとき外心は三角形の外に出る）、$\\angle BIC = 161°$ で答えが $2$ つに割れる。\n\nそしてこの $1$ 問がしていたのは、**住所の乗り換え**です。外心は「$3$ 頂点から等距離」→ 垂直二等分線の交点、内心は「$3$ 辺から等距離」→ 角の二等分線の交点。同じ「等距離」でも、**何からの距離か**で引く線が変わり、できる中心が変わる。名前を覚えるのではなく言い換えを乗り換えられること——それが五心を歩く力そのものでした。\n\nちなみに $\\angle A = 60°$ のとき $2\\angle A$ と $90 + \\dfrac{\\angle A}{2}$ は等しくなり、そのとき $B$, $C$, $O$, $I$ は $1$ つの円の上に並びます（同じ辺 $BC$ を同じ角で見込むから）。この「$4$ 点が同じ円に乗る」判定が、次の系列（円周角と中心角）の入口になります。",
+          text: "図の①：$\\angle BOC = 2\\angle A$ だったので、$76 = 2\\angle A$ から $\\angle A = 38$（赤い角）。図の②：そこから $\\angle BIC = 90 + \\dfrac{38}{2} = 109$ 度。\n\n**「$O$ は内部にある」の一句が効いている**——これが無いと、$\\angle A = 142°$ の三角形でも $\\angle BOC$ は $76°$ になり（このとき外心は三角形の外に出る）、$\\angle BIC = 161°$ で答えが $2$ つに割れる。\n\nそしてこの $1$ 問がしていたのは、**住所の乗り換え**です。外心は「$3$ 頂点から等距離」→ 垂直二等分線の交点、内心は「$3$ 辺から等距離」→ 角の二等分線の交点。同じ「等距離」でも、**何からの距離か**で引く線が変わり、できる中心が変わる。名前を覚えるのではなく言い換えを乗り換えられること——それが五心を歩く力そのものでした。\n\nちなみに $\\angle A = 60°$ のとき $2\\angle A$ と $90 + \\dfrac{\\angle A}{2}$ は等しくなり、そのとき $B$, $C$, $O$, $I$ は $1$ つの円の上に並びます（同じ辺 $BC$ を同じ角で見込むから）。この「$4$ 点が同じ円に乗る」判定が、次の系列（円周角と中心角）の入口になります。",
+          figure: "<<HGH_geo_centers_01_10>>",
         },
       ],
       formulaPreview: "∠BOC = 2∠A → ∠A = 38 → ∠BIC = 90 + 19 = 109",
+      figureMarker: "<<HGS_geo_centers_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 三角形には『中心』が $5$ つもある。なぜ $3$ 本の線がぴったり $1$ 点で交わり、その点が円や比の主役になる？ 鍵は『等しい距離』の**言い換え**——名前ではなく、言い換えに乗り換えると道が開く。
@@ -1410,6 +1514,7 @@ $$\\angle BIC = 180° - \\dfrac{\\angle B + \\angle C}{2} = 180° - \\dfrac{180�
 /** GEO5: 円周角と中心角（角を決めるのは点ではなく弧）。 */
 export const GEO_INSCRIBED_SERIES: LearnerSeries = {
   id: "geo_inscribed_01",
+  showComparedFigure: true,
   title: "円周角と中心角",
   subtitle:
     "数Ⅰ・A 図形の性質より — 同じ弧を見込む円周角は、円周のどこから見ても変わらない。中心角の半分・直径の直角・共円判定まで $10$ 問。",
@@ -1441,11 +1546,12 @@ export const GEO_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "同じ弧 $AB$ を見込むとき、中心角 $\\angle AOB$ は円周角 $\\angle APB$ のちょうど $2$ 倍。だから $\\angle APB = 96 \\div 2 = 48$ 度。円周のどこに $P$ を動かしても、同じ弧 $AB$ を見ているかぎり円周角は $48$ 度のまま変わらない——角を決めているのは点 $P$ ではなく、見込んでいる弧 $AB$ のほう。ここがこの系列ぜんぶの出発点。",
+          text: "図の赤い弧 $AB$ を、中心 $O$ と円周の $P$ の $2$ か所から見ている。同じ弧を見込むとき、中心角 $\\angle AOB$ は円周角 $\\angle APB$ のちょうど $2$ 倍。だから $\\angle APB = 96 \\div 2 = 48$ 度。円周のどこに $P$ を動かしても、同じ弧 $AB$ を見ているかぎり円周角は $48$ 度のまま変わらない——角を決めているのは点 $P$ ではなく、見込んでいる弧 $AB$ のほう。ここがこの系列ぜんぶの出発点。",
+          figure: "<<HGH_geo_inscribed_01_1>>",
         },
       ],
       formulaPreview: "中心角 = 円周角 × 2 → ∠APB = 96 ÷ 2 = 48",
-      figureMarker: "<<GEO_INSCRIBED>>",
+      figureMarker: "<<HGS_geo_inscribed_01_1>>",
     },
     {
       id: "step2",
@@ -1468,10 +1574,13 @@ export const GEO_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じで、円周角は中心角の半分。$\\angle APB = 58 \\div 2 = 29$ 度。中心角がいくつでも、円周角はいつでもその半分——「弧が同じなら円周角は場所によらず一定」という前題の発見が、そのまま効いている。",
+          text: "前題と同じで、$O$ も $P$ も図の赤い弧 $AB$ を見ている。だから円周角は中心角の半分。$\\angle APB = 58 \\div 2 = 29$ 度。中心角がいくつでも、円周角はいつでもその半分——「弧が同じなら円周角は場所によらず一定」という前題の発見が、そのまま効いている。",
+          figure: "<<HGH_geo_inscribed_01_2>>",
         },
       ],
       formulaPreview: "∠APB = 中心角 ÷ 2 = 58 ÷ 2 = 29",
+      figureMarker: "<<HGS_geo_inscribed_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -1494,10 +1603,13 @@ export const GEO_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "円周角 $\\angle APB = 39$ 度で、中心角はその $2$ 倍だから $\\angle AOB = 39 \\times 2 = 78$ 度。同じ「中心角 ＝ 円周角 $\\times 2$」を、向きを変えて使うだけ。半分に割る道と、$2$ 倍に戻す道——弧を仲立ちにした翻訳は、どちらの向きにも通れる。",
+          text: "図の赤い弧 $AB$ を、$P$ は $39$ 度で見ている。同じ弧を見る中心角はその $2$ 倍だから $\\angle AOB = 39 \\times 2 = 78$ 度。同じ「中心角 ＝ 円周角 $\\times 2$」を、向きを変えて使うだけ。半分に割る道と、$2$ 倍に戻す道——弧を仲立ちにした翻訳は、どちらの向きにも通れる。",
+          figure: "<<HGH_geo_inscribed_01_3>>",
         },
       ],
       formulaPreview: "中心角 = 円周角 × 2 → ∠AOB = 39 × 2 = 78",
+      figureMarker: "<<HGS_geo_inscribed_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -1520,10 +1632,13 @@ export const GEO_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "同じ弧 $AB$ を見込む円周角は、どちらも同じ中心角（その $2$ 倍）を半分にしたもの。だから円周上のどこから見ても等しく、$\\angle AQB = \\angle APB = 47$ 度。点を $P$ から $Q$ へ引っ越しても、見ている弧が変わらないかぎり角は動かない——「角を決めるのは点ではなく弧」が、等しい角を別の場所へ運ぶ道具になる。",
+          text: "図の $P$ も $Q$ も、同じ赤い弧 $AB$ を見ている。どちらの円周角も、点線の中心角 $47 \\times 2 = 94$ 度を半分にしたもの。だから円周上のどこから見ても等しく、$\\angle AQB = \\angle APB = 47$ 度。点を $P$ から $Q$ へ引っ越しても、見ている弧が変わらないかぎり角は動かない——「角を決めるのは点ではなく弧」が、等しい角を別の場所へ運ぶ道具になる。",
+          figure: "<<HGH_geo_inscribed_01_4>>",
         },
       ],
       formulaPreview: "同じ弧 → 円周角は等しい → ∠AQB = ∠APB = 47",
+      figureMarker: "<<HGS_geo_inscribed_01_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
@@ -1546,7 +1661,8 @@ export const GEO_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "直径 $AB$ に対する中心角は一直線ぶんで $180$ 度。円周角はその半分だから $\\angle APB = 180 \\div 2 = 90$ 度。$P$ を円周のどこに置いても、直径を見込むかぎり必ず $90$ 度の直角になる（タレスの定理）——「中心角の半分」という同じ規則が、弧がちょうど半円のときに直角を生む。弧が角を決める、の一番くっきりした姿。",
+          text: "$P$ が見ているのは、図の赤い半円。その中心角は一直線ぶんで $180$ 度。円周角はその半分だから $\\angle APB = 180 \\div 2 = 90$ 度。$P$ を円周のどこに置いても、直径を見込むかぎり必ず $90$ 度の直角になる（タレスの定理）——「中心角の半分」という同じ規則が、弧がちょうど半円のときに直角を生む。弧が角を決める、の一番くっきりした姿。",
+          figure: "<<HGH_geo_inscribed_01_5>>",
         },
       ],
       formulaPreview: "直径の中心角 = 180 → ∠APB = 180 ÷ 2 = 90",
@@ -1573,10 +1689,13 @@ export const GEO_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "直径 $AB$ を見込むので $\\angle APB = 90$ 度（前題）。三角形 $ABP$ の内角の和は $180$ 度だから、$\\angle PAB + \\angle PBA = 180 - 90 = 90$ 度。よって $\\angle PBA = 90 - 23 = 67$ 度。直径が生む直角を足場にすると、片方の角から反対の角がすぐ出る——弧（ここでは半円）が直角を用意し、その直角が角の追跡の出発点になる。",
+          text: "$P$ は図の赤い半円を見ているので、$\\angle APB = 90$ 度（前題・図の赤い直角の印）。三角形 $ABP$ の内角の和は $180$ 度だから、$\\angle PAB + \\angle PBA = 180 - 90 = 90$ 度。よって $\\angle PBA = 90 - 23 = 67$ 度。直径が生む直角を足場にすると、片方の角から反対の角がすぐ出る——弧（ここでは半円）が直角を用意し、その直角が角の追跡の出発点になる。",
+          figure: "<<HGH_geo_inscribed_01_6>>",
         },
       ],
       formulaPreview: "∠APB = 90 → ∠PAB + ∠PBA = 90 → ∠PBA = 90 - 23 = 67",
+      figureMarker: "<<HGS_geo_inscribed_01_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -1599,10 +1718,13 @@ export const GEO_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "劣弧の上の点 $P$ が見込むのは優弧の側なので、その中心角 $214$ 度の半分。$\\angle APB = 214 \\div 2 = 107$ 度。もし $P$ を優弧の上に移すと、今度は劣弧（$360 - 214 = 146$ 度）の側を見込むので $\\angle APB = 146 \\div 2 = 73$ 度になり、$2$ つを足すと $107 + 73 = 180$ 度。同じ弦 $AB$ でも、どちらの弧の上から見るかで円周角は変わる（和は $180$ 度）——「弧が角を決める」を取り違えないための一番のポイント。",
+          text: "劣弧の上の点 $P$ が見込むのは、図の赤い弧、つまり優弧の側。だから円周角は、その中心角 $214$ 度の半分。$\\angle APB = 214 \\div 2 = 107$ 度。もし $P$ を優弧の上に移すと、今度は劣弧（$360 - 214 = 146$ 度）の側を見込むので $\\angle APB = 146 \\div 2 = 73$ 度になり、$2$ つを足すと $107 + 73 = 180$ 度。同じ弦 $AB$ でも、どちらの弧の上から見るかで円周角は変わる（和は $180$ 度）——「弧が角を決める」を取り違えないための一番のポイント。",
+          figure: "<<HGH_geo_inscribed_01_7>>",
         },
       ],
       formulaPreview: "劣弧上の点は優弧を見込む → ∠APB = 214 ÷ 2 = 107",
+      figureMarker: "<<HGS_geo_inscribed_01_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -1625,11 +1747,14 @@ export const GEO_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "各円周角を $2$ 倍すると、見込む弧の大きさになる：弧 $AB = 32 \\times 2 = 64$、弧 $BC = 47 \\times 2 = 94$、弧 $CD = 39 \\times 2 = 78$。円周は一周 $360$ 度だから、残る弧 $DA = 360 - 64 - 94 - 78 = 124$ 度。$\\angle ACD$ は弧 $DA$ を見込む円周角なので、その半分 $\\angle ACD = 124 \\div 2 = 62$ 度。中心も直径も使わず、円周角を弧の大きさに翻訳して弧を一周たどるだけで、直接は見えない角に届く——弧が角を決める、を鎖のように連ねた道。",
+          text: "各円周角を $2$ 倍すると、見込む弧の大きさになる（図の青い $3$ つの弧）：弧 $AB = 32 \\times 2 = 64$、弧 $BC = 47 \\times 2 = 94$、弧 $CD = 39 \\times 2 = 78$。円周は一周 $360$ 度だから、残る赤い弧 $DA = 360 - 64 - 94 - 78 = 124$ 度。$\\angle ACD$ はこの赤い弧 $DA$ を見込む円周角なので、その半分 $\\angle ACD = 124 \\div 2 = 62$ 度。中心も直径も使わず、円周角を弧の大きさに翻訳して弧を一周たどるだけで、直接は見えない角に届く——弧が角を決める、を鎖のように連ねた道。",
+          figure: "<<HGH_geo_inscribed_01_8>>",
         },
       ],
       formulaPreview:
         "弧AB=64・弧BC=94・弧CD=78 → 弧DA = 360 - 236 = 124 → ∠ACD = 124 ÷ 2 = 62",
+      figureMarker: "<<HGS_geo_inscribed_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -1652,11 +1777,12 @@ export const GEO_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "同じ弦 $AB$ を同じ側から見込む円周角が等しいとき、そしてそのときだけ、$4$ 点は同一円周上にある（円周角の定理の逆）。だから $\\angle ACB = \\angle ADB = 58$ 度でなければならない。「同じ弧なら等しい」を裏返すと、「等しければ同じ円に乗る」という判定になる——角の等しさが、点が同じ円の上にいる証拠になる。この逆向きの読みが、次の系列（内接四角形）の入口になる。",
+          text: "同じ弦 $AB$ を同じ側から見込む円周角が等しいとき、そしてそのときだけ、$4$ 点は同一円周上にある（円周角の定理の逆）。図の赤い $2$ つの角がそろったときに、$C$ も $D$ も赤い点線の円に乗る。だから $\\angle ACB = \\angle ADB = 58$ 度でなければならない。「同じ弧なら等しい」を裏返すと、「等しければ同じ円に乗る」という判定になる——角の等しさが、点が同じ円の上にいる証拠になる。この逆向きの読みが、次の系列（内接四角形）の入口になる。",
+          figure: "<<HGH_geo_inscribed_01_9>>",
         },
       ],
       formulaPreview: "円周角の定理の逆 → 同一円周上なら ∠ACB = ∠ADB = 58",
-      figureMarker: "<<GEO_CONVERSE>>",
+      figureMarker: "<<HGS_geo_inscribed_01_9>>",
     },
     {
       id: "step10",
@@ -1679,11 +1805,14 @@ export const GEO_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "外心だから $OB = OC$、三角形 $OBC$ は二等辺で底角が等しく $\\angle OCB = \\angle OBC = 32$ 度。頂角 $\\angle BOC = 180 - 32 - 32 = 116$ 度。この $\\angle BOC$ は外接円で弦 $BC$ を見込む中心角、$\\angle BAC$ は同じ弦を頂点 $A$ から見込む円周角だから、$\\angle BAC = 116 \\div 2 = 58$ 度。外心の「等距離」が二等辺三角形を生み、それが中心角になり、円周角へ半分に降りる——系列4 の心（等距離の言い換え）と、この系列の「中心角は円周角の $2$ 倍」が $1$ 本の鎖でつながる。ちなみに、$BC$ を同じ側から $58$ 度で見込む点はすべてこの外接円の上に乗る（step9 の逆）——外心 $O$ はその円の中心にほかならない。",
+          text: "外心だから $OB = OC$、図の色をつけた三角形 $OBC$ は二等辺で底角が等しく $\\angle OCB = \\angle OBC = 32$ 度。頂角 $\\angle BOC = 180 - 32 - 32 = 116$ 度。この $\\angle BOC$ は図の赤い弧 $BC$ を見込む中心角、$\\angle BAC$ は同じ赤い弧を頂点 $A$ から見込む円周角だから、$\\angle BAC = 116 \\div 2 = 58$ 度。外心の「等距離」が二等辺三角形を生み、それが中心角になり、円周角へ半分に降りる——系列4 の心（等距離の言い換え）と、この系列の「中心角は円周角の $2$ 倍」が $1$ 本の鎖でつながる。ちなみに、$BC$ を同じ側から $58$ 度で見込む点はすべてこの外接円の上に乗る（step9 の逆）——外心 $O$ はその円の中心にほかならない。",
+          figure: "<<HGH_geo_inscribed_01_10>>",
         },
       ],
       formulaPreview:
         "OB=OC → 二等辺の底角 32 → ∠BOC = 180 - 64 = 116 → ∠BAC = 116 ÷ 2 = 58",
+      figureMarker: "<<HGS_geo_inscribed_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 円周の上を動いても、同じ弧を見込む円周角はなぜ変わらないのか？——角の大きさを決めているのは、点ではなく『弧』ではないか？
@@ -1739,6 +1868,7 @@ $$\\angle AOB = \\angle AOX + \\angle BOX = 2(\\angle OPA + \\angle OPB) = 2\\,\
 /** GEO6: 内接四角形と接弦定理（対角の和は弧の一周・接弦定理はその極限）。 */
 export const GEO_CYCLIC_TANGENT_SERIES: LearnerSeries = {
   id: "geo_cyclic_tangent_01",
+  showComparedFigure: true,
   title: "内接四角形と接弦定理",
   subtitle:
     "数Ⅰ・A 図形の性質より — 円に内接する四角形の対角の和はなぜ $180°$？ 頂点を接点まで滑らせると接弦定理になる。対角の和・外角・接弦・$2$ 円まで $10$ 問。",
@@ -1770,11 +1900,12 @@ export const GEO_CYCLIC_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "円に内接する四角形の向かい合う角の和は $180°$。$A$ が見る弧と $C$ が見る弧で円を一周（中心角の合計 $360°$）し、[円周角] はその半分だから $\\angle A + \\angle C = 180°$。よって $\\angle C = 180° - 83° = 97°$。角の情報は「弧」を経由して向かいの頂点まで伝わる——これがこの系列ぜんぶの入口。",
+          text: "円に内接する四角形の向かい合う角の和は $180°$。図で、$A$ が見る青い弧と $C$ が見る赤い弧を合わせると、円を一周（中心角の合計 $360°$）し、[円周角] はその半分だから $\\angle A + \\angle C = 180°$。よって $\\angle C = 180° - 83° = 97°$。角の情報は「弧」を経由して向かいの頂点まで伝わる——これがこの系列ぜんぶの入口。",
+          figure: "<<HGH_geo_cyclic_tangent_01_1>>",
         },
       ],
       formulaPreview: "内接四角形 → ∠A + ∠C = 180° → 83° + ∠C = 180° → ∠C = 97°",
-      figureMarker: "<<GEO_CYCLIC_QUAD>>",
+      figureMarker: "<<HGS_geo_cyclic_tangent_01_1>>",
     },
     {
       id: "step2",
@@ -1797,10 +1928,13 @@ export const GEO_CYCLIC_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ $\\angle B + \\angle D = 180°$。$\\angle D = 180° - 112° = 68°$。四角形の対角は $2$ 組（$A$-$C$ と $B$-$D$）あり、どちらの組でも和は $180°$。$\\angle B$ が鈍角なら向かいの $\\angle D$ は鋭角——弧が大きい方を見込む角は大きい。",
+          text: "図で、$B$ は青い弧を、$D$ は赤い弧を見ていて、合わせて一周。だから前題と同じ $\\angle B + \\angle D = 180°$。$\\angle D = 180° - 112° = 68°$。四角形の対角は $2$ 組（$A$-$C$ と $B$-$D$）あり、どちらの組でも和は $180°$。$\\angle B$ が鈍角なら向かいの $\\angle D$ は鋭角——長い青い弧を見る $\\angle B$ は大きく、短い赤い弧を見る $\\angle D$ は小さい。弧が大きい方を見込む角は大きい。",
+          figure: "<<HGH_geo_cyclic_tangent_01_2>>",
         },
       ],
       formulaPreview: "∠B + ∠D = 180° → 112° + ∠D = 180° → ∠D = 68°",
+      figureMarker: "<<HGS_geo_cyclic_tangent_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -1823,11 +1957,14 @@ export const GEO_CYCLIC_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "内角と外角は一直線で $\\angle BCD + \\angle DCE = 180°$。内接四角形の対角で $\\angle A + \\angle BCD = 180°$。この $2$ つから $\\angle DCE = \\angle A = 83°$。つまり **外角は、向かいの内角（内対角）にそのまま等しい**——$2$ 回の $180°$ が打ち消し合って、遠回りせずに角が飛び移る近道が生まれる。",
+          text: "内角と外角は一直線で $\\angle BCD + \\angle DCE = 180°$。内接四角形の対角で $\\angle A + \\angle BCD = 180°$。この $2$ つから $\\angle DCE = \\angle A = 83°$（図の赤い $2$ つの角）。つまり **外角は、向かいの内角（内対角）にそのまま等しい**——$2$ 回の $180°$ が打ち消し合って、遠回りせずに角が飛び移る近道が生まれる。",
+          figure: "<<HGH_geo_cyclic_tangent_01_3>>",
         },
       ],
       formulaPreview:
         "∠BCD + ∠DCE = 180°・∠A + ∠BCD = 180° → ∠DCE = ∠A = 83°",
+      figureMarker: "<<HGS_geo_cyclic_tangent_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -1850,10 +1987,13 @@ export const GEO_CYCLIC_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "「対角の和が $180°$」は内接する四角形の目印であると同時に、**逆にこの和が $180°$ になれば $4$ 点は同一円周上に乗る**（内接四角形の定理の逆）。だから内接の条件は $\\angle A + \\angle C = 180°$、$\\angle C = 180° - 97° = 83°$。定理を順に読めば角が出て、逆に読めば「円に乗る条件」になる——同じ $1$ つの等式の表と裏。",
+          text: "「対角の和が $180°$」は内接する四角形の目印であると同時に、**逆にこの和が $180°$ になれば $4$ 点は同一円周上に乗る**（内接四角形の定理の逆・図の赤い点線の円）。だから内接の条件は $\\angle A + \\angle C = 180°$、$\\angle C = 180° - 97° = 83°$。定理を順に読めば角が出て、逆に読めば「円に乗る条件」になる——同じ $1$ つの等式の表と裏。",
+          figure: "<<HGH_geo_cyclic_tangent_01_4>>",
         },
       ],
       formulaPreview: "内接の条件 ∠A + ∠C = 180° → 97° + ∠C = 180° → ∠C = 83°",
+      figureMarker: "<<HGS_geo_cyclic_tangent_01_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
@@ -1876,11 +2016,12 @@ export const GEO_CYCLIC_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "接弦定理：接線と弦 $AB$ のなす角 $\\angle TAB$ は、弦 $AB$ を挟んで反対側の弧にある円周角 $\\angle APB$ に等しい。だから $\\angle APB = \\angle TAB = 64°$。接点 $A$ を、反対側の弧の上を近づいてきた円周角の点が**接点に達した極限**だと思えば、円周角がそのまま接線と弦の角に姿を変える——ここがこの系列の質的な転換点。",
+          text: "接弦定理：接線と弦 $AB$ のなす角 $\\angle TAB$ は、弦 $AB$ を挟んで反対側の弧にある円周角 $\\angle APB$ に等しい（図の赤い $2$ つの角）。接線と弦がはさむ赤い弧を、向こう側の $P$ から見た角が相手になる。だから $\\angle APB = \\angle TAB = 64°$。接点 $A$ を、反対側の弧の上を近づいてきた円周角の点が**接点に達した極限**だと思えば、円周角がそのまま接線と弦の角に姿を変える——ここがこの系列の質的な転換点。",
+          figure: "<<HGH_geo_cyclic_tangent_01_5>>",
         },
       ],
       formulaPreview: "接弦定理 → ∠APB = ∠TAB = 64°",
-      figureMarker: "<<GEO_TANGENT_CHORD>>",
+      figureMarker: "<<HGS_geo_cyclic_tangent_01_5>>",
     },
     {
       id: "step6",
@@ -1903,10 +2044,13 @@ export const GEO_CYCLIC_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "接弦定理より、反対側の弧の円周角 $= 46°$。等式なので、なす角が変われば円周角も同じ値で追いかける。ちなみに接線と弦のなす角は**弦のどちら側**を測るかで $2$ 通り（和は $180°$）——$46°$ の相手は反対側の弧、$134°$ の相手はもう一方の弧。次の $2$ 問で、この「相手の弧の取り違え」が落とし穴になる。",
+          text: "図の接線と弦がはさむ赤い弧を、反対側の弧の点から見る。接弦定理より、この $2$ つの赤い角は等しく、円周角 $= 46°$。等式なので、なす角が変われば円周角も同じ値で追いかける。ちなみに接線と弦のなす角は**弦のどちら側**を測るかで $2$ 通り（和は $180°$）——$46°$ の相手は反対側の弧、$134°$ の相手はもう一方の弧。次の $2$ 問で、この「相手の弧の取り違え」が落とし穴になる。",
+          figure: "<<HGH_geo_cyclic_tangent_01_6>>",
         },
       ],
       formulaPreview: "接弦定理 → 反対側の円周角 = 46°",
+      figureMarker: "<<HGS_geo_cyclic_tangent_01_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -1929,11 +2073,14 @@ export const GEO_CYCLIC_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$AC$ は直径なので、半円に対する円周角として $\\angle ABC = 90°$。接弦定理から $\\angle ACB = \\angle TAB = 55°$。三角形 $ABC$ で $\\angle BAC = 180° - 90° - 55° = 35°$。接弦定理で作った角と、直径の直角を同じ三角形に持ち込むと、追跡が一気に閉じる——道具を重ねると届く場所が増える。",
+          text: "$AC$ は直径なので、半円に対する円周角として $\\angle ABC = 90°$。接弦定理から $\\angle ACB = \\angle TAB = 55°$（図の赤い $2$ つの角の印）。三角形 $ABC$ で $\\angle BAC = 180° - 90° - 55° = 35°$。接弦定理で作った角と、直径の直角を同じ三角形に持ち込むと、追跡が一気に閉じる——道具を重ねると届く場所が増える。",
+          figure: "<<HGH_geo_cyclic_tangent_01_7>>",
         },
       ],
       formulaPreview:
         "∠ABC = 90°（直径）・∠ACB = ∠TAB = 55° → ∠BAC = 180° − 90° − 55° = 35°",
+      figureMarker: "<<HGS_geo_cyclic_tangent_01_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -1956,11 +2103,14 @@ export const GEO_CYCLIC_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "三角形 $ABC$ の内角の和から $\\angle ACB = 180° - 38° - 97° = 45°$。接弦定理より、接線と弦 $AB$ のなす角 $= \\angle ACB = 45°$。接線の角は円周角の定理**だけ**では絶対に結べず、接弦定理が唯一の橋になる——この $1$ 問で、接弦定理が「あると便利」ではなく「なければ届かない」道具だと、はっきり分かる。",
+          text: "三角形 $ABC$ の内角の和から $\\angle ACB = 180° - 38° - 97° = 45°$。接弦定理より、接線と弦 $AB$ のなす角 $= \\angle ACB = 45°$（図の赤い $2$ つの角）。接線の角は円周角の定理**だけ**では絶対に結べず、接弦定理が唯一の橋になる——この $1$ 問で、接弦定理が「あると便利」ではなく「なければ届かない」道具だと、はっきり分かる。",
+          figure: "<<HGH_geo_cyclic_tangent_01_8>>",
         },
       ],
       formulaPreview:
         "∠ACB = 180° − 38° − 97° = 45° → 接線と弦ABの角 = ∠ACB = 45°",
+      figureMarker: "<<HGS_geo_cyclic_tangent_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -1983,11 +2133,14 @@ export const GEO_CYCLIC_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "接弦定理より $\\angle ACB = \\angle TAB = 55°$。同じ弧 $BC$ を見込むので $\\angle BAC = \\angle BDC = 38°$。三角形 $ABC$ で $\\angle ABC = 180° - 55° - 38° = 87°$。$ABCD$ は円に内接するから、向かいの角と和 $180°$ で $\\angle ADC = 180° - 87° = 93°$。接弦 → 円周角 → 三角形 → 内接四角形と、$4$ つの道具を数珠つなぎにして初めて届く角。",
+          text: "図のように対角線 $AC$（赤い線）を引く。接弦定理より $\\angle ACB = \\angle TAB = 55°$（赤い $2$ つの角）。同じ弧 $BC$ を見込むので $\\angle BAC = \\angle BDC = 38°$（青い $2$ つの角）。三角形 $ABC$ で $\\angle ABC = 180° - 55° - 38° = 87°$。$ABCD$ は円に内接するから、向かいの角と和 $180°$ で $\\angle ADC = 180° - 87° = 93°$。接弦 → 円周角 → 三角形 → 内接四角形と、$4$ つの道具を数珠つなぎにすると、直接は見えない角まで届く。（別の道もある。接弦定理で $\\angle ADB = \\angle TAB = 55°$ だから、$\\angle ADC = 55° + 38° = 93°$。答えは同じ。）",
+          figure: "<<HGH_geo_cyclic_tangent_01_9>>",
         },
       ],
       formulaPreview:
         "∠ACB = ∠TAB = 55°・∠BAC = ∠BDC = 38° → ∠ABC = 87° → ∠ADC = 180° − 87° = 93°",
+      figureMarker: "<<HGS_geo_cyclic_tangent_01_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -2010,12 +2163,13 @@ export const GEO_CYCLIC_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "円 $1$ の接弦定理で、接線 $t$ と弦 $TA$ のなす角 $= \\angle ABT = 55°$。$A,T,C$ は一直線なので、接線 $t$ と弦 $TC$ のなす角も $55°$。円 $2$ の接弦定理で $\\angle TDC = 55°$。三角形 $TCD$ で $\\angle TCD = 180° - 64° - 55° = 61°$。共通接線という $1$ 本の線が、$2$ つの円の間で角を運ぶ渡し板になる——章の道路網が、円をまたいでつながる。",
+          text: "円 $1$ の接弦定理で、接線 $t$ と弦 $TA$ のなす角 $= \\angle ABT = 55°$。$A,T,C$ は一直線なので、接線 $t$ と弦 $TC$ のなす角も $55°$。円 $2$ の接弦定理で $\\angle TDC = 55°$。図の赤い $4$ つの角が、順に $55°$ を受けわたしている。三角形 $TCD$ で $\\angle TCD = 180° - 64° - 55° = 61°$。共通接線という $1$ 本の線が、$2$ つの円の間で角を運ぶ渡し板になる——章の道路網が、円をまたいでつながる。",
+          figure: "<<HGH_geo_cyclic_tangent_01_10>>",
         },
       ],
       formulaPreview:
         "接弦(円1) t·TA = ∠ABT = 55° → t·TC = 55° → 接弦(円2) ∠TDC = 55° → ∠TCD = 180° − 64° − 55° = 61°",
-      figureMarker: "<<GEO_TWO_CIRCLES>>",
+      figureMarker: "<<HGS_geo_cyclic_tangent_01_10>>",
     },
   ],
   derivation: `**中心の問い** ｜ 円に内接する四角形の向かい合う角は、なぜ足すと必ず $180°$ なのか？ そして頂点を $1$ つ、接点まで滑らせていくと——その式はどんな姿に変わる？
@@ -2069,6 +2223,7 @@ $2$ つ目が**内接四角形の極限**という景色です。円に内接す
 /** GEO7: 方べきの定理（点と円の間に潜む、引き方によらない積の不変量）。 */
 export const GEO_POWER_SERIES: LearnerSeries = {
   id: "geo_power_01",
+  showComparedFigure: true,
   title: "方べきの定理",
   subtitle:
     "数Ⅰ・A 図形の性質より — $1$ つの点から円へ引いた $2$ 直線の、交点までの距離の積は引き方によらず一定。内でも外でも接しても同じ式で $10$ 問。",
@@ -2101,11 +2256,12 @@ export const GEO_POWER_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "弦 $AB$、$CD$ が $P$ で交わるとき $PA \\cdot PB = PC \\cdot PD$。$4 \\cdot 6 = 5 \\cdot PD$ だから $PD = \\dfrac{24}{5}$。向きの違う $2$ 本の弦なのに、$P$ からの距離の積はぴったり同じ $24$——この「引き方によらない積」が、この系列ぜんぶの主役になる。",
+          text: "図の色をつけた $2$ つの三角形 $PAC$ と $PDB$ は、$P$ での対頂角と、同じ弧 $BC$ を見込む [円周角]（印をつけた $\\angle A$ と $\\angle D$）が等しいので相似。対応する辺の比 $PA : PD = PC : PB$ から $PA \\cdot PB = PC \\cdot PD$。青どうし、赤どうしをかけた積が等しい。$4 \\cdot 6 = 5 \\cdot PD$ だから $PD = \\dfrac{24}{5}$。向きの違う $2$ 本の弦なのに、$P$ からの距離の積はぴったり同じ $24$——この「引き方によらない積」が、この系列ぜんぶの主役になる。",
+          figure: "<<HGH_geo_power_01_1>>",
         },
       ],
       formulaPreview: "PA·PB = PC·PD → 4·6 = 5·PD → PD = 24/5",
-      figureMarker: "<<GEO_POWER_IN>>",
+      figureMarker: "<<HGS_geo_power_01_1>>",
     },
     {
       id: "step2",
@@ -2129,10 +2285,13 @@ export const GEO_POWER_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ $PA \\cdot PB = PC \\cdot PD$。$3 \\cdot 6 = 4 \\cdot PD$ だから $PD = \\dfrac{18}{4} = \\dfrac{9}{2}$。積 $18$ が、向きの違う弦の間で保存されている——不変量は値を変えても同じ形で効く。",
+          text: "図の $2$ つの三角形が相似なのは前題と同じ。だから青どうしの積と赤どうしの積が等しく、$PA \\cdot PB = PC \\cdot PD$。$3 \\cdot 6 = 4 \\cdot PD$ だから $PD = \\dfrac{18}{4} = \\dfrac{9}{2}$。積 $18$ が、向きの違う弦の間で保存されている——不変量は値を変えても同じ形で効く。",
+          figure: "<<HGH_geo_power_01_2>>",
         },
       ],
       formulaPreview: "PA·PB = PC·PD → 3·6 = 4·PD → PD = 9/2",
+      figureMarker: "<<HGS_geo_power_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -2155,10 +2314,13 @@ export const GEO_POWER_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$PC = x$ とおくと $PD = x + 9$。$PA \\cdot PB = PC \\cdot PD$ より $4 \\cdot 9 = x(x + 9)$、つまり $x^2 + 9x - 36 = 0$。因数分解して $(x - 3)(x + 12) = 0$ だから $x = 3$ または $x = -12$。長さは負にならないので $x = -12$ は捨てて $PC = 3$（このとき $PD = 12$、積は $36$ で一致）。不変量の式を逆に読むと、$2$ 次方程式が現れる——数と式で学んだ道具がここで効く。",
+          text: "図の赤い弦で、$PC = x$ とおくと $PD = x + 9$。青どうしの積と赤どうしの積が等しい、$PA \\cdot PB = PC \\cdot PD$ より $4 \\cdot 9 = x(x + 9)$、つまり $x^2 + 9x - 36 = 0$。因数分解して $(x - 3)(x + 12) = 0$ だから $x = 3$ または $x = -12$。長さは負にならないので $x = -12$ は捨てて $PC = 3$（このとき $PD = 12$、積は $36$ で一致）。不変量の式を逆に読むと、$2$ 次方程式が現れる——数と式で学んだ道具がここで効く。",
+          figure: "<<HGH_geo_power_01_3>>",
         },
       ],
       formulaPreview: "4·9 = x(x+9) → x²+9x−36 = 0 → (x−3)(x+12)=0 → x=3（x=−12 は棄却）",
+      figureMarker: "<<HGS_geo_power_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -2181,11 +2343,12 @@ export const GEO_POWER_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "外部の点でも $PA \\cdot PB = PC \\cdot PD$。ただし $PB$ は弦の長さではなく「$P$ から奥の交点まで」で、$PB = PA + AB = 5 + 3 = 8$。だから $5 \\cdot 8 = 4 \\cdot PD$ となり $PD = 10$。**ここが定番のつまずき**——かけ算されるのは「$P$ からの距離」であって、円が切り取る弦の長さ $AB$ ではない。$5 \\cdot 3 = 15$ としてしまうと、まったく別の値になる。点が内から外へ移っても、かけるものが「$P$ からの $2$ 距離」であることは変わらない。",
+          text: "図の小さい三角形 $PAC$ と大きい三角形 $PDB$ は、$P$ の角が共通で、印をつけた $\\angle A$ と $\\angle D$ も等しい（内接四角形の外角と内対角）ので相似。だから外部の点でも $PA \\cdot PB = PC \\cdot PD$。ただし $PB$ は弦の長さではなく「$P$ から奥の交点まで」（図の青い線の全体）で、$PB = PA + AB = 5 + 3 = 8$。だから $5 \\cdot 8 = 4 \\cdot PD$ となり $PD = 10$。**ここが定番のつまずき**——かけ算されるのは「$P$ からの距離」であって、円が切り取る弦の長さ $AB$ ではない。$5 \\cdot 3 = 15$ としてしまうと、まったく別の値になる。点が内から外へ移っても、かけるものが「$P$ からの $2$ 距離」であることは変わらない。",
+          figure: "<<HGH_geo_power_01_4>>",
         },
       ],
       formulaPreview: "PB = PA + AB = 5+3 = 8 → PA·PB = PC·PD → 5·8 = 4·PD → PD = 10",
-      figureMarker: "<<GEO_POWER_OUT>>",
+      figureMarker: "<<HGS_geo_power_01_4>>",
     },
     {
       id: "step5",
@@ -2209,10 +2372,13 @@ export const GEO_POWER_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$PB = PA + AB = 6 + 3 = 9$。$PA \\cdot PB = PC \\cdot PD$ より $6 \\cdot 9 = 4 \\cdot PD$ だから $PD = \\dfrac{54}{4} = \\dfrac{27}{2}$。前題で名指しした「弦の長さと距離の取り違え」を避ければ、外部の点でも手が自動で動く。",
+          text: "図の青い線の全体が $PB = PA + AB = 6 + 3 = 9$。$PA \\cdot PB = PC \\cdot PD$ より $6 \\cdot 9 = 4 \\cdot PD$ だから $PD = \\dfrac{54}{4} = \\dfrac{27}{2}$。前題で名指しした「弦の長さと距離の取り違え」を避ければ、外部の点でも手が自動で動く。",
+          figure: "<<HGH_geo_power_01_5>>",
         },
       ],
       formulaPreview: "PB = 6+3 = 9 → 6·9 = 4·PD → PD = 27/2",
+      figureMarker: "<<HGS_geo_power_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -2237,11 +2403,12 @@ export const GEO_POWER_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "接する場合は $PT^2 = PA \\cdot PB$。接点では手前と奥の交点が重なるので、積が「同じ距離どうし」＝平方になる。$PT^2 = 3 \\cdot 8 = 24$ だから $PT = \\sqrt{24} = 2\\sqrt{6}$。割り切れない平方根も、そのままの形（$2\\sqrt6$）で答える。接線は「つらぬく直線の極限」——$2$ つの交点が近づいて重なった姿として、同じ不変量の式に収まる。",
+          text: "接する場合は $PT^2 = PA \\cdot PB$。図の小さい三角形 $PTA$ と大きい三角形 $PBT$ が、$P$ の角が共通で、印をつけた $\\angle PTA$ と $\\angle PBT$ も等しい（[接弦定理]）ので相似。$PT : PB = PA : PT$ から、この式が出る。接点では手前と奥の交点が重なるので、積が「同じ距離どうし」＝平方になる。$PT^2 = 3 \\cdot 8 = 24$ だから $PT = \\sqrt{24} = 2\\sqrt{6}$。割り切れない平方根も、そのままの形（$2\\sqrt6$）で答える。接線は「つらぬく直線の極限」——$2$ つの交点が近づいて重なった姿として、同じ不変量の式に収まる。",
+          figure: "<<HGH_geo_power_01_6>>",
         },
       ],
       formulaPreview: "PT² = PA·PB → PT² = 3·8 = 24 → PT = 2√6",
-      figureMarker: "<<GEO_POWER_TANGENT>>",
+      figureMarker: "<<HGS_geo_power_01_6>>",
     },
     {
       id: "step7",
@@ -2264,10 +2431,13 @@ export const GEO_POWER_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "片方の円で $PT^2 = PA \\cdot PB = 3 \\cdot 12 = 36$、もう片方でも同じ $A$、$B$ を通るから $PS^2 = PA \\cdot PB = 36$。よって $PT = PS = \\sqrt{36} = 6$。共有点を結ぶ直線上の点からは、$2$ つの円への接線の長さが必ず等しくなる——「接線の長さが等しい」という証明が、方べきの積が共通であることに折りたためる。",
+          text: "図の青い直線 $PAB$ は、$2$ つの円に共通。片方の円で $PT^2 = PA \\cdot PB = 3 \\cdot 12 = 36$、もう片方でも同じ $A$、$B$ を通るから $PS^2 = PA \\cdot PB = 36$。よって $PT = PS = \\sqrt{36} = 6$（図の赤い $2$ 本）。共有点を結ぶ直線上の点からは、$2$ つの円への接線の長さが必ず等しくなる——「接線の長さが等しい」という証明が、方べきの積が共通であることに折りたためる。",
+          figure: "<<HGH_geo_power_01_7>>",
         },
       ],
       formulaPreview: "PT² = PS² = PA·PB = 3·12 = 36 → PT = PS = 6",
+      figureMarker: "<<HGS_geo_power_01_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -2290,10 +2460,13 @@ export const GEO_POWER_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "接線・割線の方べきから $PT^2 = PA \\cdot PB$、すなわち $36 = 4 \\cdot PB$ なので $PB = 9$。弦は $P$ から奥までと手前までの差だから $AB = PB - PA = 9 - 4 = 5$。中心も半径も使わずに弦の長さが決まった——方べきだけが届く道。ここでも積を作るのは「$P$ からの距離」で、$PT$ は接点までの距離であることに注意。",
+          text: "接線・割線の方べきから $PT^2 = PA \\cdot PB$、すなわち $36 = 4 \\cdot PB$ なので $PB = 9$（図の青い線の全体）。弦は $P$ から奥までと手前までの差だから $AB = PB - PA = 9 - 4 = 5$。中心も半径も使わずに弦の長さが決まった——方べきだけが届く道。ここでも積を作るのは「$P$ からの距離」で、$PT$ は接点までの距離であることに注意。",
+          figure: "<<HGH_geo_power_01_8>>",
         },
       ],
       formulaPreview: "PT² = PA·PB → 36 = 4·PB → PB = 9 → AB = PB−PA = 9−4 = 5",
+      figureMarker: "<<HGS_geo_power_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -2317,10 +2490,13 @@ export const GEO_POWER_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$DB$ に届く道は $2$ つある。三角形 $PAC$ と $PDB$ は、$P$ での対頂角と、同じ弧を見込む [円周角] の等しさから相似になる。**道1（方べき→相似）**：$PA \\cdot PB = PC \\cdot PD$ より $4 \\cdot 9 = 8 \\cdot PD$ で $PD = \\dfrac{9}{2}$。相似 $\\triangle PAC \\sim \\triangle PDB$ から $\\dfrac{AC}{DB} = \\dfrac{PA}{PD} = \\dfrac{4}{9/2} = \\dfrac{8}{9}$、よって $DB = 6 \\cdot \\dfrac{9}{8} = \\dfrac{27}{4}$。**道2（相似だけ）**：同じ相似の比 $\\dfrac{AC}{DB} = \\dfrac{PC}{PB} = \\dfrac{8}{9}$ を使えば、$PD$ を出さずに直接 $DB = \\dfrac{27}{4}$。$2$ つの道が同じ $\\dfrac{27}{4}$ に落ち合う——方べきの積と、それを生んだ相似は、同じ事実の $2$ つの顔。",
+          text: "$DB$ に届く道は $2$ つある。図の色をつけた三角形 $PAC$ と $PDB$ は、$P$ での対頂角と、同じ弧を見込む [円周角]（印をつけた $\\angle A$ と $\\angle D$）の等しさから相似になる。赤い $AC$ と $DB$ が対応する辺。**道1（方べき→相似）**：$PA \\cdot PB = PC \\cdot PD$ より $4 \\cdot 9 = 8 \\cdot PD$ で $PD = \\dfrac{9}{2}$。相似 $\\triangle PAC \\sim \\triangle PDB$ から $\\dfrac{AC}{DB} = \\dfrac{PA}{PD} = \\dfrac{4}{9/2} = \\dfrac{8}{9}$、よって $DB = 6 \\cdot \\dfrac{9}{8} = \\dfrac{27}{4}$。**道2（相似だけ）**：同じ相似の比 $\\dfrac{AC}{DB} = \\dfrac{PC}{PB} = \\dfrac{8}{9}$（図の青い $8$ と $9$）を使えば、$PD$ を出さずに直接 $DB = \\dfrac{27}{4}$。$2$ つの道が同じ $\\dfrac{27}{4}$ に落ち合う——方べきの積と、それを生んだ相似は、同じ事実の $2$ つの顔。",
+          figure: "<<HGH_geo_power_01_9>>",
         },
       ],
       formulaPreview: "△PAC∽△PDB → AC:DB = PA:PD = PC:PB = 8:9 → DB = 6·9/8 = 27/4",
+      figureMarker: "<<HGS_geo_power_01_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -2344,11 +2520,14 @@ export const GEO_POWER_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "**二等分線**：$BD : DC = AB : AC = 6 : 10 = 3 : 5$。**方べき**：$A$ からの接線長 $2\\sqrt6$ より $A$ のべきは $(2\\sqrt6)^2 = 24$。割線 $AB$ は円と $E$、$B$ で交わるので $AE \\cdot AB = 24$、$AE = \\dfrac{24}{6} = 4$、$BE = AB - AE = 2$。**メネラウス**（三角形 $ABC$ を直線 $E$-$D$-$F$ が横切る）：$\\dfrac{AE}{EB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CF}{FA} = 1$ より $\\dfrac{4}{2} \\cdot \\dfrac{3}{5} \\cdot \\dfrac{CF}{FA} = 1$、よって $\\dfrac{CF}{FA} = \\dfrac{5}{6}$。角の情報が辺の比になり（二等分線）、点と円の積が長さになり（方べき）、一周の型が最後の比を決める（メネラウス）——章の道具がひと続きの鎖として動いた。",
+          text: "**二等分線**：$BD : DC = AB : AC = 6 : 10 = 3 : 5$。**方べき**：$A$ からの接線長 $2\\sqrt6$ より $A$ のべきは $(2\\sqrt6)^2 = 24$。割線 $AB$ は円と $E$、$B$ で交わるので $AE \\cdot AB = 24$、$AE = \\dfrac{24}{6} = 4$、$BE = AB - AE = 2$。**メネラウス**（三角形 $ABC$ を、図の赤い直線 $E$-$D$-$F$ が横切る。辺の上の赤い数が、使う比）：$\\dfrac{AE}{EB} \\cdot \\dfrac{BD}{DC} \\cdot \\dfrac{CF}{FA} = 1$ より $\\dfrac{4}{2} \\cdot \\dfrac{3}{5} \\cdot \\dfrac{CF}{FA} = 1$、よって $\\dfrac{CF}{FA} = \\dfrac{5}{6}$。図の下は、直線 $AC$ の上の $3$ 点を正しい比でかいたもので、$F$ は $C$ のずっと先にある。角の情報が辺の比になり（二等分線）、点と円の積が長さになり（方べき）、一周の型が最後の比を決める（メネラウス）——章の道具がひと続きの鎖として動いた。",
+          figure: "<<HGH_geo_power_01_10>>",
         },
       ],
       formulaPreview:
         "BD:DC = 3:5・AE·AB = 24 → AE=4,BE=2・(AE/EB)(BD/DC)(CF/FA)=1 → CF/FA = 5/6",
+      figureMarker: "<<HGS_geo_power_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ $1$ つの点から円へ、どんな向きに直線を引いても、$2$ つの交点までの距離の**積**が変わらないのはなぜ？ 点が円の内でも外でも、直線が接していても、同じ $1$ 本の式になる。

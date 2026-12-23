@@ -17,6 +17,7 @@ import type { LearnerSeries } from "./types";
 /** TR1: タンジェントと比（測量の入口）— 比は大きさによらない形の情報。 */
 export const TR_TAN_RATIO_SERIES: LearnerSeries = {
   id: "algebra1_trig_tan_01",
+  showComparedFigure: true,
   title: "タンジェントと比（測量の入口）",
   subtitle:
     "数Ⅰ・A 三角比より — 相似な直角三角形の比から $\\tan$ に名前を付け、向きが変わっても辺を読むまで $10$ 問。",
@@ -48,17 +49,18 @@ export const TR_TAN_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "比は $\\dfrac{3}{2}$。現場で歩いた辺は $8\\,\\mathrm{m}$ なので、川幅 $= 8 \\times \\dfrac{3}{2} = 12$。**角が同じなら比は大きさによらない**——測れない川幅を、測れる「歩いた分」と比だけで言い当てた。ここが [三角比] の出発点。（木のてっぺんを見上げて高さを出すのは、あとで別の場面として出る。）",
+          text: "図の左が現場、右がノート。赤い $2$ 辺の比は、どちらの三角形でも $\\dfrac{3}{2}$。現場で歩いた辺は $8\\,\\mathrm{m}$ なので、川幅 $= 8 \\times \\dfrac{3}{2} = 12$。**角が同じなら比は大きさによらない**——測れない川幅を、測れる「歩いた分」と比だけで言い当てた。ここが [三角比] の出発点。（木のてっぺんを見上げて高さを出すのは、あとで別の場面として出る。）",
+          figure: "<<HGH_algebra1_trig_tan_01_1>>",
         },
       ],
       formulaPreview: "8 × (3/2) = 12（相似な直角三角形の比）",
-      figureMarker: "<<TRIG_SIMILAR_MEASURE>>",
+      figureMarker: "<<HGS_algebra1_trig_tan_01_1>>",
     },
     {
       id: "step2",
       position: 2,
       questionText:
-        "同じ考え方で、岸を $6\\,\\mathrm{m}$ 歩いた地点から川向こうの目印を見こんだ。ノートの小さな直角三角形では、歩いた方向の辺が $2\\,\\mathrm{cm}$・川をわたる方向の辺が $5\\,\\mathrm{cm}$ だった。川幅は何 $\\mathrm{m}$ でしょう？",
+        "川幅を知りたい。図のように、手前の岸を $6\\,\\mathrm{m}$ 歩いた地点から川向こうの目印を見こむ角は、ノートに描いた小さな直角三角形の角と同じだった。小さな三角形では、歩いた方向の辺が $2\\,\\mathrm{cm}$・川をわたる方向の辺が $5\\,\\mathrm{cm}$ だった。川幅は何 $\\mathrm{m}$ でしょう？",
       answer: 15,
       unit: "m",
       unknownLabel: "川幅",
@@ -75,10 +77,12 @@ export const TR_TAN_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "比は $\\dfrac{5}{2}$。川幅 $= 6 \\times \\dfrac{5}{2} = 15$。前題と同じ手つき——**比を一度作れば、現場で歩いた長さを掛けて川幅が出る**。",
+          text: "図の赤い $2$ 辺の比は、ノートでも現場でも $\\dfrac{5}{2}$。川幅 $= 6 \\times \\dfrac{5}{2} = 15$。前題と同じ手つき——**比を一度作れば、現場で歩いた長さを掛けて川幅が出る**。",
+          figure: "<<HGH_algebra1_trig_tan_01_2>>",
         },
       ],
       formulaPreview: "6 × (5/2) = 15",
+      figureMarker: "<<HGS_algebra1_trig_tan_01_2>>",
     },
     {
       id: "step3",
@@ -103,7 +107,8 @@ export const TR_TAN_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$30°$ では向かいの辺 $1$・となりの辺 $\\sqrt{3}$（斜辺 $2$ の直角三角形）。よって $\\tan 30° = \\dfrac{1}{\\sqrt{3}}$。**$\\tan\\theta$ は「tan × θ」という積ではなく、角 $\\theta$ だけで決まる1つの数**——比に名前を付けただけ。",
+          text: "図は、$1$ 辺 $2$ の正三角形を半分にした直角三角形（斜辺 $2$）。$30°$ から見ると、赤い $2$ 辺は向かい $1$・となり $\\sqrt{3}$。よって $\\tan 30° = \\dfrac{1}{\\sqrt{3}}$。**$\\tan\\theta$ は「tan × θ」という積ではなく、角 $\\theta$ だけで決まる1つの数**——比に名前を付けただけ。",
+          figure: "<<HGH_algebra1_trig_tan_01_3>>",
         },
       ],
       formulaPreview: "tan 30° = 1/√3",
@@ -131,10 +136,13 @@ export const TR_TAN_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "向かい $= 6 \\times \\tan 30° = 6 \\times \\dfrac{1}{\\sqrt{3}} = 2\\sqrt{3}$。現場では「底辺 × tan＝高さ」の形で使うことが多い——step1 の比のかけ算に、名前が付いただけ。",
+          text: "図の矢印のように、赤いとなりの辺に $\\tan 30°$ を掛けると向かいの辺になる。向かい $= 6 \\times \\tan 30° = 6 \\times \\dfrac{1}{\\sqrt{3}} = 2\\sqrt{3}$。現場では「底辺 × tan＝高さ」の形で使うことが多い——step1 の比のかけ算に、名前が付いただけ。",
+          figure: "<<HGH_algebra1_trig_tan_01_4>>",
         },
       ],
       formulaPreview: "6 × tan 30° = 6/√3 = 2√3",
+      figureMarker: "<<HGS_algebra1_trig_tan_01_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
@@ -157,17 +165,18 @@ export const TR_TAN_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\theta$ のとなりが $4\\sqrt{3}$、求めるのは向かい。向かい $= (4\\sqrt{3}) \\times \\tan 30° = 4\\sqrt{3} \\times \\dfrac{1}{\\sqrt{3}} = 4$。縦に見える辺を「高さ＝向かい」と決めつけると外れる——**辺の役割は角から読む**。ここが向きが変わった質的な転換点。",
+          text: "図で、$\\theta$ にくっついている赤い縦の辺がとなり $4\\sqrt{3}$、$\\theta$ と向き合う上の辺が向かい。向かい $= (4\\sqrt{3}) \\times \\tan 30° = 4\\sqrt{3} \\times \\dfrac{1}{\\sqrt{3}} = 4$。縦に見える辺を「高さ＝向かい」と決めつけると外れる——**辺の役割は角から読む**。ここが向きが変わった質的な転換点。",
+          figure: "<<HGH_algebra1_trig_tan_01_5>>",
         },
       ],
       formulaPreview: "隣 4√3 × tan 30° = 4（縦≠いつも向かい）",
-      figureMarker: "<<TRIG_TAN_REORIENT>>",
+      figureMarker: "<<HGS_algebra1_trig_tan_01_5>>",
     },
     {
       id: "step6",
       position: 6,
       questionText:
-        "同じように向きが標準でない直角三角形で、角 $\\theta = 60°$ のとなりの辺が $3$ のとき、向かいの辺の長さはいくつでしょう？",
+        "図のように向きが標準でない直角三角形で、角 $\\theta = 60°$ のとなりの辺が $3$ のとき、向かいの辺の長さはいくつでしょう？",
       answer: 3 * Math.sqrt(3),
       answerDisplay: "3√3",
       inputAffordances: ["sqrt"],
@@ -186,10 +195,12 @@ export const TR_TAN_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\tan 60° = \\sqrt{3}$ なので、向かい $= 3 \\times \\sqrt{3} = 3\\sqrt{3}$。向きがどうであれ、**角 → となり／向かい → 比**の順は変わらない。",
+          text: "図で、$\\theta$ と直角をつなぐ赤い辺がとなり $3$、$\\theta$ と向き合う赤い辺が向かい。$\\tan 60° = \\sqrt{3}$ なので、向かい $= 3 \\times \\sqrt{3} = 3\\sqrt{3}$。向きがどうであれ、**角 → となり／向かい → 比**の順は変わらない。",
+          figure: "<<HGH_algebra1_trig_tan_01_6>>",
         },
       ],
       formulaPreview: "3 × tan 60° = 3√3",
+      figureMarker: "<<HGS_algebra1_trig_tan_01_6>>",
     },
     {
       id: "step7",
@@ -212,10 +223,13 @@ export const TR_TAN_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "となり $= \\dfrac{\\text{向かい}}{\\tan 60°} = \\dfrac{4\\sqrt{3}}{\\sqrt{3}} = 4$。高さから距離を逆算する——測量で「木の高さは分かっているが、根元までの距離を知りたい」ときと同じ逆向きの読み。",
+          text: "図の矢印は、向かいからとなりへ戻る向き。掛け算の逆なので $\\tan 60°$ で割る。となり $= \\dfrac{\\text{向かい}}{\\tan 60°} = \\dfrac{4\\sqrt{3}}{\\sqrt{3}} = 4$。高さから距離を逆算する——測量で「木の高さは分かっているが、根元までの距離を知りたい」ときと同じ逆向きの読み。",
+          figure: "<<HGH_algebra1_trig_tan_01_7>>",
         },
       ],
       formulaPreview: "隣 = 4√3 / tan 60° = 4",
+      figureMarker: "<<HGS_algebra1_trig_tan_01_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -240,16 +254,19 @@ export const TR_TAN_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "高さ $= 12 \\times \\tan 30° = 12 \\times \\dfrac{1}{\\sqrt{3}} = 4\\sqrt{3}$。仰角の測量——step1 の川幅と同じ形が、木の高さでもう一度現れる。",
+          text: "図の赤い $2$ 辺を $30°$ から見ると、地面の $12\\,\\mathrm{m}$ がとなり、木の高さが向かい。高さ $= 12 \\times \\tan 30° = 12 \\times \\dfrac{1}{\\sqrt{3}} = 4\\sqrt{3}$。仰角の測量——step1 の川幅と同じ形が、木の高さでもう一度現れる。",
+          figure: "<<HGH_algebra1_trig_tan_01_8>>",
         },
       ],
       formulaPreview: "12 × tan 30° = 4√3",
+      figureMarker: "<<HGS_algebra1_trig_tan_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
       position: 9,
       questionText:
-        "直角が右上にある直角三角形で、左下の角 $\\theta = 60°$ について、図で**縦に長く見える辺**が $\\theta$ のとなりで長さ $5$ です。$\\theta$ の向かいの辺の長さはいくつでしょう？",
+        "直角が左上にある直角三角形で、左下の角 $\\theta = 60°$ について、図で**縦に長く見える辺**が $\\theta$ のとなりで長さ $5$ です。$\\theta$ の向かいの辺の長さはいくつでしょう？",
       answer: 5 * Math.sqrt(3),
       answerDisplay: "5√3",
       inputAffordances: ["sqrt"],
@@ -268,11 +285,12 @@ export const TR_TAN_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "となり $= 5$、$\\tan 60° = \\sqrt{3}$ なので向かい $= 5\\sqrt{3}$。もし縦＝向かいと決めつけて $\\tan$ を逆に使うと $5/\\sqrt{3}$ になり外れる。**角から見た向かい／となりでしか立てられない**——見た目の縦横が通じない図こそ、「比は角から読む」が本当に身についたかを試してくる。",
+          text: "図の赤い縦の辺は $\\theta$ にくっついているので、となり $= 5$。$\\theta$ と向き合うのは上の横の辺。$\\tan 60° = \\sqrt{3}$ なので向かい $= 5\\sqrt{3}$。もし縦＝向かいと決めつけて $\\tan$ を逆に使うと $5/\\sqrt{3}$ になり外れる。**角から見た向かい／となりでしか立てられない**——見た目の縦横が通じない図こそ、「比は角から読む」が本当に身についたかを試してくる。",
+          figure: "<<HGH_algebra1_trig_tan_01_9>>",
         },
       ],
       formulaPreview: "隣 5 × tan 60° = 5√3（縦≠向かい）",
-      figureMarker: "<<TRIG_TAN_REORIENT>>",
+      figureMarker: "<<HGS_algebra1_trig_tan_01_9>>",
     },
     {
       id: "step10",
@@ -297,10 +315,13 @@ export const TR_TAN_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "傾き $= \\dfrac{\\Delta y}{\\Delta x} = \\tan 60° = \\sqrt{3}$。[タンジェント] とかたむき（傾き）は同じ比——数Ⅰ「関数と関数のグラフ」のつまみ言語と、三角比の入口がここで合流する。",
+          text: "図の赤い直角三角形で、右へ $1$ 進む分がとなり、上へ $\\sqrt{3}$ 上がる分が向かい。傾き $= \\dfrac{\\Delta y}{\\Delta x} = \\tan 60° = \\sqrt{3}$。[タンジェント] とかたむき（傾き）は同じ比——数Ⅰ「関数と関数のグラフ」のつまみ言語と、三角比の入口がここで合流する。",
+          figure: "<<HGH_algebra1_trig_tan_01_10>>",
         },
       ],
       formulaPreview: "傾き = tan 60° = √3",
+      figureMarker: "<<HGS_algebra1_trig_tan_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 測れない長さを、なぜ『歩いた分』と『角』だけで言い当てられる？——同じ角なら三角形の大きさが変わっても比が変わらないとしたら、かたむきは何の情報か？
@@ -367,6 +388,7 @@ $30°$ なら $\\tan 30° = \\dfrac{1}{\\sqrt{3}}$。有名角の値は、次の
 /** TR2: サイン・コサインと辺の読み——ものさしを斜辺に据える。 */
 export const TR_SINCOS_SERIES: LearnerSeries = {
   id: "algebra1_trig_sincos_01",
+  showComparedFigure: true,
   title: "サイン・コサインと辺の読み",
   subtitle:
     "数Ⅰ・A 三角比より — ものさしを斜辺に据えると、縦と横が別々の比で切り出せる。斜辺が未知のとき・$\\tan$ では届かない辺まで $10$ 問。",
@@ -398,17 +420,18 @@ export const TR_SINCOS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "向かい $= 8 \\times \\sin 30° = 8 \\times \\dfrac{1}{2} = 4$。系列1と手つきは同じ「比 × ものさしの辺」——変わったのは**どの辺をものさしにするか**だけ。斜辺をものさしにすると、$\\tan$ では出せなかった「斜辺から縦を切り出す」が一発でできる。これが $2$ つ目の顔・[サイン] の仕事。",
+          text: "図の赤い $2$ 辺は、斜辺 $8$ と、$\\theta$ の向かい。向かい $= 8 \\times \\sin 30° = 8 \\times \\dfrac{1}{2} = 4$。系列1と手つきは同じ「比 × ものさしの辺」——変わったのは**どの辺をものさしにするか**だけ。斜辺をものさしにすると、$\\tan$ では出せなかった「斜辺から縦を切り出す」が一発でできる。これが $2$ つ目の顔・[サイン] の仕事。",
+          figure: "<<HGH_algebra1_trig_sincos_01_1>>",
         },
       ],
       formulaPreview: "8 × sin 30° = 4",
-      figureMarker: "<<UNIT_TRIANGLE>>",
+      figureMarker: "<<HGS_algebra1_trig_sincos_01_1>>",
     },
     {
       id: "step2",
       position: 2,
       questionText:
-        "同じ直角三角形（斜辺 $8$、$\\theta = 30°$）で、今度は $\\theta$ の**となりの辺**（水平に進んだ分）はいくつでしょう？",
+        "図のように、直角三角形で斜辺が $8$、$\\theta = 30°$ のとき、今度は $\\theta$ の**となりの辺**（水平に進んだ分）はいくつでしょう？",
       answer: 4 * Math.sqrt(3),
       answerDisplay: "4√3",
       inputAffordances: ["sqrt"],
@@ -427,10 +450,12 @@ export const TR_SINCOS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "となり $= 8 \\times \\cos 30° = 8 \\times \\dfrac{\\sqrt{3}}{2} = 4\\sqrt{3}$。**同じ斜辺から、縦は $\\sin$ で・横は $\\cos$ で、別々に切り出せる**——斜辺を分母に据えた $2$ つの顔が、これで出そろった。",
+          text: "図の赤い $2$ 辺は、斜辺 $8$ と、$\\theta$ のとなり。となり $= 8 \\times \\cos 30° = 8 \\times \\dfrac{\\sqrt{3}}{2} = 4\\sqrt{3}$。**同じ斜辺から、縦は $\\sin$ で・横は $\\cos$ で、別々に切り出せる**——斜辺を分母に据えた $2$ つの顔が、これで出そろった。",
+          figure: "<<HGH_algebra1_trig_sincos_01_2>>",
         },
       ],
       formulaPreview: "8 × cos 30° = 4√3",
+      figureMarker: "<<HGS_algebra1_trig_sincos_01_2>>",
     },
     {
       id: "step3",
@@ -455,7 +480,8 @@ export const TR_SINCOS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$60°$ の向かいは長い脚 $\\sqrt{3}$、斜辺は $2$。よって $\\sin 60° = \\dfrac{\\sqrt{3}}{2}$。**比は角だけで決まる**——だからこの値は、どんな大きさの $60°$ の三角形でも使い回せる。$1$ 度計算した比が一生モノの部品になる、というのが三角比の経済学。",
+          text: "図は、$1$ 辺 $2$ の正三角形の半分。$60°$ の向かいは長い脚 $\\sqrt{3}$、斜辺は $2$（赤い $2$ 辺）。よって $\\sin 60° = \\dfrac{\\sqrt{3}}{2}$。**比は角だけで決まる**——だからこの値は、どんな大きさの $60°$ の三角形でも使い回せる。$1$ 度計算した比が一生モノの部品になる、というのが三角比の経済学。",
+          figure: "<<HGH_algebra1_trig_sincos_01_3>>",
         },
       ],
       formulaPreview: "sin 60° = √3/2",
@@ -483,7 +509,8 @@ export const TR_SINCOS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "脚 $1, 1$・斜辺 $\\sqrt{2}$ なので $\\cos 45° = \\dfrac{1}{\\sqrt{2}}$。$45°$ ではとなり＝向かいだから、実は $\\sin 45°$ も同じ値。**きれいな図形（正方形・正三角形）が、きれいな比の生まれる母体**——値の出どころを図形で持っておけば、忘れても描き直すだけでいい。",
+          text: "図は、$1$ 辺 $1$ の正方形の半分。脚 $1, 1$・斜辺 $\\sqrt{2}$ で、赤い $2$ 辺がとなりと斜辺なので $\\cos 45° = \\dfrac{1}{\\sqrt{2}}$。$45°$ ではとなり＝向かいだから、実は $\\sin 45°$ も同じ値。**きれいな図形（正方形・正三角形）が、きれいな比の生まれる母体**——値の出どころを図形で持っておけば、忘れても描き直すだけでいい。",
+          figure: "<<HGH_algebra1_trig_sincos_01_4>>",
         },
       ],
       formulaPreview: "cos 45° = 1/√2",
@@ -509,17 +536,18 @@ export const TR_SINCOS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "斜辺 $= \\dfrac{\\text{となり}}{\\cos 60°} = \\dfrac{3}{1/2} = 6$。ここでの定番の誤りは、反射的に $3 \\times \\cos 60°$ と**掛けてしまう**こと——それだと斜辺が となり より短くなってしまい、絵と矛盾する（斜辺は直角三角形でいちばん長い辺）。**斜辺が未知なら、比で「割って」戻す**。掛けるか割るかは暗記でなく、絵の大小関係が教えてくれる。",
+          text: "図の赤い $2$ 辺は、$\\theta$ のとなり $3$ と斜辺。この $2$ つを結ぶ比は $\\cos$ なので、斜辺 $= \\dfrac{\\text{となり}}{\\cos 60°} = \\dfrac{3}{1/2} = 6$。ここでの定番の誤りは、反射的に $3 \\times \\cos 60°$ と**掛けてしまう**こと——それだと斜辺が となり より短くなってしまい、図と矛盾する（斜辺は直角三角形でいちばん長い辺）。**斜辺が未知なら、比で「割って」戻す**。掛けるか割るかは暗記でなく、絵の大小関係が教えてくれる。",
+          figure: "<<HGH_algebra1_trig_sincos_01_5>>",
         },
       ],
       formulaPreview: "斜辺 = 3 / cos 60° = 6",
-      figureMarker: "<<TRIG_HYP_UNKNOWN>>",
+      figureMarker: "<<HGS_algebra1_trig_sincos_01_5>>",
     },
     {
       id: "step6",
       position: 6,
       questionText:
-        "$\\theta = 30°$ の**向かいの辺**が $5$ のとき、斜辺の長さはいくつでしょう？",
+        "図のように、直角三角形で $\\theta = 30°$ の**向かいの辺**が $5$ のとき、斜辺の長さはいくつでしょう？",
       answer: 10,
       unit: "",
       unknownLabel: "斜辺",
@@ -536,10 +564,12 @@ export const TR_SINCOS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "斜辺 $= \\dfrac{\\text{向かい}}{\\sin 30°} = \\dfrac{5}{1/2} = 10$。検算：斜辺 $10$ はたしかに向かい $5$ より長い——絵と合っている。**縦が分かれば $\\sin$ で、横が分かれば $\\cos$ で、どちらからでも斜辺に戻れる**。$2$ つの顔を持つことの強みが、割り算の側でも効いている。",
+          text: "図の赤い $2$ 辺は、$\\theta$ の向かい $5$ と斜辺。この $2$ つを結ぶ比は $\\sin$ なので、斜辺 $= \\dfrac{\\text{向かい}}{\\sin 30°} = \\dfrac{5}{1/2} = 10$。検算：斜辺 $10$ はたしかに向かい $5$ より長い——図と合っている。**縦が分かれば $\\sin$ で、横が分かれば $\\cos$ で、どちらからでも斜辺に戻れる**。$2$ つの顔を持つことの強みが、割り算の側でも効いている。",
+          figure: "<<HGH_algebra1_trig_sincos_01_6>>",
         },
       ],
       formulaPreview: "斜辺 = 5 / sin 30° = 10",
+      figureMarker: "<<HGS_algebra1_trig_sincos_01_6>>",
     },
     {
       id: "step7",
@@ -562,7 +592,8 @@ export const TR_SINCOS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos 60° = \\dfrac{1}{2}$ なので $\\theta = 60°$。「角 → 値」の対応を**逆から引く**——鋭角の範囲では答えは $1$ つに決まる。この「値から角へ」の読みは、系列5で鈍角の世界に入ると「候補が $2$ つに増える」というドラマを迎える。",
+          text: "図の赤い $2$ 辺のように、となり $1$・斜辺 $2$ の直角三角形をかくと、正三角形のちょうど半分になる。だから $\\theta$ は正三角形の角で、$\\cos 60° = \\dfrac{1}{2}$ なので $\\theta = 60°$。「角 → 値」の対応を**逆から引く**——鋭角の範囲では答えは $1$ つに決まる。この「値から角へ」の読みは、系列5で鈍角の世界に入ると「候補が $2$ つに増える」というドラマを迎える。",
+          figure: "<<HGH_algebra1_trig_sincos_01_7>>",
         },
       ],
       formulaPreview: "cos θ = 1/2 → θ = 60°",
@@ -590,10 +621,13 @@ export const TR_SINCOS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "向かい $= 4 \\times \\sin 45° = 4 \\times \\dfrac{1}{\\sqrt{2}} = 2\\sqrt{2}$。系列1で身につけた「**辺の役割は角から読む**」は、$\\tan$ 専用の注意ではなく、$3$ つの比すべてに共通の作法——向きがどうであれ、角さえ見つければ $2$ つの顔は正しく働く。",
+          text: "図で、直角と向き合う赤い辺が斜辺 $4$、$\\theta$ と向き合う赤い辺が向かい。向かい $= 4 \\times \\sin 45° = 4 \\times \\dfrac{1}{\\sqrt{2}} = 2\\sqrt{2}$。系列1で身につけた「**辺の役割は角から読む**」は、$\\tan$ 専用の注意ではなく、$3$ つの比すべてに共通の作法——向きがどうであれ、角さえ見つければ $2$ つの顔は正しく働く。",
+          figure: "<<HGH_algebra1_trig_sincos_01_8>>",
         },
       ],
       formulaPreview: "4 × sin 45° = 2√2",
+      figureMarker: "<<HGS_algebra1_trig_sincos_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -618,11 +652,12 @@ export const TR_SINCOS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "斜辺 $= \\dfrac{6}{\\cos 30°} = \\dfrac{6}{\\sqrt{3}/2} = \\dfrac{12}{\\sqrt{3}} = 4\\sqrt{3}$。$\\tan$ は「向かい ÷ となり」——**斜辺がそもそも式に登場しないから、どう変形しても斜辺には届かない**。ものさしを斜辺に据えた $\\sin$・$\\cos$ は、$\\tan$ の言い換えではなく、$\\tan$ では立ち入れない問いを開く**新しい顔**だった——それがこの系列の答えの核心。",
+          text: "図の赤い $2$ 辺は、$\\theta$ のとなり $6$ と斜辺。この $2$ つを結ぶのは $\\cos$ なので、斜辺 $= \\dfrac{6}{\\cos 30°} = \\dfrac{6}{\\sqrt{3}/2} = \\dfrac{12}{\\sqrt{3}} = 4\\sqrt{3}$。$\\tan$ は「向かい ÷ となり」——**斜辺がそもそも式に登場しないから、どう変形しても斜辺には届かない**。ものさしを斜辺に据えた $\\sin$・$\\cos$ は、$\\tan$ の言い換えではなく、$\\tan$ では立ち入れない問いを開く**新しい顔**だった——それがこの系列の答えの核心。",
+          figure: "<<HGH_algebra1_trig_sincos_01_9>>",
         },
       ],
       formulaPreview: "斜辺 = 6 / cos 30° = 4√3（tan では立式不能）",
-      figureMarker: "<<TRIG_HYP_UNKNOWN>>",
+      figureMarker: "<<HGS_algebra1_trig_sincos_01_9>>",
     },
     {
       id: "step10",
@@ -647,7 +682,8 @@ export const TR_SINCOS_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\dfrac{\\sin 60°}{\\cos 60°} = \\dfrac{\\sqrt{3}/2}{1/2} = \\sqrt{3}$。そして系列1の $\\tan 60° = \\sqrt{3}$——一致した。偶然ではなく、斜辺が約分で消えて $\\dfrac{\\text{向かい}}{\\text{となり}}$ が残るから、**いつでも** $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$。$3$ つの比は独立な暗記項目ではなく、**同じ三角形を $3$ 通りのものさしで読んだ $3$ つの顔**——この縛りの正体は、系列6「相互関係」で主役になる。",
+          text: "$\\dfrac{\\sin 60°}{\\cos 60°} = \\dfrac{\\sqrt{3}/2}{1/2} = \\sqrt{3}$。図で見ると、分母にあった斜辺 $2$ が約分で消えて、赤い $2$ 辺の比 $\\dfrac{\\sqrt{3}}{1}$ だけが残っている。そして系列1の $\\tan 60° = \\sqrt{3}$——一致した。偶然ではなく、斜辺が約分で消えて $\\dfrac{\\text{向かい}}{\\text{となり}}$ が残るから、**いつでも** $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$。$3$ つの比は独立な暗記項目ではなく、**同じ三角形を $3$ 通りのものさしで読んだ $3$ つの顔**——この縛りの正体は、系列6「相互関係」で主役になる。",
+          figure: "<<HGH_algebra1_trig_sincos_01_10>>",
         },
       ],
       formulaPreview: "sin60°/cos60° = √3 = tan60°（系列1と合流）",
@@ -720,6 +756,7 @@ $$\\dfrac{\\sin\\theta}{\\cos\\theta} = \\dfrac{\\text{向かい}/\\text{斜辺}
 /** TR3: 1つから残り＋有名角——1つの比と三平方で三角形が決まる。 */
 export const TR_SPECIAL_SERIES: LearnerSeries = {
   id: "algebra1_trig_special_01",
+  showComparedFigure: true,
   title: "1つから残りと有名角",
   subtitle:
     "数Ⅰ・A 三角比より — $1$ つの比と [三平方の定理] で残りの比が全部決まる。$30°$・$45°$・$60°$ の値を図形からその場で生やすまで $10$ 問。",
@@ -752,17 +789,18 @@ export const TR_SPECIAL_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "となり $= \\sqrt{5^2 - 3^2} = \\sqrt{16} = 4$。よって $\\cos\\theta = \\dfrac{4}{5}$。**比が $1$ つ決まると、三平方が残りの辺を埋めて、三角形の形が完全に決まる**——形が決まれば、残りの比も自動的に決まる。$1$ つの手がかりから全部へ、これがこの系列の背骨。",
+          text: "図は、向かい $3$・斜辺 $5$ の直角三角形。となり $= \\sqrt{5^2 - 3^2} = \\sqrt{16} = 4$ が三平方で決まる。赤い $2$ 辺を読んで $\\cos\\theta = \\dfrac{4}{5}$。**比が $1$ つ決まると、三平方が残りの辺を埋めて、三角形の形が完全に決まる**——形が決まれば、残りの比も自動的に決まる。$1$ つの手がかりから全部へ、これがこの系列の背骨。",
+          figure: "<<HGH_algebra1_trig_special_01_1>>",
         },
       ],
       formulaPreview: "sin=3/5 → 隣=√(25-9)=4 → cos=4/5",
-      figureMarker: "<<RIGHT_TRIANGLE_ANATOMY>>",
+      figureMarker: "<<HGS_algebra1_trig_special_01_1>>",
     },
     {
       id: "step2",
       position: 2,
       questionText:
-        "同じ $\\sin\\theta = \\dfrac{3}{5}$ のとき、$\\tan\\theta$ はいくつでしょう？",
+        "鋭角 $\\theta$ について $\\sin\\theta = \\dfrac{3}{5}$ のとき、$\\tan\\theta$ はいくつでしょう？",
       answer: 3 / 4,
       answerDisplay: "3/4",
       unit: "",
@@ -780,7 +818,8 @@ export const TR_SPECIAL_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\tan\\theta = \\dfrac{\\text{向かい}}{\\text{となり}} = \\dfrac{3}{4}$。三平方は $1$ 回で十分——**三角形の形が一度決まれば、あとはどの比も「読むだけ」**。$1$ つ分かれば残り全部、の「全部」がこれで見えた。",
+          text: "図は前題と同じ $3$・$4$・$5$ の三角形。赤い $2$ 辺を読んで $\\tan\\theta = \\dfrac{\\text{向かい}}{\\text{となり}} = \\dfrac{3}{4}$。三平方は $1$ 回で十分——**三角形の形が一度決まれば、あとはどの比も「読むだけ」**。$1$ つ分かれば残り全部、の「全部」がこれで見えた。",
+          figure: "<<HGH_algebra1_trig_special_01_2>>",
         },
       ],
       formulaPreview: "3-4-5 の三角形を読むだけ → tan = 3/4",
@@ -808,7 +847,8 @@ export const TR_SPECIAL_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "斜辺 $= \\sqrt{2^2 + 1^2} = \\sqrt{5}$。よって $\\sin\\theta = \\dfrac{2}{\\sqrt{5}}$。出発点がどの比でも、道は同じ「**絵に翻訳 $\\rightarrow$ 三平方で埋める $\\rightarrow$ 読みたい比を読む**」——手がかりの種類は問わない。きれいに開かない $\\sqrt{5}$ も、堂々と根号のまま。",
+          text: "図は、向かい $2$・となり $1$ の直角三角形。斜辺 $= \\sqrt{2^2 + 1^2} = \\sqrt{5}$。赤い $2$ 辺を読んで $\\sin\\theta = \\dfrac{2}{\\sqrt{5}}$。出発点がどの比でも、道は同じ「**絵に翻訳 $\\rightarrow$ 三平方で埋める $\\rightarrow$ 読みたい比を読む**」——手がかりの種類は問わない。きれいに開かない $\\sqrt{5}$ も、堂々と根号のまま。",
+          figure: "<<HGH_algebra1_trig_special_01_3>>",
         },
       ],
       formulaPreview: "tan=2 → 斜辺=√5 → sin=2/√5",
@@ -836,7 +876,8 @@ export const TR_SPECIAL_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "斜辺 $= \\sqrt{1^2 + 1^2} = \\sqrt{2}$。よって $\\sin 45° = \\dfrac{1}{\\sqrt{2}}$。$45°$ の値は表で覚えるものではなく、**正方形を半分に切れば、その場で生えてくる**——手がかりが比から図形に変わっただけで、道はずっと同じ。",
+          text: "図のように、$1$ 辺 $1$ の正方形を対角線で切ると、斜辺 $= \\sqrt{1^2 + 1^2} = \\sqrt{2}$。赤い $2$ 辺を読んで $\\sin 45° = \\dfrac{1}{\\sqrt{2}}$。$45°$ の値は表で覚えるものではなく、**正方形を半分に切れば、その場で生えてくる**——手がかりが比から図形に変わっただけで、道はずっと同じ。",
+          figure: "<<HGH_algebra1_trig_special_01_4>>",
         },
       ],
       formulaPreview: "正方形の半分 → 1,1,√2 → sin 45° = 1/√2",
@@ -863,17 +904,18 @@ export const TR_SPECIAL_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "切り口の三角形は $30°$-$60°$-$90°$、辺は $1$・$\\sqrt{3}$・$2$。$30°$ の向かいは短い脚 $1$ なので $\\sin 30° = \\dfrac{1}{2}$。これで $45°$ は正方形から、$30°$・$60°$ は正三角形から——**[有名角] のきれいな値は、ぜんぶ $2$ つの図形の半分から生える**。暗記が消えて、図形が残る。ここがこの系列の質的な転換点。",
+          text: "図の切り口の三角形は $30°$-$60°$-$90°$、辺は $1$・$\\sqrt{3}$・$2$。$30°$ の向かいは、底辺 $2$ を半分にした短い脚 $1$ なので $\\sin 30° = \\dfrac{1}{2}$。これで $45°$ は正方形から、$30°$・$60°$ は正三角形から——**[有名角] のきれいな値は、ぜんぶ $2$ つの図形の半分から生える**。暗記が消えて、図形が残る。ここがこの系列の質的な転換点。",
+          figure: "<<HGH_algebra1_trig_special_01_5>>",
         },
       ],
       formulaPreview: "正三角形の半分 → 1,√3,2 → sin 30° = 1/2",
-      figureMarker: "<<TRIG_EQUILATERAL_HALF>>",
+      figureMarker: "<<HGS_algebra1_trig_special_01_5>>",
     },
     {
       id: "step6",
       position: 6,
       questionText:
-        "同じ切り口の三角形で、$\\cos 30°$ の正確な値はいくつでしょう？",
+        "正三角形を頂点から半分に切ってできる直角三角形で、$\\cos 30°$ の正確な値はいくつでしょう？",
       answer: Math.sqrt(3) / 2,
       answerDisplay: "√3/2",
       inputAffordances: ["sqrt"],
@@ -892,7 +934,8 @@ export const TR_SPECIAL_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos 30° = \\dfrac{\\sqrt{3}}{2}$。同じ三角形から $\\sin 60° = \\dfrac{\\sqrt{3}}{2}$・$\\cos 60° = \\dfrac{1}{2}$ も読める——$30°$ と $60°$ は同じ三角形を反対の角から見ただけ。**切るのは $1$ 回、生える値は $6$ つ**（$\\tan$ まで入れれば $8$ つ）。図形 $1$ つの威力。",
+          text: "図の $30°$ から見ると、となりは縦の長い脚 $\\sqrt{3}$、斜辺は $2$（赤い $2$ 辺）。$\\cos 30° = \\dfrac{\\sqrt{3}}{2}$。同じ三角形から $\\sin 60° = \\dfrac{\\sqrt{3}}{2}$・$\\cos 60° = \\dfrac{1}{2}$ も読める——$30°$ と $60°$ は同じ三角形を反対の角から見ただけ。**切るのは $1$ 回、生える値は $4$ つ**（$\\tan$ まで入れれば $6$ つ）。図形 $1$ つの威力。",
+          figure: "<<HGH_algebra1_trig_special_01_6>>",
         },
       ],
       formulaPreview: "同じ 1,√3,2 を読む → cos 30° = √3/2",
@@ -918,7 +961,8 @@ export const TR_SPECIAL_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\tan 60° = \\dfrac{\\sqrt{3}}{1} = \\sqrt{3}$ なので $\\theta = 60°$。値から角への逆引きも、表でなく**図形を思い出して照合する**——生やした値は、逆からも辿れる。",
+          text: "図の赤い $2$ 辺が、向かい $\\sqrt{3}$・となり $1$ に見えるのは、右下の $60°$ の角から。$\\tan 60° = \\dfrac{\\sqrt{3}}{1} = \\sqrt{3}$ なので $\\theta = 60°$。値から角への逆引きも、表でなく**図形を思い出して照合する**——生やした値は、逆からも辿れる。",
+          figure: "<<HGH_algebra1_trig_special_01_7>>",
         },
       ],
       formulaPreview: "tan θ = √3 → 1,√3,2 の 60° 側 → θ = 60°",
@@ -944,10 +988,13 @@ export const TR_SPECIAL_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$AH = 6 \\times \\cos 60° = 6 \\times \\dfrac{1}{2} = 3$。正三角形の半分から生やした値が、**外の一般三角形の計算でそのまま使える部品になった**——垂線 $1$ 本で一般三角形を直角三角形に橋渡しするこの手つきは、次の系列4で面積・余弦定理の主役になる。",
+          text: "図の色を付けた直角三角形 $ABH$ で、赤い $2$ 辺は、角 $A$ の斜辺 $AB = 6$ と、となり $AH$。$AH = 6 \\times \\cos 60° = 6 \\times \\dfrac{1}{2} = 3$。正三角形の半分から生やした値が、**外の一般三角形の計算でそのまま使える部品になった**——垂線 $1$ 本で一般三角形を直角三角形に橋渡しするこの手つきは、次の系列4で面積・余弦定理の主役になる。",
+          figure: "<<HGH_algebra1_trig_special_01_8>>",
         },
       ],
       formulaPreview: "AH = 6 × cos 60° = 3",
+      figureMarker: "<<HGS_algebra1_trig_special_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -971,7 +1018,8 @@ export const TR_SPECIAL_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "向かい $5$・斜辺 $13$ から、となり $= \\sqrt{13^2 - 5^2} = 12$。よって $\\cos\\theta = \\dfrac{12}{13}$。**有名角のきれいな値は、特別な図形（正方形・正三角形）からしか生えない**。表に無い比が出てきたら、有名角の暗記に頼る道は最初から無い——**三平方に戻るのが唯一の道**。この系列がぐるりと step1 の原理に帰ってきた。",
+          text: "図は、向かい $5$・斜辺 $13$ の直角三角形。となり $= \\sqrt{13^2 - 5^2} = 12$。赤い $2$ 辺を読んで $\\cos\\theta = \\dfrac{12}{13}$。**有名角のきれいな値は、特別な図形（正方形・正三角形）からしか生えない**。表に無い比が出てきたら、有名角の暗記に頼る道は最初から無い——**三平方に戻るのが唯一の道**。この系列がぐるりと step1 の原理に帰ってきた。",
+          figure: "<<HGH_algebra1_trig_special_01_9>>",
         },
       ],
       formulaPreview: "sin=5/13 → 隣=√(169-25)=12 → cos=12/13",
@@ -998,10 +1046,13 @@ export const TR_SPECIAL_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "向かい $5$・斜辺 $13$ より $\\sin\\theta = \\dfrac{5}{13}$。中学で「$5^2+12^2=13^2$」という数の関係として出会った $5$-$12$-$13$ が、ここでは**三角比の入口を持つ $1$ つの直角三角形**として姿を現した——[三平方の定理] の数の世界と、この系列の図形の世界が、同じ三角形の上で合流する。",
+          text: "図の赤い $2$ 辺は、$\\theta$ の向かい $5$ と斜辺 $13$。よって $\\sin\\theta = \\dfrac{5}{13}$。中学で「$5^2+12^2=13^2$」という数の関係として出会った $5$-$12$-$13$ が、ここでは**三角比の入口を持つ $1$ つの直角三角形**として姿を現した——[三平方の定理] の数の世界と、この系列の図形の世界が、同じ三角形の上で合流する。",
+          figure: "<<HGH_algebra1_trig_special_01_10>>",
         },
       ],
       formulaPreview: "5-12-13 → sin = 5/13（三平方との合流）",
+      figureMarker: "<<HGS_algebra1_trig_special_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 三角比が $1$ つ分かれば、なぜ残りまで決まる？——そして $30°$・$45°$・$60°$ のきれいな値は、暗記でなく、どの図形からその場で生やせるか？
@@ -1061,6 +1112,7 @@ $5$-$12$-$13$ は中学で「$5^2+12^2=13^2$」という**数の関係**とし�
 /** TR4: 垂線で面積・余弦（鋭角）——一般三角形は垂線で直角三角形に帰着する。 */
 export const TR_AREA_COSINE_SERIES: LearnerSeries = {
   id: "algebra1_trig_area_cosine_01",
+  showComparedFigure: true,
   title: "垂線で面積と余弦定理",
   subtitle:
     "数Ⅰ・A 三角比より — 垂線 $1$ 本で一般三角形を直角三角形に帰着させ、面積と対辺の公式まで $10$ 問。",
@@ -1092,11 +1144,12 @@ export const TR_AREA_COSINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "高さ $= 4\\sin 30° = 2$。$S = \\dfrac{1}{2} \\times 6 \\times 2 = 6$。**垂線 $1$ 本で、直角でない三角形が「底辺 × 高さ ÷ $2$」の中学公式へ帰着した**——高さの部分に $\\sin$ が入っただけ。",
+          text: "図の垂線は、辺 $4$ を斜辺とする直角三角形（赤い $2$ 辺と $30°$）をつくる。高さは $30°$ の向かいの辺だから、高さ $= 4\\sin 30° = 2$。$S = \\dfrac{1}{2} \\times 6 \\times 2 = 6$。**垂線 $1$ 本で、直角でない三角形が「底辺 × 高さ ÷ $2$」の中学公式へ帰着した**——高さの部分に $\\sin$ が入っただけ。",
+          figure: "<<HGH_algebra1_trig_area_cosine_01_1>>",
         },
       ],
       formulaPreview: "高さ = 4×sin30° = 2 → S = (1/2)×6×2 = 6",
-      figureMarker: "<<TRIG_ACUTE_ALTITUDE>>",
+      figureMarker: "<<HGS_algebra1_trig_area_cosine_01_1>>",
     },
     {
       id: "step2",
@@ -1121,10 +1174,13 @@ export const TR_AREA_COSINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$S = \\dfrac{1}{2} \\times 5 \\times 8 \\times \\sin 60° = 20 \\times \\dfrac{\\sqrt{3}}{2} = 10\\sqrt{3}$。垂線を毎回描かなくても、この形を一発公式として使い回せる。",
+          text: "図の赤い垂線が高さで、$5\\sin 60°$。底辺は $8$ だから、$S = \\dfrac{1}{2} \\times 5 \\times 8 \\times \\sin 60° = 20 \\times \\dfrac{\\sqrt{3}}{2} = 10\\sqrt{3}$。式の中の $5 \\times \\sin 60°$ が、図の高さそのもの。垂線を毎回描かなくても、この形を一発公式として使い回せる。",
+          figure: "<<HGH_algebra1_trig_area_cosine_01_2>>",
         },
       ],
       formulaPreview: "S = 20 × sin60° = 10√3",
+      figureMarker: "<<HGS_algebra1_trig_area_cosine_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -1147,16 +1203,19 @@ export const TR_AREA_COSINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$b\\cos\\theta = 4 \\times \\cos 60° = 4 \\times \\dfrac{1}{2} = 2$。この長さは、次の step で対辺 $c$ を三平方で組み立てるための**部品**——垂線が高さ（$\\sin$）だけでなく、底辺の切れ端（$\\cos$）も同時に教えてくれる。",
+          text: "図の底辺の赤い片は、斜辺 $4$ の直角三角形で $60°$ のとなりの辺。$b\\cos\\theta = 4 \\times \\cos 60° = 4 \\times \\dfrac{1}{2} = 2$。この長さは、次の step で対辺 $c$ を三平方で組み立てるための**部品**——垂線が高さ（$\\sin$）だけでなく、底辺の切れ端（$\\cos$）も同時に教えてくれる。",
+          figure: "<<HGH_algebra1_trig_area_cosine_01_3>>",
         },
       ],
       formulaPreview: "4 × cos60° = 2",
+      figureMarker: "<<HGS_algebra1_trig_area_cosine_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
       position: 4,
       questionText:
-        "部品がそろいました。同じ $2$ 辺 $a = 3$、$b = 4$、挟む角 $60°$ の三角形で、対辺 $c$ の長さはいくつでしょう？（垂線の直角三角形で三平方を使おう）",
+        "部品がそろいました。今度は $2$ 辺 $a = 3$、$b = 4$、挟む角 $60°$ の三角形で、対辺 $c$ の長さはいくつでしょう？（垂線の直角三角形で三平方を使おう）",
       answer: 3.605551275463989,
       answerDisplay: "√13",
       inputAffordances: ["sqrt"],
@@ -1175,10 +1234,13 @@ export const TR_AREA_COSINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "高さ $= b\\sin\\theta = 4\\sin 60° = 2\\sqrt{3}$。垂線から遠い側の底辺は、全体 $a=3$ から前題の切れ端をひいて $a - b\\cos\\theta = 3 - 2 = 1$。三平方より $c^2 = (2\\sqrt{3})^2 + 1^2 = 12 + 1 = 13$、$c = \\sqrt{13}$。**この三平方を文字のまま展開すると、$c^2 = a^2+b^2-2ab\\cos\\theta$ という $1$ 本の公式（[余弦定理]）に固まる**——次の step からはこの完成形を使う。",
+          text: "図の赤い直角三角形を見る。縦は高さ $= b\\sin\\theta = 4\\sin 60° = 2\\sqrt{3}$。横は、底辺全体 $a=3$ から切れ端 $b\\cos\\theta = 4\\cos 60° = 2$ をひいて $a - b\\cos\\theta = 3 - 2 = 1$。斜辺が対辺 $c$ だから、三平方より $c^2 = (2\\sqrt{3})^2 + 1^2 = 12 + 1 = 13$、$c = \\sqrt{13}$。**この三平方を文字のまま展開すると、$c^2 = a^2+b^2-2ab\\cos\\theta$ という $1$ 本の公式（[余弦定理]）に固まる**——次の step からはこの完成形を使う。",
+          figure: "<<HGH_algebra1_trig_area_cosine_01_4>>",
         },
       ],
       formulaPreview: "高さ=2√3・遠い側=1 → c²=12+1=13 → c=√13",
+      figureMarker: "<<HGS_algebra1_trig_area_cosine_01_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
@@ -1201,17 +1263,18 @@ export const TR_AREA_COSINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$c^2 = 25+25-2\\times5\\times5\\times\\cos 60° = 50-25 = 25$、$c=5$（正三角形になる）。**直角の三平方 $c^2=a^2+b^2$ に、鋭角・鈍角のずれを補正する項 $-2ab\\cos\\theta$ が付いた形**——これが手作りの垂線から生まれた完成品。ここが「垂線の手作業」から「公式の運用」への質的な転換点。",
+          text: "図の青い $2$ 辺 $a$・$b$ が $60°$ をはさみ、その向かいの赤い辺が $c$。$c^2 = 25+25-2\\times5\\times5\\times\\cos 60° = 50-25 = 25$、$c=5$（正三角形になる）。点線は、はさむ角が $90°$ のときの三角形で、そのときの $c^2$ は $25+25=50$。$60°$ まで閉じた分だけ、$c^2$ は $25$ 小さい。**直角の三平方 $c^2=a^2+b^2$ に、鋭角・鈍角のずれを補正する項 $-2ab\\cos\\theta$ が付いた形**——これが手作りの垂線から生まれた完成品。ここが「垂線の手作業」から「公式の運用」への質的な転換点。",
+          figure: "<<HGH_algebra1_trig_area_cosine_01_5>>",
         },
       ],
       formulaPreview: "c² = 50 − 2·5·5·cos60° = 25 → c=5",
-      figureMarker: "<<TRIG_ACUTE_ALTITUDE>>",
+      figureMarker: "<<HGS_algebra1_trig_area_cosine_01_5>>",
     },
     {
       id: "step6",
       position: 6,
       questionText:
-        "同じ公式で、$a = 3$、$b = 5$、$\\theta = 60°$ のとき対辺 $c$ はいくつでしょう？",
+        "図のように、$2$ 辺が $a = 3$、$b = 5$、挟む角が $\\theta = 60°$ の三角形があります。公式 $c^2 = a^2+b^2-2ab\\cos\\theta$ を使うと、対辺 $c$ はいくつでしょう？",
       answer: 4.358898943540674,
       answerDisplay: "√19",
       inputAffordances: ["sqrt"],
@@ -1230,10 +1293,12 @@ export const TR_AREA_COSINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$c^2 = 9+25-2\\times3\\times5\\times\\dfrac{1}{2} = 34-15 = 19$、$c = \\sqrt{19}$。公式が身についたかは、この「同」の繰り返しで確かめられる。",
+          text: "図の青い $2$ 辺 $3$・$5$ と、はさむ角 $60°$ を公式に入れると、向かいの赤い辺 $c$ が出る。$c^2 = 9+25-2\\times3\\times5\\times\\dfrac{1}{2} = 34-15 = 19$、$c = \\sqrt{19}$。公式が身についたかは、この「同」の繰り返しで確かめられる。",
+          figure: "<<HGH_algebra1_trig_area_cosine_01_6>>",
         },
       ],
       formulaPreview: "c² = 34−15 = 19 → c=√19",
+      figureMarker: "<<HGS_algebra1_trig_area_cosine_01_6>>",
     },
     {
       id: "step7",
@@ -1257,10 +1322,13 @@ export const TR_AREA_COSINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos\\theta = \\dfrac{3^2+5^2-19}{2\\times3\\times5} = \\dfrac{15}{30} = \\dfrac{1}{2}$。同じ式を「辺 → 角」の向きに使うだけで、分度器なしに角の情報が取れる——**$3$ 辺さえ測れれば、角は計算で分かる**。",
+          text: "図の矢印は、前題と逆に、赤い辺 $\\sqrt{19}$ から $\\theta$ へ向かう。$\\theta$ をはさむのは青い $3$ と $5$、向かいの辺は $\\sqrt{19}$ だから、$\\cos\\theta = \\dfrac{3^2+5^2-19}{2\\times3\\times5} = \\dfrac{15}{30} = \\dfrac{1}{2}$。同じ式を「辺 → 角」の向きに使うだけで、分度器なしに角の情報が取れる——**$3$ 辺さえ測れれば、角は計算で分かる**。",
+          figure: "<<HGH_algebra1_trig_area_cosine_01_7>>",
         },
       ],
       formulaPreview: "cos θ = (9+25−19)/30 = 1/2",
+      figureMarker: "<<HGS_algebra1_trig_area_cosine_01_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -1283,10 +1351,13 @@ export const TR_AREA_COSINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$S = \\dfrac{1}{2} \\times 7 \\times 4 \\times \\sin 30° = 14 \\times \\dfrac{1}{2} = 7$。対辺を経由しなくても面積は閉じる——**道具は多いほど強いのではなく、いま要る道具だけを選べることが強い**。",
+          text: "図の赤い垂線が高さで、$4\\sin 30° = 2$。底辺は $7$ だから、$S = \\dfrac{1}{2} \\times 7 \\times 4 \\times \\sin 30° = 14 \\times \\dfrac{1}{2} = 7$。右の対辺には、一度も触れていない。対辺を経由しなくても面積は閉じる——**道具は多いほど強いのではなく、いま要る道具だけを選べることが強い**。",
+          figure: "<<HGH_algebra1_trig_area_cosine_01_8>>",
         },
       ],
       formulaPreview: "S = 14 × sin30° = 7（対辺を経由せず一発）",
+      figureMarker: "<<HGS_algebra1_trig_area_cosine_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -1310,11 +1381,12 @@ export const TR_AREA_COSINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos C = \\dfrac{5^2+5^2-6^2}{2\\times5\\times5} = \\dfrac{14}{50} = \\dfrac{7}{25}$。もし「三平方が成り立つはず」と思い込んで $25+25=36$ を強引に使うと、この三角形が直角三角形だという誤った結論に飛びついてしまう——**直角の三平方は、余弦定理の $\\cos\\theta=0$ という特別な場合にすぎない**。一般の鋭角・鈍角には、補正項 $-2ab\\cos\\theta$ が必ず要る。",
+          text: "図の点線は、角 $C$ が $90°$ のときの三角形で、そのときの $c^2$ は $25+25=50$。いまは $c^2=6^2=36$ で $50$ に足りないから、$C$ は $90°$ より小さい。足りない分を量るのが余弦定理で、$\\cos C = \\dfrac{5^2+5^2-6^2}{2\\times5\\times5} = \\dfrac{14}{50} = \\dfrac{7}{25}$。もし「三平方が成り立つはず」と思い込んで $25+25=36$ を強引に使うと、この三角形が直角三角形だという誤った結論に飛びついてしまう——**直角の三平方は、余弦定理の $\\cos\\theta=0$ という特別な場合にすぎない**。一般の鋭角・鈍角には、補正項 $-2ab\\cos\\theta$ が必ず要る。",
+          figure: "<<HGH_algebra1_trig_area_cosine_01_9>>",
         },
       ],
       formulaPreview: "cos C = (25+25−36)/50 = 7/25（三平方だけでは外れる）",
-      figureMarker: "<<TRIG_ACUTE_ALTITUDE>>",
+      figureMarker: "<<HGS_algebra1_trig_area_cosine_01_9>>",
     },
     {
       id: "step10",
@@ -1337,10 +1409,13 @@ export const TR_AREA_COSINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "面積は $S = \\dfrac{1}{2}\\times6\\times5\\times1 = 15$——「底辺 × 高さ ÷ $2$」そのもの。余弦定理も $c^2=a^2+b^2-2ab\\times0=a^2+b^2$——中学の三平方そのもの。**この系列の $2$ つの公式は、中学の公式を「鋭角・鈍角まで働くように」拡張したものであり、直角に戻せば元の中学公式に一致する**。拡張は過去を否定せず、過去を特別な $1$ 点として内側に含む——数学の拡張がいつも守るこの作法が、ここでも成り立っている。",
+          text: "図では、頂点から下ろした垂線が、赤い辺 $b$ にぴったり重なる。高さは $5\\sin 90° = 5$ だから、面積は $S = \\dfrac{1}{2}\\times6\\times5\\times1 = 15$——「底辺 × 高さ ÷ $2$」そのもの。底辺の切れ端は $5\\cos 90° = 0$ で消えるから、余弦定理も $c^2=a^2+b^2-2ab\\times0=a^2+b^2$——中学の三平方そのもの。**この系列の $2$ つの公式は、中学の公式を「鋭角・鈍角まで働くように」拡張したものであり、直角に戻せば元の中学公式に一致する**。拡張は過去を否定せず、過去を特別な $1$ 点として内側に含む——数学の拡張がいつも守るこの作法が、ここでも成り立っている。",
+          figure: "<<HGH_algebra1_trig_area_cosine_01_10>>",
         },
       ],
       formulaPreview: "θ=90° → S=ab/2=15、c²=a²+b²（中学公式に一致）",
+      figureMarker: "<<HGS_algebra1_trig_area_cosine_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 直角でない三角形でも、なぜ『底辺 × 高さ ÷ $2$』と三平方が蘇る？——垂線 $1$ 本で直角三角形に帰着したとき、$\\sin$ と $\\cos$ は何のブースターになるか？
@@ -1408,6 +1483,7 @@ $\\theta=90°$ を代入すると、面積公式は「底辺 × 高さ ÷ $2$」
 /** TR5: 鈍角への拡張（単位円）— 定義を座標に移すと届く角が広がる。単元の質的転換の本丸。 */
 export const TR_OBTUSE_SERIES: LearnerSeries = {
   id: "algebra1_trig_obtuse_01",
+  showComparedFigure: true,
   title: "鈍角への拡張（単位円）",
   subtitle:
     "数Ⅰ・A 三角比より — 直角三角形が描けない $120°$ に、半径 $1$ の円の上の点が値を与える。負の三角比・$180°-\\theta$ の鏡写し・面積への還流まで $10$ 問。",
@@ -1441,17 +1517,18 @@ export const TR_OBTUSE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$y = 1 \\times \\sin 60° = \\dfrac{\\sqrt{3}}{2}$。斜辺を $1$ に固定すると、$\\sin\\theta$ は「比」ではなく**点 $P$ の高さそのもの**になる。同じく $\\cos\\theta$ は横の位置。**定義が「辺の比」から「点の座標」に言い換えられた**——値は何も変わっていないのに、この言い換えこそが、直角三角形の描けない角まで届く入口になる。",
+          text: "図の青い三角形は、斜辺が半径の $1$、角が $60°$ の直角三角形。赤い縦の辺が $P$ の高さで、$y = 1 \\times \\sin 60° = \\dfrac{\\sqrt{3}}{2}$。斜辺を $1$ に固定すると、$\\sin\\theta$ は「比」ではなく**点 $P$ の高さそのもの**になる。同じく $\\cos\\theta$ は横の位置。**定義が「辺の比」から「点の座標」に言い換えられた**——値は何も変わっていないのに、この言い換えこそが、直角三角形の描けない角まで届く入口になる。",
+          figure: "<<HGH_algebra1_trig_obtuse_01_1>>",
         },
       ],
       formulaPreview: "斜辺1 → sin 60° = y = √3/2",
-      figureMarker: "<<TRIG_UNIT_SEMI>>",
+      figureMarker: "<<HGS_algebra1_trig_obtuse_01_1>>",
     },
     {
       id: "step2",
       position: 2,
       questionText:
-        "同じ点 $P$（$\\theta = 60°$）の **$x$ 座標**はいくつでしょう？",
+        "図のように、原点 $O$ を中心とする半径 $1$ の円（[単位円]）の上に、$x$ 軸の正の向きから角 $\\theta = 60°$ だけ回った点 $P$ があります。$P$ の **$x$ 座標**はいくつでしょう？",
       answer: 1 / 2,
       answerDisplay: "1/2",
       unit: "",
@@ -1469,10 +1546,12 @@ export const TR_OBTUSE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$x = \\cos 60° = \\dfrac{1}{2}$。まとめると $P$ の座標は $(\\cos\\theta, \\sin\\theta)$——**$1$ つの点が $\\cos$ と $\\sin$ を同時に運ぶ**。三角比を座標の言葉で読む準備が、これで整った。",
+          text: "図の赤い横の辺が $P$ の横の位置。$x = 1 \\times \\cos 60° = \\dfrac{1}{2}$。まとめると $P$ の座標は $(\\cos\\theta, \\sin\\theta)$——**$1$ つの点が $\\cos$ と $\\sin$ を同時に運ぶ**。三角比を座標の言葉で読む準備が、これで整った。",
+          figure: "<<HGH_algebra1_trig_obtuse_01_2>>",
         },
       ],
       formulaPreview: "cos 60° = x = 1/2",
+      figureMarker: "<<HGS_algebra1_trig_obtuse_01_2>>",
     },
     {
       id: "step3",
@@ -1495,7 +1574,8 @@ export const TR_OBTUSE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$P = (1, 0)$ なので $\\sin 0° = 0$（ついでに $\\cos 0° = 1$）。**三角形は消えても、点は消えない**。「辺の比」の定義では立ち入れなかった角に、座標の定義が最初の一歩を踏み込んだ——この調子なら、$90°$ の先へも進めそうだ。",
+          text: "角を $60°$・$40°$・$20°$ と小さくすると、図の赤い点線（高さ）は縮んでいき、$0°$ で消える。このとき $P = (1, 0)$ なので $\\sin 0° = 0$（ついでに $\\cos 0° = 1$）。**三角形は消えても、点は消えない**。「辺の比」の定義では立ち入れなかった角に、座標の定義が最初の一歩を踏み込んだ——この調子なら、$90°$ の先へも進めそうだ。",
+          figure: "<<HGH_algebra1_trig_obtuse_01_3>>",
         },
       ],
       formulaPreview: "P(1,0) → sin 0° = 0",
@@ -1523,7 +1603,8 @@ export const TR_OBTUSE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$180° - 120° = 60°$。$120°$ の点は $60°$ の点を $y$ 軸で鏡写しにした位置にあり、**高さは同じ**。よって $\\sin 120° = \\sin 60° = \\dfrac{\\sqrt{3}}{2}$（正のまま）。直角三角形が描けなくなった角に、初めて値が付いた——**描けない三角形の代わりに、円の上の点が値を続けてくれる**。定義の張り替えが実を結んだ瞬間。",
+          text: "$180° - 120° = 60°$。図のように、$120°$ の点 $P$ は $60°$ の点を $y$ 軸で鏡写しにした位置にあり、赤い縦の $2$ 本、つまり**高さは同じ**。よって $\\sin 120° = \\sin 60° = \\dfrac{\\sqrt{3}}{2}$（正のまま）。直角三角形が描けなくなった角に、初めて値が付いた——**描けない三角形の代わりに、円の上の点が値を続けてくれる**。定義の張り替えが実を結んだ瞬間。",
+          figure: "<<HGH_algebra1_trig_obtuse_01_4>>",
         },
       ],
       formulaPreview: "120° は 60° の鏡写し → sin 120° = √3/2",
@@ -1533,7 +1614,7 @@ export const TR_OBTUSE_SERIES: LearnerSeries = {
       id: "step5",
       position: 5,
       questionText:
-        "同じ $\\theta = 120°$ の点 $P$ で、今度は $\\cos 120°$ はいくつでしょう？",
+        "図のように、単位円の上に、$x$ 軸の正の向きから $\\theta = 120°$ だけ回った点 $P$ があります。$P$ の $x$ 座標、つまり $\\cos 120°$ はいくつでしょう？",
       answer: -1 / 2,
       answerDisplay: "-1/2",
       unit: "",
@@ -1551,10 +1632,12 @@ export const TR_OBTUSE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos 120° = -\\dfrac{1}{2}$。**負の三角比の誕生**である。「辺の長さは負になれないのだから、三角比も正のはず」と思うと、ここでつまずく——「辺の比」の定義ではそのとおりだったが、いまの定義は**座標**であり、座標は負になれる。負の $\\cos$ は「点が左半分にいる」という**向きの情報**。座標の定義でしか出せない値が、ここから始まる。",
+          text: "図の赤い横の $2$ 本は、同じ長さ $\\dfrac{1}{2}$ で向きが反対。$P$ は左半分にいるので、$\\cos 120° = -\\cos 60° = -\\dfrac{1}{2}$。**負の三角比の誕生**である。「辺の長さは負になれないのだから、三角比も正のはず」と思うと、ここでつまずく——「辺の比」の定義ではそのとおりだったが、いまの定義は**座標**であり、座標は負になれる。負の $\\cos$ は「点が左半分にいる」という**向きの情報**。座標の定義でしか出せない値が、ここから始まる。",
+          figure: "<<HGH_algebra1_trig_obtuse_01_5>>",
         },
       ],
       formulaPreview: "第2象限の x は負 → cos 120° = -1/2",
+      figureMarker: "<<HGS_algebra1_trig_obtuse_01_5>>",
     },
     {
       id: "step6",
@@ -1578,7 +1661,8 @@ export const TR_OBTUSE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\tan 135° = \\dfrac{\\sin 135°}{\\cos 135°} = \\dfrac{1/\\sqrt{2}}{-1/\\sqrt{2}} = -1$。左上へ向かう直線は右下がり——傾きが負になるのは、絵を見ればそのとおり。$\\sin$ は高さ・$\\cos$ は横・$\\tan$ は傾き。**$3$ つの読み方がそろって $0°$〜$180°$ の世界へ引っ越した**。",
+          text: "$\\tan 135° = \\dfrac{\\sin 135°}{\\cos 135°} = \\dfrac{1/\\sqrt{2}}{-1/\\sqrt{2}} = -1$。図の青い $2$ 本が $P$ の高さ $\\dfrac{1}{\\sqrt{2}}$ と横の位置 $-\\dfrac{1}{\\sqrt{2}}$、赤い直線が $OP$。左上へ向かう直線は右下がり——傾きが負になるのは、図を見ればそのとおり。$\\sin$ は高さ・$\\cos$ は横・$\\tan$ は傾き。**$3$ つの読み方がそろって $0°$〜$180°$ の世界へ引っ越した**。",
+          figure: "<<HGH_algebra1_trig_obtuse_01_6>>",
         },
       ],
       formulaPreview: "tan 135° = (1/√2)/(-1/√2) = -1",
@@ -1604,7 +1688,8 @@ export const TR_OBTUSE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\tan 60° = \\sqrt{3}$ を鏡写しにして、$\\theta = 180° - 60° = 120°$。値から角への逆読みは「**大きさで候補を出し、符号で場所を選ぶ**」の $2$ 段構え。この手つきは、数Ⅱの三角方程式（値から角をすべて拾う）でそのまま主役になる——半円で身につけた読みが、円 $1$ 周の世界へ広がっていく。",
+          text: "図の右の点線は、傾き $\\tan 60° = \\sqrt{3}$ の直線。$y$ 軸で鏡写しにした赤い直線は、横が $-1$、高さが $\\sqrt{3}$ で、傾きが $-\\sqrt{3}$ になる。だから $\\theta = 180° - 60° = 120°$。値から角への逆読みは「**大きさで候補を出し、符号で場所を選ぶ**」の $2$ 段構え。この手つきは、数Ⅱの三角方程式（値から角をすべて拾う）でそのまま主役になる——半円で身につけた読みが、円 $1$ 周の世界へ広がっていく。",
+          figure: "<<HGH_algebra1_trig_obtuse_01_7>>",
         },
       ],
       formulaPreview: "大きさ√3 → 60°、負 → 左半分 → θ = 120°",
@@ -1631,7 +1716,8 @@ export const TR_OBTUSE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\sin 150° = \\sin 30° = \\dfrac{1}{2}$。一般に $\\sin(180° - \\theta) = \\sin\\theta$、$\\cos(180° - \\theta) = -\\cos\\theta$。検算に単位円で直読みしても、$150°$ の点の高さはたしかに $\\dfrac{1}{2}$——**公式の道と絵の道が、同じ値で合流する**。この式は暗記の対象ではなく、半円の鏡写しの絵をそのまま式にしただけ。忘れても絵から $1$ 分で再現できる。",
+          text: "図の赤い縦の $2$ 本は、鏡写しなので同じ高さ。$\\sin 150° = \\sin 30° = \\dfrac{1}{2}$。一般に $\\sin(180° - \\theta) = \\sin\\theta$、$\\cos(180° - \\theta) = -\\cos\\theta$。検算に単位円で直読みしても、$150°$ の点の高さはたしかに $\\dfrac{1}{2}$——**公式の道と絵の道が、同じ値で合流する**。この式は暗記の対象ではなく、半円の鏡写しの絵をそのまま式にしただけ。忘れても絵から $1$ 分で再現できる。",
+          figure: "<<HGH_algebra1_trig_obtuse_01_8>>",
         },
       ],
       formulaPreview: "sin(180°-θ) = sin θ → sin 150° = 1/2",
@@ -1659,11 +1745,12 @@ export const TR_OBTUSE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos 150° = -\\cos 30° = -\\dfrac{\\sqrt{3}}{2}$。鋭角の表をそのまま貼ると $+\\dfrac{\\sqrt{3}}{2}$ になって外れる——**表の暗記は「大きさ」までしか運ばず、符号は点の場所（座標）だけが知っている**。鈍角の値は、表引きでは決して決まらない。座標で読む——それが、この系列で手に入れた、鈍角に届く唯一の言葉。",
+          text: "図の赤い横の $2$ 本は、同じ長さ $\\dfrac{\\sqrt{3}}{2}$ で向きが反対。$P$ は左半分にいるので、$\\cos 150° = -\\cos 30° = -\\dfrac{\\sqrt{3}}{2}$。鋭角の表をそのまま貼ると $+\\dfrac{\\sqrt{3}}{2}$ になって外れる——**表の暗記は「大きさ」までしか運ばず、符号は点の場所（座標）だけが知っている**。鈍角の値は、表引きでは決して決まらない。座標で読む——それが、この系列で手に入れた、鈍角に届く唯一の言葉。",
+          figure: "<<HGH_algebra1_trig_obtuse_01_9>>",
         },
       ],
       formulaPreview: "cos 150° = -cos 30° = -√3/2（符号は座標が選ぶ）",
-      figureMarker: "<<TRIG_UNIT_SEMI>>",
+      figureMarker: "<<HGS_algebra1_trig_obtuse_01_9>>",
     },
     {
       id: "step10",
@@ -1688,10 +1775,13 @@ export const TR_OBTUSE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$S = \\dfrac{1}{2} \\cdot 4 \\cdot 6 \\cdot \\sin 120° = 12 \\times \\dfrac{\\sqrt{3}}{2} = 6\\sqrt{3}$。$0° < \\theta < 180°$ で $\\sin\\theta$ はつねに正——だから面積公式は、鈍角三角形にも**一文字も書き換えずに**届くようになった。**公式は変えず、定義を広げる。それだけで前の道具が全部強くなる**——これが拡張という仕事の成果。",
+          text: "$S = \\dfrac{1}{2} \\cdot 4 \\cdot 6 \\cdot \\sin 120° = 12 \\times \\dfrac{\\sqrt{3}}{2} = 6\\sqrt{3}$。図で確かめると、底辺を $6$ と見たときの高さは、三角形の外に出た赤い点線で $4 \\times \\sin 120° = 2\\sqrt{3}$、面積は $\\dfrac{1}{2} \\cdot 6 \\cdot 2\\sqrt{3} = 6\\sqrt{3}$ で同じ。$0° < \\theta < 180°$ で $\\sin\\theta$ はつねに正——だから面積公式は、鈍角三角形にも**一文字も書き換えずに**届くようになった。**公式は変えず、定義を広げる。それだけで前の道具が全部強くなる**——これが拡張という仕事の成果。",
+          figure: "<<HGH_algebra1_trig_obtuse_01_10>>",
         },
       ],
       formulaPreview: "S = (1/2)·4·6·sin 120° = 6√3",
+      figureMarker: "<<HGS_algebra1_trig_obtuse_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 直角三角形が描けない $120°$ でも、なぜ同じ $\\sin$・$\\cos$・$\\tan$ が使える？——定義を『辺の比』から『半径 $1$ の円の上の点の座標』に読み替えたとき、角の言葉はどこまで届くか？
@@ -1762,6 +1852,7 @@ $$\\sin(180° - \\theta) = \\sin\\theta, \\qquad \\cos(180° - \\theta) = -\\cos
 /** TR6: 三角比の相互関係——恒等式が自由度を縛る（度数・0°〜180°）。 */
 export const TR_IDENTITY_RATIO_SERIES: LearnerSeries = {
   id: "algebra1_trig_identity_01",
+  showComparedFigure: true,
   title: "三角比の相互関係",
   subtitle:
     "数Ⅰ・A 三角比より — $\\sin^2\\theta+\\cos^2\\theta=1$ が $3$ つの値を縛る。象限の符号推理・対称式まで $0°$〜$180°$ で $10$ 問。",
@@ -1794,7 +1885,8 @@ export const TR_IDENTITY_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos^2\\theta + \\sin^2\\theta = 1$（円の方程式に座標を入れただけ）。$\\sin\\theta = \\dfrac{3}{5}$ を入れると $\\cos^2\\theta = 1 - \\dfrac{9}{25} = \\dfrac{16}{25}$、鋭角だから正の根で $\\cos\\theta = \\dfrac{4}{5}$。**$\\sin$ が決まると、円の上にいるという $1$ つの縛りだけで $\\cos$ が自動的に決まる**——これが [相互関係] の第 $1$ の式。",
+          text: "図の直角三角形は、斜辺が半径の $1$、赤い $2$ 辺が横 $\\cos\\theta$ と高さ $\\sin\\theta$。三平方の定理から $\\cos^2\\theta + \\sin^2\\theta = 1$（円の方程式に座標を入れただけ）。$\\sin\\theta = \\dfrac{3}{5}$ を入れると $\\cos^2\\theta = 1 - \\dfrac{9}{25} = \\dfrac{16}{25}$、鋭角だから正の根で $\\cos\\theta = \\dfrac{4}{5}$。**$\\sin$ が決まると、円の上にいるという $1$ つの縛りだけで $\\cos$ が自動的に決まる**——これが [相互関係] の第 $1$ の式。",
+          figure: "<<HGH_algebra1_trig_identity_01_1>>",
         },
       ],
       formulaPreview: "cos²θ = 1−9/25 = 16/25 → cosθ = 4/5",
@@ -1822,7 +1914,8 @@ export const TR_IDENTITY_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\sin^2\\theta = 1 - \\dfrac{25}{169} = \\dfrac{144}{169}$、鋭角なので $\\sin\\theta = \\dfrac{12}{13}$。前題と同じ縛りを、逆向きに使っただけ。",
+          text: "図では、赤い横の辺 $\\dfrac{5}{13}$ が分かっていて、赤い高さを求める。$\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\dfrac{25}{169} = \\dfrac{144}{169}$、鋭角なので $\\sin\\theta = \\dfrac{12}{13}$。前題と同じ縛りを、逆向きに使っただけ。",
+          figure: "<<HGH_algebra1_trig_identity_01_2>>",
         },
       ],
       formulaPreview: "sin²θ = 1−25/169 = 144/169 → sinθ = 12/13",
@@ -1849,7 +1942,8 @@ export const TR_IDENTITY_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta} = \\dfrac{3/5}{4/5} = \\dfrac{3}{4}$。円の上にいるという縛り（第 $1$ の式）と、傾きの定義（第 $2$ の式）——**$2$ 本の縛りだけで、$1$ つの値から $3$ つとも決まった**。",
+          text: "$\\tan\\theta$ は、図の赤い直線 $OP$ の傾き。青い $2$ 辺の「高さ ÷ 横」で、$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta} = \\dfrac{3/5}{4/5} = \\dfrac{3}{4}$。円の上にいるという縛り（第 $1$ の式）と、傾きの定義（第 $2$ の式）——**$2$ 本の縛りだけで、$1$ つの値から $3$ つとも決まった**。",
+          figure: "<<HGH_algebra1_trig_identity_01_3>>",
         },
       ],
       formulaPreview: "tanθ = sinθ/cosθ = (3/5)/(4/5) = 3/4",
@@ -1876,11 +1970,12 @@ export const TR_IDENTITY_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step1 と同じく $\\cos^2\\theta = 1-\\dfrac{9}{25}=\\dfrac{16}{25}$。ここで $\\cos\\theta=\\pm\\dfrac{4}{5}$ の二択になるが、鈍角側（左半分）の点は $x$ 座標が負。よって $\\cos\\theta = -\\dfrac{4}{5}$。**式が決めるのは大きさまで。正負の最後の一択は、鋭角か鈍角かが選ぶ**——ここが相互関係の質的な転換点。",
+          text: "step1 と同じく $\\cos^2\\theta = 1-\\dfrac{9}{25}=\\dfrac{16}{25}$。ここで $\\cos\\theta=\\pm\\dfrac{4}{5}$ の二択になる。図のように、高さが $\\dfrac{3}{5}$ の点は左右に $1$ つずつあるからだ。鈍角側（左半分）の点 $P$ は $x$ 座標が負。よって $\\cos\\theta = -\\dfrac{4}{5}$。**式が決めるのは大きさまで。正負の最後の一択は、鋭角か鈍角かが選ぶ**——ここが相互関係の質的な転換点。",
+          figure: "<<HGH_algebra1_trig_identity_01_4>>",
         },
       ],
       formulaPreview: "cos²θ = 16/25 → 鈍角で cosθ = −4/5",
-      figureMarker: "<<UNIT_CIRCLE_Q2>>",
+      figureMarker: "<<HGS_algebra1_trig_identity_01_4>>",
     },
     {
       id: "step5",
@@ -1904,7 +1999,8 @@ export const TR_IDENTITY_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos^2\\theta = 1-\\dfrac{25}{169}=\\dfrac{144}{169}$、鈍角なので $\\cos\\theta=-\\dfrac{12}{13}$。$\\tan\\theta = \\dfrac{5/13}{-12/13}=-\\dfrac{5}{12}$。前題と同じ手順を、そのまま $1$ 歩延ばしただけ。",
+          text: "$\\cos^2\\theta = 1-\\dfrac{25}{169}=\\dfrac{144}{169}$、鈍角なので $\\cos\\theta=-\\dfrac{12}{13}$。$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta} = \\dfrac{5/13}{-12/13}=-\\dfrac{5}{12}$。図の赤い直線 $OP$ も右下がりで、傾きが負なのと合っている。前題と同じ手順を、そのまま $1$ 歩延ばしただけ。",
+          figure: "<<HGH_algebra1_trig_identity_01_5>>",
         },
       ],
       formulaPreview: "cosθ=−12/13 → tanθ = −5/12",
@@ -1932,7 +2028,8 @@ export const TR_IDENTITY_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "第 $3$ の式 $1+\\tan^2\\theta = \\dfrac{1}{\\cos^2\\theta}$ に $\\tan\\theta=2$ を入れると、右辺は $1+4=5$。よって $\\cos^2\\theta = \\dfrac{1}{5}$、鋭角なので $\\cos\\theta = \\dfrac{1}{\\sqrt{5}}$。**$\\tan$ から出発しても、$\\sin$ を経由せず直接 $\\cos$ に届く近道が、恒等式の中にもう $1$ 本隠れていた**。",
+          text: "図の赤い三角形は、$OP$ をのばして横を $1$ にそろえたもの。横が $\\cos\\theta$ から $1$ へ $\\dfrac{1}{\\cos\\theta}$ 倍になるので、高さは $\\dfrac{\\sin\\theta}{\\cos\\theta}=\\tan\\theta$、斜辺は $\\dfrac{1}{\\cos\\theta}$。この三角形の三平方が、第 $3$ の式そのもの。第 $3$ の式 $1+\\tan^2\\theta = \\dfrac{1}{\\cos^2\\theta}$ に $\\tan\\theta=2$ を入れると、右辺は $1+4=5$。よって $\\cos^2\\theta = \\dfrac{1}{5}$、鋭角なので $\\cos\\theta = \\dfrac{1}{\\sqrt{5}}$。**$\\tan$ から出発しても、$\\sin$ を経由せず直接 $\\cos$ に届く近道が、恒等式の中にもう $1$ 本隠れていた**。",
+          figure: "<<HGH_algebra1_trig_identity_01_6>>",
         },
       ],
       formulaPreview: "1+tan²θ = 1/cos²θ → 1+4=5 → cosθ = 1/√5",
@@ -1959,7 +2056,8 @@ export const TR_IDENTITY_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じく $\\cos^2\\theta = \\dfrac{1}{1+\\tan^2\\theta} = \\dfrac{16}{25}$、鋭角で $\\cos\\theta=\\dfrac{4}{5}$。$\\sin\\theta = \\tan\\theta\\times\\cos\\theta = \\dfrac{3}{4}\\times\\dfrac{4}{5}=\\dfrac{3}{5}$。前題の道を通ってから、もう $1$ 本の式に乗り換えるだけで目的地が変わる。",
+          text: "前題と同じく $1+\\tan^2\\theta = 1+\\dfrac{9}{16} = \\dfrac{25}{16}$ なので $\\cos^2\\theta = \\dfrac{1}{1+\\tan^2\\theta} = \\dfrac{16}{25}$、鋭角で $\\cos\\theta=\\dfrac{4}{5}$。これが図の赤い横の辺。赤い高さが求める $\\sin\\theta$ で、傾き $\\tan\\theta$ に横 $\\cos\\theta$ をかけると、$\\sin\\theta = \\tan\\theta\\times\\cos\\theta = \\dfrac{3}{4}\\times\\dfrac{4}{5}=\\dfrac{3}{5}$。前題の道を通ってから、もう $1$ 本の式に乗り換えるだけで目的地が変わる。",
+          figure: "<<HGH_algebra1_trig_identity_01_7>>",
         },
       ],
       formulaPreview: "cosθ=4/5 → sinθ = tanθ×cosθ = 3/5",
@@ -2013,11 +2111,12 @@ export const TR_IDENTITY_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "絶対値は $\\dfrac{4}{5}$ だが、鈍角なので $\\cos\\theta = -\\dfrac{4}{5}$。もし象限指定を読み落として正の根だけ取ると、それは**別の角（鋭角）の答え**を書いてしまったことになる——恒等式は大きさしか決めない。象限指定を見落とすと、答えそのものが変わる。この系列の核心はここにある。",
+          text: "$\\cos^2\\theta = 1-\\dfrac{9}{25} = \\dfrac{16}{25}$ なので絶対値は $\\dfrac{4}{5}$ だが、鈍角なので、図の左の点 $P$ を読んで $\\cos\\theta = -\\dfrac{4}{5}$。もし象限指定を読み落として正の根だけ取ると、それは図の右の点、つまり**別の角（鋭角）の答え**を書いてしまったことになる——恒等式は大きさしか決めない。象限指定を見落とすと、答えそのものが変わる。この系列の核心はここにある。",
+          figure: "<<HGH_algebra1_trig_identity_01_9>>",
         },
       ],
       formulaPreview: "鈍角 → cosθ = −4/5（符号を落とすと鋭角の答えになる）",
-      figureMarker: "<<UNIT_CIRCLE_Q2>>",
+      figureMarker: "<<HGS_algebra1_trig_identity_01_9>>",
     },
     {
       id: "step10",
@@ -2041,7 +2140,8 @@ export const TR_IDENTITY_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "どちらの道でも $\\cos\\theta = \\dfrac{4}{5}$。**系列3の「図で三平方」と、この系列の「式で相互関係」は、同じ直角三角形を見ている $2$ つの言葉にすぎない**——単位円の半径 $1$ の斜辺に三平方を当てはめれば、そのまま $\\sin^2\\theta+\\cos^2\\theta=1$ になる。図と式が、同じ事実の上で合流した。",
+          text: "図の左は系列3の道。向かい $3$・斜辺 $5$ の三角形で、となり $=\\sqrt{5^2-3^2}=4$ だから $\\cos\\theta=\\dfrac{4}{5}$。右はこの系列の道。単位円の中で $\\cos^2\\theta = 1-\\dfrac{9}{25}=\\dfrac{16}{25}$ だから $\\cos\\theta=\\dfrac{4}{5}$。左の $3$ 辺を $5$ で割ると、右の三角形にぴったり重なる。どちらの道でも $\\cos\\theta = \\dfrac{4}{5}$。**系列3の「図で三平方」と、この系列の「式で相互関係」は、同じ直角三角形を見ている $2$ つの言葉にすぎない**——単位円の半径 $1$ の斜辺に三平方を当てはめれば、そのまま $\\sin^2\\theta+\\cos^2\\theta=1$ になる。図と式が、同じ事実の上で合流した。",
+          figure: "<<HGH_algebra1_trig_identity_01_10>>",
         },
       ],
       formulaPreview: "図の三平方でも式の相互関係でも cosθ = 4/5",
@@ -2120,6 +2220,7 @@ $3$ 本の式は暗記リストではありません。第 $1$ の式は「$P$ �
 /** TR7: 面積と余弦の図形応用——必要なのは sinθ であって θ そのものではない。 */
 export const TR_COSINE_APP_SERIES: LearnerSeries = {
   id: "algebra1_trig_cosine_app_01",
+  showComparedFigure: true,
   title: "面積と余弦の図形応用",
   subtitle:
     "数Ⅰ・A 三角比より — $\\cos \\rightarrow \\sin \\rightarrow$ 面積の一本道で、$3$ 辺だけの三角形の面積へ。測量の複合まで $10$ 問。",
@@ -2153,11 +2254,12 @@ export const TR_COSINE_APP_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$S = \\dfrac{1}{2}\\times8\\times4\\times\\sin 120° = 16\\times\\dfrac{\\sqrt{3}}{2} = 8\\sqrt{3}$。鈍角でも面積公式は一文字も変えずに働く——系列5の成果がここでもう一度効いている。",
+          text: "図の垂線の足は、底辺 $8$ の延長の上、三角形の外に出る。外側の角は $180°-120°=60°$ だから、赤い高さは $4\\sin 60° = 2\\sqrt{3}$。これは $4\\sin 120°$ と同じ値。だから $S = \\dfrac{1}{2}\\times8\\times4\\times\\sin 120° = 16\\times\\dfrac{\\sqrt{3}}{2} = 8\\sqrt{3}$。鈍角でも面積公式は一文字も変えずに働く——系列5の成果がここでもう一度効いている。",
+          figure: "<<HGH_algebra1_trig_cosine_app_01_1>>",
         },
       ],
       formulaPreview: "S = 16 × sin120° = 8√3",
-      figureMarker: "<<TRIG_OBTUSE_TRIANGLE>>",
+      figureMarker: "<<HGS_algebra1_trig_cosine_app_01_1>>",
     },
     {
       id: "step2",
@@ -2182,10 +2284,13 @@ export const TR_COSINE_APP_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$S = \\dfrac{1}{2}\\times6\\times6\\times\\sin 60° = 18\\times\\dfrac{\\sqrt{3}}{2} = 9\\sqrt{3}$。公式は鋭角・鈍角を区別しない、$1$ つの同じ形。",
+          text: "図では、垂線の足が底辺の中にもどった。赤い高さは $6\\sin 60° = 3\\sqrt{3}$。$S = \\dfrac{1}{2}\\times6\\times6\\times\\sin 60° = 18\\times\\dfrac{\\sqrt{3}}{2} = 9\\sqrt{3}$。足が中でも外でも、高さは「辺 × $\\sin$」。公式は鋭角・鈍角を区別しない、$1$ つの同じ形。",
+          figure: "<<HGH_algebra1_trig_cosine_app_01_2>>",
         },
       ],
       formulaPreview: "S = 18 × sin60° = 9√3",
+      figureMarker: "<<HGS_algebra1_trig_cosine_app_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -2209,10 +2314,13 @@ export const TR_COSINE_APP_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$c^2 = 9+25-2\\times3\\times5\\times\\left(-\\dfrac{1}{2}\\right) = 34+15 = 49$、$c=7$。負の $\\cos$ が補正項の符号を裏返し、**鈍角側では対辺が鋭角側より長く伸びる**——余弦定理も系列5の拡張の恩恵をそのまま受けている。",
+          text: "図の青い $2$ 辺 $3$・$5$ が $120°$ をはさみ、向かいの赤い辺が $c$。$c^2 = 9+25-2\\times3\\times5\\times\\left(-\\dfrac{1}{2}\\right) = 34+15 = 49$、$c=7$。垂線の足は、$3\\cos 60° = 1.5$ だけ底辺の外へ出ている（赤い点線）。足した $15$ は、この $1.5$ を使った $2\\times5\\times1.5$ のこと。負の $\\cos$ が補正項の符号を裏返し、**鈍角側では対辺が鋭角側より長く伸びる**——余弦定理も系列5の拡張の恩恵をそのまま受けている。",
+          figure: "<<HGH_algebra1_trig_cosine_app_01_3>>",
         },
       ],
       formulaPreview: "c² = 34+15 = 49 → c=7",
+      figureMarker: "<<HGS_algebra1_trig_cosine_app_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -2236,10 +2344,13 @@ export const TR_COSINE_APP_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos\\theta = \\dfrac{9+25-49}{30} = \\dfrac{-15}{30} = -\\dfrac{1}{2}$。**負の $\\cos$ が出てきたら、それは鈍角のサイン**——分度器なしに、$\\cos$ の符号だけで鋭角・鈍角の判定までできる。",
+          text: "図の矢印は、赤い辺 $7$ から $\\theta$ へもどる向き。$\\theta$ をはさむのは $3$ と $5$ だから、$\\cos\\theta = \\dfrac{9+25-49}{30} = \\dfrac{-15}{30} = -\\dfrac{1}{2}$。図でも、辺 $3$ は $90°$ の点線より向こう側へたおれている。**負の $\\cos$ が出てきたら、それは鈍角のサイン**——分度器なしに、$\\cos$ の符号だけで鋭角・鈍角の判定までできる。",
+          figure: "<<HGH_algebra1_trig_cosine_app_01_4>>",
         },
       ],
       formulaPreview: "cos = (9+25−49)/30 = −1/2（負→鈍角）",
+      figureMarker: "<<HGS_algebra1_trig_cosine_app_01_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
@@ -2264,11 +2375,12 @@ export const TR_COSINE_APP_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos\\theta = \\dfrac{49+64-81}{112} = \\dfrac{2}{7}$、$\\sin\\theta = \\sqrt{1-\\dfrac{4}{49}} = \\dfrac{3\\sqrt{5}}{7}$、$S = \\dfrac{1}{2}\\times7\\times8\\times\\dfrac{3\\sqrt{5}}{7} = 12\\sqrt{5}$。角の度数は最後まで登場しない——**面積公式が本当に必要としているのは $\\sin\\theta$ という数値であって、$\\theta$ という角そのものではない**。この気づきが、この系列の核心。",
+          text: "図のように $7$ と $8$ のはさむ角を $\\theta$ とすると、向かいの辺は $9$。$\\cos\\theta = \\dfrac{49+64-81}{112} = \\dfrac{2}{7}$、$\\sin\\theta = \\sqrt{1-\\dfrac{4}{49}} = \\dfrac{3\\sqrt{5}}{7}$。$7$ を底辺と見ると、赤い垂線が高さで $8\\sin\\theta$。だから $S = \\dfrac{1}{2}\\times7\\times8\\times\\dfrac{3\\sqrt{5}}{7} = 12\\sqrt{5}$。角の度数は最後まで登場しない——**面積公式が本当に必要としているのは $\\sin\\theta$ という数値であって、$\\theta$ という角そのものではない**。この気づきが、この系列の核心。",
+          figure: "<<HGH_algebra1_trig_cosine_app_01_5>>",
         },
       ],
       formulaPreview: "cos→sin→S = 12√5（θの度数は不要）",
-      figureMarker: "<<TRIG_SSS_TRIANGLE>>",
+      figureMarker: "<<HGS_algebra1_trig_cosine_app_01_5>>",
     },
     {
       id: "step6",
@@ -2291,10 +2403,13 @@ export const TR_COSINE_APP_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos\\theta = \\dfrac{25+25-36}{50} = \\dfrac{7}{25}$、$\\sin\\theta = \\dfrac{24}{25}$、$S = \\dfrac{1}{2}\\times5\\times5\\times\\dfrac{24}{25} = 12$。一本道を繰り返すたびに、この手順が体に馴染んでいく。",
+          text: "図のように $5$ と $5$ のはさむ角を $\\theta$ とすると、向かいの辺は $6$。$\\cos\\theta = \\dfrac{25+25-36}{50} = \\dfrac{7}{25}$、$\\sin\\theta = \\sqrt{1-\\dfrac{49}{625}} = \\dfrac{24}{25}$。右の $5$ を底辺と見ると、赤い高さは $5\\sin\\theta$ だから、$S = \\dfrac{1}{2}\\times5\\times5\\times\\dfrac{24}{25} = 12$。一本道を繰り返すたびに、この手順が体に馴染んでいく。",
+          figure: "<<HGH_algebra1_trig_cosine_app_01_6>>",
         },
       ],
       formulaPreview: "cos=7/25 → sin=24/25 → S=12",
+      figureMarker: "<<HGS_algebra1_trig_cosine_app_01_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -2318,7 +2433,8 @@ export const TR_COSINE_APP_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題までの式 $S=\\dfrac{1}{2}ab\\sin\\theta$ を $\\sin\\theta$ について解くと $\\sin\\theta = \\dfrac{2S}{ab}$。$\\sin\\theta = \\dfrac{2\\times6}{4\\times3} = 1$。$\\sin\\theta=1$ になるのは $\\theta=90°$ のときだけ——面積の値そのものが、実は直角三角形だったことをこっそり教えてくれた。",
+          text: "前題までの式 $S=\\dfrac{1}{2}ab\\sin\\theta$ を $\\sin\\theta$ について解くと $\\sin\\theta = \\dfrac{2S}{ab}$。$\\sin\\theta = \\dfrac{2\\times6}{4\\times3} = 1$。図で見ると、底辺 $4$ で面積 $6$ になる高さは $3$。長さ $3$ の辺は、かたむくと高さ $3$ に届かず、まっすぐ立ったとき（赤い辺）だけ届く。$\\sin\\theta=1$ になるのは $\\theta=90°$ のときだけ——面積の値そのものが、実は直角三角形だったことをこっそり教えてくれた。",
+          figure: "<<HGH_algebra1_trig_cosine_app_01_7>>",
         },
       ],
       formulaPreview: "sinθ = 2S/(ab) = 1 → θ=90°",
@@ -2344,10 +2460,13 @@ export const TR_COSINE_APP_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$S = \\dfrac{1}{2}\\times5\\times12\\times1 + \\dfrac{1}{2}\\times9\\times12\\times1 = 30+54=84$。この系列の道具は、複雑な図形でも「三角形に割って、それぞれに公式を当てる」だけで広がっていく。",
+          text: "図の赤い $12$ が対角線で、両はしに $90°$ が $1$ つずつある。左の三角形も右の三角形も、この $12$ と、それに垂直な辺（$5$ と $9$）が $90°$ をはさむ。$S = \\dfrac{1}{2}\\times5\\times12\\times1 + \\dfrac{1}{2}\\times9\\times12\\times1 = 30+54=84$。この系列の道具は、複雑な図形でも「三角形に割って、それぞれに公式を当てる」だけで広がっていく。",
+          figure: "<<HGH_algebra1_trig_cosine_app_01_8>>",
         },
       ],
       formulaPreview: "S = 30 + 54 = 84（三角形2つに分割）",
+      figureMarker: "<<HGS_algebra1_trig_cosine_app_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -2372,11 +2491,12 @@ export const TR_COSINE_APP_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos\\theta = \\dfrac{36+49-64}{84} = \\dfrac{1}{4}$、$\\sin\\theta = \\dfrac{\\sqrt{15}}{4}$、$S = \\dfrac{1}{2}\\times6\\times7\\times\\dfrac{\\sqrt{15}}{4} = \\dfrac{21\\sqrt{15}}{4}$。**$\\theta$ を求めようとして立ち止まる必要は最初から無かった**——必要なのは $\\sin\\theta$ という数値だけ。中心の問いの答えが、いま体で分かった。",
+          text: "図のように $6$ と $7$ のはさむ角を $\\theta$ とすると、向かいの辺は $8$。$\\cos\\theta = \\dfrac{36+49-64}{84} = \\dfrac{1}{4}$、$\\sin\\theta = \\sqrt{1-\\dfrac{1}{16}} = \\dfrac{\\sqrt{15}}{4}$。$6$ を底辺と見ると、赤い高さは $7\\sin\\theta$ だから、$S = \\dfrac{1}{2}\\times6\\times7\\times\\dfrac{\\sqrt{15}}{4} = \\dfrac{21\\sqrt{15}}{4}$。**$\\theta$ を求めようとして立ち止まる必要は最初から無かった**——必要なのは $\\sin\\theta$ という数値だけ。中心の問いの答えが、いま体で分かった。",
+          figure: "<<HGH_algebra1_trig_cosine_app_01_9>>",
         },
       ],
       formulaPreview: "cos=1/4 → sin=√15/4 → S=21√15/4",
-      figureMarker: "<<TRIG_SSS_TRIANGLE>>",
+      figureMarker: "<<HGS_algebra1_trig_cosine_app_01_9>>",
     },
     {
       id: "step10",
@@ -2399,10 +2519,13 @@ export const TR_COSINE_APP_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "角 $\\angle ABH=60°$ の対辺は $AH$。余弦定理 $AH^2 = AB^2+BH^2-2\\cdot AB\\cdot BH\\cos 60°$ に代入すると $3h^2 = 36+h^2-2\\times6\\times h\\times\\dfrac{1}{2} = 36+h^2-6h$。整理して $2h^2+6h-36=0$、$h^2+3h-18=0$、$(h+6)(h-3)=0$ より $h=3$（正）。検算：$AH=3\\sqrt{3}$・$BH=3$ を余弦定理に戻すと $AB=6$ と一致する。**平面の測量では系列1の $\\tan$（仰角）が高さの式を作り、立体を平面に落とした三角形ではこの系列の余弦定理が距離をつなぐ**——ユニット全体の道具が、この $1$ 問に集まった。",
+          text: "図の赤い三角形 $ABH$ が地面で、角 $\\angle ABH=60°$ の対辺は太い $AH$。余弦定理 $AH^2 = AB^2+BH^2-2\\cdot AB\\cdot BH\\cos 60°$ に代入すると $3h^2 = 36+h^2-2\\times6\\times h\\times\\dfrac{1}{2} = 36+h^2-6h$。整理して $2h^2+6h-36=0$、$h^2+3h-18=0$、$(h+6)(h-3)=0$ より $h=3$（正）。検算：$AH=3\\sqrt{3}$・$BH=3$ を余弦定理に戻すと $AB=6$ と一致する。**平面の測量では系列1の $\\tan$（仰角）が高さの式を作り、立体を平面に落とした三角形ではこの系列の余弦定理が距離をつなぐ**——ユニット全体の道具が、この $1$ 問に集まった。",
+          figure: "<<HGH_algebra1_trig_cosine_app_01_10>>",
         },
       ],
       formulaPreview: "余弦定理 + 仰角の tan → h = 3",
+      figureMarker: "<<HGS_algebra1_trig_cosine_app_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ $3$ 辺だけ与えられた三角形の面積は、なぜ必ず求められる？——角の具体値が分からなくても、$\\cos \\rightarrow \\sin \\rightarrow$ 面積とつなぐ一本道があるとしたら、三角比の『成果』とは何か？
@@ -2466,6 +2589,7 @@ $3$ 辺だけの三角形の面積を、角の度数を経由せず一本道で�
 /** TR8: 正弦定理と外接円——向かい合う辺と角は外接円を介して比例する。 */
 export const TR_SINE_LAW_SERIES: LearnerSeries = {
   id: "algebra1_trig_sine_law_01",
+  showComparedFigure: true,
   title: "正弦定理と外接円",
   subtitle:
     "数Ⅰ・A 三角比より — 向かい合う辺と角のペアを、外接円の直径という同じものさしで結ぶ $10$ 問。",
@@ -2499,17 +2623,18 @@ export const TR_SINE_LAW_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$a = b \\times \\dfrac{\\sin A}{\\sin B} = 4 \\times \\dfrac{\\sin 30°}{\\sin 120°} = 4 \\times \\dfrac{1/2}{\\sqrt{3}/2} = \\dfrac{4}{\\sqrt{3}} = \\dfrac{4\\sqrt{3}}{3}$。$2$ 辺と挟角がなくても、**辺と対角のペアが $2$ 組**あれば辺が求まる——面積・余弦とは違う入口が開いた。",
+          text: "図の赤い $2$ 組は、向かい合う辺と角のペア。辺 $b$ と $B$、辺 $a$ と $A$ が同じ比 $\\dfrac{a}{\\sin A}=\\dfrac{b}{\\sin B}$ になるので、$a = b \\times \\dfrac{\\sin A}{\\sin B} = 4 \\times \\dfrac{\\sin 30°}{\\sin 120°} = 4 \\times \\dfrac{1/2}{\\sqrt{3}/2} = \\dfrac{4}{\\sqrt{3}} = \\dfrac{4\\sqrt{3}}{3}$。$2$ 辺と挟角がなくても、**辺と対角のペアが $2$ 組**あれば辺が求まる——面積・余弦とは違う入口が開いた。",
+          figure: "<<HGH_algebra1_trig_sine_law_01_1>>",
         },
       ],
       formulaPreview: "a = 4 × sin30°/sin120° = 4√3/3",
-      figureMarker: "<<TRIG_CIRCUM_TRIANGLE>>",
+      figureMarker: "<<HGS_algebra1_trig_sine_law_01_1>>",
     },
     {
       id: "step2",
       position: 2,
       questionText:
-        "同じ三角形で、角 $C = 30°$ のとき、辺 $c$ はいくつでしょう？",
+        "図のように、$b = 4$、$A = 30°$、$B = 120°$、$C = 30°$ の三角形があります。辺 $c$ はいくつでしょう？",
       answer: (4 * Math.sqrt(3)) / 3,
       answerDisplay: "4√3/3",
       inputAffordances: ["sqrt"],
@@ -2528,16 +2653,18 @@ export const TR_SINE_LAW_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$c = 4 \\times \\dfrac{\\sin 30°}{\\sin 120°} = \\dfrac{4\\sqrt{3}}{3}$。$A=C$ なら $a=c$（二等辺三角形）——角が等しければ対辺も等しいという、当たり前の事実がこの比の中に含まれている。",
+          text: "今度の赤いペアは、辺 $b$ と $B$、辺 $c$ と $C$。$\\dfrac{c}{\\sin C}=\\dfrac{b}{\\sin B}$ より $c = 4 \\times \\dfrac{\\sin 30°}{\\sin 120°} = \\dfrac{4\\sqrt{3}}{3}$。図の $A$ と $C$ はどちらも $30°$ で、$A=C$ なら $a=c$（二等辺三角形）——角が等しければ対辺も等しいという、当たり前の事実がこの比の中に含まれている。",
+          figure: "<<HGH_algebra1_trig_sine_law_01_2>>",
         },
       ],
       formulaPreview: "c = 4 × sin30°/sin120° = 4√3/3",
+      figureMarker: "<<HGS_algebra1_trig_sine_law_01_2>>",
     },
     {
       id: "step3",
       position: 3,
       questionText:
-        "同じ三角形で、外接円の半径 $R$ はいくつでしょう？",
+        "図のように、$b = 4$、$A = 30°$、$B = 120°$、$C = 30°$ の三角形と、その外接円があります。外接円の半径 $R$ はいくつでしょう？",
       answer: 4 / Math.sqrt(3),
       answerDisplay: "4/√3",
       inputAffordances: ["sqrt"],
@@ -2556,10 +2683,12 @@ export const TR_SINE_LAW_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$2R = \\dfrac{b}{\\sin B} = \\dfrac{4}{\\sin 120°} = \\dfrac{4}{\\sqrt{3}/2} = \\dfrac{8}{\\sqrt{3}}$、$R = \\dfrac{4}{\\sqrt{3}}$。**前題までずっと計算していた「比の値」は、実は外接円の直径だった**——それが正弦定理の全貌。",
+          text: "$2R = \\dfrac{b}{\\sin B} = \\dfrac{4}{\\sin 120°} = \\dfrac{4}{\\sqrt{3}/2} = \\dfrac{8}{\\sqrt{3}}$、$R = \\dfrac{4}{\\sqrt{3}}$。この $2R$ が図の赤い直径 $AD$。直径に対する円周角だから $\\angle ACD=90°$、円に内接する四角形 $ABCD$ の向かい合う角だから $\\angle D=180°-120°=60°$。直角三角形 $ACD$ で $AD\\times\\sin 60°=4$、$\\sin 60°=\\sin 120°$ なので、$AD=\\dfrac{4}{\\sin 120°}$ となって比の値と一致する。**前題までずっと計算していた「比の値」は、実は外接円の直径だった**——それが正弦定理の全貌。",
+          figure: "<<HGH_algebra1_trig_sine_law_01_3>>",
         },
       ],
       formulaPreview: "2R = b/sinB = 8/√3 → R = 4/√3",
+      figureMarker: "<<HGS_algebra1_trig_sine_law_01_3>>",
     },
     {
       id: "step4",
@@ -2582,11 +2711,12 @@ export const TR_SINE_LAW_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$2R = \\dfrac{b}{\\sin B} = \\dfrac{2\\sqrt{3}}{\\sqrt{3}/2}=4$。$A=90°$ なので $a = 2R\\sin 90° = 4$。**直角三角形では、斜辺がそのまま外接円の直径**——直角の対辺は、円周上で見ると必ず直径になる。円が三角形の外にあることが、この一瞬だけ目に見える形で現れる。",
+          text: "$2R = \\dfrac{b}{\\sin B} = \\dfrac{2\\sqrt{3}}{\\sqrt{3}/2}=4$。$A=90°$ なので $a = 2R\\sin 90° = 4$。図の赤い斜辺 $a$ は、円の中心 $O$ を通っている。**直角三角形では、斜辺がそのまま外接円の直径**——直角の対辺は、円周上で見ると必ず直径になる。円が三角形の外にあることが、この一瞬だけ目に見える形で現れる。",
+          figure: "<<HGH_algebra1_trig_sine_law_01_4>>",
         },
       ],
       formulaPreview: "sin90°=1 → 斜辺a = 2R = 4",
-      figureMarker: "<<TRIG_CIRCUM_TRIANGLE>>",
+      figureMarker: "<<HGS_algebra1_trig_sine_law_01_4>>",
     },
     {
       id: "step5",
@@ -2609,10 +2739,13 @@ export const TR_SINE_LAW_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$2R=10$、$R=5$。前題の内容を「知っていれば、正弦定理の計算すら要らない」——特別な場合を知ることは、公式を毎回使うより速い近道になる。",
+          text: "図のように、斜辺の真ん中が円の中心 $O$ で、$O$ から両はしまでがどちらも半径 $R$。$2R=10$、$R=5$。前題の内容を「知っていれば、正弦定理の計算すら要らない」——特別な場合を知ることは、公式を毎回使うより速い近道になる。",
+          figure: "<<HGH_algebra1_trig_sine_law_01_5>>",
         },
       ],
       formulaPreview: "斜辺=直径=10 → R=5",
+      figureMarker: "<<HGS_algebra1_trig_sine_law_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -2635,7 +2768,8 @@ export const TR_SINE_LAW_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\sin A = \\dfrac{2}{4} = \\dfrac{1}{2}$ より $A=30°$（鋭角の指定より）。外接円の情報（$2R=4$）が分かっていれば、辺 $1$ つから角が言い当てられる。",
+          text: "$\\sin A = \\dfrac{2}{4} = \\dfrac{1}{2}$ より $A=30°$（鋭角の指定より）。図では、比の値 $4$ が赤い直径 $BD$。直角三角形 $BCD$ で $\\sin D=\\dfrac{2}{4}$、同じ弧 $BC$ に対する円周角だから $A=D$ で、確かに $\\sin A=\\dfrac{2}{4}$ になっている。外接円の情報（$2R=4$）が分かっていれば、辺 $1$ つから角が言い当てられる。",
+          figure: "<<HGH_algebra1_trig_sine_law_01_6>>",
         },
       ],
       formulaPreview: "sinA = 2/4 = 1/2 → A = 30°",
@@ -2661,7 +2795,8 @@ export const TR_SINE_LAW_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\sin A = \\dfrac{1}{2}\\times1 = \\dfrac{1}{2}$ より $A=30°$。**辺の長さを $1$ つも知らなくても、比だけで角が決まる**——正弦定理が結んでいるのは、辺の絶対量でなく比の構造だという証拠。",
+          text: "$\\sin$ の比が $1:2$ なら、図の赤い $2$ 辺の比 $a:b$ も $1:2$（図の①と②）。$\\sin A = \\dfrac{1}{2}\\sin B = \\dfrac{1}{2}\\times1 = \\dfrac{1}{2}$ より $A=30°$。**辺の長さを $1$ つも知らなくても、比だけで角が決まる**——正弦定理が結んでいるのは、辺の絶対量でなく比の構造だという証拠。",
+          figure: "<<HGH_algebra1_trig_sine_law_01_7>>",
         },
       ],
       formulaPreview: "sinA = (1/2)×sin90° = 1/2 → A = 30°",
@@ -2687,10 +2822,13 @@ export const TR_SINE_LAW_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\sin B = 2\\sqrt{3}\\times\\dfrac{\\sin 30°}{2} = \\sqrt{3}\\times\\dfrac{1}{2}=\\dfrac{\\sqrt{3}}{2}$。鋭角の指定より $B=60°$。$2$ 辺と $1$ 角から、もう $1$ つの角が正弦定理だけで求まった。",
+          text: "図の赤い $2$ 組、辺 $a$ と $A$、辺 $b$ と $B$ は同じ比になる。$\\dfrac{2\\sqrt{3}}{\\sin B}=\\dfrac{2}{\\sin 30°}$ より $\\sin B = 2\\sqrt{3}\\times\\dfrac{\\sin 30°}{2} = \\sqrt{3}\\times\\dfrac{1}{2}=\\dfrac{\\sqrt{3}}{2}$。鋭角の指定より $B=60°$。$2$ 辺と $1$ 角から、もう $1$ つの角が正弦定理だけで求まった。",
+          figure: "<<HGH_algebra1_trig_sine_law_01_8>>",
         },
       ],
       formulaPreview: "sinB = 2√3 × sin30°/2 = √3/2 → B = 60°",
+      figureMarker: "<<HGS_algebra1_trig_sine_law_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -2713,11 +2851,12 @@ export const TR_SINE_LAW_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$2R = \\dfrac{4}{\\sin 30°} = 8$、$R=4$。**面積公式や余弦定理は三角形の中だけで閉じており、外接円の半径にはそもそも届かない——正弦定理だけが円との橋を持っている**。三角比が『三角形の中の話』にとどまらないことを、この系列の道具だけが証明する。",
+          text: "$2R = \\dfrac{4}{\\sin 30°} = 8$、$R=4$。図の赤い直径 $BD$ が、この $8$。直角三角形 $BCD$ で、$\\angle D=\\angle A=30°$（同じ弧 $BC$ に対する円周角）の向かいが $4$ だから、$BD\\times\\sin 30°=4$ となる。**面積公式や余弦定理は三角形の中だけで閉じており、外接円の半径にはそもそも届かない——正弦定理だけが円との橋を持っている**。三角比が『三角形の中の話』にとどまらないことを、この系列の道具だけが証明する。",
+          figure: "<<HGH_algebra1_trig_sine_law_01_9>>",
         },
       ],
       formulaPreview: "2R = a/sinA = 8 → R = 4（他の道具では届かない）",
-      figureMarker: "<<TRIG_CIRCUM_TRIANGLE>>",
+      figureMarker: "<<HGS_algebra1_trig_sine_law_01_9>>",
     },
     {
       id: "step10",
@@ -2742,10 +2881,13 @@ export const TR_SINE_LAW_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "比 $\\sqrt{3}:1:1$ をそのまま角に当てはめると $\\sin A=\\dfrac{\\sqrt{3}}{2}$、$\\sin B=\\sin C=\\dfrac{1}{2}$。$a=2\\times2\\times\\dfrac{\\sqrt{3}}{2}=2\\sqrt{3}$、$b=c=2$。余弦定理で角 $A$ を確かめると $\\cos A=\\dfrac{4+4-12}{8}=-\\dfrac{1}{2}$（$120°$、$\\sin 120°=\\dfrac{\\sqrt{3}}{2}$ と一致）。面積は $S=\\dfrac{1}{2}\\times2\\times2\\times\\sin 120°=\\sqrt{3}$。**正弦（比→辺）・余弦（辺→角の確認）・面積——単元全体の道具が、外接円という $1$ つの中心を軸に $1$ 問の中で連なった**。",
+          text: "正弦の比は、そのまま辺の比になる。$a:b:c=\\sqrt{3}:1:1$ なので、$b=c=k$、$a=\\sqrt{3}k$ とおく。余弦定理で $\\cos A=\\dfrac{k^2+k^2-3k^2}{2k^2}=-\\dfrac{1}{2}$、だから $A=120°$。次に正弦定理で大きさを決めると、$a=2R\\sin A=4\\times\\dfrac{\\sqrt{3}}{2}=2\\sqrt{3}$、よって $k=2$、$b=c=2$。図の赤い $2$ 辺 $b=c=2$ と、挟む角 $A=120°$ から、面積は $S=\\dfrac{1}{2}\\times2\\times2\\times\\sin 120°=\\sqrt{3}$。**正弦（比→辺）・余弦（辺→角）・面積——単元全体の道具が、外接円という $1$ つの中心を軸に $1$ 問の中で連なった**。",
+          figure: "<<HGH_algebra1_trig_sine_law_01_10>>",
         },
       ],
-      formulaPreview: "正弦→辺(2√3,2,2)→余弦で確認→S=√3",
+      formulaPreview: "正弦→辺の比(√3:1:1)→余弦でA=120°→辺(2√3,2,2)→S=√3",
+      figureMarker: "<<HGS_algebra1_trig_sine_law_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 辺と対角のペアが、なぜ外接円の直径と同じものさしで揃う？——三角比が『三角形の中だけ』の話だと思っていたら、いつ円が必要になったか？

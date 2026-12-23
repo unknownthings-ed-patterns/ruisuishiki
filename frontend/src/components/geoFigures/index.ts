@@ -1,6 +1,6 @@
 /**
  * 図形の系列の「問題の図」と「ヒント3の図」（系列ごとに1ファイル）。
- * マーカー：<<MGS_系列番号_step>>＝中学の問題の図／<<MGH_系列番号_step>>＝中学のヒント3の図／<<EGH_系列id_step>>＝小学校のヒント3の図。
+ * マーカー：<<MGS_系列番号_step>>＝中学の問題の図／<<MGH_系列番号_step>>＝中学のヒント3の図／<<EGH_系列id_step>>＝小学校のヒント3の図／<<HGS_系列id_step>>＝高校の問題の図／<<HGH_系列id_step>>＝高校のヒント3の図。
  */
 
 import type { ReactElement } from "react";
@@ -46,6 +46,21 @@ import { FIGURES as E6_SCALE_01 } from "./e6_scale_01";
 import { FIGURES as E6_CIRCLE_AREA_01 } from "./e6_circle_area_01";
 import { FIGURES as E6_PRISM_VOLUME_01 } from "./e6_prism_volume_01";
 import { FIGURES as E6_ESTIMATE_01 } from "./e6_estimate_01";
+import { FIGURES as H_GEO_BISECTOR } from "./high_geo_bisector";
+import { FIGURES as H_GEO_CEVA } from "./high_geo_ceva";
+import { FIGURES as H_GEO_MENELAUS } from "./high_geo_menelaus";
+import { FIGURES as H_GEO_CENTERS } from "./high_geo_centers";
+import { FIGURES as H_GEO_INSCRIBED } from "./high_geo_inscribed";
+import { FIGURES as H_GEO_CYCLIC_TANGENT } from "./high_geo_cyclic_tangent";
+import { FIGURES as H_GEO_POWER } from "./high_geo_power";
+import { FIGURES as H_TRIG_TAN } from "./high_trig_tan";
+import { FIGURES as H_TRIG_SINCOS } from "./high_trig_sincos";
+import { FIGURES as H_TRIG_SPECIAL } from "./high_trig_special";
+import { FIGURES as H_TRIG_AREA_COSINE } from "./high_trig_area_cosine";
+import { FIGURES as H_TRIG_OBTUSE } from "./high_trig_obtuse";
+import { FIGURES as H_TRIG_IDENTITY } from "./high_trig_identity";
+import { FIGURES as H_TRIG_COSINE_APP } from "./high_trig_cosine_app";
+import { FIGURES as H_TRIG_SINE_LAW } from "./high_trig_sine_law";
 
 export const GEO_FIGURES: Record<string, () => ReactElement> = {
   ...MG_STEP_FIGURES,
@@ -90,4 +105,19 @@ export const GEO_FIGURES: Record<string, () => ReactElement> = {
   ...E6_CIRCLE_AREA_01,
   ...E6_PRISM_VOLUME_01,
   ...E6_ESTIMATE_01,
+  ...H_GEO_BISECTOR,
+  ...H_GEO_CEVA,
+  ...H_GEO_MENELAUS,
+  ...H_GEO_CENTERS,
+  ...H_GEO_INSCRIBED,
+  ...H_GEO_CYCLIC_TANGENT,
+  ...H_GEO_POWER,
+  ...H_TRIG_TAN,
+  ...H_TRIG_SINCOS,
+  ...H_TRIG_SPECIAL,
+  ...H_TRIG_AREA_COSINE,
+  ...H_TRIG_OBTUSE,
+  ...H_TRIG_IDENTITY,
+  ...H_TRIG_COSINE_APP,
+  ...H_TRIG_SINE_LAW,
 };

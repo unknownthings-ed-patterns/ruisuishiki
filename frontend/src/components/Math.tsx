@@ -7749,7 +7749,7 @@ export function TrigCircumTriangle() {
         strokeWidth="1.4"
       />
       <polygon
-        points="90,180 250,170 140,60"
+        points="86.8,182.3 242.2,166.5 135.3,43.5"
         fill={fill}
         stroke={stroke}
         strokeWidth="1.6"
@@ -7761,8 +7761,8 @@ export function TrigCircumTriangle() {
       <line
         x1="160"
         y1="130"
-        x2="250"
-        y2="170"
+        x2="242.2"
+        y2="166.5"
         stroke={accent}
         strokeWidth="1.2"
         strokeDasharray="3,3"
@@ -13639,7 +13639,7 @@ export function MathBody({ text }: { text: string }) {
         const trimmed = p.trim();
         // 特殊マーカー：図
         // 図形の系列の問題の図・ヒント3の図（geoFigures/・2026-12-23）
-        const GeoFigure = /^<<(MGS|MGH|EGH)_/.test(trimmed) ? GEO_FIGURES[trimmed] : undefined;
+        const GeoFigure = /^<<(MGS|MGH|EGH|HGS|HGH)_/.test(trimmed) ? GEO_FIGURES[trimmed] : undefined;
         if (GeoFigure) {
           return (
             <div key={i} className="my-6 flex justify-center">
