@@ -61,6 +61,17 @@ import { FIGURES as H_TRIG_OBTUSE } from "./high_trig_obtuse";
 import { FIGURES as H_TRIG_IDENTITY } from "./high_trig_identity";
 import { FIGURES as H_TRIG_COSINE_APP } from "./high_trig_cosine_app";
 import { FIGURES as H_TRIG_SINE_LAW } from "./high_trig_sine_law";
+import { FIGURES as H_ADV_LINE_EQUATION } from "./high_adv_line_equation";
+import { FIGURES as H_ADV_POINT_LINE_DISTANCE } from "./high_adv_point_line_distance";
+import { FIGURES as H_ADV_CIRCLE_EQUATION } from "./high_adv_circle_equation";
+import { FIGURES as H_ADV_NUMBER_LINE } from "./high_adv_number_line";
+import { FIGURES as H_ADV_CIRCLE_LINE } from "./high_adv_circle_line";
+import { FIGURES as H_ADV_CIRCLE_TANGENT } from "./high_adv_circle_tangent";
+import { FIGURES as H_ADV_BUNDLE } from "./high_adv_bundle";
+import { FIGURES as H_ADV_LOCUS } from "./high_adv_locus";
+import { FIGURES as H_ADV_PARAMETRIC } from "./high_adv_parametric";
+import { FIGURES as H_ADV_REGION } from "./high_adv_region";
+import { FIGURES as H_ADV_LINEAR_PROGRAMMING } from "./high_adv_linear_programming";
 
 export const GEO_FIGURES: Record<string, () => ReactElement> = {
   ...MG_STEP_FIGURES,
@@ -120,4 +131,15 @@ export const GEO_FIGURES: Record<string, () => ReactElement> = {
   ...H_TRIG_IDENTITY,
   ...H_TRIG_COSINE_APP,
   ...H_TRIG_SINE_LAW,
+  ...H_ADV_LINE_EQUATION,
+  ...H_ADV_POINT_LINE_DISTANCE,
+  ...H_ADV_CIRCLE_EQUATION,
+  ...H_ADV_NUMBER_LINE,
+  ...H_ADV_CIRCLE_LINE,
+  ...H_ADV_CIRCLE_TANGENT,
+  ...H_ADV_BUNDLE,
+  ...H_ADV_LOCUS,
+  ...H_ADV_PARAMETRIC,
+  ...H_ADV_REGION,
+  ...H_ADV_LINEAR_PROGRAMMING,
 };

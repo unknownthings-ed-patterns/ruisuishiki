@@ -2268,9 +2268,9 @@ export function LocusStep1() {
       aria-label="原点 O を中心とする円。P は OP = r の条件を満たして動く"
     >
       <line x1="20" y1={Oy} x2="300" y2={Oy} stroke={muted} strokeWidth="0.5" />
-      <line x1={Ox} y1="20" x2={Ox} y2="240" stroke={muted} strokeWidth="0.5" />
+      <line x1={Ox} y1="30" x2={Ox} y2="240" stroke={muted} strokeWidth="0.5" />
       <text x="296" y={Oy + 12} fontSize="10" fill={muted}>x</text>
-      <text x={Ox + 4} y="22" fontSize="10" fill={muted}>y</text>
+      <text x={Ox + 4} y="38" fontSize="10" fill={muted}>y</text>
 
       <circle cx={Ox} cy={Oy} r={r} fill={fillColor} stroke={stroke} strokeWidth="1.5" />
 
@@ -2280,7 +2280,7 @@ export function LocusStep1() {
       <line x1={Ox} y1={Oy} x2={Px} y2={Py} stroke={accent} strokeWidth="1.2" strokeDasharray="3,2" />
       <circle cx={Px} cy={Py} r="4" fill={accent} />
       <text x={Px + 8} y={Py + 4} fontSize="12" fill={accent} fontWeight="600" fontStyle="italic">P</text>
-      <text x={(Ox + Px) / 2 - 8} y={(Oy + Py) / 2 - 8} fontSize="11" fill={accent} fontStyle="italic" fontWeight="600">
+      <text x={Ox + 34} y={Oy - 4} fontSize="11" fill={accent} fontStyle="italic" fontWeight="600">
         OP = r
       </text>
 
@@ -2602,8 +2602,11 @@ export function ParametricStep4() {
       <circle cx={Px} cy={Py} r="4" fill={accent} />
       <text x={Px + 8} y={Py + 4} fontSize="12" fill={accent} fontWeight="600" fontStyle="italic">P</text>
 
-      <text x="14" y="20" fontSize="11" fill={muted} fontStyle="italic">
-        x = 2 + 3 cos θ, y = 1 + 3 sin θ（θ を変えると P が円周を動く）
+      <text x="212" y="225" fontSize="11" fill={muted}>
+        θ で P が円周を動く
+      </text>
+      <text x="66" y="20" fontSize="11" fill={muted} fontStyle="italic">
+        x = 2 + 3 cos θ, y = 1 + 3 sin θ
       </text>
     </svg>
   );
@@ -2819,7 +2822,7 @@ export function RegionStep1() {
   const fillColor = "color-mix(in oklch, var(--accent) 10%, transparent)";
   const Ox = 60;
   const Oy = 200;
-  const xScale = 30;
+  const xScale = 18;
   const yScale = 18;
   // 直線 y = x + 1、x = -1..7
   const Px = (xi: number) => Ox + xi * xScale;
@@ -2847,7 +2850,7 @@ export function RegionStep1() {
       <line x1="20" y1={Oy} x2="300" y2={Oy} stroke={muted} strokeWidth="0.5" />
       <line x1={Ox} y1="20" x2={Ox} y2="230" stroke={muted} strokeWidth="0.5" />
       <text x="296" y={Oy + 12} fontSize="10" fill={muted}>x</text>
-      <text x={Ox + 4} y="22" fontSize="10" fill={muted}>y</text>
+      <text x={Ox + 4} y="38" fontSize="10" fill={muted}>y</text>
 
       {/* 領域（網掛け） */}
       <polygon points={polyPts} fill={fillColor} />
@@ -2862,7 +2865,7 @@ export function RegionStep1() {
       />
 
       {/* 「上側」の矢印（領域の中の点に置く） */}
-      <text x={Px(3) - 14} y={Py(6)} fontSize="12" fill={accent} fontStyle="italic" fontWeight="600">
+      <text x={Px(0.4)} y={Py(7)} fontSize="12" fill={accent} fontStyle="italic" fontWeight="600">
         y &gt; x + 1
       </text>
 
@@ -3173,13 +3176,13 @@ export function LPStep1() {
       aria-label="三角形領域 D と直線等高線 x + y = k を動かすイメージ"
     >
       <line x1="20" y1={Oy} x2="300" y2={Oy} stroke={muted} strokeWidth="0.5" />
-      <line x1={Ox} y1="20" x2={Ox} y2="230" stroke={muted} strokeWidth="0.5" />
+      <line x1={Ox} y1="30" x2={Ox} y2="230" stroke={muted} strokeWidth="0.5" />
       <text x="296" y={Oy + 12} fontSize="10" fill={muted}>x</text>
-      <text x={Ox + 4} y="22" fontSize="10" fill={muted}>y</text>
+      <text x={Ox + 4} y="38" fontSize="10" fill={muted}>y</text>
 
       {/* 領域 D */}
       <polygon points={triangle} fill={fillD} stroke={stroke} strokeWidth="1.5" />
-      <text x={Px(1.5)} y={Py(1.5)} fontSize="14" fill={accent} fontWeight="700" fontStyle="italic">D</text>
+      <text x={Px(0.8)} y={Py(0.8)} fontSize="14" fill={accent} fontWeight="700" fontStyle="italic">D</text>
 
       {/* 等高線（k=1, 3, 5） */}
       {isolines.map((k, i) => {
@@ -3203,7 +3206,7 @@ export function LPStep1() {
 
       {/* 矢印で「k を大きく」 */}
       <text x={Px(2.5)} y={Py(4.5)} fontSize="11" fill={accent} fontStyle="italic">→ k 大</text>
-      <text x={Px(0.5)} y={Py(1.0)} fontSize="11" fill={accent} fontStyle="italic">← k 小</text>
+      <text x="14" y={Py(0.4)} fontSize="11" fill={accent} fontStyle="italic">← k 小</text>
 
       {/* 頂点ラベル */}
       <circle cx={Px(0)} cy={Py(0)} r="2.5" fill={muted} />
@@ -3212,7 +3215,7 @@ export function LPStep1() {
       <circle cx={Px(0)} cy={Py(6)} r="2.5" fill={muted} />
 
       <text x="14" y="20" fontSize="11" fill={muted} fontStyle="italic">
-        等高線 x + y = k を動かす——D から離れる瞬間が最大
+        等高線 x + y = k を動かすと、k はどこまで大きくなる？
       </text>
     </svg>
   );
@@ -4009,27 +4012,27 @@ export function NumLineDistStep1() {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
   const muted = "var(--muted)";
-  // 数直線：0 を SVG x=40, 1 単位 = 28 px
-  // A(2) → 40+56 = 96, B(8) → 40+224 = 264
+  // 数直線：0 を SVG x=40, 1 単位 = 25 px
+  // A(2) → 40+50 = 90, B(8) → 40+200 = 240
   return (
     <svg viewBox="0 0 320 110" className="w-full h-auto" style={{ maxWidth: 320 }} role="img" aria-label="数直線上の A(2) と B(8)">
-      <line x1="20" y1="70" x2="300" y2="70" stroke={stroke} strokeWidth="1.5" />
-      <polyline points="294,65 300,70 294,75" fill="none" stroke={stroke} strokeWidth="1.2" />
+      <line x1="20" y1="70" x2="312" y2="70" stroke={stroke} strokeWidth="1.5" />
+      <polyline points="306,65 312,70 306,75" fill="none" stroke={stroke} strokeWidth="1.2" />
       {/* 目盛り */}
       {[0, 5, 10].map((v) => (
         <g key={v}>
-          <line x1={40 + v * 28} y1="66" x2={40 + v * 28} y2="74" stroke={muted} strokeWidth="0.8" />
-          <text x={40 + v * 28} y="86" fontSize="9" fill={muted} textAnchor="middle">{v}</text>
+          <line x1={40 + v * 25} y1="66" x2={40 + v * 25} y2="74" stroke={muted} strokeWidth="0.8" />
+          <text x={40 + v * 25} y="86" fontSize="9" fill={muted} textAnchor="middle">{v}</text>
         </g>
       ))}
       {/* A, B */}
-      <circle cx="96" cy="70" r="4" fill={accent} />
-      <circle cx="264" cy="70" r="4" fill={accent} />
-      <text x="96" y="100" fontSize="12" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">A(2)</text>
-      <text x="264" y="100" fontSize="12" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">B(8)</text>
+      <circle cx="90" cy="70" r="4" fill={accent} />
+      <circle cx="240" cy="70" r="4" fill={accent} />
+      <text x="90" y="100" fontSize="12" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">A(2)</text>
+      <text x="240" y="100" fontSize="12" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">B(8)</text>
       {/* 距離の弧 */}
-      <path d="M 96,55 Q 180,32 264,55" fill="none" stroke={muted} strokeWidth="1" />
-      <text x="180" y="32" fontSize="13" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="700">AB = ?</text>
+      <path d="M 90,55 Q 165,32 240,55" fill="none" stroke={muted} strokeWidth="1" />
+      <text x="165" y="32" fontSize="13" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="700">AB = ?</text>
     </svg>
   );
 }
@@ -4064,7 +4067,7 @@ export function NumLineExtStep9() {
       <path d="M 84,55 Q 183,30 282,55" fill="none" stroke={muted} strokeWidth="1" />
       <text x="183" y="30" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">AP : BP = 3 : 1</text>
       <text x="160" y="120" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
-        P は線分 AB の外（B より右）
+        AB を 3 : 1 に外分する点 P は？
       </text>
     </svg>
   );
@@ -4421,11 +4424,11 @@ export function LineDistanceStep1() {
       <text x="56" y="12" fontSize="9" fill={muted} textAnchor="end">y</text>
       {/* 直線 */}
       <line x1="40" y1="240" x2="260" y2="75" stroke={stroke} strokeWidth="1.6" />
-      <text x="246" y="68" fontSize="10" fill={muted} fontStyle="italic">3x − 4y − 9 = 0</text>
+      <text x="276" y="64" fontSize="10" fill={muted} fontStyle="italic" textAnchor="end">3x − 4y − 9 = 0</text>
       {/* 点 */}
       <circle cx="80" cy="60" r="4" fill={accent} />
       <text x="86" y="58" fontSize="11" fill={accent} fontStyle="italic" fontWeight="600">(1, 6)</text>
-      <text x="140" y="240" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
+      <text x="154" y="240" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
         この点から直線までの最短距離は？
       </text>
     </svg>
@@ -5743,7 +5746,7 @@ export function CircleStep7() {
   // 半径 5 → 90 px
   return (
     <svg
-      viewBox="0 0 280 290"
+      viewBox="0 0 280 304"
       className="w-full h-auto"
       style={{ maxWidth: 280 }}
       role="img"
@@ -5765,7 +5768,7 @@ export function CircleStep7() {
       <circle cx="126" cy="184" r="2.5" fill={accent} />
 
       {/* キャプション（式そのものを再掲、中心と半径の数値は見せない） */}
-      <text x="140" y="280" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
+      <text x="140" y="296" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
         x² + y² − 4x + 6y − 12 = 0 が表す円
       </text>
     </svg>
