@@ -49,6 +49,7 @@ import { Ms20Square, Ms20Tilt, Ms20Meno, Ms20Squeeze, Ms20PlusMinus, Ms20RootSid
 import { Ms21Area, Ms21Tile, Ms21Rationalize, Ms21RationalizeGloss } from "./figuresMiddleSqrt21";
 import { Ms22Squares, Ms22Rods, Ms22Area, Ms22Parts } from "./figuresMiddleSqrt22";
 import { MG_STEP_FIGURES } from "./figuresMiddleGeoSteps";
+import { MG_HINT_FIGURES } from "./figuresMiddleGeoHints";
 import { E1_FIGURES } from "./figuresElementary1";
 import { splitHissan } from "./Hissan";
 import { E2_FIGURES } from "./figuresElementary2";
@@ -13639,7 +13640,7 @@ export function MathBody({ text }: { text: string }) {
         const trimmed = p.trim();
         // 特殊マーカー：図
         // 中学幾何の各 step の図（figuresMiddleGeoSteps.tsx・2026-12-23）
-        const MgStepFigure = trimmed.startsWith("<<MGS_") ? MG_STEP_FIGURES[trimmed] : undefined;
+        const MgStepFigure = trimmed.startsWith("<<MGS_") ? MG_STEP_FIGURES[trimmed] : trimmed.startsWith("<<MGH_") ? MG_HINT_FIGURES[trimmed] : undefined;
         if (MgStepFigure) {
           return (
             <div key={i} className="my-6 flex justify-center">

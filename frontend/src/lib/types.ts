@@ -19,6 +19,9 @@ export type Hint = {
   layer: 1 | 2 | 3;
   /** Layer 1=比較指さし、Layer 2=着目促し、Layer 3=worked example */
   text: string;
+  /** ヒントの文の上に出す図（図形の系列の Layer 3 だけ。問題の図に「見つけたこと」をかき足す）。
+   * step の figureMarker と取り違えないよう別名にしてある（書籍の生成ツールは step 内の最初の figureMarker を読む）。 */
+  figure?: string;
 };
 
 /** 学習者が解く1問。 */

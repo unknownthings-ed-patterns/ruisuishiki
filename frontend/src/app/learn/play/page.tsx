@@ -1165,6 +1165,8 @@ export default function Play() {
                     >
                       ヒント {hint.layer}
                     </span>
+                    {/* 図を先に見てから文を読む。ヒント3では問題の図がもう画面にないため */}
+                    {hint.figure && <MathBody text={hint.figure} />}
                     <p
                       className="mt-1.5 text-foreground"
                       style={{ fontSize: "15px", lineHeight: 1.8 }}
