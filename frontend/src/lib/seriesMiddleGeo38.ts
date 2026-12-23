@@ -31,6 +31,7 @@ import type { LearnerSeries } from "./types";
 /** MA38: 平行線と面積（等積変形）。 */
 export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
   id: "middle_geo_equal_area_01",
+  showComparedFigure: true,
   title: "平行線と面積（等積変形）",
   subtitle:
     "三角形の頂点を、底辺に平行な直線の上ですべらせる。形も周の長さも変わるのに、面積だけは変わらない。台形の対角線、平行四辺形の中の三角形、四角形を三角形に直す変形、平行四辺形の内部のどこにとっても和が決まる点まで $10$ 問。",
@@ -62,7 +63,8 @@ export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "三角形の面積は「底辺 × 高さ ÷ $2$」。$\\triangle\\mathrm{PAB}$ と $\\triangle\\mathrm{QAB}$ は底辺 AB が共通。高さは、頂点から直線 $m$ に下ろした垂線の長さで、$\\ell\\parallel m$ だから P から測っても Q から測っても、$\\ell$ と $m$ の距離に等しい。底辺も高さも同じなので面積も同じ。答えは $18\\,\\mathrm{cm}^2$。図を見ると、$2$ つの三角形は形がまるで違う。角の大きさも、周の長さも違う（$\\triangle\\mathrm{QAB}$ のほうが細長い）。それでも面積だけは変わらない——頂点を底辺に平行な直線の上ですべらせる動かし方は、形を捨てて面積だけを残す。",
+          text: "三角形の面積は「底辺 × 高さ ÷ $2$」。図の $\\triangle\\mathrm{PAB}$ と $\\triangle\\mathrm{QAB}$ は底辺 AB が共通。高さは、頂点から直線 $m$ に下ろした垂線の長さ（赤い点線 $2$ 本）で、$\\ell\\parallel m$ だから P から測っても Q から測っても、$\\ell$ と $m$ の距離に等しい。底辺も高さも同じなので面積も同じ。答えは $18\\,\\mathrm{cm}^2$。$2$ つの三角形は形がまるで違う。角の大きさも、周の長さも違う（$\\triangle\\mathrm{QAB}$ のほうが細長い）。それでも面積だけは変わらない——頂点を底辺に平行な直線の上ですべらせる動かし方は、形を捨てて面積だけを残す。",
+          figure: "<<MGH_38_1>>",
         },
       ],
       formulaPreview: "底辺 AB は共通、高さ＝ℓ と m の距離 → △QAB = △PAB",
@@ -72,7 +74,7 @@ export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
       id: "step2",
       position: 2,
       questionText:
-        "前題と同じように、平行な $2$ 直線 $\\ell$ と $m$ があり、線分 AB は $m$ の上にあります。AB $=6$ cm、$\\ell$ と $m$ の距離が $5$ cm のとき、$\\ell$ の上のどこに点 P をとっても、$\\triangle\\mathrm{PAB}$ の面積は同じです。その面積は何 $\\mathrm{cm}^2$ でしょう？",
+        "図のように、平行な $2$ 直線 $\\ell$ と $m$ があり、線分 AB は $m$ の上にあります。AB $=6$ cm、$\\ell$ と $m$ の距離が $5$ cm のとき、$\\ell$ の上のどこに点 P をとっても、$\\triangle\\mathrm{PAB}$ の面積は同じです。その面積は何 $\\mathrm{cm}^2$ でしょう？",
       answer: 15,
       unit: "cm²",
       unknownLabel: "△PAB の面積",
@@ -89,10 +91,12 @@ export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で、高さは「$\\ell$ と $m$ の距離」だった。だから $\\triangle\\mathrm{PAB}=6\\times5\\div2=15\\ (\\mathrm{cm}^2)$。答えは $15\\,\\mathrm{cm}^2$。P が $\\ell$ のどこにあっても、使う数は AB と $\\ell$ と $m$ の距離の $2$ つだけ——P の位置は面積の計算に一度も出てこない。",
+          text: "前題で、高さは「$\\ell$ と $m$ の距離」だった。図のように P が $\\ell$ の上のどこへ動いても、底辺は $6$ cm、高さは $5$ cm のまま。だから $\\triangle\\mathrm{PAB}=6\\times5\\div2=15\\ (\\mathrm{cm}^2)$。答えは $15\\,\\mathrm{cm}^2$。使う数は AB と $\\ell$ と $m$ の距離の $2$ つだけ——P の位置は面積の計算に一度も出てこない。",
+          figure: "<<MGH_38_2>>",
         },
       ],
       formulaPreview: "6 × 5 ÷ 2 = 15",
+      figureMarker: "<<MGS_38_2>>",
     },
     {
       id: "step3",
@@ -115,10 +119,13 @@ export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題は $6\\times5\\div2=15$ と、底辺と高さから面積を出した。今は高さを $h$ cm として $7\\times h\\div2=21$。$7\\times h=42$ なので $h=6$。答えは $6$ cm。この逆向きは「平行」についても言える。P と Q が直線 AB について同じ側にあり、$\\triangle\\mathrm{PAB}=\\triangle\\mathrm{QAB}$ なら、高さが等しいので P と Q は AB から同じ距離にあり、$\\mathrm{PQ}\\parallel\\mathrm{AB}$。面積が等しいことから、平行が言える。",
+          text: "前題は $6\\times5\\div2=15$ と、底辺と高さから面積を出した。今は高さを $h$ cm として $7\\times h\\div2=21$。両辺を $2$ 倍して $7\\times h=42$（図の点線の長方形の面積。三角形の $2$ つ分）なので $h=6$。答えは $6$ cm。この逆向きは「平行」についても言える。P と Q が直線 AB について同じ側にあり、$\\triangle\\mathrm{PAB}=\\triangle\\mathrm{QAB}$ なら、高さが等しいので P と Q は AB から同じ距離にあり、$\\mathrm{PQ}\\parallel\\mathrm{AB}$。面積が等しいことから、平行が言える。",
+          figure: "<<MGH_38_3>>",
         },
       ],
       formulaPreview: "7 × h ÷ 2 = 21 → h = 6",
+      figureMarker: "<<MGS_38_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -141,7 +148,8 @@ export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "Step 1 の形を台形の中に探す。$\\triangle\\mathrm{ABC}$ と $\\triangle\\mathrm{DBC}$ は底辺 BC が共通で、頂点 A と D はどちらも BC に平行な直線 AD の上。だから $\\triangle\\mathrm{DBC}=\\triangle\\mathrm{ABC}=30$。$\\triangle\\mathrm{DBC}$ は $\\triangle\\mathrm{OBC}$ と $\\triangle\\mathrm{DOC}$ に分かれるので、$\\triangle\\mathrm{DOC}=30-18=12\\ (\\mathrm{cm}^2)$。答えは $12\\,\\mathrm{cm}^2$。同じように $\\triangle\\mathrm{OAB}=\\triangle\\mathrm{ABC}-\\triangle\\mathrm{OBC}=12$ で、$\\triangle\\mathrm{OAB}=\\triangle\\mathrm{DOC}$。この $2$ つは形が違い、合同ではない。それでも面積は等しい——等しい $2$ つの三角形から、共通な部分（$\\triangle\\mathrm{OBC}$）を引いた残りだから。そのままでは相手のいない三角形も、共通部分を足して大きな三角形にすれば、平行線で比べられる。",
+          text: "Step 1 の形を台形の中に探す。$\\triangle\\mathrm{ABC}$ と $\\triangle\\mathrm{DBC}$ は底辺 BC が共通で、頂点 A と D はどちらも BC に平行な直線 AD の上。A を D まですべらせると（赤い矢印）、面積は変わらず $\\triangle\\mathrm{DBC}=\\triangle\\mathrm{ABC}=30$。$\\triangle\\mathrm{DBC}$ は $\\triangle\\mathrm{OBC}$ と $\\triangle\\mathrm{DOC}$ に分かれるので、$\\triangle\\mathrm{DOC}=30-18=12\\ (\\mathrm{cm}^2)$。答えは $12\\,\\mathrm{cm}^2$。同じように $\\triangle\\mathrm{OAB}=\\triangle\\mathrm{ABC}-\\triangle\\mathrm{OBC}=12$ で、$\\triangle\\mathrm{OAB}=\\triangle\\mathrm{DOC}$。この $2$ つは形が違い、合同ではない。それでも面積は等しい——等しい $2$ つの三角形から、共通な部分（$\\triangle\\mathrm{OBC}$）を引いた残りだから。そのままでは相手のいない三角形も、共通部分を足して大きな三角形にすれば、平行線で比べられる。",
+          figure: "<<MGH_38_4>>",
         },
       ],
       formulaPreview: "△DBC = △ABC = 30 → △DOC = 30 − 18 = 12",
@@ -168,16 +176,19 @@ export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "AD $\\parallel$ BC なので、E を辺 AD の上ですべらせても $\\triangle\\mathrm{EBC}$ の面積は変わらない。E を A まで動かすと $\\triangle\\mathrm{ABC}$。平行四辺形は対角線 AC で合同な $2$ つの三角形に分かれる（AB＝CD、BC＝DA、AC は共通で、$3$ 組の辺がそれぞれ等しい）ので、$\\triangle\\mathrm{ABC}=40\\div2=20$。答えは $20\\,\\mathrm{cm}^2$。E を辺 AD のどこにとっても、平行四辺形のちょうど半分。底辺 BC と高さ（AD と BC の距離）が平行四辺形と同じだから、と言っても同じこと。",
+          text: "AD $\\parallel$ BC なので、E を辺 AD の上ですべらせても $\\triangle\\mathrm{EBC}$ の面積は変わらない。E を A まで動かすと（赤い矢印）、赤い $\\triangle\\mathrm{ABC}$ になる。平行四辺形は対角線 AC で合同な $2$ つの三角形に分かれる（AB＝CD、BC＝DA、AC は共通で、$3$ 組の辺がそれぞれ等しい）ので、$\\triangle\\mathrm{ABC}=40\\div2=20$。答えは $20\\,\\mathrm{cm}^2$。E を辺 AD のどこにとっても、平行四辺形のちょうど半分。底辺 BC と高さ（AD と BC の距離）が平行四辺形と同じだから、と言っても同じこと。",
+          figure: "<<MGH_38_5>>",
         },
       ],
       formulaPreview: "E → A とすべらせる：△EBC = △ABC = 40 ÷ 2 = 20",
+      figureMarker: "<<MGS_38_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
       position: 6,
       questionText:
-        "前題と同じ、面積が $40\\,\\mathrm{cm}^2$ の平行四辺形 ABCD があります。今度は辺 CD の上に点 F をとります。$\\triangle\\mathrm{ABF}$ の面積は何 $\\mathrm{cm}^2$ でしょう？",
+        "図のように、面積が $40\\,\\mathrm{cm}^2$ の平行四辺形 ABCD の辺 CD の上に点 F をとります。$\\triangle\\mathrm{ABF}$ の面積は何 $\\mathrm{cm}^2$ でしょう？",
       answer: 20,
       unit: "cm²",
       unknownLabel: "△ABF の面積",
@@ -194,10 +205,12 @@ export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題は AD $\\parallel$ BC を使って E を A まですべらせた。今は AB $\\parallel$ DC を使う。F を辺 CD の上で C まですべらせると $\\triangle\\mathrm{ABC}$ で、これは平行四辺形の半分。答えは $20\\,\\mathrm{cm}^2$。D まですべらせて $\\triangle\\mathrm{ABD}$（対角線 BD で分けた半分）と見ても同じ $20$。平行四辺形には平行な辺が $2$ 組あるので、すべらせる道も $2$ 通りある。",
+          text: "前題は AD $\\parallel$ BC を使って E を A まですべらせた。今は AB $\\parallel$ DC を使う。F を辺 CD の上で C まですべらせると（赤い矢印）、赤い $\\triangle\\mathrm{ABC}$ になり、これは平行四辺形の半分。答えは $20\\,\\mathrm{cm}^2$。D まですべらせて $\\triangle\\mathrm{ABD}$（対角線 BD で分けた半分）と見ても同じ $20$。平行四辺形には平行な辺が $2$ 組あるので、すべらせる道も $2$ 通りある。",
+          figure: "<<MGH_38_6>>",
         },
       ],
       formulaPreview: "F → C とすべらせる：△ABF = △ABC = 20",
+      figureMarker: "<<MGS_38_6>>",
     },
     {
       id: "step7",
@@ -220,7 +233,8 @@ export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "対角線 AC で四角形を $\\triangle\\mathrm{ABC}$ と $\\triangle\\mathrm{ACD}$ に分ける。$\\triangle\\mathrm{ACD}$ と $\\triangle\\mathrm{ACE}$ は底辺 AC が共通で、頂点 D と E はどちらも AC に平行な直線の上——Step 1 の形。だから $\\triangle\\mathrm{ACD}=\\triangle\\mathrm{ACE}$。四角形 ABCD $=\\triangle\\mathrm{ABC}+\\triangle\\mathrm{ACD}=\\triangle\\mathrm{ABC}+\\triangle\\mathrm{ACE}=\\triangle\\mathrm{ABE}$。$\\triangle\\mathrm{ABE}$ は底辺 BE $=8+4=12$ cm、高さ $6$ cm なので $12\\times6\\div2=36$。答えは $36\\,\\mathrm{cm}^2$。頂点 D を AC に平行にすべらせて直線 BC の上まで運ぶと、頂点が $1$ つ減って、四角形が同じ面積の三角形になった。",
+          text: "対角線 AC で四角形を $\\triangle\\mathrm{ABC}$ と $\\triangle\\mathrm{ACD}$ に分ける。$\\triangle\\mathrm{ACD}$ と $\\triangle\\mathrm{ACE}$ は底辺 AC が共通で、頂点 D と E はどちらも AC に平行な直線の上（赤い矢印）——Step 1 の形。だから $\\triangle\\mathrm{ACD}=\\triangle\\mathrm{ACE}$。四角形 ABCD $=\\triangle\\mathrm{ABC}+\\triangle\\mathrm{ACD}=\\triangle\\mathrm{ABC}+\\triangle\\mathrm{ACE}=\\triangle\\mathrm{ABE}$（図の赤い線で囲んだ三角形）。$\\triangle\\mathrm{ABE}$ は底辺 BE $=8+4=12$ cm、高さ $6$ cm なので $12\\times6\\div2=36$。答えは $36\\,\\mathrm{cm}^2$。頂点 D を AC に平行にすべらせて直線 BC の上まで運ぶと、頂点が $1$ つ減って、四角形が同じ面積の三角形になった。",
+          figure: "<<MGH_38_7>>",
         },
       ],
       formulaPreview: "△ACD = △ACE → 四角形 ABCD = △ABE = 12 × 6 ÷ 2 = 36",
@@ -247,10 +261,13 @@ export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\triangle\\mathrm{ABD}$ と $\\triangle\\mathrm{ADC}$ は、どちらも頂点が A で、底辺 BD・DC は同じ直線 BC の上にある。だから高さ（A と直線 BC の距離）が共通で、面積は底辺の長さだけで決まる。面積を等しくするには BD $=$ DC にすればよく、BD $=12\\div2=6$。答えは $6$ cm。D は辺 BC の中点で、AD は中線。高さが共通な三角形は、底辺の長さの比がそのまま面積の比になる。",
+          text: "$\\triangle\\mathrm{ABD}$ と $\\triangle\\mathrm{ADC}$ は、どちらも頂点が A で、底辺 BD・DC は同じ直線 BC の上にある。だから高さ（A と直線 BC の距離・図の点線）が共通で、面積は底辺の長さだけで決まる。面積を等しくするには BD $=$ DC（赤い $2$ 本）にすればよく、BD $=12\\div2=6$。答えは $6$ cm。D は辺 BC の中点で、AD は中線。高さが共通な三角形は、底辺の長さの比がそのまま面積の比になる。",
+          figure: "<<MGH_38_8>>",
         },
       ],
       formulaPreview: "高さが共通 → BD = DC → BD = 12 ÷ 2 = 6",
+      figureMarker: "<<MGS_38_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -273,7 +290,8 @@ export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "Step 7 と同じく、D と E は AC に平行な直線の上にあるので $\\triangle\\mathrm{ACE}=\\triangle\\mathrm{ACD}=20$。$\\triangle\\mathrm{ACE}$ は底辺 CE、高さは A と直線 BC の距離 $8$ cm（Step 8 と同じく、頂点 A と、底辺が直線 BC の上にある三角形）。CE $\\times8\\div2=20$ から CE $=5$。BE $=10+5=15$。答えは $15$ cm。確かめ：四角形 ABCD $=\\triangle\\mathrm{ABC}+\\triangle\\mathrm{ACD}=10\\times8\\div2+20=60$、$\\triangle\\mathrm{ABE}=15\\times8\\div2=60$。面積を保つ動かし方は、逆向きにたどれば、等しい面積の三角形の頂点がどこに来るかまで決める。",
+          text: "Step 7 と同じく、D と E は AC に平行な直線の上（赤い矢印）にあるので $\\triangle\\mathrm{ACE}=\\triangle\\mathrm{ACD}=20$。$\\triangle\\mathrm{ACE}$ は底辺 CE、高さは A と直線 BC の距離 $8$ cm（Step 8 と同じく、頂点 A と、底辺が直線 BC の上にある三角形）。CE $\\times8\\div2=20$ から CE $=5$。BE $=10+5=15$。答えは $15$ cm。確かめ：四角形 ABCD $=\\triangle\\mathrm{ABC}+\\triangle\\mathrm{ACD}=10\\times8\\div2+20=60$、$\\triangle\\mathrm{ABE}=15\\times8\\div2=60$。面積を保つ動かし方は、逆向きにたどれば、等しい面積の三角形の頂点がどこに来るかまで決める。",
+          figure: "<<MGH_38_9>>",
         },
       ],
       formulaPreview: "△ACE = △ACD = 20 → CE × 8 ÷ 2 = 20 → CE = 5、BE = 10 + 5 = 15",
@@ -300,7 +318,8 @@ export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "平行四辺形の対辺なので AB $=$ CD、AB $\\parallel$ DC。AB と DC の距離を $h$ cm とする。P から AB までの距離を $h_1$、P から DC までの距離を $h_2$ とすると、P は AB と DC のあいだにあるので $h_1+h_2=h$。$\\triangle\\mathrm{PAB}+\\triangle\\mathrm{PCD}=\\mathrm{AB}\\times h_1\\div2+\\mathrm{AB}\\times h_2\\div2=\\mathrm{AB}\\times h\\div2$。$\\mathrm{AB}\\times h$ は平行四辺形の面積 $56$ なので、和は $56\\div2=28$。答えは $28\\,\\mathrm{cm}^2$。確かめに P を辺 AB に近づけると、$\\triangle\\mathrm{PAB}$ はほとんど $0$ になり、$\\triangle\\mathrm{PCD}$ は Step 6 と同じ「底辺が辺で、頂点が向かいの辺の上」の三角形に近づいて、平行四辺形の半分の $28$——やはり $28$。P は平行線の上をすべるのではなく自由に動くのに、$2$ つの高さが取りあう和が変わらないので、面積の和は保たれる。",
+          text: "平行四辺形の対辺なので AB $=$ CD、AB $\\parallel$ DC。AB と DC の距離を $h$ cm とする。P から AB までの距離を $h_1$、P から DC までの距離を $h_2$ とする（図の赤い $2$ 本）。P は AB と DC のあいだにあり、$2$ 本をつなぐと AB から DC までの $1$ 本の垂線になるので $h_1+h_2=h$。$\\triangle\\mathrm{PAB}+\\triangle\\mathrm{PCD}=\\mathrm{AB}\\times h_1\\div2+\\mathrm{AB}\\times h_2\\div2=\\mathrm{AB}\\times h\\div2$。$\\mathrm{AB}\\times h$ は平行四辺形の面積 $56$ なので、和は $56\\div2=28$。答えは $28\\,\\mathrm{cm}^2$。確かめに P を辺 AB に近づけると、$\\triangle\\mathrm{PAB}$ はほとんど $0$ になり、$\\triangle\\mathrm{PCD}$ は Step 6 と同じ「底辺が辺で、頂点が向かいの辺の上」の三角形に近づいて、平行四辺形の半分の $28$——やはり $28$。P は平行線の上をすべるのではなく自由に動くのに、$2$ つの高さが取りあう和が変わらないので、面積の和は保たれる。",
+          figure: "<<MGH_38_10>>",
         },
       ],
       formulaPreview: "h₁ + h₂ = h → △PAB + △PCD = AB × h ÷ 2 = 56 ÷ 2 = 28",

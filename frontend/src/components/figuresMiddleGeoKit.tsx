@@ -25,11 +25,11 @@ export const unit = (a: Pt, b: Pt): Pt => {
   return [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
 };
 
-export function Fig({ h, label, caption, children }: { h: number; label: string; caption: string; children: ReactNode }) {
+export function Fig({ h, label, caption, capSize = 12, children }: { h: number; label: string; caption: string; capSize?: number; children: ReactNode }) {
   return (
     <svg viewBox={`0 0 360 ${h}`} className="w-full h-auto" style={{ maxWidth: 360 }} role="img" aria-label={label}>
       {children}
-      <text x={180} y={h - 8} fontSize="12" fill={MUTED} textAnchor="middle">{caption}</text>
+      <text x={180} y={h - 8} fontSize={capSize} fill={MUTED} textAnchor="middle">{caption}</text>
     </svg>
   );
 }

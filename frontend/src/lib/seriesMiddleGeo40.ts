@@ -36,6 +36,7 @@ import type { LearnerSeries } from "./types";
 /** MA40: 平行線と線分の比・中点連結定理。 */
 export const MG_PARALLEL_RATIO_SERIES: LearnerSeries = {
   id: "middle_geo_parallel_ratio_01",
+  showComparedFigure: true,
   title: "平行線と線分の比・中点連結定理",
   subtitle:
     "三角形の $1$ 辺に平行な線は、$2$ 辺を同じ比に分ける。三角形がなくても、平行な $3$ 本の線は比を運ぶ。台形の中の平行線、中点どうしを結ぶ線、平行四辺形の対角線、そして台形の対角線の交点を通る平行線まで $10$ 問。",
@@ -67,7 +68,8 @@ export const MG_PARALLEL_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\triangle\\mathrm{ADE}$ と $\\triangle\\mathrm{ABC}$ で、$\\angle\\mathrm{A}$ は共通。$\\mathrm{DE}\\parallel\\mathrm{BC}$ なので同位角が等しく $\\angle\\mathrm{ADE}=\\angle\\mathrm{ABC}$。$2$ 組の角が等しいので $\\triangle\\mathrm{ADE}\\backsim\\triangle\\mathrm{ABC}$。相似比は $\\mathrm{AD}:\\mathrm{AB}=4:(4+6)=4:10=2:5$。だから $\\mathrm{DE}:\\mathrm{BC}=2:5$ で、$\\mathrm{DE}=15\\times\\dfrac{2}{5}=6$。答えは $6$ cm。注意：比べる相手は DB（$6$ cm）ではなく AB 全体（$10$ cm）。DE は小さい三角形の辺、BC は大きい三角形の辺だから。平行線が $1$ 本引かれただけで、相似な三角形が $1$ 組、図の中に隠れていた。では、相似をいちいち描かなくても、平行線だけで比が運ばれるのでは？——それがこの系列のテーマ。",
+          text: "$\\triangle\\mathrm{ADE}$ と $\\triangle\\mathrm{ABC}$ で、$\\angle\\mathrm{A}$ は共通。$\\mathrm{DE}\\parallel\\mathrm{BC}$ なので同位角が等しく $\\angle\\mathrm{ADE}=\\angle\\mathrm{ABC}$。$2$ 組の角が等しいので $\\triangle\\mathrm{ADE}\\backsim\\triangle\\mathrm{ABC}$。相似比は $\\mathrm{AD}:\\mathrm{AB}=4:(4+6)=4:10=2:5$——図の赤いくぎりで、AB は $5$ つ分、AD はその $2$ つ分。BC も $5$ つ分に分けると DE は $2$ つ分。だから $\\mathrm{DE}:\\mathrm{BC}=2:5$ で、$\\mathrm{DE}=15\\times\\dfrac{2}{5}=6$。答えは $6$ cm。注意：比べる相手は DB（$6$ cm）ではなく AB 全体（$10$ cm）。DE は小さい三角形の辺、BC は大きい三角形の辺だから。平行線が $1$ 本引かれただけで、相似な三角形が $1$ 組、図の中に隠れていた。では、相似をいちいち描かなくても、平行線だけで比が運ばれるのでは？——それがこの系列のテーマ。",
+          figure: "<<MGH_40_1>>",
         },
       ],
       formulaPreview: "△ADE ∽ △ABC、AD : AB = 4 : 10 → DE = 15 × 4/10 = 6",
@@ -77,7 +79,7 @@ export const MG_PARALLEL_RATIO_SERIES: LearnerSeries = {
       id: "step2",
       position: 2,
       questionText:
-        "前題と同じ図（$\\mathrm{DE}\\parallel\\mathrm{BC}$、$\\mathrm{AD}=4$ cm、$\\mathrm{DB}=6$ cm）で、$\\mathrm{AE}=6$ cm のとき、EC の長さは何 cm でしょう？",
+        "図のように、$\\triangle\\mathrm{ABC}$ の辺 AB 上に点 D、辺 AC 上に点 E があり、$\\mathrm{DE}\\parallel\\mathrm{BC}$ です。$\\mathrm{AD}=4$ cm、$\\mathrm{DB}=6$ cm、$\\mathrm{AE}=6$ cm のとき、EC の長さは何 cm でしょう？",
       answer: 9,
       unit: "cm",
       unknownLabel: "EC の長さ",
@@ -94,10 +96,12 @@ export const MG_PARALLEL_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じく $\\triangle\\mathrm{ADE}\\backsim\\triangle\\mathrm{ABC}$ で、$\\mathrm{AE}:\\mathrm{AC}=\\mathrm{AD}:\\mathrm{AB}=4:10$。$\\mathrm{AC}=6\\times\\dfrac{10}{4}=15$ なので $\\mathrm{EC}=15-6=9$。答えは $9$ cm。まとめると $\\mathrm{AD}:\\mathrm{DB}=4:6$、$\\mathrm{AE}:\\mathrm{EC}=6:9=4:6$——平行線 DE は、$2$ 辺 AB・AC を**同じ比**に分けている。この形なら、いちいち AC を出さずに $\\mathrm{AD}:\\mathrm{DB}=\\mathrm{AE}:\\mathrm{EC}$ の比例式 $4:6=6:x$ から $x=9$ と出せる。平行線は、辺の比をとなりの辺へそのまま運んだ。",
+          text: "前題と同じく $\\triangle\\mathrm{ADE}\\backsim\\triangle\\mathrm{ABC}$ で、$\\mathrm{AE}:\\mathrm{AC}=\\mathrm{AD}:\\mathrm{AB}=4:10$。$\\mathrm{AC}=6\\times\\dfrac{10}{4}=15$ なので $\\mathrm{EC}=15-6=9$。答えは $9$ cm。まとめると $\\mathrm{AD}:\\mathrm{DB}=4:6$、$\\mathrm{AE}:\\mathrm{EC}=6:9=4:6$。図のくぎり（AB は $2$ cm ずつ、AC は $3$ cm ずつ）で見ると、どちらも上が $2$ つ分、下が $3$ つ分——平行線 DE は、$2$ 辺 AB・AC を**同じ比**に分けている。この形なら、いちいち AC を出さずに $\\mathrm{AD}:\\mathrm{DB}=\\mathrm{AE}:\\mathrm{EC}$ の比例式 $4:6=6:x$ から $x=9$ と出せる。平行線は、辺の比をとなりの辺へそのまま運んだ。",
+          figure: "<<MGH_40_2>>",
         },
       ],
       formulaPreview: "AD : DB = AE : EC → 4 : 6 = 6 : EC → EC = 9",
+      figureMarker: "<<MGS_40_2>>",
     },
     {
       id: "step3",
@@ -120,10 +124,13 @@ export const MG_PARALLEL_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "平行線は $2$ 辺を同じ比に分けるので、$\\mathrm{AD}:\\mathrm{DB}=\\mathrm{AE}:\\mathrm{EC}=5:10=1:2$。AB $12$ cm を $1:2$ に分けると $\\mathrm{AD}=12\\times\\dfrac{1}{1+2}=4$。答えは $4$ cm（$\\mathrm{DB}=8$ cm）。$\\mathrm{AD}:\\mathrm{AB}=\\mathrm{AE}:\\mathrm{AC}=5:15$ から $\\mathrm{AD}=12\\times\\dfrac{5}{15}=4$ としても同じ。比の行き先が AC→AB に逆になっても、運ばれる比は同じだった。",
+          text: "平行線は $2$ 辺を同じ比に分けるので、$\\mathrm{AD}:\\mathrm{DB}=\\mathrm{AE}:\\mathrm{EC}=5:10=1:2$。AB $12$ cm を $1:2$ に分けると、AD は図の $3$ つ分のうち $1$ つ分で $\\mathrm{AD}=12\\times\\dfrac{1}{1+2}=4$。答えは $4$ cm（$\\mathrm{DB}=8$ cm）。$\\mathrm{AD}:\\mathrm{AB}=\\mathrm{AE}:\\mathrm{AC}=5:15$ から $\\mathrm{AD}=12\\times\\dfrac{5}{15}=4$ としても同じ。比の行き先が AC→AB に逆になっても、運ばれる比は同じだった。",
+          figure: "<<MGH_40_3>>",
         },
       ],
       formulaPreview: "AD : DB = 5 : 10 = 1 : 2 → AD = 12 × 1/3 = 4",
+      figureMarker: "<<MGS_40_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -146,7 +153,8 @@ export const MG_PARALLEL_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "直線 $q$ が $\\ell$ と交わる点を通り、$p$ に平行な直線をひく。$p$ とこの直線は平行で、$\\ell$・$m$・$n$ も平行なので、あいだにできる四角形は平行四辺形。向かい合う辺が等しいので、新しい直線の上でも $\\ell$〜$m$ が $3$ cm、$m$〜$n$ が $5$ cm（$p$ をずらしただけ）。今度は新しい直線と $q$ が $1$ 点で交わり、そこから $m$・$n$ の平行線で切られる——Step 2 の三角形の形になった。だから $3:5=6:x$、$x=10$。答えは $10$ cm。三角形が描かれていなくても、平行線は比を運ぶ：$\\ell\\parallel m\\parallel n$ なら、どの直線で測っても、あいだの長さの比は同じ（$3:5=6:10$）。",
+          text: "直線 $q$ が $\\ell$ と交わる点を通り、$p$ に平行な直線をひく（図の赤い線）。$p$ とこの直線は平行で、$\\ell$・$m$・$n$ も平行なので、あいだにできる四角形は平行四辺形。向かい合う辺が等しいので、新しい直線の上でも $\\ell$〜$m$ が $3$ cm、$m$〜$n$ が $5$ cm（$p$ をずらしただけ）。今度は新しい直線と $q$ が $1$ 点で交わり、そこから $m$・$n$ の平行線で切られる——Step 2 の三角形の形になった（色のついた三角形）。だから $3:5=6:x$、$x=10$。答えは $10$ cm。三角形が描かれていなくても、平行線は比を運ぶ：$\\ell\\parallel m\\parallel n$ なら、どの直線で測っても、あいだの長さの比は同じ（$3:5=6:10$）。",
+          figure: "<<MGH_40_4>>",
         },
       ],
       formulaPreview: "3 : 5 = 6 : x → x = 10",
@@ -173,10 +181,13 @@ export const MG_PARALLEL_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "AD・EF・BC は平行な $3$ 本。前題のとおり、AB でも DC でも比は同じで $\\mathrm{DF}:\\mathrm{FC}=\\mathrm{AE}:\\mathrm{EB}=1:3$。対角線 AC をひき、EF との交点を G とする。$\\triangle\\mathrm{ABC}$ で $\\mathrm{EG}\\parallel\\mathrm{BC}$、$\\mathrm{AE}:\\mathrm{AB}=1:4$ なので $\\mathrm{EG}=14\\times\\dfrac{1}{4}=\\dfrac{7}{2}$。$\\triangle\\mathrm{CDA}$ で $\\mathrm{GF}\\parallel\\mathrm{AD}$、$\\mathrm{CF}:\\mathrm{CD}=3:4$ なので $\\mathrm{GF}=6\\times\\dfrac{3}{4}=\\dfrac{9}{2}$。$\\mathrm{EF}=\\dfrac{7}{2}+\\dfrac{9}{2}=8$。答えは $8$ cm。対角線 $1$ 本で、台形が三角形 $2$ つに分かれ、それぞれで Step 1 の比が使えた。もう $1$ つの道：D を通り AB に平行な線をひくと、EF は「AD と同じ $6$ cm」に「$14-6=8$ cm の $\\dfrac{1}{4}$」を足した長さ $6+2=8$ cm。どちらの道でも、比を運んだのは平行線。",
+          text: "AD・EF・BC は平行な $3$ 本。前題のとおり、AB でも DC でも比は同じで $\\mathrm{DF}:\\mathrm{FC}=\\mathrm{AE}:\\mathrm{EB}=1:3$。対角線 AC（図の赤い点線）をひき、EF との交点を G とする。$\\triangle\\mathrm{ABC}$ で $\\mathrm{EG}\\parallel\\mathrm{BC}$、$\\mathrm{AE}:\\mathrm{AB}=1:4$ なので $\\mathrm{EG}=14\\times\\dfrac{1}{4}=\\dfrac{7}{2}=3.5$。$\\triangle\\mathrm{CDA}$ で $\\mathrm{GF}\\parallel\\mathrm{AD}$、$\\mathrm{CF}:\\mathrm{CD}=3:4$ なので $\\mathrm{GF}=6\\times\\dfrac{3}{4}=\\dfrac{9}{2}=4.5$。$\\mathrm{EF}=\\dfrac{7}{2}+\\dfrac{9}{2}=8$。答えは $8$ cm。対角線 $1$ 本で、台形が三角形 $2$ つに分かれ、それぞれで Step 1 の比が使えた。もう $1$ つの道：D を通り AB に平行な線をひくと、EF は「AD と同じ $6$ cm」に「$14-6=8$ cm の $\\dfrac{1}{4}$」を足した長さ $6+2=8$ cm。どちらの道でも、比を運んだのは平行線。",
+          figure: "<<MGH_40_5>>",
         },
       ],
       formulaPreview: "EG = 14 × 1/4 = 7/2、GF = 6 × 3/4 = 9/2 → EF = 7/2 + 9/2 = 8",
+      figureMarker: "<<MGS_40_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -199,7 +210,8 @@ export const MG_PARALLEL_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\triangle\\mathrm{AMN}$ と $\\triangle\\mathrm{ABC}$ で、$\\mathrm{AM}:\\mathrm{AB}=\\mathrm{AN}:\\mathrm{AC}=1:2$、$\\angle\\mathrm{A}$ は共通。$2$ 組の辺の比とその間の角が等しいので $\\triangle\\mathrm{AMN}\\backsim\\triangle\\mathrm{ABC}$（相似比 $1:2$）。だから $\\angle\\mathrm{AMN}=\\angle\\mathrm{ABC}$ で、同位角が等しいから $\\mathrm{MN}\\parallel\\mathrm{BC}$。そして $\\mathrm{MN}=\\dfrac{1}{2}\\mathrm{BC}=9$。答えは $9$ cm。$2$ 辺を同じ比に分ける点を結ぶと、平行が「出てくる」——Step 1〜3 の向きを逆にたどった。とくに比が $1:1$（中点）のとき、$\\mathrm{MN}\\parallel\\mathrm{BC}$、$\\mathrm{MN}=\\dfrac{1}{2}\\mathrm{BC}$。これを [中点連結定理] という。名前は新しいが、中身は「相似比 $1:2$」の場合にすぎない。",
+          text: "$\\triangle\\mathrm{AMN}$ と $\\triangle\\mathrm{ABC}$ で、$\\mathrm{AM}:\\mathrm{AB}=\\mathrm{AN}:\\mathrm{AC}=1:2$、$\\angle\\mathrm{A}$ は共通。$2$ 組の辺の比とその間の角が等しいので $\\triangle\\mathrm{AMN}\\backsim\\triangle\\mathrm{ABC}$（相似比 $1:2$）。だから $\\angle\\mathrm{AMN}=\\angle\\mathrm{ABC}$（図の赤い角）で、同位角が等しいから $\\mathrm{MN}\\parallel\\mathrm{BC}$。そして $\\mathrm{MN}=\\dfrac{1}{2}\\mathrm{BC}=9$。答えは $9$ cm。$2$ 辺を同じ比に分ける点を結ぶと、平行が「出てくる」——Step 1〜3 の向きを逆にたどった。とくに比が $1:1$（中点）のとき、$\\mathrm{MN}\\parallel\\mathrm{BC}$、$\\mathrm{MN}=\\dfrac{1}{2}\\mathrm{BC}$。これを [中点連結定理] という。名前は新しいが、中身は「相似比 $1:2$」の場合にすぎない。",
+          figure: "<<MGH_40_6>>",
         },
       ],
       formulaPreview: "AM : AB = AN : AC = 1 : 2 → MN ∥ BC、MN = 18 × 1/2 = 9",
@@ -226,10 +238,13 @@ export const MG_PARALLEL_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "中点を結んだ $3$ 本の線分は、それぞれ、向かい合う辺の $\\dfrac{1}{2}$（前題の中点連結定理を $3$ 回）。$3$ 本を足すと、小さい三角形の周は $\\triangle\\mathrm{ABC}$ の周の $\\dfrac{1}{2}$。だから $\\triangle\\mathrm{ABC}$ の周は $13\\times 2=26$。答えは $26$ cm。$1$ 本ずつの長さがわからなくても、どの $1$ 本でも比が $1:2$ なので、合計にも同じ比が運ばれた。",
+          text: "中点を結んだ $3$ 本の線分は、それぞれ、向かい合う辺の $\\dfrac{1}{2}$（前題の中点連結定理を $3$ 回）。図の同じ印は同じ長さで、もとの辺はどれも赤い辺の $2$ つ分。$3$ 本を足すと、小さい三角形の周は $\\triangle\\mathrm{ABC}$ の周の $\\dfrac{1}{2}$。だから $\\triangle\\mathrm{ABC}$ の周は $13\\times 2=26$。答えは $26$ cm。$1$ 本ずつの長さがわからなくても、どの $1$ 本でも比が $1:2$ なので、合計にも同じ比が運ばれた。",
+          figure: "<<MGH_40_7>>",
         },
       ],
       formulaPreview: "小さい三角形の周 = △ABC の周 × 1/2 → 13 × 2 = 26",
+      figureMarker: "<<MGS_40_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -252,10 +267,13 @@ export const MG_PARALLEL_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "対角線 AC をひく。$\\triangle\\mathrm{ABC}$ で E・F は AB・BC の中点なので、中点連結定理で $\\mathrm{EF}\\parallel\\mathrm{AC}$、$\\mathrm{EF}=\\dfrac{1}{2}\\mathrm{AC}=5$。$\\triangle\\mathrm{ACD}$ でも同じく $\\mathrm{HG}=5$。対角線 BD をひくと、$\\triangle\\mathrm{ABD}$ で $\\mathrm{EH}=\\dfrac{1}{2}\\mathrm{BD}=7$、$\\triangle\\mathrm{CBD}$ で $\\mathrm{FG}=7$。周は $5+7+5+7=24$。答えは $24$ cm（$=\\mathrm{AC}+\\mathrm{BD}$）。四角形の形がどうであっても、中点を結べば三角形 $4$ つ分の中点連結定理が働き、向かい合う辺が平行で等しい——四角形 EFGH はいつも平行四辺形になる。",
+          text: "対角線 AC（図の赤い点線）をひく。$\\triangle\\mathrm{ABC}$ で E・F は AB・BC の中点なので、中点連結定理で $\\mathrm{EF}\\parallel\\mathrm{AC}$、$\\mathrm{EF}=\\dfrac{1}{2}\\mathrm{AC}=5$。$\\triangle\\mathrm{ACD}$ でも同じく $\\mathrm{HG}=5$。対角線 BD（青い点線）をひくと、$\\triangle\\mathrm{ABD}$ で $\\mathrm{EH}=\\dfrac{1}{2}\\mathrm{BD}=7$、$\\triangle\\mathrm{CBD}$ で $\\mathrm{FG}=7$。周は $5+7+5+7=24$。答えは $24$ cm（$=\\mathrm{AC}+\\mathrm{BD}$）。四角形の形がどうであっても、中点を結べば三角形 $4$ つ分の中点連結定理が働き、向かい合う辺が平行で等しい——四角形 EFGH はいつも平行四辺形になる。",
+          figure: "<<MGH_40_8>>",
         },
       ],
       formulaPreview: "EF = HG = 10 × 1/2 = 5、EH = FG = 14 × 1/2 = 7 → 5 + 7 + 5 + 7 = 24",
+      figureMarker: "<<MGS_40_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -278,7 +296,8 @@ export const MG_PARALLEL_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\mathrm{AD}\\parallel\\mathrm{BC}$ なので、$\\triangle\\mathrm{PBM}$ と $\\triangle\\mathrm{PDA}$ で錯角が等しく（$\\angle\\mathrm{PBM}=\\angle\\mathrm{PDA}$、$\\angle\\mathrm{PMB}=\\angle\\mathrm{PAD}$）、$\\triangle\\mathrm{PBM}\\backsim\\triangle\\mathrm{PDA}$。$\\mathrm{BM}=\\dfrac{1}{2}\\mathrm{BC}=\\dfrac{1}{2}\\mathrm{AD}$ なので相似比は $1:2$、$\\mathrm{BP}:\\mathrm{PD}=1:2$。$\\mathrm{BP}=18\\times\\dfrac{1}{3}=6$。平行四辺形の対角線はたがいに他を $2$ 等分するので $\\mathrm{BO}=9$。$\\mathrm{PO}=9-6=3$。答えは $3$ cm。平行な $2$ 本が交点の反対側にある「砂時計」の形でも、平行線は比を運ぶ。$\\mathrm{BP}:\\mathrm{PO}=6:3=2:1$——$\\triangle\\mathrm{ABC}$ で見ると AM も BO も頂点から向かいの辺の中点へ引いた線で、P はその交点。この $2:1$ は、高校で出会う「重心」の性質。",
+          text: "$\\mathrm{AD}\\parallel\\mathrm{BC}$ なので、$\\triangle\\mathrm{PBM}$ と $\\triangle\\mathrm{PDA}$ で錯角が等しく（$\\angle\\mathrm{PBM}=\\angle\\mathrm{PDA}$、$\\angle\\mathrm{PMB}=\\angle\\mathrm{PAD}$）、$\\triangle\\mathrm{PBM}\\backsim\\triangle\\mathrm{PDA}$。$\\mathrm{BM}=\\dfrac{1}{2}\\mathrm{BC}=\\dfrac{1}{2}\\mathrm{AD}$ なので相似比は $1:2$（図の色のついた $2$ つの三角形）、$\\mathrm{BP}:\\mathrm{PD}=1:2$。BP は、図のくぎりで BD の $3$ つ分のうち $1$ つ分なので、$\\mathrm{BP}=18\\times\\dfrac{1}{3}=6$。平行四辺形の対角線はたがいに他を $2$ 等分するので $\\mathrm{BO}=9$。図の赤いところは $\\mathrm{PO}=9-6=3$。答えは $3$ cm。平行な $2$ 本が交点の反対側にある「砂時計」の形でも、平行線は比を運ぶ。$\\mathrm{BP}:\\mathrm{PO}=6:3=2:1$——$\\triangle\\mathrm{ABC}$ で見ると AM も BO も頂点から向かいの辺の中点へ引いた線で、P はその交点。この $2:1$ は、高校で出会う「重心」の性質。",
+          figure: "<<MGH_40_9>>",
         },
       ],
       formulaPreview: "BP : PD = BM : DA = 1 : 2 → BP = 6、BO = 9 → PO = 9 − 6 = 3",
@@ -305,7 +324,8 @@ export const MG_PARALLEL_RATIO_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず O の位置を比で言う。$\\mathrm{AD}\\parallel\\mathrm{BC}$ なので、Step 9 と同じ砂時計の形で $\\triangle\\mathrm{OAD}\\backsim\\triangle\\mathrm{OCB}$、相似比 $6:12=1:2$。だから $\\mathrm{AO}:\\mathrm{OC}=1:2$、$\\mathrm{DO}:\\mathrm{OB}=1:2$。$\\triangle\\mathrm{ABC}$ で $\\mathrm{EO}\\parallel\\mathrm{BC}$、$\\mathrm{AO}:\\mathrm{AC}=1:3$ なので $\\mathrm{EO}=12\\times\\dfrac{1}{3}=4$。$\\triangle\\mathrm{DBC}$ で $\\mathrm{OF}\\parallel\\mathrm{BC}$、$\\mathrm{DO}:\\mathrm{DB}=1:3$ なので $\\mathrm{OF}=4$。$\\mathrm{EF}=4+4=8$。答えは $8$ cm。$6$ と $12$ のまん中の $9$ cm と答えたくなるが、$9$ cm になるのは AB・DC の中点を結ぶ線のほう（$\\mathrm{AE}:\\mathrm{EB}=1:1$）。O は上下を $1:2$ に分ける高さにあり、中点の高さではない。Step 5 の道でも確かめられる：$\\mathrm{AE}:\\mathrm{EB}=\\mathrm{AO}:\\mathrm{OC}=1:2$ なので、$6+(12-6)\\times\\dfrac{1}{3}=8$。$2$ つの道が同じ $8$ cm に着いた。平行線が O の比 $1:2$ を辺 AB へ運び、その比で EF が決まった。",
+          text: "まず O の位置を比で言う。$\\mathrm{AD}\\parallel\\mathrm{BC}$ なので、Step 9 と同じ砂時計の形で $\\triangle\\mathrm{OAD}\\backsim\\triangle\\mathrm{OCB}$、相似比 $6:12=1:2$（図の色のついた $2$ つの三角形）。だから $\\mathrm{AO}:\\mathrm{OC}=1:2$、$\\mathrm{DO}:\\mathrm{OB}=1:2$。$\\triangle\\mathrm{ABC}$ で $\\mathrm{EO}\\parallel\\mathrm{BC}$、$\\mathrm{AO}:\\mathrm{AC}=1:3$ なので $\\mathrm{EO}=12\\times\\dfrac{1}{3}=4$。$\\triangle\\mathrm{DBC}$ で $\\mathrm{OF}\\parallel\\mathrm{BC}$、$\\mathrm{DO}:\\mathrm{DB}=1:3$ なので $\\mathrm{OF}=4$。図の赤い線は $\\mathrm{EF}=4+4=8$。答えは $8$ cm。$6$ と $12$ のまん中の $9$ cm と答えたくなるが、$9$ cm になるのは AB・DC の中点を結ぶ線のほう（図の点線。$\\mathrm{AE}:\\mathrm{EB}=1:1$ の高さ）。O は上下を $1:2$ に分ける高さにあり、中点の高さではない。Step 5 の道でも確かめられる：$\\mathrm{AE}:\\mathrm{EB}=\\mathrm{AO}:\\mathrm{OC}=1:2$ なので、$6+(12-6)\\times\\dfrac{1}{3}=8$。$2$ つの道が同じ $8$ cm に着いた。平行線が O の比 $1:2$ を辺 AB へ運び、その比で EF が決まった。",
+          figure: "<<MGH_40_10>>",
         },
       ],
       formulaPreview: "AO : OC = 6 : 12 = 1 : 2 → EO = OF = 12 × 1/3 = 4 → EF = 8",

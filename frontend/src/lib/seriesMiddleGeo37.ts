@@ -30,6 +30,7 @@ import type { LearnerSeries } from "./types";
 /** MA37: 平行四辺形と特別な四角形。 */
 export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
   id: "middle_geo_parallelogram_01",
+  showComparedFigure: true,
   title: "平行四辺形と特別な四角形",
   subtitle:
     "定義は「$2$ 組の対辺が平行」だけ。そこから対辺・対角・対角線の性質が生え、逆向きに読むと「平行四辺形になるための条件」になる。逆が崩れる等脚台形、長方形・ひし形・正方形の対角線、$4$ つの角の二等分線がつくる長方形まで $10$ 問。",
@@ -61,7 +62,8 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "辺 BA を A の先へのばした直線上に点 E をとる。AD $\\parallel$ BC なので、同位角が等しく $\\angle EAD=\\angle B$。また $\\angle EAD+\\angle A=180^\\circ$（一直線）。だから $\\angle A+\\angle B=180^\\circ$ で、$\\angle B=180^\\circ-118^\\circ=62^\\circ$。答えは $62^\\circ$。平行四辺形では、となり合う $2$ つの角の和はいつも $180^\\circ$——定義「$2$ 組の対辺が平行」だけから出た。では、向かい合う角 $\\angle A$ と $\\angle C$ はどうなる？ 定義から何がどこまで生えるのか、そしてそれを逆向きにたどれるのか——それがこの系列のテーマ。",
+          text: "図のように、辺 BA を A の先へのばした直線上に点 E をとる。AD $\\parallel$ BC なので、赤い $2$ つの角は同位角で等しく、$\\angle EAD=\\angle B$。また $\\angle EAD+\\angle A=180^\\circ$（一直線）。だから $\\angle A+\\angle B=180^\\circ$ で、$\\angle B=180^\\circ-118^\\circ=62^\\circ$。答えは $62^\\circ$。平行四辺形では、となり合う $2$ つの角の和はいつも $180^\\circ$——定義「$2$ 組の対辺が平行」だけから出た。では、向かい合う角 $\\angle A$ と $\\angle C$ はどうなる？ 定義から何がどこまで生えるのか、そしてそれを逆向きにたどれるのか——それがこの系列のテーマ。",
+          figure: "<<MGH_37_1>>",
         },
       ],
       formulaPreview: "AD ∥ BC → ∠A + ∠B = 180° → ∠B = 180° − 118° = 62°",
@@ -88,10 +90,13 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "対角線 AC をひくと、AB $\\parallel$ DC の錯角で $\\angle BAC=\\angle DCA$、AD $\\parallel$ BC の錯角で $\\angle BCA=\\angle DAC$、AC は共通。$1$ 組の辺とその両端の角がそれぞれ等しいので $\\triangle ABC\\equiv\\triangle CDA$。だから $\\mathrm{CD}=\\mathrm{AB}=7$、$\\mathrm{DA}=\\mathrm{BC}=10$。周は $2\\times(7+10)=34$ cm。答えは $34$ cm。平行四辺形の [対辺] は $2$ 組とも等しい——これも定義から合同で生えた性質。同じ合同から $\\angle B=\\angle D$ も出る（[対角] は等しい）。",
+          text: "図のように対角線 AC をひくと、AB $\\parallel$ DC の錯角で $\\angle BAC=\\angle DCA$（$1$ 本の弧）、AD $\\parallel$ BC の錯角で $\\angle BCA=\\angle DAC$（$2$ 本の弧）、AC は共通。$1$ 組の辺とその両端の角がそれぞれ等しいので $\\triangle ABC\\equiv\\triangle CDA$。だから赤い $2$ 辺は $\\mathrm{CD}=\\mathrm{AB}=7$、$\\mathrm{DA}=\\mathrm{BC}=10$。周は $2\\times(7+10)=34$ cm。答えは $34$ cm。平行四辺形の [対辺] は $2$ 組とも等しい——これも定義から合同で生えた性質。同じ合同から $\\angle B=\\angle D$ も出る（[対角] は等しい）。",
+          figure: "<<MGH_37_2>>",
         },
       ],
       formulaPreview: "△ABC ≡ △CDA → CD = 7、DA = 10 → 2 × (7 + 10) = 34",
+      figureMarker: "<<MGS_37_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -114,10 +119,13 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\triangle OAB$ と $\\triangle OCD$ で、$\\mathrm{AB}=\\mathrm{CD}$（前題の対辺）、AB $\\parallel$ DC の錯角で $\\angle OAB=\\angle OCD$、$\\angle OBA=\\angle ODC$。$1$ 組の辺とその両端の角がそれぞれ等しいので合同、だから $\\mathrm{OA}=\\mathrm{OC}$、$\\mathrm{OB}=\\mathrm{OD}$。平行四辺形の対角線は、それぞれの中点で交わる。$\\mathrm{OA}=14\\div2=7$、$\\mathrm{OB}=10\\div2=5$ で、周は $7+5+8=20$ cm。答えは $20$ cm。これで性質が $3$ つそろった——対辺、対角、対角線。どれも定義から合同で生えた。",
+          text: "図の色のついた $\\triangle OAB$ と $\\triangle OCD$ で、$\\mathrm{AB}=\\mathrm{CD}$（前題の対辺）、AB $\\parallel$ DC の錯角で $\\angle OAB=\\angle OCD$、$\\angle OBA=\\angle ODC$。$1$ 組の辺とその両端の角がそれぞれ等しいので合同、だから $\\mathrm{OA}=\\mathrm{OC}$、$\\mathrm{OB}=\\mathrm{OD}$（赤い印）。平行四辺形の対角線は、それぞれの中点で交わる。$\\mathrm{OA}=14\\div2=7$、$\\mathrm{OB}=10\\div2=5$ で、周は $7+5+8=20$ cm。答えは $20$ cm。これで性質が $3$ つそろった——対辺、対角、対角線。どれも定義から合同で生えた。",
+          figure: "<<MGH_37_3>>",
         },
       ],
       formulaPreview: "OA = 14 ÷ 2 = 7、OB = 10 ÷ 2 = 5 → 7 + 5 + 8 = 20",
+      figureMarker: "<<MGS_37_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -140,7 +148,8 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "対角線 AC をひく。$\\triangle ABC$ と $\\triangle CDA$ で、$\\mathrm{AB}=\\mathrm{CD}$、$\\mathrm{BC}=\\mathrm{DA}$、AC は共通。$3$ 組の辺がそれぞれ等しいので合同。だから $\\angle BAC=\\angle DCA$（錯角が等しい→ AB $\\parallel$ DC）、$\\angle BCA=\\angle DAC$（錯角が等しい→ AD $\\parallel$ BC）。$2$ 組の対辺が平行なので、この四角形は平行四辺形。Step 1 と同じく $\\angle A+\\angle B=180^\\circ$ で、$\\angle B=110^\\circ$。答えは $110^\\circ$。Step 2 の性質「平行四辺形なら対辺が等しい」は、逆向き「対辺が $2$ 組とも等しいなら平行四辺形」も正しかった。逆が正しかった理由は、同じ合同（$\\triangle ABC\\equiv\\triangle CDA$）を反対からたどれたから。",
+          text: "図のように対角線 AC をひく。$\\triangle ABC$ と $\\triangle CDA$ で、$\\mathrm{AB}=\\mathrm{CD}$、$\\mathrm{BC}=\\mathrm{DA}$、AC は共通。$3$ 組の辺がそれぞれ等しいので合同。だから $\\angle BAC=\\angle DCA$（$1$ 本の弧・錯角が等しい→ AB $\\parallel$ DC）、$\\angle BCA=\\angle DAC$（$2$ 本の弧・錯角が等しい→ AD $\\parallel$ BC）。図の赤い矢印のとおり $2$ 組の対辺が平行なので、この四角形は平行四辺形。Step 1 と同じく $\\angle A+\\angle B=180^\\circ$ で、$\\angle B=180^\\circ-70^\\circ=110^\\circ$。答えは $110^\\circ$。Step 2 の性質「平行四辺形なら対辺が等しい」は、逆向き「対辺が $2$ 組とも等しいなら平行四辺形」も正しかった。逆が正しかった理由は、同じ合同（$\\triangle ABC\\equiv\\triangle CDA$）を反対からたどれたから。",
+          figure: "<<MGH_37_4>>",
         },
       ],
       formulaPreview: "3 組の辺 → △ABC ≡ △CDA → 錯角が等しい → 平行四辺形 → ∠B = 180° − 70° = 110°",
@@ -167,7 +176,8 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "AD $\\parallel$ BC で AB $=$ DC の四角形は $2$ 通りある。$1$ つは平行四辺形（このとき $\\angle C=180^\\circ-73^\\circ=107^\\circ$）。もう $1$ つは、D から辺 BC に向かって、AB とは逆向きに同じ長さだけ傾けた形——[等脚台形]。D を通り AB に平行な直線と辺 BC の交点を E とすると、四角形 ABED は平行四辺形で $\\mathrm{DE}=\\mathrm{AB}=\\mathrm{DC}$。$\\triangle DEC$ は二等辺三角形なので $\\angle C=\\angle DEC=\\angle B$（同位角）$=73^\\circ$。答えは $73^\\circ$。「$1$ 組の対辺が平行で、他の $1$ 組の対辺が等しい」は、平行四辺形になるための条件**ではない**。逆が崩れた——等しい辺が平行な組と別の組だと、合同を組む三角形がそろわない。",
+          text: "AD $\\parallel$ BC で AB $=$ DC の四角形は $2$ 通りある。$1$ つは平行四辺形（このとき $\\angle C=180^\\circ-73^\\circ=107^\\circ$）。もう $1$ つは、D から辺 BC に向かって、AB とは逆向きに同じ長さだけ傾けた形——[等脚台形]（図の ABCD）。図の赤い線は、D を通り AB に平行な直線で、辺 BC との交点が E。四角形 ABED は平行四辺形なので $\\mathrm{DE}=\\mathrm{AB}=\\mathrm{DC}$。$\\triangle DEC$ は二等辺三角形なので $\\angle C=\\angle DEC=\\angle B$（同位角）$=73^\\circ$。答えは $73^\\circ$。「$1$ 組の対辺が平行で、他の $1$ 組の対辺が等しい」は、平行四辺形になるための条件**ではない**。逆が崩れた——等しい辺が平行な組と別の組だと、合同を組む三角形がそろわない。",
+          figure: "<<MGH_37_5>>",
         },
       ],
       formulaPreview: "平行四辺形でない → 等脚台形 → ∠C = ∠B = 73°（平行四辺形なら 107°）",
@@ -194,10 +204,13 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "AE は $\\angle A$ の二等分線なので $\\angle BAE=\\angle EAD$。AD $\\parallel$ BC の錯角で $\\angle EAD=\\angle AEB$。だから $\\angle BAE=\\angle BEA$ で、$\\triangle ABE$ は $2$ つの角が等しい二等辺三角形（系列36）。$\\mathrm{BE}=\\mathrm{BA}=8$。対辺 $\\mathrm{BC}=\\mathrm{AD}=13$ なので $\\mathrm{EC}=13-8=5$ cm。答えは $5$ cm。平行（錯角）と [角の二等分線] が出会うと、二等辺三角形ができる——この組み合わせは、山場でもう一度使う。",
+          text: "AE は $\\angle A$ の二等分線なので $\\angle BAE=\\angle EAD$。AD $\\parallel$ BC の錯角で $\\angle EAD=\\angle AEB$（図の赤い角）。だから図の ● は $3$ つとも等しく、$\\angle BAE=\\angle BEA$。$\\triangle ABE$ は $2$ つの角が等しい二等辺三角形（系列36）で、$\\mathrm{BE}=\\mathrm{BA}=8$（赤い辺）。対辺 $\\mathrm{BC}=\\mathrm{AD}=13$ なので $\\mathrm{EC}=13-8=5$ cm。答えは $5$ cm。平行（錯角）と [角の二等分線] が出会うと、二等辺三角形ができる——この組み合わせは、山場でもう一度使う。",
+          figure: "<<MGH_37_6>>",
         },
       ],
       formulaPreview: "∠BAE = ∠EAD = ∠AEB → BE = AB = 8 → EC = 13 − 8 = 5",
+      figureMarker: "<<MGS_37_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -220,10 +233,13 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "ひし形は平行四辺形なので、対角線はそれぞれの中点で交わる（Step 3）。半分の長さは $6$ cm と $8$ cm。垂直に交わるので、ひし形は直角をはさむ $2$ 辺が $6$ cm と $8$ cm の直角三角形 $4$ つに分かれる。面積は $\\dfrac12\\times6\\times8\\times4=96\\ \\mathrm{cm}^2$。まとめると（対角線）$\\times$（対角線）$\\div2=12\\times16\\div2=96$。答えは $96\\ \\mathrm{cm}^2$。なぜ垂直か：$\\mathrm{AB}=\\mathrm{AD}$、$\\mathrm{OB}=\\mathrm{OD}$、AO は共通で $\\triangle ABO\\equiv\\triangle ADO$（$3$ 組の辺）。$\\angle AOB=\\angle AOD$ で、和が $180^\\circ$ だから $90^\\circ$ ずつ。",
+          text: "ひし形は平行四辺形なので、対角線はそれぞれの中点で交わる（Step 3）。半分の長さは $6$ cm と $8$ cm（図の赤い $2$ 本）。垂直に交わるので、ひし形は直角をはさむ $2$ 辺が $6$ cm と $8$ cm の直角三角形 $4$ つに分かれる。面積は $\\dfrac12\\times6\\times8\\times4=96\\ \\mathrm{cm}^2$。まとめると（対角線）$\\times$（対角線）$\\div2=12\\times16\\div2=96$——図の点線の長方形の半分。答えは $96\\ \\mathrm{cm}^2$。なぜ垂直か：$\\mathrm{AB}=\\mathrm{AD}$、$\\mathrm{OB}=\\mathrm{OD}$、AO は共通で $\\triangle ABO\\equiv\\triangle ADO$（$3$ 組の辺）。$\\angle AOB=\\angle AOD$ で、和が $180^\\circ$ だから $90^\\circ$ ずつ。",
+          figure: "<<MGH_37_7>>",
         },
       ],
       formulaPreview: "12 × 16 ÷ 2 = 96",
+      figureMarker: "<<MGS_37_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -246,10 +262,13 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\triangle ABC$ と $\\triangle DCB$ で、$\\mathrm{AB}=\\mathrm{DC}$（対辺）、$\\angle ABC=\\angle DCB=90^\\circ$、BC は共通。$2$ 組の辺とその間の角がそれぞれ等しいので合同、だから $\\mathrm{AC}=\\mathrm{DB}$。長方形の対角線は長さが等しい。対角線はそれぞれの中点で交わる（Step 3）ので $\\mathrm{OA}=\\mathrm{OB}$。$\\triangle OAB$ は二等辺三角形で、$\\angle OAB=(180^\\circ-64^\\circ)\\div2=58^\\circ$。答えは $58^\\circ$。前題のひし形は「垂直」、長方形は「等しい長さ」——対角線のどの性質が足されるかで、特別な四角形の顔が分かれる。",
+          text: "$\\triangle ABC$ と $\\triangle DCB$ で、$\\mathrm{AB}=\\mathrm{DC}$（対辺）、$\\angle ABC=\\angle DCB=90^\\circ$、BC は共通。$2$ 組の辺とその間の角がそれぞれ等しいので合同、だから $\\mathrm{AC}=\\mathrm{DB}$。長方形の対角線は長さが等しい。対角線はそれぞれの中点で交わる（Step 3）ので、図の赤い $2$ 本は $\\mathrm{OA}=\\mathrm{OB}$。$\\triangle OAB$ は二等辺三角形で、$\\angle OAB=(180^\\circ-64^\\circ)\\div2=58^\\circ$。答えは $58^\\circ$。前題のひし形は「垂直」、長方形は「等しい長さ」——対角線のどの性質が足されるかで、特別な四角形の顔が分かれる。",
+          figure: "<<MGH_37_8>>",
         },
       ],
       formulaPreview: "AC = DB → OA = OB → ∠OAB = (180° − 64°) ÷ 2 = 58°",
+      figureMarker: "<<MGS_37_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -272,10 +291,13 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "対角線がたがいに $2$ 等分しているので、まず平行四辺形（$\\triangle OAB\\equiv\\triangle OCD$：$2$ 組の辺とその間の角＝対頂角）。垂直に交わるので $4$ つの三角形はどれも合同で $4$ 辺が等しく、ひし形。長さが等しいので $\\mathrm{OA}=\\mathrm{OB}$ で、$4$ つの角がどれも $45^\\circ+45^\\circ=90^\\circ$、長方形でもある。長方形でありひし形でもあるので正方形。面積はひし形と同じく $10\\times10\\div2=50\\ \\mathrm{cm}^2$。答えは $50\\ \\mathrm{cm}^2$。$1$ 辺を $10$ cm と思って $100$ にしてしまうのはよくある誤り——$10$ cm は対角線で、辺ではない。",
+          text: "図のように、四角形を ABCD、対角線の交点を O とする。対角線がたがいに $2$ 等分しているので、まず平行四辺形（$\\triangle OAB\\equiv\\triangle OCD$：$2$ 組の辺とその間の角＝対頂角）。垂直に交わるので $4$ つの三角形はどれも合同で、赤い $4$ 辺が等しく、ひし形。長さが等しいので $\\mathrm{OA}=\\mathrm{OB}$ で、$4$ つの角がどれも $45^\\circ+45^\\circ=90^\\circ$、長方形でもある。長方形でありひし形でもあるので正方形。面積はひし形と同じく $10\\times10\\div2=50\\ \\mathrm{cm}^2$。答えは $50\\ \\mathrm{cm}^2$。$1$ 辺を $10$ cm と思って $100$ にしてしまうのはよくある誤り——図のとおり $10$ cm は対角線で、赤い辺ではない。",
+          figure: "<<MGH_37_9>>",
         },
       ],
       formulaPreview: "2 等分 → 平行四辺形、垂直 → ひし形、等しい → 長方形 → 正方形。10 × 10 ÷ 2 = 50",
+      figureMarker: "<<MGS_37_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -298,7 +320,8 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "長方形になる理由：Step 1 から $\\angle A+\\angle B=180^\\circ$ なので、その半分どうしの和は $90^\\circ$。となり合う $2$ 本の二等分線は直角に交わる。次に長さ。Step 6 と同じ理由で $\\triangle ABE$ は二等辺三角形で $\\mathrm{AE}=\\mathrm{AB}=6$、$\\mathrm{ED}=10-6=4$。同じく $\\mathrm{CG}=\\mathrm{CD}=6$、$\\mathrm{BG}=10-6=4$。四角形 BGDE は、$1$ 組の対辺 BG と ED が平行で長さが等しいので平行四辺形。$\\angle A$ と $\\angle B$ の二等分線の交点 P は、二等辺三角形 ABE の頂角の二等分線が底辺 BE と交わる点なので BE の中点。同じく $\\angle C$ と $\\angle D$ の二等分線の交点 R は DG の中点。平行四辺形 BGDE の向かい合う辺 BE・GD の中点を結ぶ PR は、BG と平行で長さも等しく $4$ cm。P と R は長方形の向かい合う頂点なので、対角線は $4$ cm。答えは $4$ cm。$\\angle B$ が何度でも、対角線は $\\mathrm{BC}-\\mathrm{AB}=10-6$ で決まる。",
+          text: "長方形になる理由：Step 1 から $\\angle A+\\angle B=180^\\circ$ なので、その半分どうしの和は $90^\\circ$。となり合う $2$ 本の二等分線は直角に交わる。次に長さ。図のように、$\\angle B$ の二等分線と辺 AD の交点を E、$\\angle D$ の二等分線と辺 BC の交点を G とする。Step 6 と同じ理由で $\\triangle ABE$ は二等辺三角形で $\\mathrm{AE}=\\mathrm{AB}=6$、$\\mathrm{ED}=10-6=4$。同じく $\\mathrm{CG}=\\mathrm{CD}=6$、$\\mathrm{BG}=10-6=4$。色のついた四角形 BGDE は、$1$ 組の対辺 BG と ED が平行で長さが等しいので平行四辺形。$\\angle A$ と $\\angle B$ の二等分線の交点 P は、二等辺三角形 ABE の頂角の二等分線が底辺 BE と交わる点なので BE の中点。同じく $\\angle C$ と $\\angle D$ の二等分線の交点 R は DG の中点。平行四辺形 BGDE の向かい合う辺 BE・GD の中点を結ぶ PR は、BG と平行で長さも等しく $4$ cm（図の赤い $3$ 本）。P と R は長方形の向かい合う頂点なので、対角線は $4$ cm。答えは $4$ cm。$\\angle B$ が何度でも、対角線は $\\mathrm{BC}-\\mathrm{AB}=10-6$ で決まる。",
+          figure: "<<MGH_37_10>>",
         },
       ],
       formulaPreview: "AE = AB = 6 → ED = 4、BG = 4 → BGDE は平行四辺形 → PR = BG = 4",

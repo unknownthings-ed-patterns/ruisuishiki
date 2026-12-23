@@ -39,6 +39,7 @@ import type { LearnerSeries } from "./types";
 /** MA43: 円周角の定理。 */
 export const MG_INSCRIBED_SERIES: LearnerSeries = {
   id: "middle_geo_inscribed_01",
+  showComparedFigure: true,
   title: "円周角の定理",
   subtitle:
     "円周の点から弧を見込む角は、中心角のちょうど半分——その「半分」を、半径が等しいこと（二等辺三角形）と外角だけから見つける。同じ弧なら場所によらないこと、半円は直角、$180^\\circ$ をこえる中心角、円を描かずに $4$ 点が同じ円の上にあると見ぬく逆まで $10$ 問。",
@@ -70,7 +71,8 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$OP = OB$（どちらも半径）なので △$OPB$ は二等辺三角形で、底角は等しく $\\angle OBP = \\angle OPB = 21^\\circ$。$\\angle BOA$ は △$OPB$ の頂点 $O$ の外角なので、隣り合わない $2$ つの内角の和：$\\angle BOA = 21^\\circ + 21^\\circ = 42^\\circ$。答えは $42^\\circ$。弧 $AB$ を中心 $O$ から見込む角（中心角）$42^\\circ$ は、円周の点 $P$ から見込む角（円周角）$21^\\circ$ のちょうど $2$ 倍になった。「$2$ 倍」は、底角が $2$ つ同じ大きさだから。では $P$ を動かしても、いつも $2$ 倍なのだろうか？——それがこの系列のテーマ。",
+          text: "図の青い $2$ 本は $OP = OB$（どちらも半径）。だから △$OPB$ は二等辺三角形で、底角は等しく $\\angle OBP = \\angle OPB = 21^\\circ$。$\\angle BOA$ は △$OPB$ の頂点 $O$ の外角なので、隣り合わない $2$ つの内角の和：$\\angle BOA = 21^\\circ + 21^\\circ = 42^\\circ$。答えは $42^\\circ$。図の赤い弧 $AB$ を中心 $O$ から見込む角（中心角）$42^\\circ$ は、円周の点 $P$ から見込む角（円周角）$21^\\circ$ のちょうど $2$ 倍になった。「$2$ 倍」は、底角が $2$ つ同じ大きさだから。では $P$ を動かしても、いつも $2$ 倍なのだろうか？——それがこの系列のテーマ。",
+          figure: "<<MGH_43_1>>",
         },
       ],
       formulaPreview: "OP = OB → ∠OBP = 21°、∠BOA = 21° + 21° = 42°",
@@ -80,7 +82,7 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
       id: "step2",
       position: 2,
       questionText:
-        "前題と同じく、円 $O$ の直径 $PA$ と円周上の点 $B$ があります。$\\angle OPB = 28^\\circ$ のとき、$\\angle BOA$ は何度でしょう？",
+        "図のように、円 $O$ に直径 $PA$ をひき、円周上に点 $B$ をとります。$\\angle OPB = 28^\\circ$ のとき、$\\angle BOA$ は何度でしょう？",
       answer: 56,
       unit: "°",
       unknownLabel: "∠BOA の大きさ",
@@ -97,16 +99,18 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じく、$OP = OB$ から $\\angle OBP = \\angle OPB = 28^\\circ$。外角は $\\angle BOA = 28^\\circ + 28^\\circ = 56^\\circ$。答えは $56^\\circ$。$\\angle OPB$ が何度でも、外角は底角 $2$ つ分なので $\\angle BOA = 2 \\times \\angle OPB$。$P$ から見た角が、中心から見た角のちょうど半分になるのは、偶然ではなかった。",
+          text: "図の青い $2$ 本は前題と同じく $OP = OB$。だから $\\angle OBP = \\angle OPB = 28^\\circ$。外角は $\\angle BOA = 28^\\circ + 28^\\circ = 56^\\circ$。答えは $56^\\circ$。$\\angle OPB$ が何度でも、外角は底角 $2$ つ分なので $\\angle BOA = 2 \\times \\angle OPB$。$P$ から見た角が、中心から見た角のちょうど半分になるのは、偶然ではなかった。",
+          figure: "<<MGH_43_2>>",
         },
       ],
       formulaPreview: "∠BOA = 28° × 2 = 56°",
+      figureMarker: "<<MGS_43_2>>",
     },
     {
       id: "step3",
       position: 3,
       questionText:
-        "前題と同じく、円 $O$ の直径 $PA$ と円周上の点 $B$ があります。今度は $\\angle BOA = 76^\\circ$ がわかっています。$\\angle OPB$ は何度でしょう？",
+        "図のように、円 $O$ に直径 $PA$ をひき、円周上に点 $B$ をとります。$\\angle BOA = 76^\\circ$ のとき、$\\angle OPB$ は何度でしょう？",
       answer: 38,
       unit: "°",
       unknownLabel: "∠OPB の大きさ",
@@ -123,10 +127,12 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で見たように、外角 $\\angle BOA$ は底角 $2$ つ分。底角は等しいので、$\\angle OPB = 76^\\circ \\div 2 = 38^\\circ$。答えは $38^\\circ$。中心角から円周角へは「半分」、円周角から中心角へは「$2$ 倍」。同じ $1$ つの関係を、どちら向きにも読める。",
+          text: "図の外角 $\\angle BOA$ は、前題で見たように底角 $2$ つ分。青い $2$ 本が等しく、底角も等しいので、$\\angle OPB = 76^\\circ \\div 2 = 38^\\circ$。答えは $38^\\circ$。中心角から円周角へは「半分」、円周角から中心角へは「$2$ 倍」。同じ $1$ つの関係を、どちら向きにも読める。",
+          figure: "<<MGH_43_3>>",
         },
       ],
       formulaPreview: "2 × ∠OPB = 76° → ∠OPB = 38°",
+      figureMarker: "<<MGS_43_3>>",
     },
     {
       id: "step4",
@@ -149,7 +155,8 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "Step 1 の形には、円周角の頂点 $P$ を通る直径が要った。それが図にないなら、自分でひけばよい。$P$ から直径 $PQ$ をひく。△$OAP$ は $OA = OP$ の二等辺三角形なので $\\angle OPA = \\angle OAP = 24^\\circ$、外角 $\\angle AOQ = 24^\\circ + 24^\\circ = 48^\\circ$（Step 1 と同じ形）。同じく △$OBP$ で $\\angle OPB = 31^\\circ$、$\\angle BOQ = 31^\\circ + 31^\\circ = 62^\\circ$。合わせて $\\angle AOB = 48^\\circ + 62^\\circ = 110^\\circ$。答えは $110^\\circ$。このとき円周角は $\\angle APB = 24^\\circ + 31^\\circ = 55^\\circ$ で、中心角 $110^\\circ$ はやはりその $2$ 倍。直径を $1$ 本ひけば Step 1 が $2$ 回使えるので、中心が円周角の内側にあっても「中心角は円周角の $2$ 倍」は崩れない。中心が外側にあるときは、$2$ つの形を足すかわりに引けばよい（公式の景色）。",
+          text: "Step 1 の形には、円周角の頂点 $P$ を通る直径が要った。それが図にないなら、自分でひけばよい。$P$ から直径 $PQ$（図の赤い点線）をひく。図の左側では、△$OAP$ は $OA = OP$ の二等辺三角形なので $\\angle OPA = \\angle OAP = 24^\\circ$、外角 $\\angle AOQ = 24^\\circ + 24^\\circ = 48^\\circ$（Step 1 と同じ形）。右側でも同じく、△$OBP$ で $\\angle OPB = 31^\\circ$、$\\angle BOQ = 31^\\circ + 31^\\circ = 62^\\circ$。合わせて $\\angle AOB = 48^\\circ + 62^\\circ = 110^\\circ$。答えは $110^\\circ$。このとき円周角は $\\angle APB = 24^\\circ + 31^\\circ = 55^\\circ$ で、中心角 $110^\\circ$ はやはりその $2$ 倍。直径を $1$ 本ひけば Step 1 が $2$ 回使えるので、中心が円周角の内側にあっても「中心角は円周角の $2$ 倍」は崩れない。中心が外側にあるときは、$2$ つの形を足すかわりに引けばよい（公式の景色）。",
+          figure: "<<MGH_43_4>>",
         },
       ],
       formulaPreview: "∠AOQ = 24° × 2 = 48°、∠BOQ = 31° × 2 = 62° → ∠AOB = 48° + 62° = 110°",
@@ -176,10 +183,13 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "直径 $AB$ を見込む中心角は一直線の $180^\\circ$。円周角はその半分なので $\\angle ACB = 90^\\circ$。△$ABC$ の内角の和は $180^\\circ$ だから、$\\angle ABC = 180^\\circ - 90^\\circ - 37^\\circ = 53^\\circ$。答えは $53^\\circ$。半円の弧に対する円周角は、$C$ をどこに置いても直角——「中心角の半分」の、いちばんくっきりした姿。",
+          text: "$\\angle ACB$ が見込むのは、図の赤い半円の弧。その中心角は一直線の $180^\\circ$ で、円周角はその半分なので $\\angle ACB = 90^\\circ$。△$ABC$ の内角の和は $180^\\circ$ だから、$\\angle ABC = 180^\\circ - 90^\\circ - 37^\\circ = 53^\\circ$。答えは $53^\\circ$。半円の弧に対する円周角は、$C$ をどこに置いても直角——「中心角の半分」の、いちばんくっきりした姿。",
+          figure: "<<MGH_43_5>>",
         },
       ],
       formulaPreview: "∠ACB = 180° ÷ 2 = 90° → ∠ABC = 180° − 90° − 37° = 53°",
+      figureMarker: "<<MGS_43_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -202,10 +212,13 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "Step 4 で見たように、円周角は同じ弧に対する中心角の半分。$\\angle ACB$ も $\\angle ADB$ も弧 $AB$ を見込むので、どちらも中心角 $\\angle AOB$（$= 41^\\circ \\times 2 = 82^\\circ$）の半分。だから $\\angle ADB = \\angle ACB = 41^\\circ$。答えは $41^\\circ$。角を決めているのは点 $C$ や $D$ の場所ではなく、見込んでいる弧。だから同じ弧に対する円周角は、どこから見ても等しい。",
+          text: "Step 4 で見たように、円周角は同じ弧に対する中心角の半分。図の $\\angle ACB$ も $\\angle ADB$ も同じ赤い弧 $AB$ を見込むので、どちらも中心角 $\\angle AOB$（$= 41^\\circ \\times 2 = 82^\\circ$）の半分。だから $\\angle ADB = \\angle ACB = 41^\\circ$。答えは $41^\\circ$。角を決めているのは点 $C$ や $D$ の場所ではなく、見込んでいる弧。だから同じ弧に対する円周角は、どこから見ても等しい。",
+          figure: "<<MGH_43_6>>",
         },
       ],
       formulaPreview: "同じ弧 AB → ∠ADB = ∠ACB = 41°",
+      figureMarker: "<<MGS_43_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -228,10 +241,13 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "中心のまわりは $360^\\circ$ なので、$1$ 区切りの中心角は $360^\\circ \\div 10 = 36^\\circ$、$4$ 区切りでは $36^\\circ \\times 4 = 144^\\circ$。円周角はその半分で $144^\\circ \\div 2 = 72^\\circ$。答えは $72^\\circ$。$1$ 区切りの円周角は $18^\\circ$ で、弧が $4$ 倍なら円周角も $4$ 倍——円周角は弧の長さに比例する。見込む点が弧の外のどこにあっても同じ（前題）なので、点の場所は言わなくてよかった。",
+          text: "中心のまわりは $360^\\circ$ なので、$1$ 区切りの中心角は $360^\\circ \\div 10 = 36^\\circ$。図の赤い弧は $4$ 区切り分なので、中心角は $36^\\circ \\times 4 = 144^\\circ$。円周角はその半分で $144^\\circ \\div 2 = 72^\\circ$。答えは $72^\\circ$。$1$ 区切りの円周角は $18^\\circ$ で、弧が $4$ 倍なら円周角も $4$ 倍——円周角は弧の長さに比例する。見込む点が弧の外のどこにあっても同じ（前題）なので、点の場所は言わなくてよかった。",
+          figure: "<<MGH_43_7>>",
         },
       ],
       formulaPreview: "360° ÷ 10 × 4 = 144° → 144° ÷ 2 = 72°",
+      figureMarker: "<<MGS_43_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -254,10 +270,13 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$P$ は小さいほうの弧の上にいるので、見込んでいるのは反対側の大きいほうの弧。中心角は円周角の $2$ 倍なので $127^\\circ \\times 2 = 254^\\circ$。答えは $254^\\circ$。中心角は $180^\\circ$ をこえてもよい（ふつうの角の感覚で $180^\\circ$ 以下だと思いこむと、ここでつまずく）。小さいほうの弧の中心角は $360^\\circ - 254^\\circ = 106^\\circ$ で、$\\angle AOB$ と書くとふつうはこちらを指すので、どちらの弧の中心角かを必ず確かめる。",
+          text: "$P$ は小さいほうの弧の上にいるので、見込んでいるのは反対側の大きいほうの弧（図の赤い弧）。中心角は円周角の $2$ 倍なので $127^\\circ \\times 2 = 254^\\circ$。答えは $254^\\circ$。中心角は $180^\\circ$ をこえてもよい（ふつうの角の感覚で $180^\\circ$ 以下だと思いこむと、ここでつまずく）。小さいほうの弧の中心角は $360^\\circ - 254^\\circ = 106^\\circ$ で、$\\angle AOB$ と書くとふつうはこちらを指すので、どちらの弧の中心角かを必ず確かめる。",
+          figure: "<<MGH_43_8>>",
         },
       ],
       formulaPreview: "127° × 2 = 254°（小さいほうの弧は 360° − 254° = 106°）",
+      figureMarker: "<<MGS_43_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -280,7 +299,8 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$B$、$C$ は直線 $AD$ について同じ側にあり、$\\angle ABD = \\angle ACD$。円周角の定理の逆により、$4$ 点 $A$、$B$、$C$、$D$ は $1$ つの円周上にある。するとその円で、$\\angle BAC$ と $\\angle BDC$ はどちらも弧 $BC$ を見込む円周角なので等しく、$\\angle BDC = 52^\\circ$。答えは $52^\\circ$。円がかかれていなくても、等しい角が「この $4$ 点は同じ円の上」と教えてくれる。いったん円が見えれば、Step 6 の道具がそのまま使える。",
+          text: "$B$、$C$ は直線 $AD$ について同じ側にあり、$\\angle ABD = \\angle ACD$（図の青い $2$ つの角）。円周角の定理の逆により、$4$ 点 $A$、$B$、$C$、$D$ は $1$ つの円周上にある（図の点線の円）。するとその円で、$\\angle BAC$ と $\\angle BDC$ はどちらも赤い弧 $BC$ を見込む円周角なので等しく、$\\angle BDC = 52^\\circ$。答えは $52^\\circ$。円がかかれていなくても、等しい角が「この $4$ 点は同じ円の上」と教えてくれる。いったん円が見えれば、Step 6 の道具がそのまま使える。",
+          figure: "<<MGH_43_9>>",
         },
       ],
       formulaPreview: "∠ABD = ∠ACD → A, B, C, D は同じ円周上 → ∠BDC = ∠BAC = 52°",
@@ -307,7 +327,8 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$O$ と $C$ を結ぶ。$\\angle BOC$ は弧 $BC$ に対する中心角なので、円周角 $\\angle BAC$ の $2$ 倍で $64^\\circ \\times 2 = 128^\\circ$。△$OBC$ は $OB = OC$（半径）の二等辺三角形なので、$\\angle OBC = (180^\\circ - 128^\\circ) \\div 2 = 26^\\circ$。答えは $26^\\circ$。もう $1$ つの道：$B$ を通る直径 $BD$ をひくと、$\\angle BDC = \\angle BAC = 64^\\circ$（同じ弧 $BC$）、$\\angle BCD = 90^\\circ$（半円）なので、$\\angle OBC = \\angle DBC = 180^\\circ - 90^\\circ - 64^\\circ = 26^\\circ$。$2$ つの道が同じ $26^\\circ$ に着く。中心角の半分と、半径でできる二等辺三角形——この系列の $2$ つの道具だけで、角の値が $1$ つしか書かれていない図の角が決まった。",
+          text: "$O$ と $C$ を結ぶ。$\\angle BOC$ は、図の赤い弧 $BC$ に対する中心角なので、円周角 $\\angle BAC$ の $2$ 倍で $64^\\circ \\times 2 = 128^\\circ$。△$OBC$ は $OB = OC$（図の青い $2$ 本・半径）の二等辺三角形なので、$\\angle OBC = (180^\\circ - 128^\\circ) \\div 2 = 26^\\circ$。答えは $26^\\circ$。もう $1$ つの道：$B$ を通る直径 $BD$ をひくと、$\\angle BDC = \\angle BAC = 64^\\circ$（同じ弧 $BC$）、$\\angle BCD = 90^\\circ$（半円）なので、$\\angle OBC = \\angle DBC = 180^\\circ - 90^\\circ - 64^\\circ = 26^\\circ$。$2$ つの道が同じ $26^\\circ$ に着く。中心角の半分と、半径でできる二等辺三角形——この系列の $2$ つの道具だけで、角の値が $1$ つしか書かれていない図の角が決まった。",
+          figure: "<<MGH_43_10>>",
         },
       ],
       formulaPreview: "∠BOC = 64° × 2 = 128° → ∠OBC = (180° − 128°) ÷ 2 = 26°",

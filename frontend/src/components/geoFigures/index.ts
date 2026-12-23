@@ -1,0 +1,93 @@
+/**
+ * 図形の系列の「問題の図」と「ヒント3の図」（系列ごとに1ファイル）。
+ * マーカー：<<MGS_系列番号_step>>＝中学の問題の図／<<MGH_系列番号_step>>＝中学のヒント3の図／<<EGH_系列id_step>>＝小学校のヒント3の図。
+ */
+
+import type { ReactElement } from "react";
+import { MG_HINT_FIGURES } from "../figuresMiddleGeoHints";
+import { MG_STEP_FIGURES } from "../figuresMiddleGeoSteps";
+import { FIGURES as M31 } from "./middle31";
+import { FIGURES as M32 } from "./middle32";
+import { FIGURES as M33 } from "./middle33";
+import { FIGURES as M34 } from "./middle34";
+import { FIGURES as M35 } from "./middle35";
+import { FIGURES as M36 } from "./middle36";
+import { FIGURES as M37 } from "./middle37";
+import { FIGURES as M38 } from "./middle38";
+import { FIGURES as M39 } from "./middle39";
+import { FIGURES as M40 } from "./middle40";
+import { FIGURES as M41 } from "./middle41";
+import { FIGURES as M42 } from "./middle42";
+import { FIGURES as M43 } from "./middle43";
+import { FIGURES as M44 } from "./middle44";
+import { FIGURES as M45 } from "./middle45";
+import { FIGURES as M46 } from "./middle46";
+import { FIGURES as M47 } from "./middle47";
+import { FIGURES as E1_SHAPES_01 } from "./e1_shapes_01";
+import { FIGURES as E2_POLYGONS_01 } from "./e2_polygons_01";
+import { FIGURES as E2_BOX_01 } from "./e2_box_01";
+import { FIGURES as E3_CIRCLE_01 } from "./e3_circle_01";
+import { FIGURES as E3_TRIANGLES_01 } from "./e3_triangles_01";
+import { FIGURES as E4_ANGLE_01 } from "./e4_angle_01";
+import { FIGURES as E4_PARALLEL_01 } from "./e4_parallel_01";
+import { FIGURES as E4_CUBOID_01 } from "./e4_cuboid_01";
+import { FIGURES as E4_AREA_01 } from "./e4_area_01";
+import { FIGURES as E5_PARALLELOGRAM_01 } from "./e5_parallelogram_01";
+import { FIGURES as E5_TRIANGLE_AREA_01 } from "./e5_triangle_area_01";
+import { FIGURES as E5_TRAPEZOID_AREA_01 } from "./e5_trapezoid_area_01";
+import { FIGURES as E5_PRISM_01 } from "./e5_prism_01";
+import { FIGURES as E5_VOLUME_01 } from "./e5_volume_01";
+import { FIGURES as E5_POLYGON_ANGLE_01 } from "./e5_polygon_angle_01";
+import { FIGURES as E5_CONGRUENT_FIGURES_01 } from "./e5_congruent_figures_01";
+import { FIGURES as E5_CIRCUMFERENCE_01 } from "./e5_circumference_01";
+import { FIGURES as E5_REGULAR_POLYGON_01 } from "./e5_regular_polygon_01";
+import { FIGURES as E6_SYMMETRY_01 } from "./e6_symmetry_01";
+import { FIGURES as E6_SCALE_01 } from "./e6_scale_01";
+import { FIGURES as E6_CIRCLE_AREA_01 } from "./e6_circle_area_01";
+import { FIGURES as E6_PRISM_VOLUME_01 } from "./e6_prism_volume_01";
+import { FIGURES as E6_ESTIMATE_01 } from "./e6_estimate_01";
+
+export const GEO_FIGURES: Record<string, () => ReactElement> = {
+  ...MG_STEP_FIGURES,
+  ...MG_HINT_FIGURES,
+  ...M31,
+  ...M32,
+  ...M33,
+  ...M34,
+  ...M35,
+  ...M36,
+  ...M37,
+  ...M38,
+  ...M39,
+  ...M40,
+  ...M41,
+  ...M42,
+  ...M43,
+  ...M44,
+  ...M45,
+  ...M46,
+  ...M47,
+  ...E1_SHAPES_01,
+  ...E2_POLYGONS_01,
+  ...E2_BOX_01,
+  ...E3_CIRCLE_01,
+  ...E3_TRIANGLES_01,
+  ...E4_ANGLE_01,
+  ...E4_PARALLEL_01,
+  ...E4_CUBOID_01,
+  ...E4_AREA_01,
+  ...E5_PARALLELOGRAM_01,
+  ...E5_TRIANGLE_AREA_01,
+  ...E5_TRAPEZOID_AREA_01,
+  ...E5_PRISM_01,
+  ...E5_VOLUME_01,
+  ...E5_POLYGON_ANGLE_01,
+  ...E5_CONGRUENT_FIGURES_01,
+  ...E5_CIRCUMFERENCE_01,
+  ...E5_REGULAR_POLYGON_01,
+  ...E6_SYMMETRY_01,
+  ...E6_SCALE_01,
+  ...E6_CIRCLE_AREA_01,
+  ...E6_PRISM_VOLUME_01,
+  ...E6_ESTIMATE_01,
+};

@@ -42,6 +42,7 @@ import type { LearnerSeries } from "./types";
 /** MA35: 三角形の合同と証明のしくみ。 */
 export const MG_CONGRUENCE_SERIES: LearnerSeries = {
   id: "middle_geo_congruence_01",
+  showComparedFigure: true,
   title: "三角形の合同と証明のしくみ",
   subtitle:
     "三角形の $6$ つの辺と角のうち、$3$ つで形が $1$ つに決まる組と、決まらない組がある。決まる組（合同条件）を見つけると、見えない角や長さが「対応するから等しい」と言える——それが証明の道具になる。正三角形 $2$ つの交わる角まで $10$ 問。",
@@ -73,7 +74,8 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "E を B に、EF を BC に重ねる。$EF=BC$ なので F は C にぴったり重なる。$\\angle E=\\angle B$ なので辺 ED は辺 BA と同じ向きに重なり、$ED=BA$ なので D は A に重なる。$3$ つの頂点が全部重なったので、$\\triangle DEF$ と $\\triangle ABC$ は合同。重なった角 $\\angle D$ と $\\angle A$ は等しく、答えは $82°$。「$2$ 辺とその間の角」がそろうと三角形は $1$ 通りにしか描けない——だから重なり、問題に書いていない $\\angle D$ まで決まった。$1$ つに決まることが、見えない角を言い当てる道具になる。",
+          text: "図の △DEF を △ABC に重ねる。等しいのは、赤い $2$ 辺と、その間の角 $37°$。E を B に、EF を BC に重ねる。$EF=BC$ なので F は C にぴったり重なる。$\\angle E=\\angle B$ なので辺 ED は辺 BA と同じ向きに重なり、$ED=BA$ なので D は A に重なる。$3$ つの頂点が全部重なったので、$\\triangle DEF$ と $\\triangle ABC$ は合同。重なった角 $\\angle D$ と $\\angle A$ は等しく、答えは $82°$。「$2$ 辺とその間の角」がそろうと三角形は $1$ 通りにしか描けない——だから重なり、問題に書いていない $\\angle D$ まで決まった。$1$ つに決まることが、見えない角を言い当てる道具になる。",
+          figure: "<<MGH_35_1>>",
         },
       ],
       formulaPreview: "AB＝DE、BC＝EF、∠B＝∠E → 重なる → ∠D＝∠A＝82°",
@@ -83,7 +85,7 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
       id: "step2",
       position: 2,
       questionText:
-        "三角形は、次のどれか $1$ つがそろえば $1$ 通りに決まります。\n\n① $3$ 組の辺がそれぞれ等しい\n\n② $2$ 組の辺とその間の角がそれぞれ等しい\n\n③ $1$ 組の辺とその両端の角がそれぞれ等しい\n\n前題で $\\triangle ABC$ と $\\triangle DEF$ が合同と言えたのは、①〜③のどれによるものでしょう？ 番号を数字（$1$・$2$・$3$）で答えましょう。",
+        "三角形は、次のどれか $1$ つがそろえば $1$ 通りに決まります。\n\n① $3$ 組の辺がそれぞれ等しい\n\n② $2$ 組の辺とその間の角がそれぞれ等しい\n\n③ $1$ 組の辺とその両端の角がそれぞれ等しい\n\n図の $\\triangle ABC$ と $\\triangle DEF$ では、$AB=DE$、$BC=EF$、$\\angle B=\\angle E$ です。この $2$ つが合同と言えるのは、①〜③のどれによるものでしょう？ 番号を数字（$1$・$2$・$3$）で答えましょう。",
       answer: 2,
       unit: "",
       unknownLabel: "条件の番号",
@@ -100,10 +102,12 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で等しかったのは $AB=DE$、$BC=EF$、$\\angle B=\\angle E$。$\\angle B$ は辺 AB と辺 BC にはさまれた角なので、「$2$ 組の辺とその間の角」。答えは $2$。①〜③を [合同条件] という。合同条件は、「その $3$ つで描くと $1$ 通りにしか描けない」組の一覧になっている。",
+          text: "前題で等しかったのは $AB=DE$、$BC=EF$、$\\angle B=\\angle E$。図のように、$\\angle B$ は赤い $2$ 辺 AB と BC にはさまれた角なので、「$2$ 組の辺とその間の角」。答えは $2$。①〜③を [合同条件] という。合同条件は、「その $3$ つで描くと $1$ 通りにしか描けない」組の一覧になっている。",
+          figure: "<<MGH_35_2>>",
         },
       ],
       formulaPreview: "辺・角・辺（角が 2 辺の間）→ ②",
+      figureMarker: "<<MGS_35_2>>",
     },
     {
       id: "step3",
@@ -126,7 +130,8 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "B から横に直線をひき、$34°$ の向きに $BA=8$ cm をとって A を決める。C はその直線の上で、A から $6$ cm の点。A を中心に半径 $6$ cm の円をかくと、A から直線 BC への垂線の長さ（$8$ cm より短く、図で測ると $4.5$ cm ほど）より $6$ cm のほうが長く、しかも $AB=8$ cm より短いので、円は B の右側で直線と $2$ 回交わる。だから C は $2$ か所にとれて、形のちがう三角形が $2$ 通り描ける。答えは $2$。前題とちがい、$\\angle B$ は $2$ 辺 AB・AC のあいだにない。「$2$ 辺とその間で**ない**角」がそろっても、形は $1$ つに決まらない——合同条件の一覧にこの組が入っていないのは、このため。",
+          text: "B から横に直線をひき、$34°$ の向きに $BA=8$ cm をとって A を決める。C はその直線の上で、A から $6$ cm の点。A を中心に半径 $6$ cm の円をかくと、A から直線 BC への垂線の長さ（$8$ cm より短く、図で測ると $4.5$ cm ほど）より $6$ cm のほうが長く、しかも $AB=8$ cm より短いので、円は B の右側で直線と $2$ 回交わる。だから C は図の C と C′ の $2$ か所にとれて、形のちがう三角形が $2$ 通り描ける。答えは $2$。前題とちがい、$\\angle B$ は $2$ 辺 AB・AC のあいだにない。「$2$ 辺とその間で**ない**角」がそろっても、形は $1$ つに決まらない——合同条件の一覧にこの組が入っていないのは、このため。",
+          figure: "<<MGH_35_3>>",
         },
       ],
       formulaPreview: "A 中心・半径 6 cm の円が直線と 2 回交わる → 2 通り",
@@ -153,7 +158,8 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\triangle ABC$ と $\\triangle DCB$ で、$AB=DC$、$AC=DB$、そして $BC=CB$（共通な辺）。$3$ 組の辺がそれぞれ等しいので、合同条件①で $\\triangle ABC\\equiv\\triangle DCB$。対応は A↔D、B↔C、C↔B と入れかわっている。$\\angle ABC$ に対応するのは $\\angle DCB$ なので、$\\angle DCB=64°$。答えは $64$。問題文に書かれていない「共通な辺」が、$3$ つ目の条件になった。辺 $3$ 組がそろえば三角形は $1$ 通り——だから見えない角まで決まる。",
+          text: "$\\triangle ABC$ と $\\triangle DCB$ で、$AB=DC$、$AC=DB$、そして $BC=CB$（図の赤い線。両方に入っている共通な辺）。$3$ 組の辺がそれぞれ等しいので、合同条件①で $\\triangle ABC\\equiv\\triangle DCB$。対応は A↔D、B↔C、C↔B と入れかわっている。$\\angle ABC$ に対応するのは $\\angle DCB$ なので、$\\angle DCB=64°$。答えは $64$。問題文に書かれていない「共通な辺」が、$3$ つ目の条件になった。辺 $3$ 組がそろえば三角形は $1$ 通り——だから見えない角まで決まる。",
+          figure: "<<MGH_35_4>>",
         },
       ],
       formulaPreview: "AB＝DC、AC＝DB、BC 共通 → ① → ∠DCB＝∠ABC＝64°",
@@ -180,10 +186,13 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "三角形の角の和は $180°$ なので $\\angle E=180°-47°-76°=57°$。同じく $\\angle B=180°-47°-76°=57°$ で、$\\angle B=\\angle E$。これで「辺 AB と DE、その両端の角 $\\angle A=\\angle D$、$\\angle B=\\angle E$」がそろい、合同条件③で $\\triangle ABC\\equiv\\triangle DEF$。答えは $57$。証明では、結論から逆にたどって「何がわかればよいか」を先に決めると道が見える。ただし、$3$ つの角が等しいだけでは合同とは言えない（大きさのちがう同じ形がいくらでも描ける）。辺が $1$ 組も入っていない組は、形を $1$ つに決めない。",
+          text: "三角形の角の和は $180°$ なので $\\angle E=180°-47°-76°=57°$。同じく $\\angle B=180°-47°-76°=57°$ で、$\\angle B=\\angle E$。これで、図の赤いところ「辺 AB と DE、その両端の角 $\\angle A=\\angle D$、$\\angle B=\\angle E$」がそろい、合同条件③で $\\triangle ABC\\equiv\\triangle DEF$。答えは $57$。証明では、結論から逆にたどって「何がわかればよいか」を先に決めると道が見える。ただし、$3$ つの角が等しいだけでは合同とは言えない（大きさのちがう同じ形がいくらでも描ける）。辺が $1$ 組も入っていない組は、形を $1$ つに決めない。",
+          figure: "<<MGH_35_5>>",
         },
       ],
       formulaPreview: "∠E ＝ 180° − 47° − 76° ＝ 57°（∠B も 57°）→ ③",
+      figureMarker: "<<MGS_35_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -206,7 +215,8 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\triangle ABM$ と $\\triangle DCM$ で、$AM=DM$（M は中点）。$\\angle AMB=\\angle DMC$（対頂角）。$AB\\parallel CD$ なので $\\angle BAM=\\angle CDM$（錯角）。辺 AM と DM、その両端の角が等しいので、合同条件③で $\\triangle ABM\\equiv\\triangle DCM$。対応する辺 $CD=AB=9$ cm。答えは $9$。系列34 の対頂角と錯角が、合同条件の「等しい角」を作った。平行と中点の $2$ つの約束だけで、測っていない CD が決まる。",
+          text: "$\\triangle ABM$ と $\\triangle DCM$ で、$AM=DM$（M は中点）。$\\angle AMB=\\angle DMC$（対頂角）。$AB\\parallel CD$ なので $\\angle BAM=\\angle CDM$（錯角）。図の赤い印のとおり、辺 AM と DM、その両端の角が等しいので、合同条件③で $\\triangle ABM\\equiv\\triangle DCM$。対応する辺 $CD=AB=9$ cm。答えは $9$。系列34 の対頂角と錯角が、合同条件の「等しい角」を作った。平行と中点の $2$ つの約束だけで、測っていない CD が決まる。",
+          figure: "<<MGH_35_6>>",
         },
       ],
       formulaPreview: "AM＝DM、対頂角、錯角 → ③ → CD＝AB＝9 cm",
@@ -233,7 +243,8 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\triangle BCE$ と $\\triangle ACD$ で、$BC=AC$（正三角形 ABC の辺）、$CE=CD$（正三角形 ECD の辺）。$\\angle BCE=\\angle BCA+\\angle ACE=60°+\\angle ACE$、$\\angle ACD=\\angle ACE+\\angle ECD=\\angle ACE+60°$ なので $\\angle BCE=\\angle ACD$。$2$ 組の辺とその間の角が等しいので、合同条件②で $\\triangle BCE\\equiv\\triangle ACD$。対応する辺 $AD=BE=11$ cm。答えは $11$。$\\angle ACE$ がいくつかわからなくても、「同じものに $60°$ をたした」だけで等しいと言えた。BC・CD の長さが変わっても、この合同はくずれない。",
+          text: "図の $\\triangle BCE$（青）と $\\triangle ACD$（赤）で、$BC=AC$（正三角形 ABC の辺）、$CE=CD$（正三角形 ECD の辺）。$\\angle BCE=\\angle BCA+\\angle ACE=60°+\\angle ACE$、$\\angle ACD=\\angle ACE+\\angle ECD=\\angle ACE+60°$ なので $\\angle BCE=\\angle ACD$。$2$ 組の辺とその間の角が等しいので、合同条件②で $\\triangle BCE\\equiv\\triangle ACD$。対応する辺 $AD=BE=11$ cm。答えは $11$。$\\angle ACE$ がいくつかわからなくても、「同じものに $60°$ をたした」だけで等しいと言えた。BC・CD の長さが変わっても、この合同はくずれない。",
+          figure: "<<MGH_35_7>>",
         },
       ],
       formulaPreview: "BC＝AC、CE＝CD、∠BCE＝60°＋∠ACE＝∠ACD → ② → AD＝BE＝11 cm",
@@ -260,7 +271,8 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\triangle OPR$ と $\\triangle OQR$ で、$OP=OQ$、$PR=QR$、OR は共通。合同条件①で $\\triangle OPR\\equiv\\triangle OQR$。対応する角 $\\angle POR=\\angle QOR$。$2$ つ合わせて $\\angle AOB=58°$ なので、$\\angle POR=58°\\div 2=29°$。答えは $29$。作図の手順は「等しい長さを $2$ 回写す」だけ。それで角がちょうど $2$ 等分されるのは、合同条件①で $2$ つの三角形が $1$ 通りに決まり、重なるから——作図が正しい理由も、合同から言える。",
+          text: "$\\triangle OPR$ と $\\triangle OQR$ で、$OP=OQ$、$PR=QR$、OR は共通（図の赤い線）。合同条件①で $\\triangle OPR\\equiv\\triangle OQR$。対応する角 $\\angle POR=\\angle QOR$。$2$ つ合わせて $\\angle AOB=58°$ なので、$\\angle POR=58°\\div 2=29°$。答えは $29$。作図の手順は「等しい長さを $2$ 回写す」だけ。それで角がちょうど $2$ 等分されるのは、合同条件①で $2$ つの三角形が $1$ 通りに決まり、重なるから——作図が正しい理由も、合同から言える。",
+          figure: "<<MGH_35_8>>",
         },
       ],
       formulaPreview: "OP＝OQ、PR＝QR、OR 共通 → ① → ∠POR＝58°÷2＝29°",
@@ -287,16 +299,19 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "A を中心とする円が直線 BC に $1$ 点だけでふれるのは、半径 AC が A から直線 BC への垂線の長さと等しいとき。そのとき $\\angle C=90°$ で、$\\angle B=30°$ の直角三角形。$30°$・$60°$・$90°$ の三角形は、正三角形を半分にした形なので、$AC$（$30°$ の向かいの辺）は斜辺 AB の半分。$AC=14\\div 2=7$ cm。答えは $7$。AC がこれより短いと三角形は描けず、$7$ cm より長く $14$ cm より短いと $2$ 通り描ける。「$2$ 辺とその間でない角」は、ちょうど境目でだけ形を $1$ つに決める。",
+          text: "A を中心とする円が直線 BC に $1$ 点だけでふれるのは、半径 AC が A から直線 BC への垂線の長さと等しいとき。図の赤い線がそのときの AC。$\\angle C=90°$ で、$\\angle B=30°$ の直角三角形。$30°$・$60°$・$90°$ の三角形は、図の点線のように折り返すと正三角形になる、ちょうど半分の形なので、$AC$（$30°$ の向かいの辺）は斜辺 AB の半分。$AC=14\\div 2=7$ cm。答えは $7$。AC がこれより短いと三角形は描けず、$7$ cm より長く $14$ cm より短いと $2$ 通り描ける。「$2$ 辺とその間でない角」は、ちょうど境目でだけ形を $1$ つに決める。",
+          figure: "<<MGH_35_9>>",
         },
       ],
       formulaPreview: "円が直線にふれる → ∠C＝90° → AC＝14÷2＝7 cm",
+      figureMarker: "<<MGS_35_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
       position: 10,
       questionText:
-        "Step 7 の図で、線分 AD と線分 BE の交点を P とします。$\\angle BPD$ は何度でしょう？（BC、CD の長さは決めていません）",
+        "図のように、点 B、C、D がこの順に一直線上にあり、$\\triangle ABC$ と $\\triangle ECD$ は直線の同じ側にある正三角形です。線分 AD と線分 BE の交点を P とします。$\\angle BPD$ は何度でしょう？（BC、CD の長さは決めていません）",
       answer: 120,
       unit: "°",
       unknownLabel: "∠BPD の大きさ",
@@ -313,7 +328,8 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で $\\triangle BCE\\equiv\\triangle ACD$ なので、対応する角 $\\angle CBE=\\angle CAD$。$\\triangle PBD$ で、$\\angle PBD=\\angle CBE=\\angle CAD$、$\\angle PDB=\\angle ADC$。$\\triangle ACD$ の角の和から $\\angle CAD+\\angle ADC=180°-\\angle ACD$。$\\angle ACD=\\angle ACE+60°$ で、一直線の $180°$ を $60°$・$\\angle ACE$・$60°$ で分けているので $\\angle ACE=60°$、$\\angle ACD=120°$。よって $\\angle PBD+\\angle PDB=60°$、$\\angle BPD=180°-60°=120°$。答えは $120$。正三角形が $2$ つで「$60°$」と答えたくなるが、それは $\\angle BPD$ の外側（となり）の角。BC・CD の長さによらず $120°$——合同で決まった角が、長さを変えても動かない角を作った。",
+          text: "前題で $\\triangle BCE\\equiv\\triangle ACD$ なので、対応する角 $\\angle CBE=\\angle CAD$（図の B と A の赤い弧）。赤い $\\triangle PBD$ で、$\\angle PBD=\\angle CBE=\\angle CAD$、$\\angle PDB=\\angle ADC$。$\\triangle ACD$ の角の和から $\\angle CAD+\\angle ADC=180°-\\angle ACD$。$\\angle ACD=\\angle ACE+60°$ で、一直線の $180°$ を $60°$・$\\angle ACE$・$60°$ で分けているので $\\angle ACE=60°$、$\\angle ACD=120°$。よって $\\angle PBD+\\angle PDB=60°$、$\\angle BPD=180°-60°=120°$。答えは $120$。正三角形が $2$ つで「$60°$」と答えたくなるが、それは $\\angle BPD$ の外側（となり）の角。BC・CD の長さによらず $120°$——合同で決まった角が、長さを変えても動かない角を作った。",
+          figure: "<<MGH_35_10>>",
         },
       ],
       formulaPreview: "∠PBD＋∠PDB＝∠CAD＋∠ADC＝180°−120°＝60° → ∠BPD＝120°",

@@ -33,6 +33,7 @@ import type { LearnerSeries } from "./types";
 /** MA46: 三平方の定理と平面図形。 */
 export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
   id: "middle_geo_pythagoras_plane_01",
+  showComparedFigure: true,
   title: "三平方の定理と平面図形",
   subtitle:
     "三平方の定理は直角三角形にしか使えない。だから、正三角形・二等辺三角形・座標平面・円・一般の三角形のどこに直角三角形が隠れているかを探す——垂線を $1$ 本ひく場所を見つける $10$ 問。",
@@ -66,7 +67,8 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "正三角形は二等辺三角形でもあるので、頂点 A からの垂線は底辺 BC を $2$ 等分する。BH $=6\\div 2=3$ cm。直角三角形 ABH で、$\\mathrm{BH}^2+\\mathrm{AH}^2=\\mathrm{AB}^2$ より $\\mathrm{AH}^2=6^2-3^2=27$。AH $>0$ なので $\\mathrm{AH}=\\sqrt{27}=3\\sqrt{3}$ cm。答えは $3\\sqrt{3}$ cm。正三角形のどこにも直角はなかった。垂線を $1$ 本ひいたら、直角三角形が $2$ つ現れた——今回は問題文が垂線をひいてくれたが、直角三角形は、見つけるより先に、線を $1$ 本ひいて自分でつくるものだった。",
+          text: "正三角形は二等辺三角形でもあるので、頂点 A からの垂線は底辺 BC を $2$ 等分する。BH $=6\\div 2=3$ cm。図の赤い直角三角形 ABH で、$\\mathrm{BH}^2+\\mathrm{AH}^2=\\mathrm{AB}^2$ より $\\mathrm{AH}^2=6^2-3^2=27$。AH $>0$ なので $\\mathrm{AH}=\\sqrt{27}=3\\sqrt{3}$ cm。答えは $3\\sqrt{3}$ cm。正三角形のどこにも直角はなかった。垂線を $1$ 本ひいたら、直角三角形が $2$ つ現れた——今回は問題文が垂線をひいてくれたが、直角三角形は、見つけるより先に、線を $1$ 本ひいて自分でつくるものだった。",
+          figure: "<<MGH_46_1>>",
         },
       ],
       formulaPreview: "BH = 3、AH² = 6² − 3² = 27 → AH = 3√3",
@@ -76,7 +78,7 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
       id: "step2",
       position: 2,
       questionText:
-        "前題の正三角形 ABC（$1$ 辺 $6$ cm）の面積は何 $\\mathrm{cm}^2$ でしょう？",
+        "図のように、$1$ 辺が $6$ cm の正三角形 ABC があり、頂点 A から辺 BC に垂線 AH をひいてあります。この正三角形の面積は何 $\\mathrm{cm}^2$ でしょう？",
       answer: 9 * Math.sqrt(3),
       answerDisplay: "9√3",
       inputAffordances: ["sqrt"],
@@ -95,10 +97,12 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "底辺 BC $=6$ cm、高さ AH $=3\\sqrt{3}$ cm（前題）。面積は $6\\times 3\\sqrt{3}\\div 2=9\\sqrt{3}\\ \\mathrm{cm}^2$。答えは $9\\sqrt{3}\\,\\mathrm{cm}^2$。正三角形の面積は、辺の長さしか与えられなくても決まる。決め手は、高さという「見えない辺」を、垂線でできる直角三角形の中に見つけたこと。",
+          text: "図の赤い $2$ 本が、底辺 BC $=6$ cm と高さ AH $=3\\sqrt{3}$ cm（高さは前題で求めた）。面積は $6\\times 3\\sqrt{3}\\div 2=9\\sqrt{3}\\ \\mathrm{cm}^2$。答えは $9\\sqrt{3}\\,\\mathrm{cm}^2$。正三角形の面積は、辺の長さしか与えられなくても決まる。決め手は、高さという「見えない辺」を、垂線でできる直角三角形の中に見つけたこと。",
+          figure: "<<MGH_46_2>>",
         },
       ],
       formulaPreview: "6 × 3√3 ÷ 2 = 9√3",
+      figureMarker: "<<MGS_46_2>>",
     },
     {
       id: "step3",
@@ -121,10 +125,13 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "A を通り $x$ 軸に平行な直線と、B を通り $y$ 軸に平行な直線の交点を C$(4,\\ 1)$ とすると、△ACB は C に直角がある直角三角形。AC $=4-(-2)=6$、CB $=9-1=8$。$\\mathrm{AB}^2=6^2+8^2=100$、AB $>0$ なので AB $=10$ cm。答えは $10$ cm。座標平面では、垂線をひく場所を探さなくてよい——横と縦の座標の差が、そのまま直角をはさむ $2$ 辺になる。",
+          text: "A を通り $x$ 軸に平行な直線と、B を通り $y$ 軸に平行な直線の交点を C$(4,\\ 1)$ とすると、図の赤い △ACB は C に直角がある直角三角形。AC $=4-(-2)=6$、CB $=9-1=8$。$\\mathrm{AB}^2=6^2+8^2=100$、AB $>0$ なので AB $=10$ cm。答えは $10$ cm。座標平面では、垂線をひく場所を探さなくてよい——横と縦の座標の差が、そのまま直角をはさむ $2$ 辺になる。",
+          figure: "<<MGH_46_3>>",
         },
       ],
       formulaPreview: "横 4 − (−2) = 6、縦 9 − 1 = 8 → AB² = 36 + 64 = 100",
+      figureMarker: "<<MGS_46_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -147,7 +154,8 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "OA と OB はどちらも半径なので、△OAB は OA $=$ OB の二等辺三角形。頂点 O からの垂線 OH は底辺 AB を $2$ 等分する（Step 1 の正三角形と同じ理由）。直角三角形 OAH で、$\\mathrm{AH}^2=13^2-5^2=144$、AH $=12$ cm。AB $=2\\times 12=24$ cm。答えは $24$ cm。円の中の直角三角形は、中心・弦の端・垂線の足の $3$ 点でできる。斜辺はいつも半径。答えを AH の $12$ cm で止めると、弦の半分しか求めていない。",
+          text: "OA と OB はどちらも半径なので、△OAB は OA $=$ OB の二等辺三角形。頂点 O からの垂線 OH は底辺 AB を $2$ 等分する（Step 1 の正三角形と同じ理由）。図の赤い直角三角形 OAH で、$\\mathrm{AH}^2=13^2-5^2=144$、AH $=12$ cm。AB $=2\\times 12=24$ cm。答えは $24$ cm。円の中の直角三角形は、中心・弦の端・垂線の足の $3$ 点でできる。斜辺はいつも半径。答えを AH の $12$ cm で止めると、弦の半分しか求めていない。",
+          figure: "<<MGH_46_4>>",
         },
       ],
       formulaPreview: "AH² = 13² − 5² = 144 → AH = 12 → AB = 2 × 12 = 24",
@@ -174,10 +182,13 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "O から AB に垂線 OH をひくと、H は AB の中点なので AH $=24\\div 2=12$ cm。直角三角形 OAH で、斜辺 OA $=20$ cm（半径）。$\\mathrm{OH}^2=20^2-12^2=256$、OH $=16$ cm。答えは $16$ cm。$24$ をそのまま使って $20^2-24^2$ としてしまうと負の数になり、長さが出ない——直角三角形の辺は弦の**半分**。前題と同じ直角三角形を、逆向きにたどっただけ。",
+          text: "O から AB に垂線 OH をひくと、H は AB の中点なので AH $=24\\div 2=12$ cm。図の赤い直角三角形 OAH で、斜辺 OA $=20$ cm（半径）。$\\mathrm{OH}^2=20^2-12^2=256$、OH $=16$ cm。答えは $16$ cm。$24$ をそのまま使って $20^2-24^2$ としてしまうと負の数になり、長さが出ない——直角三角形の辺は弦の**半分**。前題と同じ直角三角形を、逆向きにたどっただけ。",
+          figure: "<<MGH_46_5>>",
         },
       ],
       formulaPreview: "AH = 12、OH² = 20² − 12² = 256 → OH = 16",
+      figureMarker: "<<MGS_46_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -200,10 +211,13 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "接線は、接点を通る半径に垂直なので、∠OTP $=90^\\circ$。直角三角形 OTP で、斜辺は OP $=17$ cm、OT $=8$ cm（半径）。$\\mathrm{PT}^2=17^2-8^2=225$、PT $=15$ cm。答えは $15$ cm。斜辺は接線ではなく、中心と外の点を結ぶ OP。直角三角形は、中心・接点・外の点の $3$ 点でできる——円では、半径を $1$ 本ひくことが、垂線をひくことと同じ働きをする。",
+          text: "半径 OT をひく。接線は、接点を通る半径に垂直なので、∠OTP $=90^\\circ$。図の赤い直角三角形 OTP で、斜辺は OP $=17$ cm、OT $=8$ cm（半径）。$\\mathrm{PT}^2=17^2-8^2=225$、PT $=15$ cm。答えは $15$ cm。斜辺は接線ではなく、中心と外の点を結ぶ OP。直角三角形は、中心・接点・外の点の $3$ 点でできる——円では、半径を $1$ 本ひくことが、垂線をひくことと同じ働きをする。",
+          figure: "<<MGH_46_6>>",
         },
       ],
       formulaPreview: "∠OTP = 90°、PT² = 17² − 8² = 225 → PT = 15",
+      figureMarker: "<<MGS_46_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -228,10 +242,13 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "この直角三角形を、$60^\\circ$ の角に向かい合う辺で $2$ つ合わせると、$3$ つの角がどれも $60^\\circ$ の正三角形（$1$ 辺 $10$ cm）になる。$30^\\circ$ の角に向かい合う辺は、その $1$ 辺の半分で $5$ cm。残りの辺を $x$ cm とすると $x^2=10^2-5^2=75$、$x=5\\sqrt{3}$ cm。答えは $5\\sqrt{3}$ cm。辺の比は $5:10:5\\sqrt{3}=1:2:\\sqrt{3}$。角が $30^\\circ$・$60^\\circ$・$90^\\circ$ なら大きさによらずこの比になる。正三角形の半分という「隠れた形」を見つけると、計算の前に比が決まっている。",
+          text: "この直角三角形を、$60^\\circ$ の角に向かい合う辺で 図のように $2$ つ合わせると、$3$ つの角がどれも $60^\\circ$ の正三角形（$1$ 辺 $10$ cm）になる。$30^\\circ$ の角に向かい合う辺は、その $1$ 辺の半分（図の赤い底辺）で $5$ cm。残りの辺を $x$ cm とすると $x^2=10^2-5^2=75$、$x=5\\sqrt{3}$ cm。答えは $5\\sqrt{3}$ cm。辺の比は $5:10:5\\sqrt{3}=1:2:\\sqrt{3}$。角が $30^\\circ$・$60^\\circ$・$90^\\circ$ なら大きさによらずこの比になる。正三角形の半分という「隠れた形」を見つけると、計算の前に比が決まっている。",
+          figure: "<<MGH_46_7>>",
         },
       ],
       formulaPreview: "30° の向かい = 10 ÷ 2 = 5、x² = 10² − 5² = 75 → x = 5√3",
+      figureMarker: "<<MGS_46_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -256,10 +273,13 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "等しい $2$ 辺にはさまれた頂点 A から BC に垂線 AH をひくと、H は BC の中点で BH $=3$ cm。直角三角形 ABH で $\\mathrm{AH}^2=9^2-3^2=72$、AH $=\\sqrt{72}=6\\sqrt{2}$ cm。面積は $6\\times 6\\sqrt{2}\\div 2=18\\sqrt{2}\\ \\mathrm{cm}^2$。答えは $18\\sqrt{2}\\,\\mathrm{cm}^2$。B から AC に垂線をひいても高さは出るが、垂線の足が AC の中点にならないので、もう $1$ 段の工夫が要る。垂線をひく場所の選び方で、直角三角形の扱いやすさが変わる。",
+          text: "等しい $2$ 辺にはさまれた頂点 A から BC に垂線 AH をひくと、H は BC の中点で BH $=3$ cm。図の赤い直角三角形 ABH で $\\mathrm{AH}^2=9^2-3^2=72$、AH $=\\sqrt{72}=6\\sqrt{2}$ cm。面積は $6\\times 6\\sqrt{2}\\div 2=18\\sqrt{2}\\ \\mathrm{cm}^2$。答えは $18\\sqrt{2}\\,\\mathrm{cm}^2$。B から AC に垂線をひいても高さは出るが、垂線の足が AC の中点にならないので、もう $1$ 段の工夫が要る。垂線をひく場所の選び方で、直角三角形の扱いやすさが変わる。",
+          figure: "<<MGH_46_8>>",
         },
       ],
       formulaPreview: "BH = 3、AH² = 9² − 3² = 72 → AH = 6√2、6 × 6√2 ÷ 2 = 18√2",
+      figureMarker: "<<MGS_46_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -282,10 +302,13 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "接線は接点を通る半径に垂直なので、OA ⊥ AB、O$'$B ⊥ AB で、OA ∥ O$'$B。O$'$ から OA に垂線 O$'$H をひくと、四角形 HABO$'$ は長方形になり、O$'$H $=$ AB、AH $=$ O$'$B $=2$ cm。だから OH $=7-2=5$ cm。直角三角形 OHO$'$ で $\\mathrm{O'H}^2=13^2-5^2=144$、O$'$H $=12$ cm。AB $=12$ cm。答えは $12$ cm。中心間の $13$ cm をそのまま AB とみると誤り。半径の差 $5$ cm の分だけ斜めになっている。接点の直角（Step 6）と、垂線でつくる長方形と直角三角形——$2$ つの見つけ方を重ねて、はじめて三角形が現れた。",
+          text: "接線は接点を通る半径に垂直なので、OA ⊥ AB、O$'$B ⊥ AB で、OA ∥ O$'$B。O$'$ から OA に垂線 O$'$H をひくと、四角形 HABO$'$（図の青い部分）は長方形になり、O$'$H $=$ AB、AH $=$ O$'$B $=2$ cm。だから OH $=7-2=5$ cm。図の赤い直角三角形 OHO$'$ で $\\mathrm{O'H}^2=13^2-5^2=144$、O$'$H $=12$ cm。AB $=12$ cm。答えは $12$ cm。中心間の $13$ cm をそのまま AB とみると誤り。半径の差 $5$ cm の分だけ斜めになっている。接点の直角（Step 6）と、垂線でつくる長方形と直角三角形——$2$ つの見つけ方を重ねて、はじめて三角形が現れた。",
+          figure: "<<MGH_46_9>>",
         },
       ],
       formulaPreview: "OH = 7 − 2 = 5、O'H² = 13² − 5² = 144 → AB = O'H = 12",
+      figureMarker: "<<MGS_46_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -308,7 +331,8 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "BH $=x$ cm とおくと、HC $=21-x$ cm。直角三角形 ABH と ACH の両方で AH を表すと、$\\mathrm{AH}^2=10^2-x^2$、$\\mathrm{AH}^2=17^2-(21-x)^2$。この $2$ つは同じ長さの $2$ 乗なので $100-x^2=289-441+42x-x^2$。$x^2$ が両辺から消えて、$100=-152+42x$、$x=6$。$\\mathrm{AH}^2=100-36=64$、AH $=8$ cm。答えは $8$ cm。H を中点とみて BH $=10.5$ とすると $10^2-10.5^2$ が負になり、長さが出ない。直角三角形が $1$ つも見えない三角形でも、垂線 $1$ 本で直角三角形 $2$ つに割り、共通の辺 AH で $2$ つをつなげば、長さが決まる。面積も $21\\times 8\\div 2=84\\ \\mathrm{cm}^2$ と出る。",
+          text: "BH $=x$ cm とおくと、HC $=21-x$ cm。図の赤と青の直角三角形 ABH と ACH の両方で、共通の辺 AH を表すと、$\\mathrm{AH}^2=10^2-x^2$、$\\mathrm{AH}^2=17^2-(21-x)^2$。この $2$ つは同じ長さの $2$ 乗なので $100-x^2=289-441+42x-x^2$。$x^2$ が両辺から消えて、$100=-152+42x$、$x=6$。$\\mathrm{AH}^2=100-36=64$、AH $=8$ cm。答えは $8$ cm。H を中点とみて BH $=10.5$ とすると $10^2-10.5^2$ が負になり、長さが出ない。直角三角形が $1$ つも見えない三角形でも、垂線 $1$ 本で直角三角形 $2$ つに割り、共通の辺 AH で $2$ つをつなげば、長さが決まる。面積も $21\\times 8\\div 2=84\\ \\mathrm{cm}^2$ と出る。",
+          figure: "<<MGH_46_10>>",
         },
       ],
       formulaPreview: "10² − x² = 17² − (21 − x)² → x = 6、AH² = 100 − 36 = 64",

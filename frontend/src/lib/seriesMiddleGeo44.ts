@@ -44,6 +44,7 @@ import type { LearnerSeries } from "./types";
 /** MA44: 円の接線と2つの円。 */
 export const MG_TANGENT_SERIES: LearnerSeries = {
   id: "middle_geo_tangent_01",
+  showComparedFigure: true,
   title: "円の接線と2つの円",
   subtitle:
     "接線は、接点を通る半径に垂直——その $1$ つの事実から、外の $1$ 点からの $2$ 本の接線の長さが等しくなり、三角形や四角形にぴったり入る円の接点と半径が決まり、$2$ つの円の位置関係が中心間の距離だけで決まる。共通接線の本数まで $10$ 問。",
@@ -75,7 +76,8 @@ export const MG_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "接線の上で、接点 A 以外の点はどれも円の外にあるので、中心 O にいちばん近い接線上の点は A。点と直線の距離は垂線の長さだったから、OA は接線に垂直。円の接線は、[接点] を通る半径に [垂直]。だから $\\angle\\mathrm{OAP}=\\angle\\mathrm{OBP}=90^\\circ$。四角形 PAOB の角の和は $360^\\circ$ なので、$\\angle\\mathrm{AOB}=360^\\circ-90^\\circ-90^\\circ-50^\\circ=130^\\circ$。答えは $130^\\circ$。$\\angle\\mathrm{APB}+\\angle\\mathrm{AOB}=180^\\circ$ になっている——直角が $2$ つあるから。問題にはどこにも「直角」と書かれていなかったのに、「接線」という言葉だけで直角が $2$ つ図の中に隠れていた。この直角から、ほかに何が決まるだろう？——それがこの系列のテーマ。",
+          text: "接線の上で、接点 A 以外の点はどれも円の外にあるので、中心 O にいちばん近い接線上の点は A。点と直線の距離は垂線の長さだったから、OA は接線に垂直。円の接線は、[接点] を通る半径に [垂直]。だから、図の赤い直角の印のように $\\angle\\mathrm{OAP}=\\angle\\mathrm{OBP}=90^\\circ$。四角形 PAOB の角の和は $360^\\circ$ なので、$\\angle\\mathrm{AOB}=360^\\circ-90^\\circ-90^\\circ-50^\\circ=130^\\circ$。答えは $130^\\circ$。$\\angle\\mathrm{APB}+\\angle\\mathrm{AOB}=180^\\circ$ になっている——直角が $2$ つあるから。問題にはどこにも「直角」と書かれていなかったのに、「接線」という言葉だけで直角が $2$ つ図の中に隠れていた。この直角から、ほかに何が決まるだろう？——それがこの系列のテーマ。",
+          figure: "<<MGH_44_1>>",
         },
       ],
       formulaPreview: "∠OAP = ∠OBP = 90° → ∠AOB = 360° − 90° − 90° − 50° = 130°",
@@ -85,7 +87,7 @@ export const MG_TANGENT_SERIES: LearnerSeries = {
       id: "step2",
       position: 2,
       questionText:
-        "前題と同じ図で、円の外の点と接点のあいだの距離を **接線の長さ** といいます。$\\mathrm{PA}=7$ cm のとき、PB の長さは何 cm でしょう？",
+        "図のように、円 O の外の点 P から円 O に $2$ 本の接線をひき、接点を A、B とします。円の外の点と接点のあいだの距離を **接線の長さ** といいます。$\\mathrm{PA}=7$ cm のとき、PB の長さは何 cm でしょう？",
       answer: 7,
       unit: "cm",
       unknownLabel: "PB の長さ",
@@ -102,10 +104,12 @@ export const MG_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "線分 PO を引く。$\\triangle\\mathrm{PAO}$ と $\\triangle\\mathrm{PBO}$ は、$\\angle\\mathrm{PAO}=\\angle\\mathrm{PBO}=90^\\circ$ の直角三角形。[斜辺] PO は共通、$\\mathrm{OA}=\\mathrm{OB}$（同じ円の半径）。「斜辺と他の $1$ 辺がそれぞれ等しい」ので $\\triangle\\mathrm{PAO}\\equiv\\triangle\\mathrm{PBO}$（[合同]）。だから $\\mathrm{PB}=\\mathrm{PA}=7$。答えは $7$ cm。円の外の $1$ 点から引いた $2$ 本の接線の長さは等しい。前題の直角が、合同な直角三角形を $2$ つ生み、長さまで決めた。",
+          text: "線分 PO（図の青い点線）を引く。$\\triangle\\mathrm{PAO}$ と $\\triangle\\mathrm{PBO}$ は、$\\angle\\mathrm{PAO}=\\angle\\mathrm{PBO}=90^\\circ$ の直角三角形。[斜辺] PO は共通、$\\mathrm{OA}=\\mathrm{OB}$（同じ円の半径）。「斜辺と他の $1$ 辺がそれぞれ等しい」ので $\\triangle\\mathrm{PAO}\\equiv\\triangle\\mathrm{PBO}$（[合同]）。だから図の赤い $2$ 本は等しく、$\\mathrm{PB}=\\mathrm{PA}=7$。答えは $7$ cm。円の外の $1$ 点から引いた $2$ 本の接線の長さは等しい。前題の直角が、合同な直角三角形を $2$ つ生み、長さまで決めた。",
+          figure: "<<MGH_44_2>>",
         },
       ],
       formulaPreview: "△PAO ≡ △PBO（斜辺 PO 共通・OA = OB）→ PB = PA = 7",
+      figureMarker: "<<MGS_44_2>>",
     },
     {
       id: "step3",
@@ -128,10 +132,13 @@ export const MG_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "Step 1 と同じく $\\angle\\mathrm{OAP}=\\angle\\mathrm{OBP}=90^\\circ$。四角形 PAOB の角の和 $360^\\circ$ から、$\\angle\\mathrm{APB}=360^\\circ-90^\\circ-90^\\circ-118^\\circ=62^\\circ$。答えは $62^\\circ$。$\\angle\\mathrm{APB}+\\angle\\mathrm{AOB}=180^\\circ$ は、どちら向きにも使える。$2$ つの直角が、P の角と O の角をいつも $180^\\circ$ でしばっている。",
+          text: "Step 1 と同じく、図の赤い直角の印のところは $\\angle\\mathrm{OAP}=\\angle\\mathrm{OBP}=90^\\circ$。四角形 PAOB の角の和 $360^\\circ$ から、$\\angle\\mathrm{APB}=360^\\circ-90^\\circ-90^\\circ-118^\\circ=62^\\circ$。答えは $62^\\circ$。$\\angle\\mathrm{APB}+\\angle\\mathrm{AOB}=180^\\circ$ は、どちら向きにも使える。$2$ つの直角が、P の角と O の角をいつも $180^\\circ$ でしばっている。",
+          figure: "<<MGH_44_3>>",
         },
       ],
       formulaPreview: "∠APB = 180° − ∠AOB = 180° − 118° = 62°",
+      figureMarker: "<<MGS_44_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -154,7 +161,8 @@ export const MG_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "頂点 A からは $2$ 本の接線 AD・AF、B からは BD・BE、C からは CE・CF が出ている。Step 2 と同じく、同じ点からの接線の長さは等しいので、$\\mathrm{AD}=\\mathrm{AF}=x$、$\\mathrm{BD}=\\mathrm{BE}=y$、$\\mathrm{CE}=\\mathrm{CF}=z$ とおける。$x+y=12$（AB）、$y+z=10$（BC）、$z+x=8$（CA）。$3$ つをたすと $2(x+y+z)=30$ で $x+y+z=15$。$x=15-(y+z)=15-10=5$。答えは $5$ cm。$\\mathrm{AD}=\\dfrac{12+8-10}{2}$ ——「A をはさむ $2$ 辺の和から、向かいの辺をひいて半分」と見ても同じ（$y=7$、$z=3$ も同じようにして出る）。接線の長さが等しいという $1$ つの事実で、内接円の接点の位置が $3$ 辺の長さだけで決まった。",
+          text: "頂点 A からは $2$ 本の接線 AD・AF、B からは BD・BE、C からは CE・CF が出ている。Step 2 と同じく、同じ点からの接線の長さは等しいので（図で同じ色・同じ文字の $2$ 本）、$\\mathrm{AD}=\\mathrm{AF}=x$、$\\mathrm{BD}=\\mathrm{BE}=y$、$\\mathrm{CE}=\\mathrm{CF}=z$ とおける。$x+y=12$（AB）、$y+z=10$（BC）、$z+x=8$（CA）。$3$ つをたすと $2(x+y+z)=30$ で $x+y+z=15$。$x=15-(y+z)=15-10=5$。答えは $5$ cm。$\\mathrm{AD}=\\dfrac{12+8-10}{2}$ ——「A をはさむ $2$ 辺の和から、向かいの辺をひいて半分」と見ても同じ（$y=7$、$z=3$ も同じようにして出る）。接線の長さが等しいという $1$ つの事実で、内接円の接点の位置が $3$ 辺の長さだけで決まった。",
+          figure: "<<MGH_44_4>>",
         },
       ],
       formulaPreview: "AD = AF = x、BD = BE = y、CE = CF = z → x = (12 + 8 − 10) ÷ 2 = 5",
@@ -181,10 +189,13 @@ export const MG_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "内接円の中心を I、半径を $r$ cm とする。I と $3$ つの頂点を結ぶと、もとの三角形は $3$ つの三角形に分かれる。どれも、辺を底辺とすると高さは I から辺までの距離＝半径 $r$（半径は接点で辺に垂直だから）。もとの面積は $28\\times45\\div2=630$ なので $\\dfrac12\\times28\\times r+\\dfrac12\\times45\\times r+\\dfrac12\\times53\\times r=630$、$\\dfrac12\\times126\\times r=630$、$63r=630$、$r=10$。答えは $10$ cm。一般に、面積 $=\\dfrac12\\times$ 半径 $\\times$ 周の長さ。**同じ事実の $2$ つ目の道**：直角の頂点からの $2$ 本の接線と $2$ 本の半径は、$1$ 辺 $r$ の正方形をつくる。だから直角の頂点からの接線の長さは $r$ で、前題の形から $r=\\dfrac{28+45-53}{2}=10$。$2$ つの道が同じ $10$ に着いた。",
+          text: "内接円の中心を I、半径を $r$ cm とする。I と $3$ つの頂点を結ぶと（図の青い点線）、もとの三角形は $3$ つの三角形に分かれる。どれも、辺を底辺とすると高さは I から辺までの距離＝半径 $r$（図の赤い $3$ 本。半径は接点で辺に垂直だから）。もとの面積は $28\\times45\\div2=630$ なので $\\dfrac12\\times28\\times r+\\dfrac12\\times45\\times r+\\dfrac12\\times53\\times r=630$、$\\dfrac12\\times126\\times r=630$、$63r=630$、$r=10$。答えは $10$ cm。一般に、面積 $=\\dfrac12\\times$ 半径 $\\times$ 周の長さ。**同じ事実の $2$ つ目の道**：直角の頂点からの $2$ 本の接線と $2$ 本の半径は、$1$ 辺 $r$ の正方形をつくる（図の左下）。だから直角の頂点からの接線の長さは $r$ で、前題の形から $r=\\dfrac{28+45-53}{2}=10$。$2$ つの道が同じ $10$ に着いた。",
+          figure: "<<MGH_44_5>>",
         },
       ],
       formulaPreview: "½ × r × (28 + 45 + 53) = 28 × 45 ÷ 2 = 630 → r = 10",
+      figureMarker: "<<MGS_44_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -207,10 +218,13 @@ export const MG_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$4$ つの頂点からの接線の長さを $a$、$b$、$c$、$d$ とすると（A から $a$、B から $b$、C から $c$、D から $d$）、$\\mathrm{AB}=a+b$、$\\mathrm{BC}=b+c$、$\\mathrm{CD}=c+d$、$\\mathrm{DA}=d+a$。$\\mathrm{AB}+\\mathrm{CD}=a+b+c+d=\\mathrm{BC}+\\mathrm{DA}$。向かい合う辺の和どうしが等しい。だから $8+10=11+\\mathrm{DA}$ で $\\mathrm{DA}=7$。答えは $7$ cm。$a$、$b$、$c$、$d$ の $1$ つ $1$ つは決まらないのに、和だけは決まる。接線の長さが等しいことから、Step 4 とは逆向きに、辺の長さがしばられた。",
+          text: "$4$ つの頂点からの接線の長さを $a$、$b$、$c$、$d$ とすると（図の A から $a$、B から $b$、C から $c$、D から $d$）、$\\mathrm{AB}=a+b$、$\\mathrm{BC}=b+c$、$\\mathrm{CD}=c+d$、$\\mathrm{DA}=d+a$。図の青い $2$ 辺の和も、赤い $2$ 辺の和も、$\\mathrm{AB}+\\mathrm{CD}=a+b+c+d=\\mathrm{BC}+\\mathrm{DA}$。向かい合う辺の和どうしが等しい。だから $8+10=11+\\mathrm{DA}$ で $\\mathrm{DA}=7$。答えは $7$ cm。$a$、$b$、$c$、$d$ の $1$ つ $1$ つは決まらないのに、和だけは決まる。接線の長さが等しいことから、Step 4 とは逆向きに、辺の長さがしばられた。",
+          figure: "<<MGH_44_6>>",
         },
       ],
       formulaPreview: "AB + CD = BC + DA → 8 + 10 = 11 + DA → DA = 7",
+      figureMarker: "<<MGS_44_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -233,7 +247,8 @@ export const MG_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "接点を T とし、T で $2$ つの円に共通の接線 $\\ell$ を引く。OT も O′T も、接点を通る半径なので $\\ell$ に垂直。T を通って $\\ell$ に垂直な直線は $1$ 本しかないので、O、O′、T は $1$ 本の直線の上に並ぶ。円 O′ は内側にあるので、O′ は O と T のあいだ。$\\mathrm{OO'}=\\mathrm{OT}-\\mathrm{O'T}=9-4=5$。答えは $5$ cm。$2$ つの円が接するとき、接点は $2$ つの中心を通る直線の上にある——これも「接線は半径に垂直」から出てきた。",
+          text: "接点を T とし、T で $2$ つの円に共通の接線 $\\ell$（図の赤い縦の線）を引く。OT も O′T も、接点を通る半径なので $\\ell$ に垂直。T を通って $\\ell$ に垂直な直線は $1$ 本しかないので、O、O′、T は $1$ 本の直線の上に並ぶ。円 O′ は内側にあるので、O′ は O と T のあいだ。$\\mathrm{OO'}=\\mathrm{OT}-\\mathrm{O'T}=9-4=5$。答えは $5$ cm。$2$ つの円が接するとき、接点は $2$ つの中心を通る直線の上にある——これも「接線は半径に垂直」から出てきた。",
+          figure: "<<MGH_44_7>>",
         },
       ],
       formulaPreview: "O、O′、T は一直線 → OO′ = 9 − 4 = 5",
@@ -260,10 +275,13 @@ export const MG_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じく、O、T、O′ は $1$ 本の直線の上に並ぶ。外接では T が O と O′ のあいだにあるので、$\\mathrm{OO'}=\\mathrm{OT}+\\mathrm{TO'}=9+4=13$。答えは $13$ cm。内接なら半径の差 $9-4=5$、外接なら半径の和 $9+4=13$。どちらも、接点が中心を結ぶ直線の上にあることから決まる。",
+          text: "前題と同じく、OT も O′T も、T での共通の接線 $\\ell$（図の赤い縦の線）に垂直なので、O、T、O′ は $1$ 本の直線の上に並ぶ。外接では T が O と O′ のあいだにあるので、$\\mathrm{OO'}=\\mathrm{OT}+\\mathrm{TO'}=9+4=13$。答えは $13$ cm。内接なら半径の差 $9-4=5$、外接なら半径の和 $9+4=13$。どちらも、接点が中心を結ぶ直線の上にあることから決まる。",
+          figure: "<<MGH_44_8>>",
         },
       ],
       formulaPreview: "外接：OO′ = 9 + 4 = 13（内接なら 9 − 4 = 5）",
+      figureMarker: "<<MGS_44_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -286,10 +304,13 @@ export const MG_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "内接するのは中心間の距離が $10-4=6$ cm のとき（Step 7 の形）、外接するのは $10+4=14$ cm のとき（前題の形）。小さい円を内接の位置から外接の位置まで動かしていくと、そのあいだはずっと $2$ 点で交わる。だから $6<$ 中心間の距離 $<14$。整数は $7,8,9,10,11,12,13$ の $7$ 通り。答えは $7$ 通り。$6$ や $14$ を入れて $9$ 通りとしてしまうと、そこはちょうど接する（共有点は $1$ 個）ところ。中心間の距離を $d$ とすると、$2$ つの円の位置関係は、$d$ を半径の差と和にくらべるだけで決まる。",
+          text: "内接するのは中心間の距離が $10-4=6$ cm のとき（Step 7 の形）、外接するのは $10+4=14$ cm のとき（前題の形）。図のように、小さい円を内接の位置から外接の位置（青い点線の $2$ つ）まで動かしていくと、そのあいだはずっと $2$ 点で交わる。だから $6<$ 中心間の距離 $<14$。整数は $7,8,9,10,11,12,13$ の $7$ 通り（図の赤い点）。答えは $7$ 通り。$6$ や $14$ を入れて $9$ 通りとしてしまうと、そこはちょうど接する（共有点は $1$ 個）ところ。中心間の距離を $d$ とすると、$2$ つの円の位置関係は、$d$ を半径の差と和にくらべるだけで決まる。",
+          figure: "<<MGH_44_9>>",
         },
       ],
       formulaPreview: "10 − 4 = 6 < d < 14 = 10 + 4 → d = 7, 8, …, 13",
+      figureMarker: "<<MGS_44_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -312,10 +333,13 @@ export const MG_TANGENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "半径の和は $6+2=8$ で、中心間の距離 $8$ cm とちょうど等しい。だから $2$ つの円は外接している（Step 8 の形）。外接する $2$ つの円には、$2$ つの円を同じ側からはさむ共通接線が $2$ 本と、接点を通って中心を結ぶ直線に垂直な共通接線が $1$ 本。合わせて $3$ 本。答えは $3$ 本。「中心が $8$ cm も離れているから、たがいに外部にあって $4$ 本」と思うと外れる——離れているかどうかは、距離そのものではなく、半径の和とくらべて決まる。中心間がもう少し長ければ $4$ 本、外接で $3$ 本、交われば $2$ 本、内接で $1$ 本、一方が他方の内部なら $0$ 本。",
+          text: "半径の和は $6+2=8$ で、中心間の距離 $8$ cm とちょうど等しい。だから $2$ つの円は外接している（Step 8 の形）。外接する $2$ つの円には、$2$ つの円を同じ側からはさむ共通接線が $2$ 本（図の①と②）と、接点を通って中心を結ぶ直線に垂直な共通接線が $1$ 本（図の③）。合わせて $3$ 本。答えは $3$ 本。「中心が $8$ cm も離れているから、たがいに外部にあって $4$ 本」と思うと外れる——離れているかどうかは、距離そのものではなく、半径の和とくらべて決まる。中心間がもう少し長ければ $4$ 本、外接で $3$ 本、交われば $2$ 本、内接で $1$ 本、一方が他方の内部なら $0$ 本。",
+          figure: "<<MGH_44_10>>",
         },
       ],
       formulaPreview: "6 + 2 = 8 = 中心間の距離 → 外接 → 共通接線は 3 本",
+      figureMarker: "<<MGS_44_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 円の外の $1$ 点から引いた $2$ 本の接線の長さは等しい。「接線は半径に垂直」という $1$ つの事実から、内接円の半径も、$2$ つの円の位置関係も決まってしまうのでは？

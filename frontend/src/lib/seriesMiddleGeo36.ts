@@ -29,6 +29,7 @@ import type { LearnerSeries } from "./types";
 /** MA36: 二等辺三角形と直角三角形。 */
 export const MG_ISOSCELES_SERIES: LearnerSeries = {
   id: "middle_geo_isosceles_01",
+  showComparedFigure: true,
   title: "二等辺三角形と直角三角形",
   subtitle:
     "「$2$ 辺が等しい」という定義ひとつから、底角・頂角の二等分線・直角三角形の合同条件が生えてくる。逆向き「$2$ 角が等しい → $2$ 辺が等しい」も確かめ、角の値が $1$ つも書かれていない三角形の山場まで $10$ 問。",
@@ -60,7 +61,8 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "三角形の $3$ つの角の和は $180^\\circ$。$\\angle$B と $\\angle$C は等しいので、$\\angle$B $=(180^\\circ-46^\\circ)\\div 2=134^\\circ\\div 2=67^\\circ$。答えは $67^\\circ$。等しい $2$ 辺にはさまれた角 $\\angle$A を [頂角]、頂角に向かい合う辺 BC を底辺、底辺の両はしの角 $\\angle$B、$\\angle$C を [底角] という。「折ると重なるから底角は等しい」は、小学校で紙を折って確かめたこと。けれども折ってみたのは目の前の $1$ 枚だけ——どんな二等辺三角形でも底角が等しいと言い切れるのはなぜか。定義「$2$ 辺が等しい」だけから導き直せるか、がこの系列のテーマ。",
+          text: "三角形の $3$ つの角の和は $180^\\circ$。図の点線で折ると重なるので、$\\angle$B と $\\angle$C は等しい（赤い $2$ つの角）。だから $\\angle$B $=(180^\\circ-46^\\circ)\\div 2=134^\\circ\\div 2=67^\\circ$。答えは $67^\\circ$。等しい $2$ 辺にはさまれた角 $\\angle$A を [頂角]、頂角に向かい合う辺 BC を底辺、底辺の両はしの角 $\\angle$B、$\\angle$C を [底角] という。「折ると重なるから底角は等しい」は、小学校で紙を折って確かめたこと。けれども折ってみたのは目の前の $1$ 枚だけ——どんな二等辺三角形でも底角が等しいと言い切れるのはなぜか。定義「$2$ 辺が等しい」だけから導き直せるか、がこの系列のテーマ。",
+          figure: "<<MGH_36_1>>",
         },
       ],
       formulaPreview: "∠B = (180° − 46°) ÷ 2 = 67°",
@@ -87,10 +89,13 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題では $(180^\\circ-$頂角$)\\div 2$ で底角を出した。逆向きは、底角 $2$ つ分を $180^\\circ$ から引く。$\\angle$C $=\\angle$B $=52^\\circ$ なので、$\\angle$A $=180^\\circ-52^\\circ\\times 2=180^\\circ-104^\\circ=76^\\circ$。答えは $76^\\circ$。底角が $1$ つわかれば、もう $1$ つの底角も、頂角も決まる。底角は $90^\\circ$ より小さくないといけない（$2$ つで $180^\\circ$ 以上になってしまうから）ことも、ここから読める。",
+          text: "前題では $(180^\\circ-$頂角$)\\div 2$ で底角を出した。逆向きは、底角 $2$ つ分を $180^\\circ$ から引く。$\\angle$C $=\\angle$B $=52^\\circ$（図の赤い $52^\\circ$）なので、$\\angle$A $=180^\\circ-52^\\circ\\times 2=180^\\circ-104^\\circ=76^\\circ$。答えは $76^\\circ$。底角が $1$ つわかれば、もう $1$ つの底角も、頂角も決まる。底角は $90^\\circ$ より小さくないといけない（$2$ つで $180^\\circ$ 以上になってしまうから）ことも、ここから読める。",
+          figure: "<<MGH_36_2>>",
         },
       ],
       formulaPreview: "∠A = 180° − 52° × 2 = 76°",
+      figureMarker: "<<MGS_36_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -113,10 +118,13 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "Step 1 と同じく底角は $\\angle$C $=(180^\\circ-44^\\circ)\\div 2=68^\\circ$。△HBC は $\\angle$BHC $=90^\\circ$ の直角三角形なので、$\\angle$HBC $=180^\\circ-90^\\circ-68^\\circ=22^\\circ$。答えは $22^\\circ$。$22^\\circ$ は頂角 $44^\\circ$ のちょうど半分。$\\angle$HBC $=90^\\circ-$底角 $=90^\\circ-(180^\\circ-$頂角$)\\div 2=$頂角$\\div 2$ なので、頂角が何度でもこうなる。底角が頂角で決まるから、底角にぶら下がる角もみな頂角で決まる。",
+          text: "Step 1 と同じく底角は $\\angle$C $=(180^\\circ-44^\\circ)\\div 2=68^\\circ$。図の赤い △HBC は $\\angle$BHC $=90^\\circ$ の直角三角形なので、$\\angle$HBC $=180^\\circ-90^\\circ-68^\\circ=22^\\circ$。答えは $22^\\circ$。$22^\\circ$ は頂角 $44^\\circ$ のちょうど半分。$\\angle$HBC $=90^\\circ-$底角 $=90^\\circ-(180^\\circ-$頂角$)\\div 2=$頂角$\\div 2$ なので、頂角が何度でもこうなる。底角が頂角で決まるから、底角にぶら下がる角もみな頂角で決まる。",
+          figure: "<<MGH_36_3>>",
         },
       ],
       formulaPreview: "∠C = 68°、∠HBC = 180° − 90° − 68° = 22°",
+      figureMarker: "<<MGS_36_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -139,7 +147,8 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\angle$C $=180^\\circ-70^\\circ-55^\\circ=55^\\circ$。$\\angle$B $=\\angle$C なので、△ABC は $2$ つの角が等しい三角形。$2$ つの角が等しい三角形は二等辺三角形で、等しいのは**等しい角に向かい合う辺**どうし。$\\angle$B に向かい合うのは AC、$\\angle$C に向かい合うのは AB。だから AC $=$ AB $=9$ cm。答えは $9$ cm。「等しい角の間の辺 BC が $9$ cm」と取りちがえやすいが、BC は等しい $2$ 辺ではなく底辺。この「$2$ 角が等しい → $2$ 辺が等しい」は、Step 1 の「$2$ 辺が等しい → $2$ 角が等しい」の [逆]。逆も正しいことは、折って確かめるだけでなく、合同で証明し直せる（公式の景色で）。",
+          text: "$\\angle$C $=180^\\circ-70^\\circ-55^\\circ=55^\\circ$。$\\angle$B $=\\angle$C なので、△ABC は $2$ つの角が等しい三角形。$2$ つの角が等しい三角形は二等辺三角形で、等しいのは**等しい角に向かい合う辺**どうし（図の点線の矢印の先）。$\\angle$B に向かい合うのは AC、$\\angle$C に向かい合うのは AB。だから AC $=$ AB $=9$ cm。答えは $9$ cm。「等しい角の間の辺 BC が $9$ cm」と取りちがえやすいが、BC は等しい $2$ 辺ではなく底辺。この「$2$ 角が等しい → $2$ 辺が等しい」は、Step 1 の「$2$ 辺が等しい → $2$ 角が等しい」の [逆]。逆も正しいことは、折って確かめるだけでなく、合同で証明し直せる（公式の景色で）。",
+          figure: "<<MGH_36_4>>",
         },
       ],
       formulaPreview: "∠C = 180° − 70° − 55° = 55° = ∠B → AC = AB = 9 cm",
@@ -166,10 +175,13 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "△ABD と △ACD で、AB $=$ AC、$\\angle$BAD $=\\angle$CAD（二等分線）、AD は共通。$2$ 組の辺とその間の角がそれぞれ等しいので [合同]。対応する辺なので BD $=$ CD、BD $=14\\div 2=7$ (cm)。答えは $7$ cm。同じ合同から $\\angle$ADB $=\\angle$ADC もわかり、$2$ つで $180^\\circ$ なので、どちらも $90^\\circ$。頂角の二等分線は、底辺を**垂直に $2$ 等分**する。Step 1 の「底角が等しい」も、この同じ合同の対応する角 $\\angle$B $=\\angle$C として出てくる。",
+          text: "図の △ABD と △ACD で、赤い印のとおり AB $=$ AC、$\\angle$BAD $=\\angle$CAD（二等分線）、AD は共通。$2$ 組の辺とその間の角がそれぞれ等しいので [合同]。対応する辺なので BD $=$ CD、BD $=14\\div 2=7$ (cm)。答えは $7$ cm。同じ合同から $\\angle$ADB $=\\angle$ADC もわかり、$2$ つで $180^\\circ$ なので、どちらも $90^\\circ$。頂角の二等分線は、底辺を**垂直に $2$ 等分**する。Step 1 の「底角が等しい」も、この同じ合同の対応する角 $\\angle$B $=\\angle$C として出てくる。",
+          figure: "<<MGH_36_5>>",
         },
       ],
       formulaPreview: "△ABD ≡ △ACD → BD = CD = 14 ÷ 2 = 7",
+      figureMarker: "<<MGS_36_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -192,10 +204,13 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "正三角形は $3$ つの角がすべて $60^\\circ$（二等辺三角形の特別な場合で、どの $2$ 辺を等しい $2$ 辺と見ても底角が等しいから）。B、C、D は一直線なので $\\angle$ACD $=180^\\circ-60^\\circ=120^\\circ$。△ACD は CA $=$ CD の二等辺三角形で頂角が $120^\\circ$ なので、底角 $\\angle$CAD $=(180^\\circ-120^\\circ)\\div 2=30^\\circ$（Step 1 と同じやり方）。$\\angle$BAD $=\\angle$BAC $+\\angle$CAD $=60^\\circ+30^\\circ=90^\\circ$。答えは $90^\\circ$。正三角形の辺の長さはどこにも出てこないのに、直角ができた。$2$ つの二等辺三角形をつなぐと、角が $1$ つずつ決まっていく。",
+          text: "正三角形は $3$ つの角がすべて $60^\\circ$（二等辺三角形の特別な場合で、どの $2$ 辺を等しい $2$ 辺と見ても底角が等しいから）。B、C、D は一直線なので $\\angle$ACD $=180^\\circ-60^\\circ=120^\\circ$。図の赤い △ACD は CA $=$ CD の二等辺三角形で頂角が $120^\\circ$ なので、底角 $\\angle$CAD $=(180^\\circ-120^\\circ)\\div 2=30^\\circ$（Step 1 と同じやり方）。$\\angle$BAD $=\\angle$BAC $+\\angle$CAD $=60^\\circ+30^\\circ=90^\\circ$。答えは $90^\\circ$。正三角形の辺の長さはどこにも出てこないのに、直角ができた。$2$ つの二等辺三角形をつなぐと、角が $1$ つずつ決まっていく。",
+          figure: "<<MGH_36_6>>",
         },
       ],
       formulaPreview: "∠ACD = 120°、∠CAD = (180° − 120°) ÷ 2 = 30° → ∠BAD = 60° + 30° = 90°",
+      figureMarker: "<<MGS_36_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -218,7 +233,8 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "△AMP と △BMQ は、$\\angle$APM $=\\angle$BQM $=90^\\circ$ の直角三角形。斜辺は AM と BM で、M は AB の中点なので AM $=$ BM。$\\angle$AMP と $\\angle$BMQ は対頂角なので等しい。①「斜辺と $1$ つの鋭角」がそれぞれ等しいので △AMP $\\equiv$ △BMQ。対応する辺なので BQ $=$ AP $=6$ cm。答えは $6$ cm。直角三角形では直角がはじめから $1$ 組そろっているので、合同を言うのに残り $2$ つの条件ですむ。直線 ℓ をどんな向きに引いても（AB に重ならないかぎり）、AP と BQ はいつも等しい。",
+          text: "△AMP と △BMQ は、$\\angle$APM $=\\angle$BQM $=90^\\circ$ の直角三角形。斜辺は AM と BM（図の赤い $2$ 本）で、M は AB の中点なので AM $=$ BM。$\\angle$AMP と $\\angle$BMQ は対頂角なので等しい。①「斜辺と $1$ つの鋭角」がそれぞれ等しいので △AMP $\\equiv$ △BMQ。対応する辺なので BQ $=$ AP $=6$ cm。答えは $6$ cm。直角三角形では直角がはじめから $1$ 組そろっているので、合同を言うのに残り $2$ つの条件ですむ。直線 ℓ をどんな向きに引いても（AB に重ならないかぎり）、AP と BQ はいつも等しい。",
+          figure: "<<MGH_36_7>>",
         },
       ],
       formulaPreview: "AM = BM、∠AMP = ∠BMQ（対頂角）、直角 → △AMP ≡ △BMQ → BQ = AP = 6",
@@ -228,7 +244,7 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
       id: "step8",
       position: 8,
       questionText:
-        "前題と同じ図で、MP $=3$ cm です。P と Q の間の長さ PQ は何 cm でしょう？",
+        "図のように、線分 AB の中点 M を通る直線 ℓ に、A と B から垂線 AP、BQ をひきます（P、Q は ℓ の上）。AP $=6$ cm、MP $=3$ cm です。P と Q の間の長さ PQ は何 cm でしょう？",
       answer: 6,
       unit: "cm",
       unknownLabel: "PQ の長さ",
@@ -245,10 +261,12 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で △AMP $\\equiv$ △BMQ。対応する辺 MP と MQ も等しいので MQ $=$ MP $=3$ cm。P と Q は M をはさんで反対側にあるので、PQ $=$ PM $+$ MQ $=3+3=6$ (cm)。答えは $6$ cm。M は PQ の中点でもある。$1$ つの合同から、対応する辺も角も、ぜんぶ等しいと言える。",
+          text: "前題で △AMP $\\equiv$ △BMQ。対応する辺 MP と MQ（図の赤い線の左半分と右半分）も等しいので MQ $=$ MP $=3$ cm。P と Q は M をはさんで反対側にあるので、PQ $=$ PM $+$ MQ $=3+3=6$ (cm)。答えは $6$ cm。M は PQ の中点でもある。$1$ つの合同から、対応する辺も角も、ぜんぶ等しいと言える。",
+          figure: "<<MGH_36_8>>",
         },
       ],
       formulaPreview: "MQ = MP = 3 → PQ = 3 + 3 = 6",
+      figureMarker: "<<MGS_36_8>>",
     },
     {
       id: "step9",
@@ -271,10 +289,13 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$2$ 点を結ぶ道は、まっすぐがいちばん短い。だから三角形では、$2$ 辺の和は残りの辺より長い。$x<4+7=11$。また、$4+x>7$ から $x>7-4=3$（$2$ 辺の差は残りの辺より短い）。$3<x<11$ を満たす整数は $4,5,\\ldots,10$ の $10-4+1=7$ 個。答えは $7$ 個。$x=11$ では $4$ cm と $7$ cm の辺が一直線にのびて、つぶれた「三角形」になる。$x=3$ でも同じ。この「$2$ 辺の和は残りの辺より長い」も、二等辺三角形を $1$ つつくると証明できる（もっと深くで）。",
+          text: "図のように、$7$ cm の辺のはしで $4$ cm の辺を回してみる。$2$ 点を結ぶ道は、まっすぐがいちばん短い。だから三角形では、$2$ 辺の和は残りの辺より長い。$x<4+7=11$。また、$4+x>7$ から $x>7-4=3$（$2$ 辺の差は残りの辺より短い）。$3<x<11$ を満たす整数は $4,5,\\ldots,10$ の $10-4+1=7$ 個（図の赤い丸）。答えは $7$ 個。$x=11$ では $4$ cm と $7$ cm の辺が一直線にのびて、つぶれた「三角形」になる。$x=3$ でも同じ。この「$2$ 辺の和は残りの辺より長い」も、二等辺三角形を $1$ つつくると証明できる（もっと深くで）。",
+          figure: "<<MGH_36_9>>",
         },
       ],
       formulaPreview: "7 − 4 < x < 7 + 4 → x = 4, 5, …, 10",
+      figureMarker: "<<MGS_36_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -297,7 +318,8 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\angle$A $=x^\\circ$ とおく。① △DAB は DA $=$ DB の二等辺三角形なので $\\angle$DBA $=\\angle$A $=x^\\circ$。② $\\angle$BDC は △DAB の外角なので $x^\\circ+x^\\circ=2x^\\circ$。③ △BDC は BD $=$ BC の二等辺三角形なので $\\angle$BCD $=\\angle$BDC $=2x^\\circ$。④ △ABC は AB $=$ AC なので $\\angle$ABC $=\\angle$ACB $=2x^\\circ$。△ABC の角の和は $x+2x+2x=5x=180$、$x=36$。答えは $36^\\circ$。底角は $72^\\circ$ で、頂角のちょうど $2$ 倍。長さの値も角の値もなく、「どの $2$ 辺が等しいか」だけで角が決まった——二等辺三角形の定義は、それだけで形を決める力をもっている。",
+          text: "$\\angle$A $=x^\\circ$ とおき、図に $1$ つずつ書きこんでいく。① △DAB は DA $=$ DB の二等辺三角形なので $\\angle$DBA $=\\angle$A $=x^\\circ$。② $\\angle$BDC は △DAB の外角なので $x^\\circ+x^\\circ=2x^\\circ$。③ △BDC は BD $=$ BC の二等辺三角形なので $\\angle$BCD $=\\angle$BDC $=2x^\\circ$。④ △ABC は AB $=$ AC なので $\\angle$ABC $=\\angle$ACB $=2x^\\circ$。△ABC の角の和は $x+2x+2x=5x=180$、$x=36$。答えは $36^\\circ$。底角は $72^\\circ$ で、頂角のちょうど $2$ 倍。長さの値も角の値もなく、「どの $2$ 辺が等しいか」だけで角が決まった——二等辺三角形の定義は、それだけで形を決める力をもっている。",
+          figure: "<<MGH_36_10>>",
         },
       ],
       formulaPreview: "x + 2x + 2x = 180 → x = 36",

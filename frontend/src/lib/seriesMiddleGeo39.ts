@@ -32,6 +32,7 @@ import type { LearnerSeries } from "./types";
 /** MA39: 相似な図形と相似条件。 */
 export const MG_SIMILAR_SERIES: LearnerSeries = {
   id: "middle_geo_similar_01",
+  showComparedFigure: true,
   title: "相似な図形と相似条件",
   subtitle:
     "形が同じで大きさのちがう図形——対応する辺の比はすべて等しく、角はそのまま。合同条件の「等しい」を「比が等しい」にゆるめた $3$ つの相似条件で、直角三角形の中に隠れた相似を見つけ、直接は測れない高さを出すまで $10$ 問。",
@@ -63,7 +64,8 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$AB:DE=2:5$ なので $6:DE=2:5$。外側どうしの積＝内側どうしの積から $2\\times DE=6\\times 5=30$、$DE=15$。答えは $15$ cm。言いかえると、$\\triangle DEF$ は $\\triangle ABC$ を $\\dfrac{5}{2}$ 倍に拡大した形で、$6\\times\\dfrac{5}{2}=15$。小6 の「拡大図」と同じ考え方——形が同じなら、対応する辺はどれも同じ倍率でのびる。では、どの辺とどの角がそろえば「形が同じ」と言い切れるのか？——それがこの系列のテーマ。",
+          text: "$AB:DE=2:5$ なので $6:DE=2:5$。外側どうしの積＝内側どうしの積から $2\\times DE=6\\times 5=30$、$DE=15$。答えは $15$ cm。図の赤い目もり（$1$ つ $3$ cm）で見ると、AB は $2$ つ分、DE は $5$ つ分。言いかえると、$\\triangle DEF$ は $\\triangle ABC$ を $\\dfrac{5}{2}$ 倍に拡大した形で、$6\\times\\dfrac{5}{2}=15$。小6 の「拡大図」と同じ考え方——形が同じなら、対応する辺はどれも同じ倍率でのびる。では、どの辺とどの角がそろえば「形が同じ」と言い切れるのか？——それがこの系列のテーマ。",
+          figure: "<<MGH_39_1>>",
         },
       ],
       formulaPreview: "AB : DE = 2 : 5 → 6 : DE = 2 : 5 → DE = 15",
@@ -73,7 +75,7 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
       id: "step2",
       position: 2,
       questionText:
-        "前題と同じ $\\triangle ABC\\backsim\\triangle DEF$（相似比 $2:5$）で、$\\angle B=48°$ のとき、$\\angle E$ は何度でしょう？",
+        "図の $\\triangle ABC$ と $\\triangle DEF$ は $\\triangle ABC\\backsim\\triangle DEF$ で、相似比は $2:5$ です。$\\angle B=48°$ のとき、$\\angle E$ は何度でしょう？",
       answer: 48,
       unit: "°",
       unknownLabel: "∠E の大きさ",
@@ -90,10 +92,12 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\angle B$ と $\\angle E$ は対応する角。拡大・縮小しても角の開き方は変わらないので、$\\angle E=\\angle B=48°$。答えは $48$ 度。$48\\times\\dfrac{5}{2}$ としてしまうのは誤り——相似比がかかるのは長さだけ。相似な図形では、対応する辺の比はすべて等しく、対応する角はそれぞれ等しい。",
+          text: "$\\angle B$ と $\\angle E$ は対応する角。図のように $\\triangle ABC$ を E の角に重ねるとぴったり合う——拡大・縮小しても角の開き方は変わらないので、$\\angle E=\\angle B=48°$。答えは $48$ 度。$48\\times\\dfrac{5}{2}$ としてしまうのは誤り——相似比がかかるのは長さだけ。相似な図形では、対応する辺の比はすべて等しく、対応する角はそれぞれ等しい。",
+          figure: "<<MGH_39_2>>",
         },
       ],
       formulaPreview: "対応する角は等しい → ∠E = ∠B = 48°",
+      figureMarker: "<<MGS_39_2>>",
     },
     {
       id: "step3",
@@ -117,10 +121,13 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$DE\\div AB=15\\div 6=\\dfrac{5}{2}$。答えは $\\dfrac{5}{2}$ 倍。相似比で書けば $AB:DE=6:15=2:5$ で、Step 1 の相似比に戻った。対応する $1$ 組の辺がわかれば相似比が決まり、相似比が決まれば、ほかの辺は全部それで決まる。",
+          text: "図のように DE の上に AB をならべると、$2$ つ分と半分。式では $DE\\div AB=15\\div 6=\\dfrac{5}{2}$。答えは $\\dfrac{5}{2}$ 倍。相似比で書けば $AB:DE=6:15=2:5$ で、Step 1 の相似比に戻った。対応する $1$ 組の辺がわかれば相似比が決まり、相似比が決まれば、ほかの辺は全部それで決まる。",
+          figure: "<<MGH_39_3>>",
         },
       ],
       formulaPreview: "15 ÷ 6 = 5/2 → AB : DE = 2 : 5",
+      figureMarker: "<<MGS_39_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -144,7 +151,8 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\triangle ABC$ と $\\triangle HBA$ で、$\\angle B$ は共通、$\\angle BAC=\\angle BHA=90°$。$2$ 組の角がそれぞれ等しいので $\\triangle ABC\\backsim\\triangle HBA$（A と H、B と B、C と A が対応）。対応する辺の比から $AB:HB=BC:BA$、つまり $6:BH=10:6$。$10\\times BH=36$ で $BH=\\dfrac{18}{5}$。答えは $\\dfrac{18}{5}$ cm。$2$ 組の角が等しいと、残りの角も等しくなる（三角形の角の和は $180°$）。だから辺の比を $1$ つも測らずに、角だけで相似が言えた。相似な三角形は、図の中に隠れていることがある——見つけるのは角から。",
+          text: "$\\triangle ABC$ と $\\triangle HBA$ で、$\\angle B$ は共通、$\\angle BAC=\\angle BHA=90°$。$2$ 組の角がそれぞれ等しいので $\\triangle ABC\\backsim\\triangle HBA$（A と H、B と B、C と A が対応）。図の下の段は、この $2$ つを抜き出して同じ向きにそろえたもの。同じ色の辺が対応するので $AB:HB=BC:BA$、つまり $6:BH=10:6$。$10\\times BH=36$ で $BH=\\dfrac{18}{5}$。答えは $\\dfrac{18}{5}$ cm。$2$ 組の角が等しいと、残りの角も等しくなる（三角形の角の和は $180°$）。だから辺の比を $1$ つも測らずに、角だけで相似が言えた。相似な三角形は、図の中に隠れていることがある——見つけるのは角から。",
+          figure: "<<MGH_39_4>>",
         },
       ],
       formulaPreview: "∠B 共通・∠BAC = ∠BHA = 90° → △ABC ∽ △HBA → 6 : BH = 10 : 6 → BH = 18/5",
@@ -171,10 +179,13 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$AD:AC=4:8=1:2$、$AE:AB=5:10=1:2$。$\\angle A$ は共通。$2$ 組の辺の比とその間の角がそれぞれ等しいので、$\\triangle ADE\\backsim\\triangle ACB$（A と A、D と C、E と B が対応）。相似比は $1:2$ なので $DE:CB=1:2$、$DE=12\\div 2=6$。答えは $6$ cm。よくある誤りは、D が AB 上にあるからと $AD$ と $AB$ を対応させ、$DE=12\\times\\dfrac{4}{10}=\\dfrac{24}{5}$ とすること。$AD:AB=4:10$ と $AE:AC=5:8$ は等しくないので、その組では相似にならない。対応は「どの辺の上にあるか」ではなく、比が等しい組で決まる——このとき三角形は裏返った向きで重なる。",
+          text: "$AD:AC=4:8=1:2$、$AE:AB=5:10=1:2$。$\\angle A$ は共通。$2$ 組の辺の比とその間の角がそれぞれ等しいので、$\\triangle ADE\\backsim\\triangle ACB$（A と A、D と C、E と B が対応）。図の下の段のように同じ向きにそろえると、同じ色の辺が対応する。相似比は $1:2$ なので $DE:CB=1:2$、$DE=12\\div 2=6$。答えは $6$ cm。よくある誤りは、D が AB 上にあるからと $AD$ と $AB$ を対応させ、$DE=12\\times\\dfrac{4}{10}=\\dfrac{24}{5}$ とすること。$AD:AB=4:10$ と $AE:AC=5:8$ は等しくないので、その組では相似にならない。対応は「どの辺の上にあるか」ではなく、比が等しい組で決まる——このとき三角形は裏返った向きで重なる。",
+          figure: "<<MGH_39_5>>",
         },
       ],
       formulaPreview: "AD : AC = AE : AB = 1 : 2、∠A 共通 → △ADE ∽ △ACB → DE = 12 ÷ 2 = 6",
+      figureMarker: "<<MGS_39_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -198,10 +209,13 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "相似な三角形では、短い辺には短い辺が、長い辺には長い辺が対応する（どの辺も同じ倍率でのびるので、長さの順は変わらない）。相似比は $4:10=2:5$。いちばん長い辺は $7\\times\\dfrac{5}{2}=\\dfrac{35}{2}$。答えは $\\dfrac{35}{2}$ cm。もう $1$ つの辺は $6\\times\\dfrac{5}{2}=15$ cm。$3$ 組の辺の比 $4:10=6:15=7:\\dfrac{35}{2}$ がすべて等しい——これが $1$ つめの相似条件。",
+          text: "相似な三角形では、短い辺には短い辺が、長い辺には長い辺が対応する（図の同じ色の辺）。どの辺も同じ倍率でのびるので、長さの順は変わらない。相似比は $4:10=2:5$。いちばん長い辺は $7\\times\\dfrac{5}{2}=\\dfrac{35}{2}$。答えは $\\dfrac{35}{2}$ cm。もう $1$ つの辺は $6\\times\\dfrac{5}{2}=15$ cm。$3$ 組の辺の比 $4:10=6:15=7:\\dfrac{35}{2}$ がすべて等しい——これが $1$ つめの相似条件。",
+          figure: "<<MGH_39_6>>",
         },
       ],
       formulaPreview: "4 : 10 = 7 : x → x = 35/2",
+      figureMarker: "<<MGS_39_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -224,16 +238,19 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\triangle ABD$ と $\\triangle ACB$ で、$\\angle ABD=\\angle ACB$（仮定）、$\\angle A$ は共通。$2$ 組の角がそれぞれ等しいので $\\triangle ABD\\backsim\\triangle ACB$（A と A、B と C、D と B が対応）。対応する辺の比から $AB:AC=AD:AB$、つまり $12:18=AD:12$。$18\\times AD=144$ で $AD=8$。答えは $8$ cm。Step 4 の「$1$ つの角が共通」と Step 5 の「対応が入れかわる」が、$1$ 問に重なっている。大きい三角形 ABC と、その中の小さい三角形 ABD は、共通の角 A をもとに裏返って重なる。",
+          text: "$\\triangle ABD$ と $\\triangle ACB$ で、$\\angle ABD=\\angle ACB$（仮定）、$\\angle A$ は共通。$2$ 組の角がそれぞれ等しいので $\\triangle ABD\\backsim\\triangle ACB$（A と A、B と C、D と B が対応）。図の下の段で、赤い辺どうし、青い辺どうしが対応するので $AB:AC=AD:AB$、つまり $12:18=AD:12$。$18\\times AD=144$ で $AD=8$。答えは $8$ cm。Step 4 の「$1$ つの角が共通」と Step 5 の「対応が入れかわる」が、$1$ 問に重なっている。大きい三角形 ABC と、その中の小さい三角形 ABD は、共通の角 A をもとに裏返って重なる。",
+          figure: "<<MGH_39_7>>",
         },
       ],
       formulaPreview: "∠ABD = ∠C・∠A 共通 → △ABD ∽ △ACB → 12 : 18 = AD : 12 → AD = 8",
+      figureMarker: "<<MGS_39_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
       position: 8,
       questionText:
-        "前題と同じ形の図（辺 AC 上の点 D で $\\angle ABD=\\angle C$）で、今度は $AD=5$ cm、$DC=15$ cm です。$AB$ は何 cm でしょう？",
+        "図のように、$\\triangle ABC$ の辺 AC 上に点 D があり、$\\angle ABD=\\angle C$ です。$AD=5$ cm、$DC=15$ cm のとき、$AB$ は何 cm でしょう？",
       answer: 10,
       unit: "cm",
       unknownLabel: "AB の長さ",
@@ -250,10 +267,12 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ相似 $\\triangle ABD\\backsim\\triangle ACB$ から $AB:AC=AD:AB$。$AC=AD+DC=5+15=20$。$AB\\times AB=AD\\times AC=5\\times 20=100$。$2$ 乗して $100$ になる正の数は $10$ なので $AB=10$。答えは $10$ cm。比例式を「外側の積＝内側の積」に直すと、$AB$ が $2$ 回出てくる——$AB^2=AD\\times AC$。共通の角をもつこの形では、$AB$ の $2$ 乗が、$AD$ と $AC$ の積に等しい。",
+          text: "前題と同じ相似 $\\triangle ABD\\backsim\\triangle ACB$ から、図の下の段の赤い辺どうし、青い辺どうしの比をとって $AB:AC=AD:AB$。$AC=AD+DC=5+15=20$。$AB\\times AB=AD\\times AC=5\\times 20=100$。$2$ 乗して $100$ になる正の数は $10$ なので $AB=10$。答えは $10$ cm。比例式を「外側の積＝内側の積」に直すと、$AB$ が $2$ 回出てくる——$AB^2=AD\\times AC$。共通の角をもつこの形では、$AB$ の $2$ 乗が、$AD$ と $AC$ の積に等しい。",
+          figure: "<<MGH_39_8>>",
         },
       ],
       formulaPreview: "AB : AC = AD : AB → AB² = 5 × 20 = 100 → AB = 10",
+      figureMarker: "<<MGS_39_8>>",
     },
     {
       id: "step9",
@@ -276,10 +295,13 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$OA'=3\\times OA=12$ cm。A′ は O から見て A と同じ側にあるので、$AA'=OA'-OA=12-4=8$。答えは $8$ cm。$12$ と答えてしまうのは、$OA'$ と $AA'$ の取りちがえ。このように、対応する点を結ぶ直線がすべて $1$ 点 O を通り、O から対応する点までの距離の比がすべて等しいとき、$2$ つの図形は相似の位置にあるといい、O を相似の中心という。$OA:OA'=1:3$ は、相似比そのもの。",
+          text: "$OA'=3\\times OA=12$ cm。A′ は O から見て A と同じ側にあるので、$AA'=OA'-OA=12-4=8$（図の赤い部分）。答えは $8$ cm。$12$ と答えてしまうのは、$OA'$ と $AA'$ の取りちがえ。このように、対応する点を結ぶ直線がすべて $1$ 点 O を通り、O から対応する点までの距離の比がすべて等しいとき、$2$ つの図形は相似の位置にあるといい、O を相似の中心という。$OA:OA'=1:3$ は、相似比そのもの。",
+          figure: "<<MGH_39_9>>",
         },
       ],
       formulaPreview: "OA' = 3 × 4 = 12 → AA' = 12 − 4 = 8",
+      figureMarker: "<<MGS_39_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -302,7 +324,8 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\triangle ACH$ と $\\triangle CBH$ で、$\\angle AHC=\\angle CHB=90°$。$\\angle ACH=90°-\\angle A$、$\\angle B=90°-\\angle A$ なので $\\angle ACH=\\angle CBH$。$2$ 組の角が等しいので $\\triangle ACH\\backsim\\triangle CBH$（A と C、C と B、H と H が対応）。対応する辺の比から $AH:CH=CH:BH$、つまり $4:CH=CH:9$。$CH\\times CH=4\\times 9=36$ で $CH=6$。答えは $6$ cm。素朴に「AH と HB のまん中くらい」と $\\dfrac{4+9}{2}=6.5$ と見積もると外れる。CH は $2$ 乗が $AH\\times HB$ になる長さ。直接は測れない高さも、隠れた $2$ つの相似が教えてくれた——大きさのちがう $3$ つの三角形 ABC・ACH・CBH は、どれも同じ形。",
+          text: "$\\triangle ACH$ と $\\triangle CBH$ で、$\\angle AHC=\\angle CHB=90°$。$\\angle ACH=90°-\\angle A$、$\\angle B=90°-\\angle A$ なので $\\angle ACH=\\angle CBH$。$2$ 組の角が等しいので（残りの角も等しく、図の $1$ 本の弧がその $\\angle\\mathrm{A}$ と $\\angle\\mathrm{BCH}$）、 $\\triangle ACH\\backsim\\triangle CBH$（A と C、C と B、H と H が対応）。図の下の段で、赤い辺どうし、青い辺どうしが対応するので $AH:CH=CH:BH$、つまり $4:CH=CH:9$。$CH\\times CH=4\\times 9=36$ で $CH=6$。答えは $6$ cm。素朴に「AH と HB のまん中くらい」と $\\dfrac{4+9}{2}=6.5$ と見積もると外れる。CH は $2$ 乗が $AH\\times HB$ になる長さ。直接は測れない高さも、隠れた $2$ つの相似が教えてくれた——大きさのちがう $3$ つの三角形 ABC・ACH・CBH は、どれも同じ形。",
+          figure: "<<MGH_39_10>>",
         },
       ],
       formulaPreview: "△ACH ∽ △CBH → 4 : CH = CH : 9 → CH² = 36 → CH = 6",

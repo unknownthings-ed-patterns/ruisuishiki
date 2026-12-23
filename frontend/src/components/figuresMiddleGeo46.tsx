@@ -69,7 +69,7 @@ export function Ms46Equilateral() {
   const H = P(3, 0);
   return (
     <svg
-      viewBox="0 0 360 260"
+      viewBox="0 0 360 284"
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
@@ -84,9 +84,12 @@ export function Ms46Equilateral() {
       <Dot p={H} label="H" dy={20} />
       <EdgeLabel a={B} b={A} d={-16} text="6 cm" />
       <EdgeLabel a={A} b={C} d={-16} text="6 cm" />
-      <text x={(B[0] + H[0]) / 2} y={oy + 20} fontSize="13" fill={STROKE} textAnchor="middle">6 cm</text>
+      <line x1={B[0]} y1={oy + 28} x2={C[0]} y2={oy + 28} stroke={MUTED} strokeWidth="1" />
+      <line x1={B[0]} y1={oy + 24} x2={B[0]} y2={oy + 32} stroke={MUTED} strokeWidth="1" />
+      <line x1={C[0]} y1={oy + 24} x2={C[0]} y2={oy + 32} stroke={MUTED} strokeWidth="1" />
+      <text x={H[0]} y={oy + 44} fontSize="13" fill={STROKE} textAnchor="middle">6 cm</text>
       <text x={A[0] + 14} y={(A[1] + H[1]) / 2 + 5} fontSize="16" fill={ACCENT} fontWeight="700">?</text>
-      <text x={180} y={250} fontSize="11" fill={MUTED} textAnchor="middle">1 辺 6 cm の正三角形。高さ AH は何 cm？</text>
+      <text x={180} y={276} fontSize="11" fill={MUTED} textAnchor="middle">1 辺 6 cm の正三角形。高さ AH は何 cm？</text>
     </svg>
   );
 }
