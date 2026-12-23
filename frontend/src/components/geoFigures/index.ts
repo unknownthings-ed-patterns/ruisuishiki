@@ -72,6 +72,19 @@ import { FIGURES as H_ADV_LOCUS } from "./high_adv_locus";
 import { FIGURES as H_ADV_PARAMETRIC } from "./high_adv_parametric";
 import { FIGURES as H_ADV_REGION } from "./high_adv_region";
 import { FIGURES as H_ADV_LINEAR_PROGRAMMING } from "./high_adv_linear_programming";
+import { FIGURES as H_VEC_QUANTITY } from "./high_vec_quantity";
+import { FIGURES as H_VEC_TRANSFORM } from "./high_vec_transform";
+import { FIGURES as H_VEC_DIVISION } from "./high_vec_division";
+import { FIGURES as H_VEC_INDEPENDENT } from "./high_vec_independent";
+import { FIGURES as H_VEC_POSITION } from "./high_vec_position";
+import { FIGURES as H_VEC_DOT } from "./high_vec_dot";
+import { FIGURES as H_VEC_MEASURE } from "./high_vec_measure";
+import { FIGURES as H_VEC_COMPONENT } from "./high_vec_component";
+import { FIGURES as H_VEC_LINE } from "./high_vec_line";
+import { FIGURES as H_VEC_SPACE } from "./high_vec_space";
+import { FIGURES as H_VEC_COPLANAR } from "./high_vec_coplanar";
+import { FIGURES as H_VEC_SPACE_COORD } from "./high_vec_space_coord";
+import { FIGURES as H_VEC_SPACE_LINE } from "./high_vec_space_line";
 
 export const GEO_FIGURES: Record<string, () => ReactElement> = {
   ...MG_STEP_FIGURES,
@@ -142,4 +155,17 @@ export const GEO_FIGURES: Record<string, () => ReactElement> = {
   ...H_ADV_PARAMETRIC,
   ...H_ADV_REGION,
   ...H_ADV_LINEAR_PROGRAMMING,
+  ...H_VEC_QUANTITY,
+  ...H_VEC_TRANSFORM,
+  ...H_VEC_DIVISION,
+  ...H_VEC_INDEPENDENT,
+  ...H_VEC_POSITION,
+  ...H_VEC_DOT,
+  ...H_VEC_MEASURE,
+  ...H_VEC_COMPONENT,
+  ...H_VEC_LINE,
+  ...H_VEC_SPACE,
+  ...H_VEC_COPLANAR,
+  ...H_VEC_SPACE_COORD,
+  ...H_VEC_SPACE_LINE,
 };

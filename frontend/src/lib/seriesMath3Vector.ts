@@ -31,6 +31,7 @@ import type { LearnerSeries } from "./types";
  *  山場 step10 は a−b の向き（b の終点から a の終点へ）を、格子の 5 組で確かめる。 */
 export const M3V_QUANTITY_SERIES: LearnerSeries = {
   id: "math3_vec_quantity_01",
+  showComparedFigure: true,
   title: "ベクトルという量（向きと大きさだけを取り出す）",
   subtitle:
     "数Ⅲ・C ベクトルより — 矢印から「向き」と「大きさ」だけを取り出して、置いてある場所を忘れる。タイルの上で数える入口から、$\\vec{a}-\\vec{b}$ の向きを体で確かめる山場まで $10$ 問。",
@@ -62,7 +63,8 @@ export const M3V_QUANTITY_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "P から Q へは、$\\vec{a}$ の向きに $3$ 枚、$\\vec{b}$ の向きに $2$ 枚進むと着きます。だから $\\overrightarrow{PQ} = 3\\vec{a} + 2\\vec{b}$、つまり $s = 3$。このとき道順は何通りもあって（先に $\\vec{b}$ の向きに $2$ 枚進んでから $\\vec{a}$ の向きに $3$ 枚でも同じ Q に着く）、どの道順でも $\\vec{a}$ は $3$ 枚、$\\vec{b}$ は $2$ 枚です。中心の問いへの最初の部分回答がここ：**矢印は「$\\vec{a}$ 何枚・$\\vec{b}$ 何枚」という $2$ つの数で言い表せる**——場所ではなく、進み方で。",
+          text: "図の赤い道のように、P から Q へは、$\\vec{a}$ の向きに $3$ 枚、$\\vec{b}$ の向きに $2$ 枚進むと着きます。だから $\\overrightarrow{PQ} = 3\\vec{a} + 2\\vec{b}$、つまり $s = 3$。このとき道順は何通りもあって（図の青い点線のように、先に $\\vec{b}$ の向きに $2$ 枚進んでから $\\vec{a}$ の向きに $3$ 枚でも同じ Q に着く）、どの道順でも $\\vec{a}$ は $3$ 枚、$\\vec{b}$ は $2$ 枚です。中心の問いへの最初の部分回答がここ：**矢印は「$\\vec{a}$ 何枚・$\\vec{b}$ 何枚」という $2$ つの数で言い表せる**——場所ではなく、進み方で。",
+          figure: "<<HGH_math3_vec_quantity_01_1>>",
         },
       ],
       formulaPreview: "PQ = 3a + 2b（a の向きに 3 枚・b の向きに 2 枚）",
@@ -72,7 +74,7 @@ export const M3V_QUANTITY_SERIES: LearnerSeries = {
       id: "step2",
       position: 2,
       questionText:
-        "同じ床の上で、Q から $\\vec{a}$ の向きに $1$ 枚ぶん**戻り**、さらに $\\vec{b}$ の向きに $5$ 枚ぶん**戻った**点を R とします。\n\n$\\overrightarrow{PR} = s\\vec{a} + t\\vec{b}$ と書くとき、**$t$ の値**を求めましょう。",
+        "平行四辺形のタイルを敷きつめた床があります。タイル $1$ 枚ぶんの $2$ つの辺に沿った矢印を $\\vec{a}$、$\\vec{b}$ とします（図）。\n\n床の上の点 P から、$\\vec{a}$ の向きに $3$ 枚、$\\vec{b}$ の向きに $2$ 枚進んだ点が Q です。Q から $\\vec{a}$ の向きに $1$ 枚ぶん**戻り**、さらに $\\vec{b}$ の向きに $5$ 枚ぶん**戻った**点を R とします。\n\n$\\overrightarrow{PR} = s\\vec{a} + t\\vec{b}$ と書くとき、**$t$ の値**を求めましょう。",
       answer: -3,
       unit: "",
       unknownLabel: "$t$",
@@ -89,16 +91,18 @@ export const M3V_QUANTITY_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で $\\overrightarrow{PQ} = 3\\vec{a} + 2\\vec{b}$ でした。Q から R へは $\\vec{a}$ を $1$ 枚戻り $\\vec{b}$ を $5$ 枚戻るので、$\\overrightarrow{QR} = -\\vec{a} - 5\\vec{b}$（戻るは負の枚数）。P から R へは「P → Q → R」とつなげばよいので、$\\overrightarrow{PR} = \\overrightarrow{PQ} + \\overrightarrow{QR} = (3-1)\\vec{a} + (2-5)\\vec{b} = 2\\vec{a} - 3\\vec{b}$。よって $t = -3$。中心の問いへの部分回答：**矢印をつなぐことは、枚数を足すこと**でした。戻る動きは負の数として、同じ足し算に乗ります。",
+          text: "前題で $\\overrightarrow{PQ} = 3\\vec{a} + 2\\vec{b}$ でした。図の赤い $2$ 本が、Q から R への道です。$\\vec{a}$ を $1$ 枚戻り $\\vec{b}$ を $5$ 枚戻るので、$\\overrightarrow{QR} = -\\vec{a} - 5\\vec{b}$（戻るは負の枚数）。P から R へは「P → Q → R」とつなげばよいので、$\\overrightarrow{PR} = \\overrightarrow{PQ} + \\overrightarrow{QR} = (3-1)\\vec{a} + (2-5)\\vec{b} = 2\\vec{a} - 3\\vec{b}$。よって $t = -3$。中心の問いへの部分回答：**矢印をつなぐことは、枚数を足すこと**でした。戻る動きは負の数として、同じ足し算に乗ります。",
+          figure: "<<HGH_math3_vec_quantity_01_2>>",
         },
       ],
       formulaPreview: "PR = PQ + QR = (3−1)a + (2−5)b = 2a − 3b",
+      figureMarker: "<<HGS_math3_vec_quantity_01_2>>",
     },
     {
       id: "step3",
       position: 3,
       questionText:
-        "こんどは向きを入れかえます。R から P へ向かう矢印 $\\overrightarrow{RP}$ を $\\overrightarrow{RP} = s\\vec{a} + t\\vec{b}$ と書くとき、**$s$ の値**を求めましょう。",
+        "平行四辺形のタイルを敷きつめた床があります。タイル $1$ 枚ぶんの $2$ つの辺に沿った矢印を $\\vec{a}$、$\\vec{b}$ とします（図）。\n\n床の上の点 P から、$\\vec{a}$ の向きに $2$ 枚進み、$\\vec{b}$ の向きに $3$ 枚戻った点が R です。こんどは向きを入れかえて、R から P へ向かう矢印 $\\overrightarrow{RP}$ を $\\overrightarrow{RP} = s\\vec{a} + t\\vec{b}$ と書くとき、**$s$ の値**を求めましょう。",
       answer: -2,
       unit: "",
       unknownLabel: "$s$",
@@ -115,10 +119,12 @@ export const M3V_QUANTITY_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で $\\overrightarrow{PR} = 2\\vec{a} - 3\\vec{b}$ でした。R から P へは、この道を逆向きにたどればよく、$\\vec{a}$ の向きに $2$ 枚**戻り**、$\\vec{b}$ の向きに $3$ 枚**進む**ので $\\overrightarrow{RP} = -2\\vec{a} + 3\\vec{b}$。よって $s = -2$。始点と終点を入れかえた矢印は、大きさが同じで向きが反対——これを [逆ベクトル] といい、$\\overrightarrow{RP} = -\\overrightarrow{PR}$ と書きます。中心の問いへの部分回答：**向きを反対にすることは、枚数の符号をひっくり返すこと**。矢印の操作が、また $1$ つ数の操作に翻訳されました。",
+          text: "前題で $\\overrightarrow{PR} = 2\\vec{a} - 3\\vec{b}$ でした。R から P へは、この道を逆向きにたどります。図の赤い $2$ 本のように、$\\vec{a}$ の向きに $2$ 枚**戻り**、$\\vec{b}$ の向きに $3$ 枚**進む**ので $\\overrightarrow{RP} = -2\\vec{a} + 3\\vec{b}$。よって $s = -2$。始点と終点を入れかえた矢印は、大きさが同じで向きが反対——これを [逆ベクトル] といい、$\\overrightarrow{RP} = -\\overrightarrow{PR}$ と書きます。中心の問いへの部分回答：**向きを反対にすることは、枚数の符号をひっくり返すこと**。矢印の操作が、また $1$ つ数の操作に翻訳されました。",
+          figure: "<<HGH_math3_vec_quantity_01_3>>",
         },
       ],
       formulaPreview: "RP = −PR = −(2a − 3b) = −2a + 3b",
+      figureMarker: "<<HGS_math3_vec_quantity_01_3>>",
     },
     {
       id: "step4",
@@ -194,7 +200,8 @@ export const M3V_QUANTITY_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 1 で $\\overrightarrow{PQ} = 3\\vec{a} + 2\\vec{b}$ でした。矢印を「$\\vec{a}$ 何枚・$\\vec{b}$ 何枚」で言い表すとき、始点がどこかは一度も使っていません。だから**向きと大きさが同じなら、置いてある場所が違っても同じベクトル**です。①〜⑤を数えると、③と⑤は $3\\vec{a} + 2\\vec{b}$ で $\\overrightarrow{PQ}$ と等しい。①は $-3\\vec{a} - 2\\vec{b}$ で、長さは同じでも**向きが反対**（逆ベクトル）なので等しくない。②は $6\\vec{a} + 4\\vec{b}$ で、向きは同じでも長さが $2$ 倍。④は $2\\vec{a} + 3\\vec{b}$ で向きが違う。等しいのは **$2$ 本**です。\n\n**やってしまいがちな誤り**：「同じ場所にないから別のもの」と考えること。ベクトルは、向きと大きさを取り出したあとの「概念」で、場所は最初から持っていません。公園の広さを「野球場 $3$ 個分」と言うとき、公園が野球場と同じ場所にあるとは誰も思わないのと同じです。\n\n中心の問いへの部分回答：**「同じ」とは、向きと大きさが同じこと**。場所を忘れたからこそ、矢印は足したり何倍かしたりできる相手になったのです。",
+          text: "step 1 で $\\overrightarrow{PQ} = 3\\vec{a} + 2\\vec{b}$ でした。矢印を「$\\vec{a}$ 何枚・$\\vec{b}$ 何枚」で言い表すとき、始点がどこかは一度も使っていません。だから**向きと大きさが同じなら、置いてある場所が違っても同じベクトル**です。図の赤い階段は、横が $\\vec{a}$ の枚数、斜めが $\\vec{b}$ の枚数です。①〜⑤を数えると、③と⑤は $\\overrightarrow{PQ}$ と同じ階段になり、 $3\\vec{a} + 2\\vec{b}$ で $\\overrightarrow{PQ}$ と等しい。①は $-3\\vec{a} - 2\\vec{b}$ で、長さは同じでも**向きが反対**（逆ベクトル）なので等しくない。②は $6\\vec{a} + 4\\vec{b}$ で、向きは同じでも長さが $2$ 倍。④は $2\\vec{a} + 3\\vec{b}$ で向きが違う。等しいのは **$2$ 本**です。\n\n**やってしまいがちな誤り**：「同じ場所にないから別のもの」と考えること。ベクトルは、向きと大きさを取り出したあとの「概念」で、場所は最初から持っていません。公園の広さを「野球場 $3$ 個分」と言うとき、公園が野球場と同じ場所にあるとは誰も思わないのと同じです。\n\n中心の問いへの部分回答：**「同じ」とは、向きと大きさが同じこと**。場所を忘れたからこそ、矢印は足したり何倍かしたりできる相手になったのです。",
+          figure: "<<HGH_math3_vec_quantity_01_6>>",
         },
       ],
       formulaPreview: "① −3a−2b（逆向き）② 6a+4b（2 倍）③ 3a+2b ✓ ④ 2a+3b ⑤ 3a+2b ✓　等しいのは 2 本",
@@ -222,7 +229,8 @@ export const M3V_QUANTITY_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 4 と同じように整理すると $\\vec{u} + k\\vec{v} = (6 - 4k)\\vec{a} + (-9 + 6k)\\vec{b}$。これが零ベクトルになるには、$\\vec{a}$ の枚数も $\\vec{b}$ の枚数も $0$ でなければなりません。$6 - 4k = 0$ から $k = \\dfrac{3}{2}$、$-9 + 6k = 0$ からも $k = \\dfrac{3}{2}$——$2$ つの条件が同じ $k$ を指しています。だから $k = \\dfrac{3}{2}$。もし $2$ つの条件が別の $k$ を指したら、どんな $k$ でも零ベクトルにはなりません。今回そろったのは、$\\vec{u}$ と $\\vec{v}$ が**同じ直線の上に乗る**（$\\vec{u} = -\\dfrac{3}{2}\\vec{v}$）矢印だったからです。中心の問いへの部分回答：**「消える」という図形の出来事も、枚数がそろって $0$ になるという数の条件に翻訳できる**。",
+          text: "step 4 と同じように整理すると $\\vec{u} + k\\vec{v} = (6 - 4k)\\vec{a} + (-9 + 6k)\\vec{b}$。これが零ベクトルになるには、$\\vec{a}$ の枚数も $\\vec{b}$ の枚数も $0$ でなければなりません。$6 - 4k = 0$ から $k = \\dfrac{3}{2}$、$-9 + 6k = 0$ からも $k = \\dfrac{3}{2}$——$2$ つの条件が同じ $k$ を指しています。だから $k = \\dfrac{3}{2}$。もし $2$ つの条件が別の $k$ を指したら、どんな $k$ でも零ベクトルにはなりません。図でいえば、$\\vec{u}$ の先から赤い $\\vec{v}$ を $\\dfrac{3}{2}$ 本つなぐと、ちょうど出発点に戻ります。今回そろったのは、$\\vec{u}$ と $\\vec{v}$ が**同じ直線の上に乗る**（$\\vec{u} = -\\dfrac{3}{2}\\vec{v}$）矢印だったからです。中心の問いへの部分回答：**「消える」という図形の出来事も、枚数がそろって $0$ になるという数の条件に翻訳できる**。",
+          figure: "<<HGH_math3_vec_quantity_01_7>>",
         },
       ],
       formulaPreview: "u + kv = (6−4k)a + (−9+6k)b = 0 ⟺ k = 3/2（両方の枚数が同時に 0）",
@@ -249,7 +257,8 @@ export const M3V_QUANTITY_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ整理で $\\vec{u} + k\\vec{w} = (6 + 4k)\\vec{a} + (-9 + k)\\vec{b}$。「$\\vec{a}$ を含まない」は $\\vec{a}$ の枚数が $0$ ということなので $6 + 4k = 0$、$k = -\\dfrac{3}{2}$。このとき $\\vec{b}$ の枚数は $-9 - \\dfrac{3}{2} = -\\dfrac{21}{2}$ で、$\\vec{u} + k\\vec{w} = -\\dfrac{21}{2}\\vec{b}$ と $\\vec{b}$ の向きだけを向きます（$0$ でなくてよい）。前題は $2$ つの枚数を同時に $0$ にする話、今度は $1$ つだけ——条件の数が減ったぶん、$\\vec{b}$ の枚数は自由です。中心の問いへの部分回答：**「この向きの成分を消す」も枚数の条件 $1$ つ**。矢印を数で扱えるようになると、こういう調整が式 $1$ 本でできます。",
+          text: "前題と同じ整理で $\\vec{u} + k\\vec{w} = (6 + 4k)\\vec{a} + (-9 + k)\\vec{b}$。「$\\vec{a}$ を含まない」は $\\vec{a}$ の枚数が $0$ ということなので $6 + 4k = 0$、$k = -\\dfrac{3}{2}$。このとき $\\vec{b}$ の枚数は $-9 - \\dfrac{3}{2} = -\\dfrac{21}{2}$ で、$\\vec{u} + k\\vec{w} = -\\dfrac{21}{2}\\vec{b}$ と $\\vec{b}$ の向きだけを向きます（$0$ でなくてよい）。図では、$\\vec{u}$ の先に赤い $-\\dfrac{3}{2}\\vec{w}$ をつなぐと、点線（$\\vec{b}$ の向きの直線）の上に着いています。前題は $2$ つの枚数を同時に $0$ にする話、今度は $1$ つだけ——条件の数が減ったぶん、$\\vec{b}$ の枚数は自由です。中心の問いへの部分回答：**「この向きの成分を消す」も枚数の条件 $1$ つ**。矢印を数で扱えるようになると、こういう調整が式 $1$ 本でできます。",
+          figure: "<<HGH_math3_vec_quantity_01_8>>",
         },
       ],
       formulaPreview: "u + kw = (6+4k)a + (−9+k)b、a の枚数 6+4k = 0 より k = −3/2",
@@ -276,10 +285,13 @@ export const M3V_QUANTITY_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 2 の「寄り道してつなぐ」をそのまま使います。まず M は対角線 AC の真ん中なので $\\overrightarrow{AM} = \\dfrac{1}{2}\\overrightarrow{AC} = \\dfrac{1}{2}(\\vec{a} + \\vec{b})$。E は C から D の向きへ辺 CD の $\\dfrac{1}{3}$ だけ進んだ点で、$\\overrightarrow{CD} = -\\vec{a}$ だから $\\overrightarrow{CE} = -\\dfrac{1}{3}\\vec{a}$。寄り道して $\\overrightarrow{ME} = \\overrightarrow{MC} + \\overrightarrow{CE} = \\dfrac{1}{2}(\\vec{a} + \\vec{b}) - \\dfrac{1}{3}\\vec{a} = \\dfrac{1}{6}\\vec{a} + \\dfrac{1}{2}\\vec{b}$。よって $s = \\dfrac{1}{6}$。\n\n**別の道でも同じ答えに着きます**：$\\overrightarrow{AE} = \\overrightarrow{AD} + \\overrightarrow{DE} = \\vec{b} + \\dfrac{2}{3}\\vec{a}$ と出しておいて、$\\overrightarrow{ME} = \\overrightarrow{AE} - \\overrightarrow{AM} = \\dfrac{2}{3}\\vec{a} + \\vec{b} - \\dfrac{1}{2}\\vec{a} - \\dfrac{1}{2}\\vec{b} = \\dfrac{1}{6}\\vec{a} + \\dfrac{1}{2}\\vec{b}$。寄り道の道と、始点をそろえて引く道が合流しました。中心の問いへの部分回答：**図形の中の点も、$\\vec{a}$ と $\\vec{b}$ の枚数で言い表せる**。平行四辺形の性質（対角線が互いを二等分する）が、$\\dfrac{1}{2}$ という枚数に翻訳されています。",
+          text: "step 2 の「寄り道してつなぐ」をそのまま使います。図の赤い $2$ 本、M から C へ、C から E へという道です。まず M は対角線 AC の真ん中なので $\\overrightarrow{AM} = \\dfrac{1}{2}\\overrightarrow{AC} = \\dfrac{1}{2}(\\vec{a} + \\vec{b})$。E は C から D の向きへ辺 CD の $\\dfrac{1}{3}$ だけ進んだ点で、$\\overrightarrow{CD} = -\\vec{a}$ だから $\\overrightarrow{CE} = -\\dfrac{1}{3}\\vec{a}$。寄り道して $\\overrightarrow{ME} = \\overrightarrow{MC} + \\overrightarrow{CE} = \\dfrac{1}{2}(\\vec{a} + \\vec{b}) - \\dfrac{1}{3}\\vec{a} = \\dfrac{1}{6}\\vec{a} + \\dfrac{1}{2}\\vec{b}$。よって $s = \\dfrac{1}{6}$。\n\n**別の道でも同じ答えに着きます**：$\\overrightarrow{AE} = \\overrightarrow{AD} + \\overrightarrow{DE} = \\vec{b} + \\dfrac{2}{3}\\vec{a}$ と出しておいて、$\\overrightarrow{ME} = \\overrightarrow{AE} - \\overrightarrow{AM} = \\dfrac{2}{3}\\vec{a} + \\vec{b} - \\dfrac{1}{2}\\vec{a} - \\dfrac{1}{2}\\vec{b} = \\dfrac{1}{6}\\vec{a} + \\dfrac{1}{2}\\vec{b}$。寄り道の道と、始点をそろえて引く道が合流しました。中心の問いへの部分回答：**図形の中の点も、$\\vec{a}$ と $\\vec{b}$ の枚数で言い表せる**。平行四辺形の性質（対角線が互いを二等分する）が、$\\dfrac{1}{2}$ という枚数に翻訳されています。",
+          figure: "<<HGH_math3_vec_quantity_01_9>>",
         },
       ],
       formulaPreview: "ME = MC + CE = (a+b)/2 − a/3 = a/6 + b/2",
+      figureMarker: "<<HGS_math3_vec_quantity_01_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -302,10 +314,13 @@ export const M3V_QUANTITY_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\vec{a} - \\vec{b} = \\vec{a} + (-\\vec{b})$ は「$\\vec{a}$ の向きに $1$ 枚、$\\vec{b}$ の向きに $-1$ 枚」の矢印です。格子で言えば、**右へ $1$・下へ $1$**。$5$ 本を数えると、① $\\overrightarrow{DB}$ は D（左・真ん中）から B（真ん中・下）へで右 $1$・下 $1$ ✓。② $\\overrightarrow{BD}$ はその逆向きで $-\\vec{a} + \\vec{b}$ ✗。③ $\\overrightarrow{EC}$ は E から C へで右 $1$・下 $1$ ✓。④ $\\overrightarrow{HF}$ は H から F へで右 $1$・下 $1$ ✓。⑤ $\\overrightarrow{GE}$ は G から E へで右 $1$・下 $1$ ✓。等しいのは **$4$ 本**です。\n\n**やってしまいがちな誤り**：$\\vec{a} - \\vec{b}$ の向きを「$\\vec{a}$ の終点から $\\vec{b}$ の終点へ」と逆に取ること。始点をそろえて $\\vec{a}$ と $\\vec{b}$ を描いたとき、$\\vec{a} - \\vec{b}$ は **$\\vec{b}$ の終点から $\\vec{a}$ の終点へ**向かいます（A から $\\vec{b}$ で D、$\\vec{a}$ で B。D から B へが $\\vec{a}-\\vec{b}$）。②はまさにこの取り違えの矢印で、正しい向きの逆ベクトルです。\n\n中心の問いへの答え：**矢印から向きと大きさだけを取り出して場所を忘れると、矢印は「$\\vec{a}$ 何枚・$\\vec{b}$ 何枚」という数の組になり、足す・引く・何倍かするが数の計算になる**。「同じ」とは、この数の組が同じこと——場所は関係ありません。だからこそ、①③④⑤のように別々の場所にある矢印が、全部同じ $1$ 本の $\\vec{a}-\\vec{b}$ なのです。",
+          text: "$\\vec{a} - \\vec{b} = \\vec{a} + (-\\vec{b})$ は「$\\vec{a}$ の向きに $1$ 枚、$\\vec{b}$ の向きに $-1$ 枚」の矢印です。格子で言えば、**右へ $1$・下へ $1$**。図の赤い $4$ 本が、この矢印です。$5$ 本を数えると、① $\\overrightarrow{DB}$ は D（左・真ん中）から B（真ん中・下）へで右 $1$・下 $1$ ✓。② $\\overrightarrow{BD}$ はその逆向きで $-\\vec{a} + \\vec{b}$ ✗。③ $\\overrightarrow{EC}$ は E から C へで右 $1$・下 $1$ ✓。④ $\\overrightarrow{HF}$ は H から F へで右 $1$・下 $1$ ✓。⑤ $\\overrightarrow{GE}$ は G から E へで右 $1$・下 $1$ ✓。等しいのは **$4$ 本**です。\n\n**やってしまいがちな誤り**：$\\vec{a} - \\vec{b}$ の向きを「$\\vec{a}$ の終点から $\\vec{b}$ の終点へ」と逆に取ること。始点をそろえて $\\vec{a}$ と $\\vec{b}$ を描いたとき、$\\vec{a} - \\vec{b}$ は **$\\vec{b}$ の終点から $\\vec{a}$ の終点へ**向かいます（A から $\\vec{b}$ で D、$\\vec{a}$ で B。D から B へが $\\vec{a}-\\vec{b}$）。②はまさにこの取り違えの矢印で、正しい向きの逆ベクトルです。\n\n中心の問いへの答え：**矢印から向きと大きさだけを取り出して場所を忘れると、矢印は「$\\vec{a}$ 何枚・$\\vec{b}$ 何枚」という数の組になり、足す・引く・何倍かするが数の計算になる**。「同じ」とは、この数の組が同じこと——場所は関係ありません。だからこそ、①③④⑤のように別々の場所にある矢印が、全部同じ $1$ 本の $\\vec{a}-\\vec{b}$ なのです。",
+          figure: "<<HGH_math3_vec_quantity_01_10>>",
         },
       ],
       formulaPreview: "a − b は「右へ 1・下へ 1」。① DB ✓ ② BD ✗（逆向き）③ EC ✓ ④ HF ✓ ⑤ GE ✓　4 本",
+      figureMarker: "<<HGS_math3_vec_quantity_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 矢印から「向き」と「大きさ」だけを取り出して、**置いてある場所を忘れてしまう**——そうすると、矢印はなぜ**数のように足したり何倍かしたりできる**ようになるのか？ そして「同じ」とは、何が同じことなのか？
@@ -404,6 +419,7 @@ $k\\vec{a}$ は、$\\vec{a}$ の向きを保ったまま長さを $k$ 倍した�
  *  内分・外分の公式（p.354）は次の系列。ここでは公式化の手前で止める。 */
 export const M3V_TRANSFORM_SERIES: LearnerSeries = {
   id: "math3_vec_transform_01",
+  showComparedFigure: true,
   title: "基本変形（寄り道と、終点−始点）",
   subtitle:
     "数Ⅲ・C ベクトルより — A から B へ行く矢印は、寄り道しても同じ矢印。そして矢印は「終点を指す矢印 $-$ 始点を指す矢印」に必ず書き直せる。$2$ つの書き換えだけで三角形の中を測る入口から、四角形の $2$ 本の対角線をつなぐ山場まで $10$ 問。",
@@ -436,11 +452,12 @@ export const M3V_TRANSFORM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず $\\overrightarrow{BC}$ を [ベクトル] のつなぐ足し算で書き直します。B から C へ行くのに A に寄り道すると $\\overrightarrow{BC} = \\overrightarrow{BA} + \\overrightarrow{AC}$。$\\overrightarrow{BA}$ は $\\overrightarrow{AB}$ の [逆ベクトル] なので $-\\vec{b}$。したがって\n\n$\\overrightarrow{BC} = -\\vec{b} + \\vec{c} = \\vec{c} - \\vec{b}$\n\nこれが「**終点 C を指す矢印から、始点 B を指す矢印を引く**」という形です（基準は A）。\n\n次に P の位置。$BP : PC = 1 : 3$ なら、BP は BC 全体を $1 + 3 = 4$ に分けたうちの $1$ つぶんなので $\\overrightarrow{BP} = \\dfrac{1}{4}\\overrightarrow{BC}$。よって\n\n$\\overrightarrow{BP} = \\dfrac{1}{4}(\\vec{c} - \\vec{b}) = -\\dfrac{1}{4}\\vec{b} + \\dfrac{1}{4}\\vec{c}$\n\nつまり $t = \\dfrac{1}{4}$ です。中心の問いへの最初の部分回答：**どの $2$ 点を結ぶ矢印も、好きな $1$ 点（ここでは A）から見た $2$ 本の矢印だけで書き直せる**。三角形の辺の上にいる点が、これで $\\vec{b}$、$\\vec{c}$ の式になりました。",
+          text: "まず $\\overrightarrow{BC}$ を [ベクトル] のつなぐ足し算で書き直します。図の赤い道のように、B から C へ行くのに A に寄り道すると $\\overrightarrow{BC} = \\overrightarrow{BA} + \\overrightarrow{AC}$。$\\overrightarrow{BA}$ は $\\overrightarrow{AB}$ の [逆ベクトル] なので $-\\vec{b}$。したがって\n\n$\\overrightarrow{BC} = -\\vec{b} + \\vec{c} = \\vec{c} - \\vec{b}$\n\nこれが「**終点 C を指す矢印から、始点 B を指す矢印を引く**」という形です（基準は A）。\n\n次に P の位置（図の、BC の上の赤い矢印）。$BP : PC = 1 : 3$ なら、BP は BC 全体を $1 + 3 = 4$ に分けたうちの $1$ つぶんなので $\\overrightarrow{BP} = \\dfrac{1}{4}\\overrightarrow{BC}$。よって\n\n$\\overrightarrow{BP} = \\dfrac{1}{4}(\\vec{c} - \\vec{b}) = -\\dfrac{1}{4}\\vec{b} + \\dfrac{1}{4}\\vec{c}$\n\nつまり $t = \\dfrac{1}{4}$ です。中心の問いへの最初の部分回答：**どの $2$ 点を結ぶ矢印も、好きな $1$ 点（ここでは A）から見た $2$ 本の矢印だけで書き直せる**。三角形の辺の上にいる点が、これで $\\vec{b}$、$\\vec{c}$ の式になりました。",
+          figure: "<<HGH_math3_vec_transform_01_1>>",
         },
       ],
       formulaPreview: "BC = BA + AC = c − b、BP = (1/4)BC = −(1/4)b + (1/4)c",
-      figureMarker: "<<M3V_END_MINUS_START>>",
+      figureMarker: "<<HGS_math3_vec_transform_01_1>>",
     },
     {
       id: "step2",
@@ -464,16 +481,19 @@ export const M3V_TRANSFORM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で $\\overrightarrow{BP} = \\dfrac{1}{4}(\\vec{c} - \\vec{b})$ と出しました。同じつくりを使います。\n\nまず、A から R へ行く道を、**B に寄り道する道**に置きかえます：$\\overrightarrow{AR} = \\overrightarrow{AB} + \\overrightarrow{BR}$。これが $1$ つ目の書き換えです。\n\n次に $\\overrightarrow{BR}$。$BR : RC = 2 : 5$ なので BR は BC 全体の $\\dfrac{2}{2+5} = \\dfrac{2}{7}$、前題と同じく $\\overrightarrow{BC} = \\vec{c} - \\vec{b}$ だから $\\overrightarrow{BR} = \\dfrac{2}{7}(\\vec{c} - \\vec{b})$。したがって\n\n$\\overrightarrow{AR} = \\vec{b} + \\dfrac{2}{7}(\\vec{c} - \\vec{b}) = \\left(1 - \\dfrac{2}{7}\\right)\\vec{b} + \\dfrac{2}{7}\\vec{c} = \\dfrac{5}{7}\\vec{b} + \\dfrac{2}{7}\\vec{c}$\n\nよって $t = \\dfrac{2}{7}$。中心の問いへの部分回答：**「寄り道する」書き換えと「終点 $-$ 始点」の書き換えを続けて使うと、辺の上の点が $\\vec{b}$、$\\vec{c}$ の式になる**。数直線で内分点を出したときの「遠い方の比が重み」（$\\vec{b}$ の係数が $\\dfrac{5}{7}$）が、そのまま矢印の世界にも現れています。",
+          text: "前題で $\\overrightarrow{BP} = \\dfrac{1}{4}(\\vec{c} - \\vec{b})$ と出しました。同じつくりを使います。\n\nまず、A から R へ行く道を、**B に寄り道する道**（図の赤い $2$ 本）に置きかえます：$\\overrightarrow{AR} = \\overrightarrow{AB} + \\overrightarrow{BR}$。これが $1$ つ目の書き換えです。\n\n次に $\\overrightarrow{BR}$。$BR : RC = 2 : 5$ なので BR は BC 全体の $\\dfrac{2}{2+5} = \\dfrac{2}{7}$、前題と同じく $\\overrightarrow{BC} = \\vec{c} - \\vec{b}$ だから $\\overrightarrow{BR} = \\dfrac{2}{7}(\\vec{c} - \\vec{b})$。したがって\n\n$\\overrightarrow{AR} = \\vec{b} + \\dfrac{2}{7}(\\vec{c} - \\vec{b}) = \\left(1 - \\dfrac{2}{7}\\right)\\vec{b} + \\dfrac{2}{7}\\vec{c} = \\dfrac{5}{7}\\vec{b} + \\dfrac{2}{7}\\vec{c}$\n\nよって $t = \\dfrac{2}{7}$。中心の問いへの部分回答：**「寄り道する」書き換えと「終点 $-$ 始点」の書き換えを続けて使うと、辺の上の点が $\\vec{b}$、$\\vec{c}$ の式になる**。数直線で内分点を出したときの「遠い方の比が重み」（$\\vec{b}$ の係数が $\\dfrac{5}{7}$）が、そのまま矢印の世界にも現れています。",
+          figure: "<<HGH_math3_vec_transform_01_2>>",
         },
       ],
       formulaPreview: "AR = AB + BR = b + (2/7)(c − b) = (5/7)b + (2/7)c",
+      figureMarker: "<<HGS_math3_vec_transform_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
       position: 3,
       questionText:
-        "同じ三角形 ABC で、辺 BC を $3 : 4$ に内分する点を S とします（$BS : SC = 3 : 4$）。\n\n$\\overrightarrow{AS} = s\\vec{b} + t\\vec{c}$ と書くとき、こんどは **$s$ の値**（$\\vec{b}$ の係数）を求めましょう。答えは既約分数で答えましょう。",
+        "三角形 ABC で、$\\overrightarrow{AB} = \\vec{b}$、$\\overrightarrow{AC} = \\vec{c}$ とします。辺 BC を $3 : 4$ に内分する点を S とします（$BS : SC = 3 : 4$）。\n\n$\\overrightarrow{AS} = s\\vec{b} + t\\vec{c}$ と書くとき、こんどは **$s$ の値**（$\\vec{b}$ の係数）を求めましょう。答えは既約分数で答えましょう。",
       answer: 4 / 7,
       answerDisplay: "4/7",
       unit: "",
@@ -491,17 +511,19 @@ export const M3V_TRANSFORM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ道から行きます。$BS : SC = 3 : 4$ なので $\\overrightarrow{BS} = \\dfrac{3}{7}\\overrightarrow{BC} = \\dfrac{3}{7}(\\vec{c} - \\vec{b})$。B に寄り道して\n\n$\\overrightarrow{AS} = \\vec{b} + \\dfrac{3}{7}(\\vec{c} - \\vec{b}) = \\dfrac{4}{7}\\vec{b} + \\dfrac{3}{7}\\vec{c}$\n\nよって $s = \\dfrac{4}{7}$。\n\n**もう $1$ つの道でも同じ場所に着きます**。こんどは C に寄り道してみます：$\\overrightarrow{AS} = \\overrightarrow{AC} + \\overrightarrow{CS}$。S から見ると $CS : SB = 4 : 3$ なので $\\overrightarrow{CS} = \\dfrac{4}{7}\\overrightarrow{CB} = \\dfrac{4}{7}(\\vec{b} - \\vec{c})$。だから\n\n$\\overrightarrow{AS} = \\vec{c} + \\dfrac{4}{7}(\\vec{b} - \\vec{c}) = \\dfrac{4}{7}\\vec{b} + \\dfrac{3}{7}\\vec{c}$\n\n——B に寄っても C に寄っても、同じ式に着きました。中心の問いへの部分回答：**寄り道する点はどこに選んでもよく、どの道を通っても答えは同じ $1$ つ**。道順が自由なのに答えが $1$ つに決まるのは、$\\vec{b}$ と $\\vec{c}$ が平行でないおかげです。",
+          text: "前題と同じ道から行きます。$BS : SC = 3 : 4$ なので $\\overrightarrow{BS} = \\dfrac{3}{7}\\overrightarrow{BC} = \\dfrac{3}{7}(\\vec{c} - \\vec{b})$。B に寄り道すると（図の赤い $2$ 本）\n\n$\\overrightarrow{AS} = \\vec{b} + \\dfrac{3}{7}(\\vec{c} - \\vec{b}) = \\dfrac{4}{7}\\vec{b} + \\dfrac{3}{7}\\vec{c}$\n\nよって $s = \\dfrac{4}{7}$。\n\n**もう $1$ つの道でも同じ場所に着きます**。こんどは C に寄り道してみます（図の青い $2$ 本）：$\\overrightarrow{AS} = \\overrightarrow{AC} + \\overrightarrow{CS}$。S から見ると $CS : SB = 4 : 3$ なので $\\overrightarrow{CS} = \\dfrac{4}{7}\\overrightarrow{CB} = \\dfrac{4}{7}(\\vec{b} - \\vec{c})$。だから\n\n$\\overrightarrow{AS} = \\vec{c} + \\dfrac{4}{7}(\\vec{b} - \\vec{c}) = \\dfrac{4}{7}\\vec{b} + \\dfrac{3}{7}\\vec{c}$\n\n——B に寄っても C に寄っても、同じ式に着きました。中心の問いへの部分回答：**寄り道する点はどこに選んでもよく、どの道を通っても答えは同じ $1$ つ**。道順が自由なのに答えが $1$ つに決まるのは、$\\vec{b}$ と $\\vec{c}$ が平行でないおかげです。",
+          figure: "<<HGH_math3_vec_transform_01_3>>",
         },
       ],
       formulaPreview:
         "B に寄る道：b + (3/7)(c − b) = (4/7)b + (3/7)c ／ C に寄る道：c + (4/7)(b − c) = (4/7)b + (3/7)c",
+      figureMarker: "<<HGS_math3_vec_transform_01_3>>",
     },
     {
       id: "step4",
       position: 4,
       questionText:
-        "同じ三角形 ABC で、辺 BC 上に点 T をとったところ、$\\overrightarrow{AT}$ を $\\vec{b}$、$\\vec{c}$ で表したときの **$\\vec{c}$ の係数が $\\dfrac{5}{9}$** になりました。\n\nこのとき、$\\dfrac{BT}{TC}$ の値を求めましょう。答えは既約分数で答えましょう。",
+        "三角形 ABC で、$\\overrightarrow{AB} = \\vec{b}$、$\\overrightarrow{AC} = \\vec{c}$ とします。辺 BC 上に点 T をとったところ、$\\overrightarrow{AT}$ を $\\vec{b}$、$\\vec{c}$ で表したときの **$\\vec{c}$ の係数が $\\dfrac{5}{9}$** になりました。\n\nこのとき、$\\dfrac{BT}{TC}$ の値を求めましょう。答えは既約分数で答えましょう。",
       answer: 5 / 4,
       answerDisplay: "5/4",
       unit: "",
@@ -519,16 +541,18 @@ export const M3V_TRANSFORM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 2・3 で書いた式を、比を文字にしたまま書き直します。辺 BC を $m : n$ に内分する点 T なら、B に寄り道して\n\n$\\overrightarrow{AT} = \\vec{b} + \\dfrac{m}{m+n}(\\vec{c} - \\vec{b}) = \\dfrac{n}{m+n}\\vec{b} + \\dfrac{m}{m+n}\\vec{c}$\n\n$\\vec{c}$ の係数は $\\dfrac{m}{m+n}$。これが $\\dfrac{5}{9}$ なのだから $\\dfrac{m}{m+n} = \\dfrac{5}{9}$、つまり $m : (m+n) = 5 : 9$、$m : n = 5 : 4$。よって $\\dfrac{BT}{TC} = \\dfrac{5}{4}$。\n\n**確かめ**：$BT : TC = 5 : 4$ とすると $\\overrightarrow{AT} = \\vec{b} + \\dfrac{5}{9}(\\vec{c} - \\vec{b}) = \\dfrac{4}{9}\\vec{b} + \\dfrac{5}{9}\\vec{c}$ で、たしかに $\\vec{c}$ の係数が $\\dfrac{5}{9}$ になっています。\n\n中心の問いへの部分回答：**係数と比は、$2$ つの書き換えを通してどちらからどちらへも行き来できる**。図形の言葉（比）と式の言葉（係数）が、往復できる翻訳になったということです。",
+          text: "step 2・3 で書いた式を、比を文字にしたまま書き直します。辺 BC を $m : n$ に内分する点 T なら、B に寄り道して\n\n$\\overrightarrow{AT} = \\vec{b} + \\dfrac{m}{m+n}(\\vec{c} - \\vec{b}) = \\dfrac{n}{m+n}\\vec{b} + \\dfrac{m}{m+n}\\vec{c}$\n\n$\\vec{c}$ の係数は $\\dfrac{m}{m+n}$。図でいえば、赤い BT が BC 全体の何倍かを表す数です。これが $\\dfrac{5}{9}$ なのだから $\\dfrac{m}{m+n} = \\dfrac{5}{9}$、つまり $m : (m+n) = 5 : 9$、$m : n = 5 : 4$。よって $\\dfrac{BT}{TC} = \\dfrac{5}{4}$。\n\n**確かめ**：$BT : TC = 5 : 4$ とすると $\\overrightarrow{AT} = \\vec{b} + \\dfrac{5}{9}(\\vec{c} - \\vec{b}) = \\dfrac{4}{9}\\vec{b} + \\dfrac{5}{9}\\vec{c}$ で、たしかに $\\vec{c}$ の係数が $\\dfrac{5}{9}$ になっています。\n\n中心の問いへの部分回答：**係数と比は、$2$ つの書き換えを通してどちらからどちらへも行き来できる**。図形の言葉（比）と式の言葉（係数）が、往復できる翻訳になったということです。",
+          figure: "<<HGH_math3_vec_transform_01_4>>",
         },
       ],
       formulaPreview: "AT = (n/(m+n))b + (m/(m+n))c、m/(m+n) = 5/9 より m : n = 5 : 4",
+      figureMarker: "<<HGS_math3_vec_transform_01_4>>",
     },
     {
       id: "step5",
       position: 5,
       questionText:
-        "同じ三角形 ABC で、こんどは辺 BC を $4 : 1$ に [外分] する点を Q とします（$BQ : QC = 4 : 1$ で、Q は線分 BC の外、C の側に出ます）。\n\n$\\overrightarrow{AQ} = s\\vec{b} + t\\vec{c}$ と書くとき、**$s$ の値**（$\\vec{b}$ の係数）を求めましょう。答えは既約分数で答えましょう。",
+        "三角形 ABC で、$\\overrightarrow{AB} = \\vec{b}$、$\\overrightarrow{AC} = \\vec{c}$ とします。こんどは辺 BC を $4 : 1$ に [外分] する点を Q とします（$BQ : QC = 4 : 1$ で、Q は線分 BC の外、C の側に出ます）。\n\n$\\overrightarrow{AQ} = s\\vec{b} + t\\vec{c}$ と書くとき、**$s$ の値**（$\\vec{b}$ の係数）を求めましょう。答えは既約分数で答えましょう。",
       answer: -1 / 3,
       answerDisplay: "−1/3",
       unit: "",
@@ -546,16 +570,18 @@ export const M3V_TRANSFORM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "手つきは step 2 とまったく同じで、変わるのは「BC の何倍か」だけです。$BQ : QC = 4 : 1$ の外分は、B から数えて $4$、Q から C へ $1$ だけ**戻る**という配置なので、BQ は BC 全体の $\\dfrac{4}{4-1} = \\dfrac{4}{3}$ 倍。つまり $\\overrightarrow{BQ} = \\dfrac{4}{3}\\overrightarrow{BC} = \\dfrac{4}{3}(\\vec{c} - \\vec{b})$。B に寄り道して\n\n$\\overrightarrow{AQ} = \\vec{b} + \\dfrac{4}{3}(\\vec{c} - \\vec{b}) = \\left(1 - \\dfrac{4}{3}\\right)\\vec{b} + \\dfrac{4}{3}\\vec{c} = -\\dfrac{1}{3}\\vec{b} + \\dfrac{4}{3}\\vec{c}$\n\nよって $s = -\\dfrac{1}{3}$。\n\n**やってしまいがちな誤り**：係数が負になったのを「計算まちがい」と思って直してしまうこと。$\\vec{b}$ の係数が負なのは、A から Q へ行くには $\\vec{b}$ の向きに**戻る**成分が要るから——つまり Q が辺 BC の外に出ているという事実が、そのまま符号に現れています。[内分] の式で $n$ を $-n$ に置きかえると [外分] の式になる、というのもこれと同じことです。\n\n中心の問いへの部分回答：**内でも外でも、書き換えは同じ $2$ つ**。外分のために新しい道具は要りませんでした。倍率が $1$ より大きくなり、係数に負が現れるだけです。",
+          text: "手つきは step 2 とまったく同じで、変わるのは「BC の何倍か」だけです。$BQ : QC = 4 : 1$ の外分は、B から数えて $4$、Q から C へ $1$ だけ**戻る**という配置なので、BQ は BC 全体の $\\dfrac{4}{4-1} = \\dfrac{4}{3}$ 倍。つまり $\\overrightarrow{BQ} = \\dfrac{4}{3}\\overrightarrow{BC} = \\dfrac{4}{3}(\\vec{c} - \\vec{b})$。B に寄り道して\n\n$\\overrightarrow{AQ} = \\vec{b} + \\dfrac{4}{3}(\\vec{c} - \\vec{b}) = \\left(1 - \\dfrac{4}{3}\\right)\\vec{b} + \\dfrac{4}{3}\\vec{c} = -\\dfrac{1}{3}\\vec{b} + \\dfrac{4}{3}\\vec{c}$\n\nよって $s = -\\dfrac{1}{3}$。\n\n**やってしまいがちな誤り**：係数が負になったのを「計算まちがい」と思って直してしまうこと。$\\vec{b}$ の係数が負なのは、A から Q へ行くには $\\vec{b}$ の向きに**戻る**成分が要るからです。図の赤い $2$ 本を見ると、$\\dfrac{4}{3}\\vec{c}$ だけ進んだあと、$\\vec{b}$ と逆向きに $\\dfrac{1}{3}$ 本ぶん戻って Q に着いています。つまり Q が辺 BC の外に出ているという事実が、そのまま符号に現れています。[内分] の式で $n$ を $-n$ に置きかえると [外分] の式になる、というのもこれと同じことです。\n\n中心の問いへの部分回答：**内でも外でも、書き換えは同じ $2$ つ**。外分のために新しい道具は要りませんでした。倍率が $1$ より大きくなり、係数に負が現れるだけです。",
+          figure: "<<HGH_math3_vec_transform_01_5>>",
         },
       ],
       formulaPreview: "BQ = (4/3)BC、AQ = b + (4/3)(c − b) = −(1/3)b + (4/3)c",
+      figureMarker: "<<HGS_math3_vec_transform_01_5>>",
     },
     {
       id: "step6",
       position: 6,
       questionText:
-        "同じ三角形 ABC で、辺 BC の [中点] を M とします。線分 AM 上に、$AG : GM = 5 : 2$ となる点 G をとります。\n\n$\\overrightarrow{AG} = s\\vec{b} + t\\vec{c}$ と書くとき、**$s$ の値**（$\\vec{b}$ の係数）を求めましょう。答えは既約分数で答えましょう。",
+        "三角形 ABC で、$\\overrightarrow{AB} = \\vec{b}$、$\\overrightarrow{AC} = \\vec{c}$ とします。辺 BC の [中点] を M とします。線分 AM 上に、$AG : GM = 5 : 2$ となる点 G をとります。\n\n$\\overrightarrow{AG} = s\\vec{b} + t\\vec{c}$ と書くとき、**$s$ の値**（$\\vec{b}$ の係数）を求めましょう。答えは既約分数で答えましょう。",
       answer: 5 / 14,
       answerDisplay: "5/14",
       unit: "",
@@ -573,10 +599,12 @@ export const M3V_TRANSFORM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$2$ 段に分けます。まず M。M は BC の中点、つまり $BM : MC = 1 : 1$ の内分点なので、step 2 とまったく同じ道で\n\n$\\overrightarrow{AM} = \\vec{b} + \\dfrac{1}{2}(\\vec{c} - \\vec{b}) = \\dfrac{1}{2}\\vec{b} + \\dfrac{1}{2}\\vec{c}$\n\n次に G。G は線分 AM を $5 : 2$ に分ける点で、しかも**始点が A のまま**なので、単純に $\\overrightarrow{AG} = \\dfrac{5}{7}\\overrightarrow{AM}$。したがって\n\n$\\overrightarrow{AG} = \\dfrac{5}{7}\\left(\\dfrac{1}{2}\\vec{b} + \\dfrac{1}{2}\\vec{c}\\right) = \\dfrac{5}{14}\\vec{b} + \\dfrac{5}{14}\\vec{c}$\n\nよって $s = \\dfrac{5}{14}$。\n\n図形の性質で習った三角形の [重心] は、中線 AM を $2 : 1$ に内分する点でした。そのときは $\\overrightarrow{AG} = \\dfrac{2}{3}\\overrightarrow{AM} = \\dfrac{1}{3}\\vec{b} + \\dfrac{1}{3}\\vec{c}$ で、係数がどちらも $\\dfrac{1}{3}$ になります。今回の G は $5 : 2$ なので重心より M 寄りにいて、係数もそれだけ大きい $\\dfrac{5}{14}$ になりました。\n\n中心の問いへの部分回答：**一度 $\\vec{b}$、$\\vec{c}$ の式にしてしまえば、その点をさらに分けた点も、同じ式の中で扱える**。翻訳したものの上に、そのまま次の翻訳を重ねられるということです。",
+          text: "$2$ 段に分けます。まず M。M は BC の中点、つまり $BM : MC = 1 : 1$ の内分点なので、step 2 とまったく同じ道で\n\n$\\overrightarrow{AM} = \\vec{b} + \\dfrac{1}{2}(\\vec{c} - \\vec{b}) = \\dfrac{1}{2}\\vec{b} + \\dfrac{1}{2}\\vec{c}$\n\n次に G。G は線分 AM を $5 : 2$ に分ける点で、しかも**始点が A のまま**なので、単純に $\\overrightarrow{AG} = \\dfrac{5}{7}\\overrightarrow{AM}$。したがって\n\n$\\overrightarrow{AG} = \\dfrac{5}{7}\\left(\\dfrac{1}{2}\\vec{b} + \\dfrac{1}{2}\\vec{c}\\right) = \\dfrac{5}{14}\\vec{b} + \\dfrac{5}{14}\\vec{c}$\n\nよって $s = \\dfrac{5}{14}$。図の赤い点線は、G から辺 AC、AB に平行に引いた線です。$\\vec{b}$ の上にも $\\vec{c}$ の上にも、$\\dfrac{5}{14}$ ずつの長さが見えています。\n\n図形の性質で習った三角形の [重心] は、中線 AM を $2 : 1$ に内分する点でした。そのときは $\\overrightarrow{AG} = \\dfrac{2}{3}\\overrightarrow{AM} = \\dfrac{1}{3}\\vec{b} + \\dfrac{1}{3}\\vec{c}$ で、係数がどちらも $\\dfrac{1}{3}$ になります。今回の G は $5 : 2$ なので重心より M 寄りにいて、係数もそれだけ大きい $\\dfrac{5}{14}$ になりました。\n\n中心の問いへの部分回答：**一度 $\\vec{b}$、$\\vec{c}$ の式にしてしまえば、その点をさらに分けた点も、同じ式の中で扱える**。翻訳したものの上に、そのまま次の翻訳を重ねられるということです。",
+          figure: "<<HGH_math3_vec_transform_01_6>>",
         },
       ],
       formulaPreview: "AM = (1/2)b + (1/2)c、AG = (5/7)AM = (5/14)b + (5/14)c",
+      figureMarker: "<<HGS_math3_vec_transform_01_6>>",
     },
     {
       id: "step7",
@@ -600,11 +628,12 @@ export const M3V_TRANSFORM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 2 とまったく同じ道です。O から P へ行くのに、**B に寄り道**します：\n\n$\\overrightarrow{OP} = \\overrightarrow{OB} + \\overrightarrow{BP}$\n\n$\\overrightarrow{BP}$ は step 1 と同じつくりで、$BP : PC = 1 : 3$ なので $\\overrightarrow{BP} = \\dfrac{1}{4}\\overrightarrow{BC}$。ここで $\\overrightarrow{BC}$ を「終点 $-$ 始点」で書き直すと、こんどの基準点は O なので $\\overrightarrow{BC} = \\overrightarrow{OC} - \\overrightarrow{OB} = \\vec{c} - \\vec{b}$。したがって\n\n$\\overrightarrow{OP} = \\vec{b} + \\dfrac{1}{4}(\\vec{c} - \\vec{b}) = \\dfrac{3}{4}\\vec{b} + \\dfrac{1}{4}\\vec{c}$\n\nよって $\\vec{b}$ の係数は $\\dfrac{3}{4}$。\n\n**ここが今日いちばんの見どころ**：$\\vec{a}$ が一度も出てきませんでした。$\\vec{a}$ の係数は $0$ です。P は辺 BC の上にいるので、B と C さえ指させれば足りて、A は要らなかった——A を通らずに O から B へ直接向かえるからです。\n\nもう $1$ つ。A を基準にして同じ P を書くと $\\overrightarrow{AP} = \\dfrac{3}{4}\\overrightarrow{AB} + \\dfrac{1}{4}\\overrightarrow{AC}$ で、**係数がまったく同じ $\\dfrac{3}{4}$ と $\\dfrac{1}{4}$** になります。係数は「どこから見るか」ではなく「点が線分をどう分けているか」だけで決まるのです。\n\n中心の問いへの部分回答：**基準点は自分で選んでよい**。基本変形②が「どこから見るか」を自由にしてくれたので、図の外に立っても、同じ係数で同じ点を言い当てられます。",
+          text: "step 2 とまったく同じ道です。O から P へ行くのに、**B に寄り道**します（図の赤い $2$ 本）：\n\n$\\overrightarrow{OP} = \\overrightarrow{OB} + \\overrightarrow{BP}$\n\n$\\overrightarrow{BP}$ は step 1 と同じつくりで、$BP : PC = 1 : 3$ なので $\\overrightarrow{BP} = \\dfrac{1}{4}\\overrightarrow{BC}$。ここで $\\overrightarrow{BC}$ を「終点 $-$ 始点」で書き直すと、こんどの基準点は O なので $\\overrightarrow{BC} = \\overrightarrow{OC} - \\overrightarrow{OB} = \\vec{c} - \\vec{b}$。したがって\n\n$\\overrightarrow{OP} = \\vec{b} + \\dfrac{1}{4}(\\vec{c} - \\vec{b}) = \\dfrac{3}{4}\\vec{b} + \\dfrac{1}{4}\\vec{c}$\n\nよって $\\vec{b}$ の係数は $\\dfrac{3}{4}$。\n\n**ここが今日いちばんの見どころ**：$\\vec{a}$ が一度も出てきませんでした。$\\vec{a}$ の係数は $0$ です。P は辺 BC の上にいるので、B と C さえ指させれば足りて、A は要らなかった——A を通らずに O から B へ直接向かえるからです。\n\nもう $1$ つ。A を基準にして同じ P を書くと $\\overrightarrow{AP} = \\dfrac{3}{4}\\overrightarrow{AB} + \\dfrac{1}{4}\\overrightarrow{AC}$ で、**係数がまったく同じ $\\dfrac{3}{4}$ と $\\dfrac{1}{4}$** になります。係数は「どこから見るか」ではなく「点が線分をどう分けているか」だけで決まるのです。\n\n中心の問いへの部分回答：**基準点は自分で選んでよい**。基本変形②が「どこから見るか」を自由にしてくれたので、図の外に立っても、同じ係数で同じ点を言い当てられます。",
+          figure: "<<HGH_math3_vec_transform_01_7>>",
         },
       ],
       formulaPreview: "OP = OB + BP = b + (1/4)(c − b) = (3/4)b + (1/4)c（a の係数は 0）",
-      figureMarker: "<<M3V_DETOUR>>",
+      figureMarker: "<<HGS_math3_vec_transform_01_7>>",
     },
     {
       id: "step8",
@@ -628,16 +657,19 @@ export const M3V_TRANSFORM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 6 と同じ「$2$ 段重ね」ですが、始点が O なので $1$ か所だけ違います。step 6 では始点が A のままだったので $\\overrightarrow{AG} = \\dfrac{5}{7}\\overrightarrow{AM}$ と単純に何倍かできました。今度は始点が O なので、まず A に寄り道します：\n\n$\\overrightarrow{OU} = \\overrightarrow{OA} + \\overrightarrow{AU}$\n\n$AU : UP = 4 : 1$ なので $\\overrightarrow{AU} = \\dfrac{4}{5}\\overrightarrow{AP}$。そして $\\overrightarrow{AP}$ は「終点 $-$ 始点」で $\\overrightarrow{AP} = \\overrightarrow{OP} - \\overrightarrow{OA}$。前題で $\\overrightarrow{OP} = \\dfrac{3}{4}\\vec{b} + \\dfrac{1}{4}\\vec{c}$ と出しているので\n\n$\\overrightarrow{OU} = \\vec{a} + \\dfrac{4}{5}(\\overrightarrow{OP} - \\vec{a}) = \\dfrac{1}{5}\\vec{a} + \\dfrac{4}{5}\\overrightarrow{OP}$\n\n$= \\dfrac{1}{5}\\vec{a} + \\dfrac{4}{5}\\left(\\dfrac{3}{4}\\vec{b} + \\dfrac{1}{4}\\vec{c}\\right) = \\dfrac{1}{5}\\vec{a} + \\dfrac{3}{5}\\vec{b} + \\dfrac{1}{5}\\vec{c}$\n\nよって $\\vec{a}$ の係数は $\\dfrac{1}{5}$。前題では消えていた $\\vec{a}$ が、こんどは戻ってきました——U は辺 BC の上にいないので、A を指す矢印がどうしても要るのです。\n\n中心の問いへの部分回答：**$2$ つの書き換えは、何段でも重ねられる**。$1$ 段目で P を $\\vec{b}$、$\\vec{c}$ の式にし、$2$ 段目でその P を材料にして U を書く。翻訳の上に翻訳を積むことで、図形の中のどんな点にも手が届きます。",
+          text: "step 6 と同じ「$2$ 段重ね」ですが、始点が O なので $1$ か所だけ違います。step 6 では始点が A のままだったので $\\overrightarrow{AG} = \\dfrac{5}{7}\\overrightarrow{AM}$ と単純に何倍かできました。今度は始点が O なので、まず A に寄り道します（図の赤い $2$ 本）：\n\n$\\overrightarrow{OU} = \\overrightarrow{OA} + \\overrightarrow{AU}$\n\n$AU : UP = 4 : 1$ なので $\\overrightarrow{AU} = \\dfrac{4}{5}\\overrightarrow{AP}$。そして $\\overrightarrow{AP}$ は「終点 $-$ 始点」で $\\overrightarrow{AP} = \\overrightarrow{OP} - \\overrightarrow{OA}$。前題で $\\overrightarrow{OP} = \\dfrac{3}{4}\\vec{b} + \\dfrac{1}{4}\\vec{c}$ と出しているので\n\n$\\overrightarrow{OU} = \\vec{a} + \\dfrac{4}{5}(\\overrightarrow{OP} - \\vec{a}) = \\dfrac{1}{5}\\vec{a} + \\dfrac{4}{5}\\overrightarrow{OP}$\n\n$= \\dfrac{1}{5}\\vec{a} + \\dfrac{4}{5}\\left(\\dfrac{3}{4}\\vec{b} + \\dfrac{1}{4}\\vec{c}\\right) = \\dfrac{1}{5}\\vec{a} + \\dfrac{3}{5}\\vec{b} + \\dfrac{1}{5}\\vec{c}$\n\nよって $\\vec{a}$ の係数は $\\dfrac{1}{5}$。前題では消えていた $\\vec{a}$ が、こんどは戻ってきました——U は辺 BC の上にいないので、A を指す矢印がどうしても要るのです。\n\n中心の問いへの部分回答：**$2$ つの書き換えは、何段でも重ねられる**。$1$ 段目で P を $\\vec{b}$、$\\vec{c}$ の式にし、$2$ 段目でその P を材料にして U を書く。翻訳の上に翻訳を積むことで、図形の中のどんな点にも手が届きます。",
+          figure: "<<HGH_math3_vec_transform_01_8>>",
         },
       ],
       formulaPreview: "OU = OA + (4/5)AP = (1/5)a + (4/5)OP = (1/5)a + (3/5)b + (1/5)c",
+      figureMarker: "<<HGS_math3_vec_transform_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
       position: 9,
       questionText:
-        "同じ設定（三角形 ABC、外の点 O、辺 BC を $1 : 3$ に内分する点 P）で、線分 AP 上に点 V をとったところ、$\\overrightarrow{OV}$ を $\\vec{a}$、$\\vec{b}$、$\\vec{c}$ で（O をどこに置きなおしても成り立つ形に）表したときの **$\\vec{c}$ の係数が $\\dfrac{5}{28}$** になりました。\n\nこのとき、$\\dfrac{AV}{VP}$ の値を求めましょう。答えは既約分数で答えましょう。",
+        "三角形 ABC と、その外にある点 O をとり、$\\overrightarrow{OA} = \\vec{a}$、$\\overrightarrow{OB} = \\vec{b}$、$\\overrightarrow{OC} = \\vec{c}$ とします（O は直線 AB, BC, CA のどれの上にもないものとします）。辺 BC を $1 : 3$ に内分する点を P とします（$BP : PC = 1 : 3$）。\n\n線分 AP 上に点 V をとったところ、$\\overrightarrow{OV}$ を $\\vec{a}$、$\\vec{b}$、$\\vec{c}$ で（O をどこに置きなおしても成り立つ形に）表したときの **$\\vec{c}$ の係数が $\\dfrac{5}{28}$** になりました。\n\nこのとき、$\\dfrac{AV}{VP}$ の値を求めましょう。答えは既約分数で答えましょう。",
       answer: 5 / 2,
       answerDisplay: "5/2",
       unit: "",
@@ -655,10 +687,12 @@ export const M3V_TRANSFORM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 4 と同じ向きの歩き方です。$AV : VP = p : q$ とおき、$k = \\dfrac{p}{p+q}$ と書くと、前題の道はそのまま\n\n$\\overrightarrow{OV} = \\vec{a} + k(\\overrightarrow{OP} - \\vec{a}) = (1-k)\\vec{a} + k\\,\\overrightarrow{OP}$\n\n前題で $\\overrightarrow{OP} = \\dfrac{3}{4}\\vec{b} + \\dfrac{1}{4}\\vec{c}$ でしたから\n\n$\\overrightarrow{OV} = (1-k)\\vec{a} + \\dfrac{3k}{4}\\vec{b} + \\dfrac{k}{4}\\vec{c}$\n\n$\\vec{c}$ の係数は $\\dfrac{k}{4}$。これが $\\dfrac{5}{28}$ なので $k = \\dfrac{5}{7}$。$k = \\dfrac{p}{p+q} = \\dfrac{5}{7}$ より $p : (p+q) = 5 : 7$、つまり $p : q = 5 : 2$。よって $\\dfrac{AV}{VP} = \\dfrac{5}{2}$。\n\n**確かめ**：$AV : VP = 5 : 2$ なら $\\overrightarrow{OV} = \\dfrac{2}{7}\\vec{a} + \\dfrac{15}{28}\\vec{b} + \\dfrac{5}{28}\\vec{c}$ で、たしかに $\\vec{c}$ の係数が $\\dfrac{5}{28}$ です。\n\n中心の問いへの部分回答：**翻訳は両方向に通る**。比から係数へ行けるだけでなく、係数$1$ つから比を割り出すこともできる。しかも $\\vec{c}$ の係数という「$1$ 本ぶんの情報」だけで、V の位置が決まってしまいました。",
+          text: "step 4 と同じ向きの歩き方です。$AV : VP = p : q$ とおき、$k = \\dfrac{p}{p+q}$ と書くと、図の赤い AV は AP の $k$ 倍です。前題の道はそのまま\n\n$\\overrightarrow{OV} = \\vec{a} + k(\\overrightarrow{OP} - \\vec{a}) = (1-k)\\vec{a} + k\\,\\overrightarrow{OP}$\n\n前題で $\\overrightarrow{OP} = \\dfrac{3}{4}\\vec{b} + \\dfrac{1}{4}\\vec{c}$ でしたから\n\n$\\overrightarrow{OV} = (1-k)\\vec{a} + \\dfrac{3k}{4}\\vec{b} + \\dfrac{k}{4}\\vec{c}$\n\n$\\vec{c}$ の係数は $\\dfrac{k}{4}$。これが $\\dfrac{5}{28}$ なので $k = \\dfrac{5}{7}$。$k = \\dfrac{p}{p+q} = \\dfrac{5}{7}$ より $p : (p+q) = 5 : 7$、つまり $p : q = 5 : 2$。よって $\\dfrac{AV}{VP} = \\dfrac{5}{2}$。\n\n**確かめ**：$AV : VP = 5 : 2$ なら $\\overrightarrow{OV} = \\dfrac{2}{7}\\vec{a} + \\dfrac{15}{28}\\vec{b} + \\dfrac{5}{28}\\vec{c}$ で、たしかに $\\vec{c}$ の係数が $\\dfrac{5}{28}$ です。\n\n中心の問いへの部分回答：**翻訳は両方向に通る**。比から係数へ行けるだけでなく、係数$1$ つから比を割り出すこともできる。しかも $\\vec{c}$ の係数という「$1$ 本ぶんの情報」だけで、V の位置が決まってしまいました。",
+          figure: "<<HGH_math3_vec_transform_01_9>>",
         },
       ],
       formulaPreview: "OV = (1−k)a + (3k/4)b + (k/4)c、k/4 = 5/28 より k = 5/7、p : q = 5 : 2",
+      figureMarker: "<<HGS_math3_vec_transform_01_9>>",
     },
     {
       id: "step10",
@@ -682,11 +716,14 @@ export const M3V_TRANSFORM_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "この問題は、$1$ 本の内分の式を当てるだけでは届きません。$3$ 段に分けて歩きます。\n\n**$1$ 段目：P**。P は対角線 AC を $3 : 4$ に分ける点で、始点が A のままなので $\\overrightarrow{AP} = \\dfrac{3}{7}\\overrightarrow{AC}$。ここで $\\overrightarrow{AC}$ が $\\vec{b}$、$\\vec{d}$ の式で与えられているのが効きます：\n\n$\\overrightarrow{AP} = \\dfrac{3}{7}(2\\vec{b} + 3\\vec{d}) = \\dfrac{6}{7}\\vec{b} + \\dfrac{9}{7}\\vec{d}$\n\n**$2$ 段目：Q**。Q は対角線 BD の上なので、まず「終点 $-$ 始点」で $\\overrightarrow{BD} = \\overrightarrow{AD} - \\overrightarrow{AB} = \\vec{d} - \\vec{b}$。次に B に寄り道して\n\n$\\overrightarrow{AQ} = \\vec{b} + \\dfrac{2}{7}(\\vec{d} - \\vec{b}) = \\dfrac{5}{7}\\vec{b} + \\dfrac{2}{7}\\vec{d}$\n\n**$3$ 段目：PQ**。両端が A から見た式になったので、もう一度「終点 $-$ 始点」を使います：\n\n$\\overrightarrow{PQ} = \\overrightarrow{AQ} - \\overrightarrow{AP} = \\left(\\dfrac{5}{7} - \\dfrac{6}{7}\\right)\\vec{b} + \\left(\\dfrac{2}{7} - \\dfrac{9}{7}\\right)\\vec{d} = -\\dfrac{1}{7}\\vec{b} - \\vec{d}$\n\nよって $\\vec{b}$ の係数は $-\\dfrac{1}{7}$。\n\nこの答えには、**AC を $3 : 4$ に分けたこと・BD を $2 : 5$ に分けたこと・$\\overrightarrow{AC}$ が $2\\vec{b} + 3\\vec{d}$ だったこと**の $3$ つが全部効いています。どれか $1$ つでも変えれば答えは変わる——たとえば $\\overrightarrow{AC} = 3\\vec{b} + 3\\vec{d}$ なら $-\\dfrac{4}{7}$、BD を $3 : 4$ に分けたなら $-\\dfrac{2}{7}$ です。「対角線の内分点」という言葉から式を $1$ 本当てて終わり、とはいかないのはそのためです。素朴な道が無いのではなく、**$2$ つの書き換えを何段も重ねる**必要がある、ということです。\n\n中心の問いへの答え：**寄り道と「終点 $-$ 始点」の $2$ つだけで、図形の中のどんな点も、好きな $1$ 点から見た $2$ 本の矢印の式になる**。式になってしまえば、あとは文字式の計算です。この問題で使ったのも、その $2$ つを $3$ 回並べただけでした。",
+          text: "この問題は、$1$ 本の内分の式を当てるだけでは届きません。$3$ 段に分けて歩きます。\n\n**$1$ 段目：P**。P は対角線 AC を $3 : 4$ に分ける点で、始点が A のままなので $\\overrightarrow{AP} = \\dfrac{3}{7}\\overrightarrow{AC}$。ここで $\\overrightarrow{AC}$ が $\\vec{b}$、$\\vec{d}$ の式で与えられているのが効きます：\n\n$\\overrightarrow{AP} = \\dfrac{3}{7}(2\\vec{b} + 3\\vec{d}) = \\dfrac{6}{7}\\vec{b} + \\dfrac{9}{7}\\vec{d}$\n\n**$2$ 段目：Q**。Q は対角線 BD の上なので、まず「終点 $-$ 始点」で $\\overrightarrow{BD} = \\overrightarrow{AD} - \\overrightarrow{AB} = \\vec{d} - \\vec{b}$。次に B に寄り道して\n\n$\\overrightarrow{AQ} = \\vec{b} + \\dfrac{2}{7}(\\vec{d} - \\vec{b}) = \\dfrac{5}{7}\\vec{b} + \\dfrac{2}{7}\\vec{d}$\n\n**$3$ 段目：PQ**。図の青い $2$ 本 AP と AQ が、A から見た式になりました。赤い PQ は、もう一度「終点 $-$ 始点」を使います：\n\n$\\overrightarrow{PQ} = \\overrightarrow{AQ} - \\overrightarrow{AP} = \\left(\\dfrac{5}{7} - \\dfrac{6}{7}\\right)\\vec{b} + \\left(\\dfrac{2}{7} - \\dfrac{9}{7}\\right)\\vec{d} = -\\dfrac{1}{7}\\vec{b} - \\vec{d}$\n\nよって $\\vec{b}$ の係数は $-\\dfrac{1}{7}$。\n\nこの答えには、**AC を $3 : 4$ に分けたこと・BD を $2 : 5$ に分けたこと・$\\overrightarrow{AC}$ が $2\\vec{b} + 3\\vec{d}$ だったこと**の $3$ つが全部効いています。どれか $1$ つでも変えれば答えは変わる——たとえば $\\overrightarrow{AC} = 3\\vec{b} + 3\\vec{d}$ なら $-\\dfrac{4}{7}$、BD を $3 : 4$ に分けたなら $-\\dfrac{2}{7}$ です。「対角線の内分点」という言葉から式を $1$ 本当てて終わり、とはいかないのはそのためです。素朴な道が無いのではなく、**$2$ つの書き換えを何段も重ねる**必要がある、ということです。\n\n中心の問いへの答え：**寄り道と「終点 $-$ 始点」の $2$ つだけで、図形の中のどんな点も、好きな $1$ 点から見た $2$ 本の矢印の式になる**。式になってしまえば、あとは文字式の計算です。この問題で使ったのも、その $2$ つを $3$ 回並べただけでした。",
+          figure: "<<HGH_math3_vec_transform_01_10>>",
         },
       ],
       formulaPreview:
         "AP = (3/7)(2b + 3d) = (6/7)b + (9/7)d、AQ = (5/7)b + (2/7)d、PQ = AQ − AP = (5/7 − 6/7)b + (2/7 − 9/7)d = −(1/7)b − d",
+      figureMarker: "<<HGS_math3_vec_transform_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ A から B へ行く矢印は、**寄り道しても**同じ矢印。そして矢印は「**終点を指す矢印 $-$ 始点を指す矢印**」に必ず書き直せる——たった $2$ つの書き換えで、なぜ三角形の中のどんな点も $\\vec{b}$、$\\vec{c}$ の式に翻訳できてしまうのか？
@@ -787,6 +824,7 @@ step 2 の $\\overrightarrow{AR} = \\dfrac{5}{7}\\vec{b} + \\dfrac{2}{7}\\vec{c}
  */
 export const M3V_DIVISION_SERIES: LearnerSeries = {
   id: "math3_vec_division_01",
+  showComparedFigure: true,
   title: "内分・外分・重心（「平均」という顔）",
   subtitle:
     "数Ⅲ・C ベクトルより — やり方が分かったあとで、なぜ公式にするのか。線分を分ける点の重みから、平行四辺形の $3$ 点が一直線に並ぶ山場まで $10$ 問。",
@@ -801,7 +839,7 @@ export const M3V_DIVISION_SERIES: LearnerSeries = {
       id: "step1",
       position: 1,
       questionText:
-        "平面上に $2$ 点 A, B があり、その線分の外にもう $1$ つ点 O をとります。線分 AB を $1:4$ に [内分] する点を P とします（つまり $AP:PB = 1:4$）。\n\nこのとき $\\overrightarrow{OP}$ は、$\\overrightarrow{OA}$ と $\\overrightarrow{OB}$ を使って $\\overrightarrow{OP} = \\alpha\\overrightarrow{OA} + \\beta\\overrightarrow{OB}$ の形に書けます。\n\n**$\\beta$ の値**を求めましょう。答えは既約分数で答えましょう。\n\n（図は位置関係だけを表した模式図です。比は図からは読み取れません。）",
+        "平面上に $2$ 点 A, B があり、その線分の外にもう $1$ つ点 O をとります。線分 AB を $1:4$ に [内分] する点を P とします（つまり $AP:PB = 1:4$）。\n\nこのとき $\\overrightarrow{OP}$ は、$\\overrightarrow{OA}$ と $\\overrightarrow{OB}$ を使って $\\overrightarrow{OP} = \\alpha\\overrightarrow{OA} + \\beta\\overrightarrow{OB}$ の形に書けます。\n\n**$\\beta$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: 1 / 5,
       answerDisplay: "1/5",
       unit: "",
@@ -819,11 +857,12 @@ export const M3V_DIVISION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$AP:PB = 1:4$ なので、A から P までは線分 AB の $\\dfrac{1}{1+4} = \\dfrac{1}{5}$ です。だから $\\overrightarrow{AP} = \\dfrac{1}{5}\\overrightarrow{AB}$。\n\nあとは基準点 O から見た形にそろえます。寄り道して $\\overrightarrow{OP} = \\overrightarrow{OA} + \\overrightarrow{AP}$、そして「終点$-$始点」で $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$ なので\n\n$\\overrightarrow{OP} = \\overrightarrow{OA} + \\dfrac{1}{5}(\\overrightarrow{OB} - \\overrightarrow{OA}) = \\dfrac{4}{5}\\overrightarrow{OA} + \\dfrac{1}{5}\\overrightarrow{OB}$。\n\nよって $\\beta = \\dfrac{1}{5}$。数Ⅱ「数直線上の点」で $\\dfrac{n x_1 + m x_2}{m+n}$ と書いた式と、文字の並びまで同じです——座標が矢印に変わっただけ。中心の問いへの最初の部分回答：**内分の公式は、数Ⅱの式の「座標」を「矢印」に置きかえたもの**。A の重み $\\dfrac{4}{5}$、B の重み $\\dfrac{1}{5}$、合計 $1$ の [重み付き平均] です。",
+          text: "$AP:PB = 1:4$ なので、A から P までは線分 AB の $\\dfrac{1}{1+4} = \\dfrac{1}{5}$ です。だから $\\overrightarrow{AP} = \\dfrac{1}{5}\\overrightarrow{AB}$。\n\nあとは基準点 O から見た形にそろえます。図の赤い $2$ 本のように A に寄り道して $\\overrightarrow{OP} = \\overrightarrow{OA} + \\overrightarrow{AP}$、そして「終点$-$始点」で $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$ なので\n\n$\\overrightarrow{OP} = \\overrightarrow{OA} + \\dfrac{1}{5}(\\overrightarrow{OB} - \\overrightarrow{OA}) = \\dfrac{4}{5}\\overrightarrow{OA} + \\dfrac{1}{5}\\overrightarrow{OB}$。\n\nよって $\\beta = \\dfrac{1}{5}$。数Ⅱ「数直線上の点」で $\\dfrac{n x_1 + m x_2}{m+n}$ と書いた式と、文字の並びまで同じです——座標が矢印に変わっただけ。中心の問いへの最初の部分回答：**内分の公式は、数Ⅱの式の「座標」を「矢印」に置きかえたもの**。A の重み $\\dfrac{4}{5}$、B の重み $\\dfrac{1}{5}$、合計 $1$ の [重み付き平均] です。",
+          figure: "<<HGH_math3_vec_division_01_1>>",
         },
       ],
       formulaPreview: "OP = OA + (1/5)(OB − OA) = (4/5)OA + (1/5)OB",
-      figureMarker: "<<M3V_DIVISION_ARROW>>",
+      figureMarker: "<<HGS_math3_vec_division_01_1>>",
     },
     {
       id: "step2",
@@ -847,16 +886,19 @@ export const M3V_DIVISION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ道です。$CR:RD = 2:7$ なので $\\overrightarrow{CR} = \\dfrac{2}{9}\\overrightarrow{CD}$。寄り道と「終点$-$始点」で\n\n$\\overrightarrow{OR} = \\overrightarrow{OC} + \\dfrac{2}{9}(\\overrightarrow{OD} - \\overrightarrow{OC}) = \\dfrac{7}{9}\\overrightarrow{OC} + \\dfrac{2}{9}\\overrightarrow{OD}$。\n\nよって $\\alpha = \\dfrac{7}{9}$。\n\n**やってしまいがちな誤り**：比の $2$ を C に、$7$ を D に、そのまま貼りつけること。式を見ると **$2$ が付くのは D の側**です。R は C の近くにいるのに C の重みのほうが大きい（$\\dfrac{7}{9} > \\dfrac{2}{9}$）——**近い端ほど重い**、言いかえると**比の数は遠い方の端に付く**。分ける点をぐっと C に寄せた極端な場合（$1:100$）を思い浮かべると、C の重みが $1$ に近づくのが見えます。\n\n中心の問いへの部分回答：**重みは「どちらにどれだけ寄っているか」を表す数**であって、比の数字をそのまま並べたものではありません。",
+          text: "前題と同じ道です。$CR:RD = 2:7$ なので $\\overrightarrow{CR} = \\dfrac{2}{9}\\overrightarrow{CD}$。寄り道と「終点$-$始点」で\n\n$\\overrightarrow{OR} = \\overrightarrow{OC} + \\dfrac{2}{9}(\\overrightarrow{OD} - \\overrightarrow{OC}) = \\dfrac{7}{9}\\overrightarrow{OC} + \\dfrac{2}{9}\\overrightarrow{OD}$。\n\nよって $\\alpha = \\dfrac{7}{9}$。\n\n**やってしまいがちな誤り**：比の $2$ を C に、$7$ を D に、そのまま貼りつけること。式を見ると **$2$ が付くのは D の側**です。R は C の近くにいるのに C の重みのほうが大きい（$\\dfrac{7}{9} > \\dfrac{2}{9}$）——図の赤い $2$ 本が、その重みの長さです。**近い端ほど重い**、言いかえると**比の数は遠い方の端に付く**。分ける点をぐっと C に寄せた極端な場合（$1:100$）を思い浮かべると、C の重みが $1$ に近づくのが見えます。\n\n中心の問いへの部分回答：**重みは「どちらにどれだけ寄っているか」を表す数**であって、比の数字をそのまま並べたものではありません。",
+          figure: "<<HGH_math3_vec_division_01_2>>",
         },
       ],
       formulaPreview: "OR = OC + (2/9)(OD − OC) = (7/9)OC + (2/9)OD",
+      figureMarker: "<<HGS_math3_vec_division_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
       position: 3,
       questionText:
-        "こんどは重みのほうが分かっています。線分 AB 上の点 S について\n\n$\\overrightarrow{OS} = \\dfrac{5}{8}\\overrightarrow{OA} + \\dfrac{3}{8}\\overrightarrow{OB}$\n\nと分かりました。このとき S は線分 AB を $AS:SB$ の比に内分しています。**$\\dfrac{AS}{SB}$ の値**を求めましょう。答えは既約分数で答えましょう。",
+        "平面上に $2$ 点 A, B があり、直線 AB の外にもう $1$ つ点 O をとります。こんどは重みのほうが分かっています。線分 AB 上の点 S について\n\n$\\overrightarrow{OS} = \\dfrac{5}{8}\\overrightarrow{OA} + \\dfrac{3}{8}\\overrightarrow{OB}$\n\nと分かりました。このとき S は線分 AB を $AS:SB$ の比に内分しています。**$\\dfrac{AS}{SB}$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: 3 / 5,
       answerDisplay: "3/5",
       unit: "",
@@ -874,16 +916,18 @@ export const M3V_DIVISION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題までで、$AS:SB = m:n$ のとき $\\overrightarrow{OS} = \\dfrac{n}{m+n}\\overrightarrow{OA} + \\dfrac{m}{m+n}\\overrightarrow{OB}$ でした。この形と見比べます。\n\n$\\overrightarrow{OA}$ の重みが $\\dfrac{5}{8}$ なので $\\dfrac{n}{m+n} = \\dfrac{5}{8}$。分母を $m+n = 8$ とみれば $n = 5$、残りが $m = 8 - 5 = 3$。よって $AS:SB = 3:5$ で、$\\dfrac{AS}{SB} = \\dfrac{3}{5}$。\n\n確かめると $\\dfrac{n}{m+n} = \\dfrac{5}{8}$、$\\dfrac{m}{m+n} = \\dfrac{3}{8}$ で、もとの式に戻ります。**$2$ つの重みは足すと $1$**（$\\dfrac{5}{8} + \\dfrac{3}{8} = 1$）なので、片方が分かればもう片方も決まる——だから比は $1$ 通りに逆算できます。小 $5$ の [平均] で、平均と個数から合計を逆算したのと同じ向きの計算です。\n\n中心の問いへの部分回答：**重みと比は、どちらからどちらへも行き来できる**。同じ $1$ つのことを $2$ 通りに言っているだけでした。",
+          text: "前題までで、$AS:SB = m:n$ のとき $\\overrightarrow{OS} = \\dfrac{n}{m+n}\\overrightarrow{OA} + \\dfrac{m}{m+n}\\overrightarrow{OB}$ でした。この形と見比べます。\n\n$\\overrightarrow{OA}$ の重みが $\\dfrac{5}{8}$ なので $\\dfrac{n}{m+n} = \\dfrac{5}{8}$。分母を $m+n = 8$ とみれば $n = 5$、残りが $m = 8 - 5 = 3$。よって $AS:SB = 3:5$（図の赤い数）で、$\\dfrac{AS}{SB} = \\dfrac{3}{5}$。\n\n確かめると $\\dfrac{n}{m+n} = \\dfrac{5}{8}$、$\\dfrac{m}{m+n} = \\dfrac{3}{8}$ で、もとの式に戻ります。**$2$ つの重みは足すと $1$**（$\\dfrac{5}{8} + \\dfrac{3}{8} = 1$）なので、片方が分かればもう片方も決まる——だから比は $1$ 通りに逆算できます。小 $5$ の [平均] で、平均と個数から合計を逆算したのと同じ向きの計算です。\n\n中心の問いへの部分回答：**重みと比は、どちらからどちらへも行き来できる**。同じ $1$ つのことを $2$ 通りに言っているだけでした。",
+          figure: "<<HGH_math3_vec_division_01_3>>",
         },
       ],
       formulaPreview: "n/(m+n) = 5/8 → m+n = 8, n = 5, m = 3 → AS:SB = 3:5、AS/SB = 3/5",
+      figureMarker: "<<HGS_math3_vec_division_01_3>>",
     },
     {
       id: "step4",
       position: 4,
       questionText:
-        "こんどは線分の**外側**です。線分 AB を $7:2$ に [外分] する点を Q とします（$AQ:QB = 7:2$ で、Q は線分 AB の外にあります）。\n\n$\\overrightarrow{OQ} = \\alpha\\overrightarrow{OA} + \\beta\\overrightarrow{OB}$ と書くとき、**$\\alpha$ の値**を求めましょう。答えは既約分数で答えましょう。",
+        "平面上に $2$ 点 A, B があり、直線 AB の外にもう $1$ つ点 O をとります。こんどは線分の**外側**です。線分 AB を $7:2$ に [外分] する点を Q とします（$AQ:QB = 7:2$ で、Q は線分 AB の外にあります）。\n\n$\\overrightarrow{OQ} = \\alpha\\overrightarrow{OA} + \\beta\\overrightarrow{OB}$ と書くとき、**$\\alpha$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: -2 / 5,
       answerDisplay: "−2/5",
       unit: "",
@@ -901,10 +945,12 @@ export const M3V_DIVISION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 1 とまったく同じ道を歩きます。$AQ:QB = 7:2$ の外分では Q は B の先にあり、A から Q までは線分 AB の $\\dfrac{7}{7-2} = \\dfrac{7}{5}$ 倍（$1$ より大きいので線分の外へ出る）。だから $\\overrightarrow{AQ} = \\dfrac{7}{5}\\overrightarrow{AB}$ で\n\n$\\overrightarrow{OQ} = \\overrightarrow{OA} + \\dfrac{7}{5}(\\overrightarrow{OB} - \\overrightarrow{OA}) = -\\dfrac{2}{5}\\overrightarrow{OA} + \\dfrac{7}{5}\\overrightarrow{OB}$。\n\nよって $\\alpha = -\\dfrac{2}{5}$。この式は、内分の公式 $\\dfrac{n\\overrightarrow{OA} + m\\overrightarrow{OB}}{m+n}$ の **$n$ を $-n$ に置きかえた**だけの形です（$\\dfrac{-2\\overrightarrow{OA} + 7\\overrightarrow{OB}}{7-2}$）。[外分] の公式を別に覚える必要はありません。\n\n重みを足すと $-\\dfrac{2}{5} + \\dfrac{7}{5} = 1$ で、合計はやはり $1$ のまま。$m < n$ の外分（たとえば $2:7$）なら分母が負になり、こんどは A の側の外に出ます——符号がひっくり返るだけで、式は同じです。\n\n中心の問いへの部分回答：**線分の外の点も、重みの片方を負にした [重み付き平均] で書ける**。内分と外分は、$1$ 本の式の家族でした。",
+          text: "step 1 とまったく同じ道を歩きます。$AQ:QB = 7:2$ の外分では Q は B の先にあり、A から Q までは線分 AB の $\\dfrac{7}{7-2} = \\dfrac{7}{5}$ 倍（図の、B を通りこす赤い矢印。$1$ より大きいので線分の外へ出る）。だから $\\overrightarrow{AQ} = \\dfrac{7}{5}\\overrightarrow{AB}$ で\n\n$\\overrightarrow{OQ} = \\overrightarrow{OA} + \\dfrac{7}{5}(\\overrightarrow{OB} - \\overrightarrow{OA}) = -\\dfrac{2}{5}\\overrightarrow{OA} + \\dfrac{7}{5}\\overrightarrow{OB}$。\n\nよって $\\alpha = -\\dfrac{2}{5}$。この式は、内分の公式 $\\dfrac{n\\overrightarrow{OA} + m\\overrightarrow{OB}}{m+n}$ の **$n$ を $-n$ に置きかえた**だけの形です（$\\dfrac{-2\\overrightarrow{OA} + 7\\overrightarrow{OB}}{7-2}$）。[外分] の公式を別に覚える必要はありません。\n\n重みを足すと $-\\dfrac{2}{5} + \\dfrac{7}{5} = 1$ で、合計はやはり $1$ のまま。$m < n$ の外分（たとえば $2:7$）なら分母が負になり、こんどは A の側の外に出ます——符号がひっくり返るだけで、式は同じです。\n\n中心の問いへの部分回答：**線分の外の点も、重みの片方を負にした [重み付き平均] で書ける**。内分と外分は、$1$ 本の式の家族でした。",
+          figure: "<<HGH_math3_vec_division_01_4>>",
         },
       ],
       formulaPreview: "OQ = OA + (7/5)(OB − OA) = (−2/5)OA + (7/5)OB = (−2·OA + 7·OB)/(7−2)",
+      figureMarker: "<<HGS_math3_vec_division_01_4>>",
     },
     {
       id: "step5",
@@ -928,17 +974,20 @@ export const M3V_DIVISION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 1・2 と同じ公式を、順に $3$ 回使うだけです。\n\nまず M は辺 AB の [中点] なので、重みが等しく $\\overrightarrow{OM} = \\dfrac{\\overrightarrow{OA} + \\overrightarrow{OB}}{2}$。次に N は $ON:NB = 1:4$ なので $\\overrightarrow{ON} = \\dfrac{1}{5}\\overrightarrow{OB}$（O から N までは辺 OB の $\\dfrac{1}{5}$）。\n\n最後に R は線分 MN を $MR:RN = 3:5$ に内分するので、遠い方の比を重みにして\n\n$\\overrightarrow{OR} = \\dfrac{5\\overrightarrow{OM} + 3\\overrightarrow{ON}}{3+5} = \\dfrac{1}{8}\\left(\\dfrac{5}{2}\\overrightarrow{OA} + \\dfrac{5}{2}\\overrightarrow{OB} + \\dfrac{3}{5}\\overrightarrow{OB}\\right)$。\n\n$\\overrightarrow{OB}$ の係数は $\\dfrac{5}{2} + \\dfrac{3}{5} = \\dfrac{25 + 6}{10} = \\dfrac{31}{10}$ なので\n\n$\\overrightarrow{OR} = \\dfrac{5}{16}\\overrightarrow{OA} + \\dfrac{31}{80}\\overrightarrow{OB}$、よって $s = \\dfrac{5}{16}$。\n\nここで効いているのが、**公式にしておくこと**の値打ちです。$3$ 回とも「寄り道して、終点$-$始点で書き直して」を一からやり直すこともできますが、それを $3$ 回くり返すのは面倒——だから $1$ 本の式にしておく。中心の問いへの部分回答：**公式にするのは、同じ作業が何度も来ると分かったから**。導き方を知っていれば、公式は思い出すためのメモになります。",
+          text: "step 1・2 と同じ公式を、順に $3$ 回使うだけです。\n\nまず M は辺 AB の [中点] なので、重みが等しく $\\overrightarrow{OM} = \\dfrac{\\overrightarrow{OA} + \\overrightarrow{OB}}{2}$。次に N は $ON:NB = 1:4$ なので $\\overrightarrow{ON} = \\dfrac{1}{5}\\overrightarrow{OB}$（O から N までは辺 OB の $\\dfrac{1}{5}$）。\n\n図の青い $2$ 本が、この $\\overrightarrow{OM}$ と $\\overrightarrow{ON}$ です。最後に R は線分 MN を $MR:RN = 3:5$ に内分するので、遠い方の比を重みにして\n\n$\\overrightarrow{OR} = \\dfrac{5\\overrightarrow{OM} + 3\\overrightarrow{ON}}{3+5} = \\dfrac{1}{8}\\left(\\dfrac{5}{2}\\overrightarrow{OA} + \\dfrac{5}{2}\\overrightarrow{OB} + \\dfrac{3}{5}\\overrightarrow{OB}\\right)$。\n\n$\\overrightarrow{OB}$ の係数は $\\dfrac{5}{2} + \\dfrac{3}{5} = \\dfrac{25 + 6}{10} = \\dfrac{31}{10}$ なので\n\n$\\overrightarrow{OR} = \\dfrac{5}{16}\\overrightarrow{OA} + \\dfrac{31}{80}\\overrightarrow{OB}$、よって $s = \\dfrac{5}{16}$。図では、R から OB に平行に引いた赤い点線が、OA の上の $\\dfrac{5}{16}$ の所に当たっています。\n\nここで効いているのが、**公式にしておくこと**の値打ちです。$3$ 回とも「寄り道して、終点$-$始点で書き直して」を一からやり直すこともできますが、それを $3$ 回くり返すのは面倒——だから $1$ 本の式にしておく。中心の問いへの部分回答：**公式にするのは、同じ作業が何度も来ると分かったから**。導き方を知っていれば、公式は思い出すためのメモになります。",
+          figure: "<<HGH_math3_vec_division_01_5>>",
         },
       ],
       formulaPreview:
         "OM = (OA+OB)/2、ON = (1/5)OB、OR = (5·OM + 3·ON)/8 = (5/16)OA + (31/80)OB",
+      figureMarker: "<<HGS_math3_vec_division_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
       position: 6,
       questionText:
-        "三角形 ABC があります。辺 AB を $1:4$ に内分する点を P（$AP:PB = 1:4$）、辺 BC を $3:5$ に内分する点を Q（$BQ:QC = 3:5$）、辺 CA を $2:7$ に内分する点を R（$CR:RA = 2:7$）とします。\n\n三角形 PQR の [重心] を G' とします。$\\overrightarrow{AG'} = s\\overrightarrow{AB} + t\\overrightarrow{AC}$ と書くとき、**$s$ の値**を求めましょう。答えは既約分数で答えましょう。\n\n（図は位置関係だけを表した模式図です。比は図からは読み取れません。）",
+        "三角形 ABC があります。辺 AB を $1:4$ に内分する点を P（$AP:PB = 1:4$）、辺 BC を $3:5$ に内分する点を Q（$BQ:QC = 3:5$）、辺 CA を $2:7$ に内分する点を R（$CR:RA = 2:7$）とします。\n\n三角形 PQR の [重心] を G' とします。$\\overrightarrow{AG'} = s\\overrightarrow{AB} + t\\overrightarrow{AC}$ と書くとき、**$s$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: 11 / 40,
       answerDisplay: "11/40",
       unit: "",
@@ -956,12 +1005,13 @@ export const M3V_DIVISION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\overrightarrow{AB} = \\vec{b}$、$\\overrightarrow{AC} = \\vec{c}$ とおいて、まず $3$ 点を書きます。\n\n$\\overrightarrow{AP} = \\dfrac{1}{5}\\vec{b}$（$AP:PB = 1:4$）。\n$\\overrightarrow{AQ} = \\dfrac{5\\vec{b} + 3\\vec{c}}{3+5} = \\dfrac{5}{8}\\vec{b} + \\dfrac{3}{8}\\vec{c}$（辺 BC の内分。遠い方の比が重み）。\n$\\overrightarrow{AR} = \\dfrac{7}{9}\\vec{c}$（$CR:RA = 2:7$ なので R は A 寄りで、A から R までは辺 CA の $\\dfrac{7}{9}$）。\n\n[重心] は「$3$ つの平均」——$3$ 点を足して $3$ で割ります：\n\n$\\overrightarrow{AG'} = \\dfrac{\\overrightarrow{AP} + \\overrightarrow{AQ} + \\overrightarrow{AR}}{3} = \\dfrac{1}{3}\\left(\\left(\\dfrac{1}{5} + \\dfrac{5}{8}\\right)\\vec{b} + \\left(\\dfrac{3}{8} + \\dfrac{7}{9}\\right)\\vec{c}\\right)$。\n\n$\\dfrac{1}{5} + \\dfrac{5}{8} = \\dfrac{8 + 25}{40} = \\dfrac{33}{40}$ を $3$ で割って $\\dfrac{11}{40}$、$\\dfrac{3}{8} + \\dfrac{7}{9} = \\dfrac{27 + 56}{72} = \\dfrac{83}{72}$ を $3$ で割って $\\dfrac{83}{216}$。つまり $\\overrightarrow{AG'} = \\dfrac{11}{40}\\vec{b} + \\dfrac{83}{216}\\vec{c}$ で、$s = \\dfrac{11}{40}$。\n\n**ここが転換点です**。[中点] が「$2$ つの平均」なら、[重心] は「$3$ つの平均」。$2$ 点用の公式と $3$ 点用の公式が別々にあるのではなく、**混ぜる点の数が増えただけ**でした。$3$ つの比をばらばらにしたので係数も読みにくい分数になりましたが、比を変えれば $s$ も動きます——次の問題では、その $s$ のほうを先に決めてみます。\n\n中心の問いへの部分回答：**中点・内分・外分・重心は、混ぜる点の数と重みが違うだけの、$1$ 本の「平均」の式**。",
+          text: "$\\overrightarrow{AB} = \\vec{b}$、$\\overrightarrow{AC} = \\vec{c}$ とおいて、まず $3$ 点を書きます（図の青い $3$ 本）。\n\n$\\overrightarrow{AP} = \\dfrac{1}{5}\\vec{b}$（$AP:PB = 1:4$）。\n$\\overrightarrow{AQ} = \\dfrac{5\\vec{b} + 3\\vec{c}}{3+5} = \\dfrac{5}{8}\\vec{b} + \\dfrac{3}{8}\\vec{c}$（辺 BC の内分。遠い方の比が重み）。\n$\\overrightarrow{AR} = \\dfrac{7}{9}\\vec{c}$（$CR:RA = 2:7$ なので R は C 寄りで、A から R までは辺 CA の $\\dfrac{7}{9}$）。\n\n[重心] は「$3$ つの平均」——$3$ 点を足して $3$ で割ります。図の赤い道は、青い $3$ 本を $\\dfrac{1}{3}$ ずつにして順につないだものです：\n\n$\\overrightarrow{AG'} = \\dfrac{\\overrightarrow{AP} + \\overrightarrow{AQ} + \\overrightarrow{AR}}{3} = \\dfrac{1}{3}\\left(\\left(\\dfrac{1}{5} + \\dfrac{5}{8}\\right)\\vec{b} + \\left(\\dfrac{3}{8} + \\dfrac{7}{9}\\right)\\vec{c}\\right)$。\n\n$\\dfrac{1}{5} + \\dfrac{5}{8} = \\dfrac{8 + 25}{40} = \\dfrac{33}{40}$ を $3$ で割って $\\dfrac{11}{40}$、$\\dfrac{3}{8} + \\dfrac{7}{9} = \\dfrac{27 + 56}{72} = \\dfrac{83}{72}$ を $3$ で割って $\\dfrac{83}{216}$。つまり $\\overrightarrow{AG'} = \\dfrac{11}{40}\\vec{b} + \\dfrac{83}{216}\\vec{c}$ で、$s = \\dfrac{11}{40}$。\n\n**ここが転換点です**。[中点] が「$2$ つの平均」なら、[重心] は「$3$ つの平均」。$2$ 点用の公式と $3$ 点用の公式が別々にあるのではなく、**混ぜる点の数が増えただけ**でした。$3$ つの比をばらばらにしたので係数も読みにくい分数になりましたが、比を変えれば $s$ も動きます——次の問題では、その $s$ のほうを先に決めてみます。\n\n中心の問いへの部分回答：**中点・内分・外分・重心は、混ぜる点の数と重みが違うだけの、$1$ 本の「平均」の式**。",
+          figure: "<<HGH_math3_vec_division_01_6>>",
         },
       ],
       formulaPreview:
         "AG' = (AP+AQ+AR)/3 = ((1/5+5/8)b + (3/8+7/9)c)/3 = (11/40)b + (83/216)c",
-      figureMarker: "<<M3V_DIVISION_G3>>",
+      figureMarker: "<<HGS_math3_vec_division_01_6>>",
     },
     {
       id: "step7",
@@ -985,11 +1035,14 @@ export const M3V_DIVISION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題とまったく同じ道を、$1$ か所だけ文字にして歩きます。$\\overrightarrow{AB} = \\vec{b}$、$\\overrightarrow{AC} = \\vec{c}$ として、動かさない $2$ 点は前題のまま：\n\n$\\overrightarrow{AP} = \\dfrac{1}{5}\\vec{b}$（$AP:PB = 1:4$）、$\\overrightarrow{AR} = \\dfrac{7}{9}\\vec{c}$（$CR:RA = 2:7$）。\n\nQ は辺 BC 上の点なので、B から Q までが辺 BC の $q$ ぶんだとして $BQ:QC = q:(1-q)$ とおくと\n\n$\\overrightarrow{AQ} = (1-q)\\vec{b} + q\\vec{c}$。\n\n重心は $3$ つの平均なので\n\n$\\overrightarrow{AG'} = \\dfrac{1}{3}\\left(\\left(\\dfrac{1}{5} + 1 - q\\right)\\vec{b} + \\left(q + \\dfrac{7}{9}\\right)\\vec{c}\\right)$、つまり $s = \\dfrac{1}{3}\\left(\\dfrac{6}{5} - q\\right)$。\n\n$s = \\dfrac{1}{4}$ とおくと $\\dfrac{6}{5} - q = \\dfrac{3}{4}$、$q = \\dfrac{6}{5} - \\dfrac{3}{4} = \\dfrac{24 - 15}{20} = \\dfrac{9}{20}$。\n\n$q$ は B から Q までが辺 BC の何割かなので、$BQ:QC = \\dfrac{9}{20} : \\dfrac{11}{20} = 9:11$、よって $\\dfrac{BQ}{QC} = \\dfrac{9}{11}$。\n\n**$q$ がただ $1$ 通りに決まる**ところに注目してください。$s$ は $q$ についての $1$ 次式（$s = \\dfrac{2}{5} - \\dfrac{q}{3}$）なので、$s$ を決めれば当てはまる比は $1$ つだけ。前題で「比を決めれば G' が決まる」と歩いた道が、そのまま逆向きに歩けました。\n\n中心の問いへの部分回答：**重みと比の行き来は、混ぜる点が $3$ つになっても同じ**。step 3 で $2$ 点の重みから比を逆算したのと、やっていることは変わりません。",
+          text: "前題とまったく同じ道を、$1$ か所だけ文字にして歩きます。$\\overrightarrow{AB} = \\vec{b}$、$\\overrightarrow{AC} = \\vec{c}$ として、動かさない $2$ 点は前題のまま：\n\n$\\overrightarrow{AP} = \\dfrac{1}{5}\\vec{b}$（$AP:PB = 1:4$）、$\\overrightarrow{AR} = \\dfrac{7}{9}\\vec{c}$（$CR:RA = 2:7$）。\n\nQ は辺 BC 上の点なので、B から Q までが辺 BC の $q$ ぶんだとして $BQ:QC = q:(1-q)$ とおくと\n\n$\\overrightarrow{AQ} = (1-q)\\vec{b} + q\\vec{c}$。\n\n重心は $3$ つの平均なので\n\n$\\overrightarrow{AG'} = \\dfrac{1}{3}\\left(\\left(\\dfrac{1}{5} + 1 - q\\right)\\vec{b} + \\left(q + \\dfrac{7}{9}\\right)\\vec{c}\\right)$、つまり $s = \\dfrac{1}{3}\\left(\\dfrac{6}{5} - q\\right)$。\n\n$s = \\dfrac{1}{4}$ とおくと $\\dfrac{6}{5} - q = \\dfrac{3}{4}$、$q = \\dfrac{6}{5} - \\dfrac{3}{4} = \\dfrac{24 - 15}{20} = \\dfrac{9}{20}$。\n\n$q$ は B から Q までが辺 BC の何割かなので、$BQ:QC = \\dfrac{9}{20} : \\dfrac{11}{20} = 9:11$、よって $\\dfrac{BQ}{QC} = \\dfrac{9}{11}$。\n\n**$q$ がただ $1$ 通りに決まる**ところに注目してください。図で Q が辺 BC の上を動くと、G' は点線の上を動き、$s = \\dfrac{1}{4}$ を表す青い線とは $1$ か所でしか交わりません。$s$ は $q$ についての $1$ 次式（$s = \\dfrac{2}{5} - \\dfrac{q}{3}$）なので、$s$ を決めれば当てはまる比は $1$ つだけ。前題で「比を決めれば G' が決まる」と歩いた道が、そのまま逆向きに歩けました。\n\n中心の問いへの部分回答：**重みと比の行き来は、混ぜる点が $3$ つになっても同じ**。step 3 で $2$ 点の重みから比を逆算したのと、やっていることは変わりません。",
+          figure: "<<HGH_math3_vec_division_01_7>>",
         },
       ],
       formulaPreview:
         "AQ = (1−q)b + qc、s = (1/5 + 1 − q)/3 = 2/5 − q/3 = 1/4 → q = 6/5 − 3/4 = 9/20 → BQ:QC = 9:11",
+      figureMarker: "<<HGS_math3_vec_division_01_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -1013,17 +1066,20 @@ export const M3V_DIVISION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 4 と同じ外分の式を使いますが、その前に C を書き直します。平行四辺形なので、A から B へ行ってから D の向きに同じだけ進めば C に着く：$\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{AD} = \\vec{b} + \\vec{d}$。\n\n$CQ:QD = 5:3$ の外分なので、外分の式（内分の $n$ を $-n$ にしたもの）で\n\n$\\overrightarrow{AQ} = \\dfrac{-3\\overrightarrow{AC} + 5\\overrightarrow{AD}}{5-3} = \\dfrac{-3(\\vec{b} + \\vec{d}) + 5\\vec{d}}{2} = \\dfrac{-3\\vec{b} + 2\\vec{d}}{2} = -\\dfrac{3}{2}\\vec{b} + \\vec{d}$。\n\nよって $s = -\\dfrac{3}{2}$。$\\vec{b}$ の係数が負なのは、Q が D をこえた外側、つまり $\\vec{b}$ とは逆向きに出た位置にあるからです。\n\nついでに見えたこと：この平行四辺形では **CD が AB と平行**なので、辺 CD 上（およびその延長上）のどこに点をとっても $\\vec{d}$ の係数は $1$ のまま動きません。動くのは $\\vec{b}$ の係数のほうだけです。\n\n中心の問いへの部分回答：**基準を $2$ 本決めてしまえば、図形の中のどの点も同じ形の式に落ちる**。平行四辺形という図形の性質は、$\\overrightarrow{AC} = \\vec{b} + \\vec{d}$ という $1$ 行に翻訳されました。",
+          text: "step 4 と同じ外分の式を使いますが、その前に C を書き直します。平行四辺形なので、A から B へ行ってから D の向きに同じだけ進めば C に着く：$\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{AD} = \\vec{b} + \\vec{d}$。\n\n$CQ:QD = 5:3$ の外分なので、外分の式（内分の $n$ を $-n$ にしたもの）で\n\n$\\overrightarrow{AQ} = \\dfrac{-3\\overrightarrow{AC} + 5\\overrightarrow{AD}}{5-3} = \\dfrac{-3(\\vec{b} + \\vec{d}) + 5\\vec{d}}{2} = \\dfrac{-3\\vec{b} + 2\\vec{d}}{2} = -\\dfrac{3}{2}\\vec{b} + \\vec{d}$。\n\nよって $s = -\\dfrac{3}{2}$。$\\vec{b}$ の係数が負なのは、Q が D をこえた外側、つまり $\\vec{b}$ とは逆向きに出た位置にあるからです。図の赤い $2$ 本がその道で、$\\vec{d}$ だけ進んで D に着き、そこから $\\vec{b}$ と逆向きに $\\dfrac{3}{2}$ 本ぶん進んでいます（CD が $2$、DQ が $3$）。\n\nついでに見えたこと：この平行四辺形では **CD が AB と平行**なので、辺 CD 上（およびその延長上）のどこに点をとっても $\\vec{d}$ の係数は $1$ のまま動きません。動くのは $\\vec{b}$ の係数のほうだけです。\n\n中心の問いへの部分回答：**基準を $2$ 本決めてしまえば、図形の中のどの点も同じ形の式に落ちる**。平行四辺形という図形の性質は、$\\overrightarrow{AC} = \\vec{b} + \\vec{d}$ という $1$ 行に翻訳されました。",
+          figure: "<<HGH_math3_vec_division_01_8>>",
         },
       ],
       formulaPreview:
         "AC = b + d、AQ = (−3·AC + 5·AD)/(5−3) = (−3b + 2d)/2 = −(3/2)b + d",
+      figureMarker: "<<HGS_math3_vec_division_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
       position: 9,
       questionText:
-        "同じ平行四辺形 ABCD で、対角線 BD を $8:3$ に内分する点を P とします（$BP:PD = 8:3$）。また、三角形 BCD の重心を G とします。\n\n$\\overrightarrow{GP} = s\\vec{b} + t\\vec{d}$ と書くとき、**$s$ の値**を求めましょう。答えは既約分数で答えましょう。",
+        "平行四辺形 ABCD で、$\\overrightarrow{AB} = \\vec{b}$、$\\overrightarrow{AD} = \\vec{d}$ とします（$\\vec{b}$ と $\\vec{d}$ は平行でない $2$ 本の矢印です）。\n\n対角線 BD を $8:3$ に内分する点を P とします（$BP:PD = 8:3$）。また、三角形 BCD の重心を G とします。\n\n$\\overrightarrow{GP} = s\\vec{b} + t\\vec{d}$ と書くとき、**$s$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: -13 / 33,
       answerDisplay: "−13/33",
       unit: "",
@@ -1041,11 +1097,13 @@ export const M3V_DIVISION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "「終点$-$始点」で $\\overrightarrow{GP} = \\overrightarrow{AP} - \\overrightarrow{AG}$ と書き直せば、あとは A を始点とする矢印を $2$ 本作るだけです。\n\nP は対角線 BD を $BP:PD = 8:3$ に内分するので、遠い方の比を重みにして\n$\\overrightarrow{AP} = \\dfrac{3\\overrightarrow{AB} + 8\\overrightarrow{AD}}{8+3} = \\dfrac{3}{11}\\vec{b} + \\dfrac{8}{11}\\vec{d}$。\n\nG は三角形 BCD の重心なので、$3$ つの平均で（step 8 の $\\overrightarrow{AC} = \\vec{b} + \\vec{d}$ を使って）\n$\\overrightarrow{AG} = \\dfrac{\\overrightarrow{AB} + \\overrightarrow{AC} + \\overrightarrow{AD}}{3} = \\dfrac{\\vec{b} + (\\vec{b} + \\vec{d}) + \\vec{d}}{3} = \\dfrac{2}{3}\\vec{b} + \\dfrac{2}{3}\\vec{d}$。\n\nしたがって\n$\\overrightarrow{GP} = \\left(\\dfrac{3}{11} - \\dfrac{2}{3}\\right)\\vec{b} + \\left(\\dfrac{8}{11} - \\dfrac{2}{3}\\right)\\vec{d} = -\\dfrac{13}{33}\\vec{b} + \\dfrac{2}{33}\\vec{d}$\n\n（$\\dfrac{3}{11} - \\dfrac{2}{3} = \\dfrac{9 - 22}{33}$、$\\dfrac{8}{11} - \\dfrac{2}{3} = \\dfrac{24 - 22}{33}$）。よって $s = -\\dfrac{13}{33}$。\n\n中心の問いへの部分回答：**始点をどこにそろえるかは、自分で選んでよい**。いったん A にそろえてしまえば、あとは引き算だけで、図形の中のどの $2$ 点を結ぶ矢印でも作れます。",
+          text: "「終点$-$始点」で $\\overrightarrow{GP} = \\overrightarrow{AP} - \\overrightarrow{AG}$ と書き直せば、あとは A を始点とする矢印を $2$ 本（図の青い $2$ 本）作るだけです。\n\nP は対角線 BD を $BP:PD = 8:3$ に内分するので、遠い方の比を重みにして\n$\\overrightarrow{AP} = \\dfrac{3\\overrightarrow{AB} + 8\\overrightarrow{AD}}{8+3} = \\dfrac{3}{11}\\vec{b} + \\dfrac{8}{11}\\vec{d}$。\n\nG は三角形 BCD の重心なので、$3$ つの平均で（step 8 の $\\overrightarrow{AC} = \\vec{b} + \\vec{d}$ を使って）\n$\\overrightarrow{AG} = \\dfrac{\\overrightarrow{AB} + \\overrightarrow{AC} + \\overrightarrow{AD}}{3} = \\dfrac{\\vec{b} + (\\vec{b} + \\vec{d}) + \\vec{d}}{3} = \\dfrac{2}{3}\\vec{b} + \\dfrac{2}{3}\\vec{d}$。\n\nしたがって\n$\\overrightarrow{GP} = \\left(\\dfrac{3}{11} - \\dfrac{2}{3}\\right)\\vec{b} + \\left(\\dfrac{8}{11} - \\dfrac{2}{3}\\right)\\vec{d} = -\\dfrac{13}{33}\\vec{b} + \\dfrac{2}{33}\\vec{d}$\n\n（$\\dfrac{3}{11} - \\dfrac{2}{3} = \\dfrac{9 - 22}{33}$、$\\dfrac{8}{11} - \\dfrac{2}{3} = \\dfrac{24 - 22}{33}$）。よって $s = -\\dfrac{13}{33}$。\n\n中心の問いへの部分回答：**始点をどこにそろえるかは、自分で選んでよい**。いったん A にそろえてしまえば、あとは引き算だけで、図形の中のどの $2$ 点を結ぶ矢印でも作れます。",
+          figure: "<<HGH_math3_vec_division_01_9>>",
         },
       ],
       formulaPreview:
         "GP = AP − AG = (3/11 − 2/3)b + (8/11 − 2/3)d = −(13/33)b + (2/33)d",
+      figureMarker: "<<HGS_math3_vec_division_01_9>>",
     },
     {
       id: "step10",
@@ -1069,11 +1127,14 @@ export const M3V_DIVISION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で $\\overrightarrow{GP} = -\\dfrac{13}{33}\\vec{b} + \\dfrac{2}{33}\\vec{d}$ でした。同じ道でもう $1$ 本を作ります。step 8 の解式で $\\overrightarrow{AQ} = -\\dfrac{3}{2}\\vec{b} + \\vec{d}$、前題の解式で $\\overrightarrow{AG} = \\dfrac{2}{3}\\vec{b} + \\dfrac{2}{3}\\vec{d}$ だったので\n\n$\\overrightarrow{GQ} = \\overrightarrow{AQ} - \\overrightarrow{AG} = \\left(-\\dfrac{3}{2} - \\dfrac{2}{3}\\right)\\vec{b} + \\left(1 - \\dfrac{2}{3}\\right)\\vec{d} = -\\dfrac{13}{6}\\vec{b} + \\dfrac{1}{3}\\vec{d}$。\n\n$\\overrightarrow{GQ} = k\\overrightarrow{GP}$ とおきます。$\\vec{b}$ と $\\vec{d}$ は平行でないので、**$\\vec{b}$ の係数どうし・$\\vec{d}$ の係数どうしが、それぞれ別々に等しく**なければなりません：\n\n$-\\dfrac{13}{6} = k\\left(-\\dfrac{13}{33}\\right)$ より $k = \\dfrac{33}{6} = \\dfrac{11}{2}$、\n$\\dfrac{1}{3} = k\\cdot\\dfrac{2}{33}$ より $k = \\dfrac{33}{6} = \\dfrac{11}{2}$。\n\n**$2$ つの式が同じ $k$ を指した**——これが「$3$ 点が同じ直線の上にある」ことの証人です。もし $2$ つが別々の $k$ を指したら、どんな $k$ をとっても $\\overrightarrow{GQ} = k\\overrightarrow{GP}$ にはならず、$3$ 点は一直線上にありません。よって $k = \\dfrac{11}{2}$。\n\n**やってしまいがちな誤り**：図をながめて「たぶん並んでいるだろう」と決めてしまうこと。G は三角形 BCD のつり合いの点、P は対角線の上、Q は辺 CD の延長の先——この $3$ つが並ぶかどうかは、ていねいに図を描いても目では決まりません。$\\vec{b}$、$\\vec{d}$ という $2$ 本の基準にそろえて係数を見比べる、この道だけが決めてくれます。\n\n中心の問いへの答え：**公式にして覚えるのは、同じ「重み付き平均」を何度も使う場面が来ると分かったから**。そしてその公式は、数Ⅱの座標の内分・外分の式の「座標」を「矢印」に置きかえただけのものでした。中点が $2$ つの平均、重心が $3$ つの平均に見えるのも偶然ではなく、混ぜる点の数が違うだけの同じ式だから。この $1$ 本の式のおかげで、「$3$ 点が一直線に並ぶ」という目では決められない図形の事実が、係数を $2$ つ見比べる計算になりました。",
+          text: "前題で $\\overrightarrow{GP} = -\\dfrac{13}{33}\\vec{b} + \\dfrac{2}{33}\\vec{d}$ でした。同じ道でもう $1$ 本を作ります。step 8 の解式で $\\overrightarrow{AQ} = -\\dfrac{3}{2}\\vec{b} + \\vec{d}$、前題の解式で $\\overrightarrow{AG} = \\dfrac{2}{3}\\vec{b} + \\dfrac{2}{3}\\vec{d}$ だったので\n\n$\\overrightarrow{GQ} = \\overrightarrow{AQ} - \\overrightarrow{AG} = \\left(-\\dfrac{3}{2} - \\dfrac{2}{3}\\right)\\vec{b} + \\left(1 - \\dfrac{2}{3}\\right)\\vec{d} = -\\dfrac{13}{6}\\vec{b} + \\dfrac{1}{3}\\vec{d}$。\n\n$\\overrightarrow{GQ} = k\\overrightarrow{GP}$ とおきます。$\\vec{b}$ と $\\vec{d}$ は平行でないので、**$\\vec{b}$ の係数どうし・$\\vec{d}$ の係数どうしが、それぞれ別々に等しく**なければなりません：\n\n$-\\dfrac{13}{6} = k\\left(-\\dfrac{13}{33}\\right)$ より $k = \\dfrac{33}{6} = \\dfrac{11}{2}$、\n$\\dfrac{1}{3} = k\\cdot\\dfrac{2}{33}$ より $k = \\dfrac{33}{6} = \\dfrac{11}{2}$。\n\n**$2$ つの式が同じ $k$ を指した**——これが「$3$ 点が同じ直線の上にある」ことの証人です。図でも、赤い GP と GQ が重なっています。もし $2$ つが別々の $k$ を指したら、どんな $k$ をとっても $\\overrightarrow{GQ} = k\\overrightarrow{GP}$ にはならず、$3$ 点は一直線上にありません。よって $k = \\dfrac{11}{2}$。\n\n**やってしまいがちな誤り**：図をながめて「たぶん並んでいるだろう」と決めてしまうこと。G は三角形 BCD のつり合いの点、P は対角線の上、Q は辺 CD の延長の先——この $3$ つが並ぶかどうかは、ていねいに図を描いても目では決まりません。$\\vec{b}$、$\\vec{d}$ という $2$ 本の基準にそろえて係数を見比べる、この道だけが決めてくれます。\n\n中心の問いへの答え：**公式にして覚えるのは、同じ「重み付き平均」を何度も使う場面が来ると分かったから**。そしてその公式は、数Ⅱの座標の内分・外分の式の「座標」を「矢印」に置きかえただけのものでした。中点が $2$ つの平均、重心が $3$ つの平均に見えるのも偶然ではなく、混ぜる点の数が違うだけの同じ式だから。この $1$ 本の式のおかげで、「$3$ 点が一直線に並ぶ」という目では決められない図形の事実が、係数を $2$ つ見比べる計算になりました。",
+          figure: "<<HGH_math3_vec_division_01_10>>",
         },
       ],
       formulaPreview:
         "GQ = AQ − AG = −(13/6)b + (1/3)d、GP = −(13/33)b + (2/33)d → 両方の係数から k = 11/2",
+      figureMarker: "<<HGS_math3_vec_division_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ やり方が分かったあとで、なぜ**公式にして覚える**のか？——そして内分の公式は、数Ⅱで習った座標の公式と**同じ式**なのはなぜ？ 中点が「$2$ つの平均」、重心が「$3$ つの平均」に見えるのは偶然か？
@@ -1210,6 +1271,7 @@ $$\\overrightarrow{AG'} = \\dfrac{x + 1 - y}{3}\\vec{b} + \\dfrac{y + z}{3}\\vec
  *  山場 step10 は、その連立を逆向きに使って、交点の比から辺上の点の内分比を逆算する。 */
 export const M3V_INDEPENDENT_SERIES: LearnerSeries = {
   id: "math3_vec_independent_01",
+  showComparedFigure: true,
   title: "1 次独立と 2 通りの表し方（一里塚）",
   subtitle:
     "数Ⅲ・C ベクトルより — 基準の矢印を $2$ 本決めれば、どんな矢印もただ $1$ 通りに「$2$ つの数の組」になる。基準に使える組の見分けから、比の分からない交点を計算だけで決める一里塚を通り、比の逆算まで $10$ 問。",
@@ -1241,7 +1303,8 @@ export const M3V_INDEPENDENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず全部を「$\\vec{e}$ 何枚・$\\vec{f}$ 何枚」に整理します。\n\n① $\\vec{u} = 2\\vec{e} + 3\\vec{f}$、$\\vec{v} = 4\\vec{e} + 6\\vec{f} = 2\\vec{u}$。$\\vec{v}$ は $\\vec{u}$ の $2$ 倍——同じ向きに並んでいるので**平行**。$1$ 次独立ではありません。\n\n② $\\vec{v} = 2\\vec{e} + 2\\vec{f} - 8\\vec{e} + \\vec{f} = -6\\vec{e} + 3\\vec{f}$。$\\vec{u} = 3\\vec{e} - \\vec{f}$ を $-2$ 倍すると $-6\\vec{e} + 2\\vec{f}$ で、$\\vec{v}$ とは $\\vec{f}$ の枚数が違います。何倍しても重ならないので**平行ではなく**、どちらも $\\vec{0}$ でない——$1$ 次独立です。\n\n③ $\\vec{v} = 3\\vec{e} + 6\\vec{f} - 3\\vec{e} - 6\\vec{f} = \\vec{0}$。$\\vec{v}$ が [零ベクトル] なので、$1$ 次独立ではありません。\n\n④ $\\vec{v} = 2\\vec{e} - 8\\vec{f} = -2\\vec{u}$。向きが反対の平行——$1$ 次独立ではありません。\n\n⑤ $\\vec{u} = \\vec{e} + 5\\vec{f}$ を $2$ 倍すると $2\\vec{e} + 10\\vec{f}$ で、$\\vec{v} = 2\\vec{e} + 9\\vec{f}$ とは $\\vec{f}$ の枚数が $1$ 枚違います。**平行ではない**ので $1$ 次独立です。\n\n$1$ 次独立でないのは①③④の **$3$ 組**。\n\n①②④⑤はどれも「$\\vec{e}$ の枚数はきれいに何倍かになっている」のに、②⑤は $\\vec{f}$ の枚数がそろわない——**枚数を両方そろえて見ないと、平行かどうかは決まりません**。中心の問いへの最初の部分回答：**基準に使える $2$ 本には条件がある**。$2$ 本が同じ直線に沿って並んでいたら、その直線から外れた点へは永久に行けません。$3$ 点 O, A, B が**三角形をなしている**とき、$\\overrightarrow{OA}$ と $\\overrightarrow{OB}$ は $1$ 次独立です。",
+          text: "まず全部を「$\\vec{e}$ 何枚・$\\vec{f}$ 何枚」に整理して、図のように同じ点から $2$ 本をかきます。**赤で示した組**が、基準に使えない組です。\n\n① $\\vec{u} = 2\\vec{e} + 3\\vec{f}$、$\\vec{v} = 4\\vec{e} + 6\\vec{f} = 2\\vec{u}$。$\\vec{v}$ は $\\vec{u}$ の $2$ 倍——同じ向きに並んでいるので**平行**。$1$ 次独立ではありません。\n\n② $\\vec{v} = 2\\vec{e} + 2\\vec{f} - 8\\vec{e} + \\vec{f} = -6\\vec{e} + 3\\vec{f}$。$\\vec{u} = 3\\vec{e} - \\vec{f}$ を $-2$ 倍すると $-6\\vec{e} + 2\\vec{f}$ で、$\\vec{v}$ とは $\\vec{f}$ の枚数が違います。図の小さい丸（$-2\\vec{u}$ の先）と $\\vec{v}$ の先が $\\vec{f}$ $1$ 枚ぶんずれています。何倍しても重ならないので**平行ではなく**、どちらも $\\vec{0}$ でない——$1$ 次独立です。\n\n③ $\\vec{v} = 3\\vec{e} + 6\\vec{f} - 3\\vec{e} - 6\\vec{f} = \\vec{0}$。$\\vec{v}$ が [零ベクトル] なので、$1$ 次独立ではありません。\n\n④ $\\vec{v} = 2\\vec{e} - 8\\vec{f} = -2\\vec{u}$。向きが反対の平行——$1$ 次独立ではありません。\n\n⑤ $\\vec{u} = \\vec{e} + 5\\vec{f}$ を $2$ 倍すると $2\\vec{e} + 10\\vec{f}$ で、$\\vec{v} = 2\\vec{e} + 9\\vec{f}$ とは $\\vec{f}$ の枚数が $1$ 枚違います（図の小さい丸と $\\vec{v}$ の先のずれ）。**平行ではない**ので $1$ 次独立です。\n\n$1$ 次独立でないのは①③④の **$3$ 組**。\n\n①②④⑤はどれも「$\\vec{e}$ の枚数はきれいに何倍かになっている」のに、②⑤は $\\vec{f}$ の枚数がそろわない——**枚数を両方そろえて見ないと、平行かどうかは決まりません**。中心の問いへの最初の部分回答：**基準に使える $2$ 本には条件がある**。$2$ 本が同じ直線に沿って並んでいたら、その直線から外れた点へは永久に行けません。$3$ 点 O, A, B が**三角形をなしている**とき、$\\overrightarrow{OA}$ と $\\overrightarrow{OB}$ は $1$ 次独立です。",
+          figure: "<<HGH_math3_vec_independent_01_1>>",
         },
       ],
       formulaPreview:
@@ -1270,16 +1333,19 @@ export const M3V_INDEPENDENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$AM:MB = 4:7$ なので、M は線分 AB を $4:7$ に内分する点です。前の系列の内分の公式（$AM:MB = m:n$ のとき $\\overrightarrow{OM} = \\dfrac{n\\overrightarrow{OA} + m\\overrightarrow{OB}}{m+n}$）に $m = 4$、$n = 7$ を入れると\n\n$\\overrightarrow{OM} = \\dfrac{7\\vec{a} + 4\\vec{b}}{11} = \\dfrac{7}{11}\\vec{a} + \\dfrac{4}{11}\\vec{b}$\n\nよって $s = \\dfrac{7}{11}$。**遠い方の比が重み**になる（M は B より A に近いので、$\\vec{a}$ の重みのほうが大きい）のは前の系列で見たとおりです。\n\n中心の問いへの部分回答：**基準が $1$ 次独立なら、図形の中の点は「$2$ つの数の組」になる**。ここでは $\\left(\\dfrac{7}{11},\\ \\dfrac{4}{11}\\right)$ という組が M の住所です。",
+          text: "$AM:MB = 4:7$ なので、M は線分 AB を $4:7$ に内分する点です。前の系列の内分の公式（$AM:MB = m:n$ のとき $\\overrightarrow{OM} = \\dfrac{n\\overrightarrow{OA} + m\\overrightarrow{OB}}{m+n}$）に $m = 4$、$n = 7$ を入れると\n\n$\\overrightarrow{OM} = \\dfrac{7\\vec{a} + 4\\vec{b}}{11} = \\dfrac{7}{11}\\vec{a} + \\dfrac{4}{11}\\vec{b}$\n\n図の赤い道のとおり、O から $\\vec{a}$ を $\\dfrac{7}{11}$ 倍、続けて $\\vec{b}$ を $\\dfrac{4}{11}$ 倍進むと M に着きます。よって $s = \\dfrac{7}{11}$。**遠い方の比が重み**になる（M は B より A に近いので、$\\vec{a}$ の重みのほうが大きい）のは前の系列で見たとおりです。\n\n中心の問いへの部分回答：**基準が $1$ 次独立なら、図形の中の点は「$2$ つの数の組」になる**。ここでは $\\left(\\dfrac{7}{11},\\ \\dfrac{4}{11}\\right)$ という組が M の住所です。",
+          figure: "<<HGH_math3_vec_independent_01_2>>",
         },
       ],
       formulaPreview: "AM:MB = 4:7 → OM = (7a + 4b)/11、a の係数 s = 7/11",
+      figureMarker: "<<HGS_math3_vec_independent_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
       position: 3,
       questionText:
-        "同じ三角形 OAB で、辺 OB を $1:5$ に内分する点（$OD:DB = 1:5$）を D とします。線分 AD 上に、$\\overrightarrow{AE} = \\dfrac{3}{5}\\overrightarrow{AD}$ となる点 E をとります。\n\n$\\overrightarrow{OE} = s\\vec{a} + t\\vec{b}$ と書くとき、**$t$ の値**を既約分数で求めましょう。",
+        "図のように、三角形 OAB で $\\overrightarrow{OA} = \\vec{a}$、$\\overrightarrow{OB} = \\vec{b}$ とし、辺 OB を $1:5$ に内分する点（$OD:DB = 1:5$）を D とします。線分 AD 上に、$\\overrightarrow{AE} = \\dfrac{3}{5}\\overrightarrow{AD}$ となる点 E をとります。\n\n$\\overrightarrow{OE} = s\\vec{a} + t\\vec{b}$ と書くとき、**$t$ の値**を既約分数で求めましょう。",
       answer: 1 / 10,
       answerDisplay: "1/10",
       unit: "",
@@ -1297,17 +1363,19 @@ export const M3V_INDEPENDENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$OD:DB = 1:5$ なので $\\overrightarrow{OD} = \\dfrac{1}{6}\\vec{b}$。系列2 の寄り道（O から A を経由して E へ）で\n\n$\\overrightarrow{OE} = \\overrightarrow{OA} + \\overrightarrow{AE} = \\vec{a} + \\dfrac{3}{5}\\overrightarrow{AD} = \\vec{a} + \\dfrac{3}{5}\\left(\\overrightarrow{OD} - \\overrightarrow{OA}\\right)$\n\n$= \\left(1 - \\dfrac{3}{5}\\right)\\vec{a} + \\dfrac{3}{5} \\cdot \\dfrac{1}{6}\\vec{b} = \\dfrac{2}{5}\\vec{a} + \\dfrac{1}{10}\\vec{b}$\n\nよって $t = \\dfrac{1}{10}$。\n\nここで形をよく見ておきます。$\\overrightarrow{AE} = k\\overrightarrow{AD}$ とおくと、倍率 $k$ がどんな値でも\n\n$\\overrightarrow{OE} = (1-k)\\overrightarrow{OA} + k\\overrightarrow{OD}$\n\nの形になります。$\\vec{a}$ の係数と $\\overrightarrow{OD}$ の係数を足すと、いつでも $1$。**「直線 AD 上にある」という条件が、この $1$ 本の式に丸ごと入っています**。\n\n中心の問いへの部分回答：**点の与えられ方が比でも倍率でも、行き着く先は同じ「$2$ つの数の組」**。翻訳の窓口が $2$ つあるだけです。",
+          text: "$OD:DB = 1:5$ なので $\\overrightarrow{OD} = \\dfrac{1}{6}\\vec{b}$。系列2 の寄り道（O から A を経由して E へ）で\n\n$\\overrightarrow{OE} = \\overrightarrow{OA} + \\overrightarrow{AE} = \\vec{a} + \\dfrac{3}{5}\\overrightarrow{AD} = \\vec{a} + \\dfrac{3}{5}\\left(\\overrightarrow{OD} - \\overrightarrow{OA}\\right)$\n\n$= \\left(1 - \\dfrac{3}{5}\\right)\\vec{a} + \\dfrac{3}{5} \\cdot \\dfrac{1}{6}\\vec{b} = \\dfrac{2}{5}\\vec{a} + \\dfrac{1}{10}\\vec{b}$\n\n図の赤い $2$ 本が、この $\\dfrac{2}{5}\\vec{a}$ と $\\dfrac{1}{10}\\vec{b}$ です。よって $t = \\dfrac{1}{10}$。\n\nここで形をよく見ておきます。$\\overrightarrow{AE} = k\\overrightarrow{AD}$ とおくと、倍率 $k$ がどんな値でも\n\n$\\overrightarrow{OE} = (1-k)\\overrightarrow{OA} + k\\overrightarrow{OD}$\n\nの形になります。$\\vec{a}$ の係数と $\\overrightarrow{OD}$ の係数を足すと、いつでも $1$。**「直線 AD 上にある」という条件が、この $1$ 本の式に丸ごと入っています**。\n\n中心の問いへの部分回答：**点の与えられ方が比でも倍率でも、行き着く先は同じ「$2$ つの数の組」**。翻訳の窓口が $2$ つあるだけです。",
+          figure: "<<HGH_math3_vec_independent_01_3>>",
         },
       ],
       formulaPreview:
         "OD = b/6、OE = OA + (3/5)(OD − OA) = (2/5)a + (1/10)b、b の係数 t = 1/10",
+      figureMarker: "<<HGS_math3_vec_independent_01_3>>",
     },
     {
       id: "step4",
       position: 4,
       questionText:
-        "同じ三角形 OAB で、辺 OA を $3:1$ に内分する点（$OC:CA = 3:1$）を C、辺 OB を $1:5$ に内分する点（$OD:DB = 1:5$）を D とします。線分 AD と線分 BC の交点を P とします（図）。\n\nP は線分 AD 上にあるので、実数 $k$ を使って $\\overrightarrow{AP} = k\\overrightarrow{AD}$ とおけます。**$k$ の値**を既約分数で求めましょう。",
+        "三角形 OAB で、辺 OA を $3:1$ に内分する点（$OC:CA = 3:1$）を C、辺 OB を $1:5$ に内分する点（$OD:DB = 1:5$）を D とします。線分 AD と線分 BC の交点を P とします（図）。\n\nP は線分 AD 上にあるので、実数 $k$ を使って $\\overrightarrow{AP} = k\\overrightarrow{AD}$ とおけます。**$k$ の値**を既約分数で求めましょう。",
       answer: 2 / 7,
       answerDisplay: "2/7",
       unit: "",
@@ -1325,12 +1393,13 @@ export const M3V_INDEPENDENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題では倍率が $\\dfrac{3}{5}$ と分かっていたので $\\overrightarrow{OE} = \\left(1-\\dfrac{3}{5}\\right)\\vec{a} + \\dfrac{3}{5}\\overrightarrow{OD}$ と書けました。今度は倍率が分からない——**分からないまま $k$ とおいて、同じ形の式を書きます**。$OD:DB = 1:5$ より $\\overrightarrow{OD} = \\dfrac{1}{6}\\vec{b}$ なので\n\n$\\overrightarrow{OP} = (1-k)\\vec{a} + k \\cdot \\dfrac{1}{6}\\vec{b} = (1-k)\\vec{a} + \\dfrac{k}{6}\\vec{b}$ …①\n\nP は線分 BC 上にもあるので、同じことを BC の側からもやります。$\\overrightarrow{BP} = l\\overrightarrow{BC}$ とおくと、$OC:CA = 3:1$ より $\\overrightarrow{OC} = \\dfrac{3}{4}\\vec{a}$ なので\n\n$\\overrightarrow{OP} = (1-l)\\vec{b} + l \\cdot \\dfrac{3}{4}\\vec{a} = \\dfrac{3l}{4}\\vec{a} + (1-l)\\vec{b}$ …②\n\n①と②は、同じ $1$ 点 P を指す同じ矢印を、$2$ 通りに書いたものです。**ここが急所**——$\\vec{a}$ と $\\vec{b}$ は $1$ 次独立（三角形 OAB がつぶれていない）なので、$\\overrightarrow{OP}$ の表し方は**ただ $1$ 通り**。だから①と②で $\\vec{a}$ の係数どうし、$\\vec{b}$ の係数どうしが**一致するしかありません**。\n\n$1 - k = \\dfrac{3l}{4}$ …(i)　　$\\dfrac{k}{6} = 1 - l$ …(ii)\n\n(ii) より $l = 1 - \\dfrac{k}{6}$。これを (i) に入れて $1 - k = \\dfrac{3}{4}\\left(1 - \\dfrac{k}{6}\\right) = \\dfrac{3}{4} - \\dfrac{k}{8}$。移項すると $\\dfrac{1}{4} = k - \\dfrac{k}{8} = \\dfrac{7k}{8}$、よって $k = \\dfrac{2}{7}$。\n\nついでに見えてしまうこと（ここでは提出しません）：$\\overrightarrow{AP} = \\dfrac{2}{7}\\overrightarrow{AD}$ なら、P は線分 AD を $\\dfrac{2}{7} : \\dfrac{5}{7}$、つまり $AP:PD = 2:5$ に分ける点です。**$k$ と比は、同じ $1$ つのことの $2$ つの言い方**——$k$ が決まった瞬間に比も決まります。さらに①に代入すれば $\\overrightarrow{OP} = \\dfrac{5}{7}\\vec{a} + \\dfrac{1}{21}\\vec{b}$ で、P の位置そのものも決まります。\n\n**やってしまいがちな誤り**：$1$ 次独立にふれずに係数を比べること。①と②の係数が一致するのは、$\\vec{a}$、$\\vec{b}$ が $1$ 次独立で表し方がただ $1$ 通りだからです。もし $\\vec{a}$ と $\\vec{b}$ が平行だったら、同じ矢印を何通りにも書けてしまい、係数はそろわなくてかまいません。答案では「$\\vec{a}$、$\\vec{b}$ は $1$ 次独立であるから」と書いてから比較します。\n\n中心の問いへの部分回答：**「ただ $1$ 通り」が、$2$ 通りの書き方を連立方程式に変える**。比の分からない交点でも、文字を置いて $2$ 通りに書けば、あとは計算だけで決まります。",
+          text: "図の赤い道①（A から P へ）と青い道②（B から P へ）を、それぞれ式にします。前題では倍率が $\\dfrac{3}{5}$ と分かっていたので $\\overrightarrow{OE} = \\left(1-\\dfrac{3}{5}\\right)\\vec{a} + \\dfrac{3}{5}\\overrightarrow{OD}$ と書けました。今度は倍率が分からない——**分からないまま $k$ とおいて、同じ形の式を書きます**。$OD:DB = 1:5$ より $\\overrightarrow{OD} = \\dfrac{1}{6}\\vec{b}$ なので\n\n$\\overrightarrow{OP} = (1-k)\\vec{a} + k \\cdot \\dfrac{1}{6}\\vec{b} = (1-k)\\vec{a} + \\dfrac{k}{6}\\vec{b}$ …①\n\nP は線分 BC 上にもあるので、同じことを BC の側からもやります。$\\overrightarrow{BP} = l\\overrightarrow{BC}$ とおくと、$OC:CA = 3:1$ より $\\overrightarrow{OC} = \\dfrac{3}{4}\\vec{a}$ なので\n\n$\\overrightarrow{OP} = (1-l)\\vec{b} + l \\cdot \\dfrac{3}{4}\\vec{a} = \\dfrac{3l}{4}\\vec{a} + (1-l)\\vec{b}$ …②\n\n①と②は、同じ $1$ 点 P を指す同じ矢印を、$2$ 通りに書いたものです。**ここが急所**——$\\vec{a}$ と $\\vec{b}$ は $1$ 次独立（三角形 OAB がつぶれていない）なので、$\\overrightarrow{OP}$ の表し方は**ただ $1$ 通り**。だから①と②で $\\vec{a}$ の係数どうし、$\\vec{b}$ の係数どうしが**一致するしかありません**。\n\n$1 - k = \\dfrac{3l}{4}$ …(i)　　$\\dfrac{k}{6} = 1 - l$ …(ii)\n\n(ii) より $l = 1 - \\dfrac{k}{6}$。これを (i) に入れて $1 - k = \\dfrac{3}{4}\\left(1 - \\dfrac{k}{6}\\right) = \\dfrac{3}{4} - \\dfrac{k}{8}$。移項すると $\\dfrac{1}{4} = k - \\dfrac{k}{8} = \\dfrac{7k}{8}$、よって $k = \\dfrac{2}{7}$。\n\nついでに見えてしまうこと（ここでは提出しません）：$\\overrightarrow{AP} = \\dfrac{2}{7}\\overrightarrow{AD}$ なら、P は線分 AD を $\\dfrac{2}{7} : \\dfrac{5}{7}$、つまり $AP:PD = 2:5$ に分ける点です。**$k$ と比は、同じ $1$ つのことの $2$ つの言い方**——$k$ が決まった瞬間に比も決まります。さらに①に代入すれば $\\overrightarrow{OP} = \\dfrac{5}{7}\\vec{a} + \\dfrac{1}{21}\\vec{b}$ で、P の位置そのものも決まります。\n\n**やってしまいがちな誤り**：$1$ 次独立にふれずに係数を比べること。①と②の係数が一致するのは、$\\vec{a}$、$\\vec{b}$ が $1$ 次独立で表し方がただ $1$ 通りだからです。もし $\\vec{a}$ と $\\vec{b}$ が平行だったら、同じ矢印を何通りにも書けてしまい、係数はそろわなくてかまいません。答案では「$\\vec{a}$、$\\vec{b}$ は $1$ 次独立であるから」と書いてから比較します。\n\n中心の問いへの部分回答：**「ただ $1$ 通り」が、$2$ 通りの書き方を連立方程式に変える**。比の分からない交点でも、文字を置いて $2$ 通りに書けば、あとは計算だけで決まります。",
+          figure: "<<HGH_math3_vec_independent_01_4>>",
         },
       ],
       formulaPreview:
         "① OP = (1−k)a + (k/6)b　② OP = (3l/4)a + (1−l)b　1 次独立 → 係数比較 → k = 2/7",
-      figureMarker: "<<M3V_TWO_WAYS>>",
+      figureMarker: "<<HGS_math3_vec_independent_01_4>>",
     },
     {
       id: "step5",
@@ -1354,11 +1423,14 @@ export const M3V_INDEPENDENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ手つきです。$OC:CA = 7:3$ より $\\overrightarrow{OC} = \\dfrac{7}{10}\\vec{a}$、$OD:DB = 5:9$ より $\\overrightarrow{OD} = \\dfrac{5}{14}\\vec{b}$。\n\nP は線分 AD 上にあるので $\\overrightarrow{OP} = (1-k)\\vec{a} + \\dfrac{5k}{14}\\vec{b}$ …①\n\nP は線分 BC 上にあるので、$\\overrightarrow{BP} = l\\overrightarrow{BC}$ とおいて $\\overrightarrow{OP} = \\dfrac{7l}{10}\\vec{a} + (1-l)\\vec{b}$ …②\n\n$\\vec{a}$、$\\vec{b}$ は $1$ 次独立だから係数を比較して\n\n$1 - k = \\dfrac{7l}{10}$ …(i)　　$\\dfrac{5k}{14} = 1 - l$ …(ii)\n\n(ii) より $l = 1 - \\dfrac{5k}{14}$。(i) に入れて $1 - k = \\dfrac{7}{10}\\left(1 - \\dfrac{5k}{14}\\right) = \\dfrac{7}{10} - \\dfrac{k}{4}$。移項して $\\dfrac{3}{10} = k - \\dfrac{k}{4} = \\dfrac{3k}{4}$、よって $k = \\dfrac{3}{10} \\cdot \\dfrac{4}{3} = \\dfrac{2}{5}$。\n\n前題の $\\dfrac{2}{7}$ とは別の値になりますが、**歩いた道は $1$ 歩も違いません**。比が変われば交点は動く——動かないのは手つきのほうです。\n\n中心の問いへの部分回答：**「$2$ 通りに書いて係数を比べる」は、材料が変わっても同じ道具**。$2$ 直線の交点を求めるのに、いちいち新しい工夫は要りません。",
+          text: "前題と同じ手つきで、図の赤い道①と青い道②を式にします。$OC:CA = 7:3$ より $\\overrightarrow{OC} = \\dfrac{7}{10}\\vec{a}$、$OD:DB = 5:9$ より $\\overrightarrow{OD} = \\dfrac{5}{14}\\vec{b}$。\n\nP は線分 AD 上にあるので $\\overrightarrow{OP} = (1-k)\\vec{a} + \\dfrac{5k}{14}\\vec{b}$ …①\n\nP は線分 BC 上にあるので、$\\overrightarrow{BP} = l\\overrightarrow{BC}$ とおいて $\\overrightarrow{OP} = \\dfrac{7l}{10}\\vec{a} + (1-l)\\vec{b}$ …②\n\n$\\vec{a}$、$\\vec{b}$ は $1$ 次独立だから係数を比較して\n\n$1 - k = \\dfrac{7l}{10}$ …(i)　　$\\dfrac{5k}{14} = 1 - l$ …(ii)\n\n(ii) より $l = 1 - \\dfrac{5k}{14}$。(i) に入れて $1 - k = \\dfrac{7}{10}\\left(1 - \\dfrac{5k}{14}\\right) = \\dfrac{7}{10} - \\dfrac{k}{4}$。移項して $\\dfrac{3}{10} = k - \\dfrac{k}{4} = \\dfrac{3k}{4}$、よって $k = \\dfrac{3}{10} \\cdot \\dfrac{4}{3} = \\dfrac{2}{5}$。\n\n前題の $\\dfrac{2}{7}$ とは別の値になりますが、**歩いた道は $1$ 歩も違いません**。比が変われば交点は動く——動かないのは手つきのほうです。\n\n中心の問いへの部分回答：**「$2$ 通りに書いて係数を比べる」は、材料が変わっても同じ道具**。$2$ 直線の交点を求めるのに、いちいち新しい工夫は要りません。",
+          figure: "<<HGH_math3_vec_independent_01_5>>",
         },
       ],
       formulaPreview:
         "OC = (7/10)a, OD = (5/14)b → 1−k = 7l/10, 5k/14 = 1−l → k = 2/5",
+      figureMarker: "<<HGS_math3_vec_independent_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -1382,17 +1454,20 @@ export const M3V_INDEPENDENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "外分でも、$\\overrightarrow{OD}$ が $\\vec{b}$ の何倍かさえ決まれば、あとは前題までとまったく同じです。$OD:DB = 9:5$ で D が B の向こう側なので $OD = \\dfrac{9}{9-5}OB = \\dfrac{9}{4}OB$、つまり $\\overrightarrow{OD} = \\dfrac{9}{4}\\vec{b}$。$OC:CA = 1:5$ より $\\overrightarrow{OC} = \\dfrac{1}{6}\\vec{a}$。\n\nP は直線 AD 上なので $\\overrightarrow{OP} = (1-k)\\vec{a} + \\dfrac{9k}{4}\\vec{b}$ …①\n\nP は直線 BC 上なので $\\overrightarrow{BP} = l\\overrightarrow{BC}$ とおいて $\\overrightarrow{OP} = \\dfrac{l}{6}\\vec{a} + (1-l)\\vec{b}$ …②\n\n$1$ 次独立だから係数比較して $1 - k = \\dfrac{l}{6}$、$\\dfrac{9k}{4} = 1 - l$。第 $2$ 式から $l = 1 - \\dfrac{9k}{4}$、これを第 $1$ 式に入れて $1 - k = \\dfrac{1}{6} - \\dfrac{3k}{8}$。移項して $\\dfrac{5}{6} = k - \\dfrac{3k}{8} = \\dfrac{5k}{8}$、よって $k = \\dfrac{4}{3}$。\n\n$k > 1$ になりました。$\\overrightarrow{AP} = \\dfrac{4}{3}\\overrightarrow{AD}$ は「A から D へ行って、さらに先へ進む」という意味で、**P は線分 AD の外**（D の向こう側）にあります。$l = -2$ も負なので、P は線分 BC の外です。それでも式は何も変わりませんでした。$\\overrightarrow{AP} = k\\overrightarrow{AD}$ という式は、$0 < k < 1$ なら内分点、$k > 1$ や $k < 0$ なら外分点、$k = 0$ で A、$k = 1$ で D——**「点 P が直線 AD 上にある」を丸ごと $1$ 本で言い表しています**。\n\n中心の問いへの部分回答：**内分と外分の違いは、式にとっては $k$ の値の違いでしかない**。図では大違いに見えるものが、翻訳した先では同じ $1$ 本の式の中に住んでいます。",
+          text: "外分でも、$\\overrightarrow{OD}$ が $\\vec{b}$ の何倍かさえ決まれば、あとは前題までとまったく同じです。$OD:DB = 9:5$ で D が B の向こう側なので $OD = \\dfrac{9}{9-5}OB = \\dfrac{9}{4}OB$、つまり $\\overrightarrow{OD} = \\dfrac{9}{4}\\vec{b}$。$OC:CA = 1:5$ より $\\overrightarrow{OC} = \\dfrac{1}{6}\\vec{a}$。\n\nP は直線 AD 上なので $\\overrightarrow{OP} = (1-k)\\vec{a} + \\dfrac{9k}{4}\\vec{b}$ …①\n\nP は直線 BC 上なので $\\overrightarrow{BP} = l\\overrightarrow{BC}$ とおいて $\\overrightarrow{OP} = \\dfrac{l}{6}\\vec{a} + (1-l)\\vec{b}$ …②\n\n$1$ 次独立だから係数比較して $1 - k = \\dfrac{l}{6}$、$\\dfrac{9k}{4} = 1 - l$。第 $2$ 式から $l = 1 - \\dfrac{9k}{4}$、これを第 $1$ 式に入れて $1 - k = \\dfrac{1}{6} - \\dfrac{3k}{8}$。移項して $\\dfrac{5}{6} = k - \\dfrac{3k}{8} = \\dfrac{5k}{8}$、よって $k = \\dfrac{4}{3}$。\n\n$k > 1$ になりました。図の赤い矢印のとおり、$\\overrightarrow{AP} = \\dfrac{4}{3}\\overrightarrow{AD}$ は「A から D へ $3$ 進んで、さらに先へ $1$ 進む」という意味で、**P は線分 AD の外**（D の向こう側）にあります。$l = -2$ も負なので、P は線分 BC の外です。それでも式は何も変わりませんでした。$\\overrightarrow{AP} = k\\overrightarrow{AD}$ という式は、$0 < k < 1$ なら内分点、$k > 1$ や $k < 0$ なら外分点、$k = 0$ で A、$k = 1$ で D——**「点 P が直線 AD 上にある」を丸ごと $1$ 本で言い表しています**。\n\n中心の問いへの部分回答：**内分と外分の違いは、式にとっては $k$ の値の違いでしかない**。図では大違いに見えるものが、翻訳した先では同じ $1$ 本の式の中に住んでいます。",
+          figure: "<<HGH_math3_vec_independent_01_6>>",
         },
       ],
       formulaPreview:
         "外分 9:5 → OD = (9/4)b。1−k = l/6, 9k/4 = 1−l → k = 4/3（> 1 なので P は線分 AD の外）",
+      figureMarker: "<<HGS_math3_vec_independent_01_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
       position: 7,
       questionText:
-        "三角形 OAB で、点 R を $\\overrightarrow{OR} = \\dfrac{7}{8}\\vec{a} + \\dfrac{1}{4}\\vec{b}$ で定めます。直線 OR 上の点 Q を、実数 $k$ を使って $\\overrightarrow{OQ} = k\\overrightarrow{OR}$ とおきます。\n\nQ が**直線 AB 上にある**ような **$k$ の値**を既約分数で求めましょう。",
+        "図のように、三角形 OAB で $\\overrightarrow{OA} = \\vec{a}$、$\\overrightarrow{OB} = \\vec{b}$ とし、点 R を $\\overrightarrow{OR} = \\dfrac{7}{8}\\vec{a} + \\dfrac{1}{4}\\vec{b}$ で定めます。直線 OR 上の点 Q を、実数 $k$ を使って $\\overrightarrow{OQ} = k\\overrightarrow{OR}$ とおきます。\n\nQ が**直線 AB 上にある**ような **$k$ の値**を既約分数で求めましょう。",
       answer: 8 / 9,
       answerDisplay: "8/9",
       unit: "",
@@ -1410,11 +1485,13 @@ export const M3V_INDEPENDENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 3・4 で書いた式を思い出します。直線 AB 上の点 Q は $\\overrightarrow{AQ} = t\\overrightarrow{AB}$ とおけて\n\n$\\overrightarrow{OQ} = (1-t)\\vec{a} + t\\vec{b}$\n\nと書けました。$\\vec{a}$ の係数と $\\vec{b}$ の係数を足すと $(1-t) + t = 1$。**直線 AB 上にあることは「$2$ つの係数の和が $1$」と同じこと**です（[共線条件]）。\n\nいま $\\overrightarrow{OQ} = k\\overrightarrow{OR} = \\dfrac{7}{8}k\\vec{a} + \\dfrac{1}{4}k\\vec{b}$ なので、係数の和が $1$ になればよく\n\n$\\dfrac{7}{8}k + \\dfrac{1}{4}k = 1$　　$\\dfrac{9}{8}k = 1$　　$k = \\dfrac{8}{9}$\n\n**同じ答えに、前題までの道からも着きます**：$\\overrightarrow{OQ} = (1-t)\\vec{a} + t\\vec{b}$ と $2$ 通りに書いて、$1$ 次独立から係数比較すると $\\dfrac{7}{8}k = 1-t$、$\\dfrac{1}{4}k = t$。$2$ 式を足すと $t$ が消えて $\\dfrac{9}{8}k = 1$、やはり $k = \\dfrac{8}{9}$。連立を立てて $t$ を消す作業が、「和が $1$」ではじめから済んでいたわけです（このとき $t = \\dfrac{2}{9}$ で、$\\overrightarrow{OQ} = \\dfrac{7}{9}\\vec{a} + \\dfrac{2}{9}\\vec{b}$）。\n\n**やってしまいがちな誤り**：係数の和が $1$ でない式を見て「直線 AB 上にある」と早合点すること。たとえば $\\overrightarrow{OR}$ 自身は係数の和が $\\dfrac{7}{8} + \\dfrac{1}{4} = \\dfrac{9}{8}$ で $1$ ではないので、R は直線 AB 上にはありません。和が $1$ になるように $k$ 倍して、はじめて直線 AB に乗ります。\n\n中心の問いへの部分回答：**同じ事実には $2$ つ目の道がある**。「ただ $1$ 通り」から出てくる係数比較を $1$ 度だけ済ませておくと、「和が $1$」という合言葉になって、連立を立てずに答えが出ます。",
+          text: "step 3・4 で書いた式を思い出します。直線 AB 上の点 Q は $\\overrightarrow{AQ} = t\\overrightarrow{AB}$ とおけて\n\n$\\overrightarrow{OQ} = (1-t)\\vec{a} + t\\vec{b}$\n\nと書けました。$\\vec{a}$ の係数と $\\vec{b}$ の係数を足すと $(1-t) + t = 1$。**直線 AB 上にあることは「$2$ つの係数の和が $1$」と同じこと**です（[共線条件]）。\n\nいま $\\overrightarrow{OQ} = k\\overrightarrow{OR} = \\dfrac{7}{8}k\\vec{a} + \\dfrac{1}{4}k\\vec{b}$ なので、係数の和が $1$ になればよく\n\n$\\dfrac{7}{8}k + \\dfrac{1}{4}k = 1$　　$\\dfrac{9}{8}k = 1$　　$k = \\dfrac{8}{9}$\n\n図では、R への矢印を $\\dfrac{8}{9}$ 倍に縮めると、直線 AB に乗る点 Q になります。\n\n**同じ答えに、前題までの道からも着きます**：$\\overrightarrow{OQ} = (1-t)\\vec{a} + t\\vec{b}$ と $2$ 通りに書いて、$1$ 次独立から係数比較すると $\\dfrac{7}{8}k = 1-t$、$\\dfrac{1}{4}k = t$。$2$ 式を足すと $t$ が消えて $\\dfrac{9}{8}k = 1$、やはり $k = \\dfrac{8}{9}$。連立を立てて $t$ を消す作業が、「和が $1$」ではじめから済んでいたわけです（このとき $t = \\dfrac{2}{9}$ で、$\\overrightarrow{OQ} = \\dfrac{7}{9}\\vec{a} + \\dfrac{2}{9}\\vec{b}$。図の赤い $2$ 本です）。\n\n**やってしまいがちな誤り**：係数の和が $1$ でない式を見て「直線 AB 上にある」と早合点すること。たとえば $\\overrightarrow{OR}$ 自身は係数の和が $\\dfrac{7}{8} + \\dfrac{1}{4} = \\dfrac{9}{8}$ で $1$ ではないので、R は直線 AB 上にはありません。和が $1$ になるように $k$ 倍して、はじめて直線 AB に乗ります。\n\n中心の問いへの部分回答：**同じ事実には $2$ つ目の道がある**。「ただ $1$ 通り」から出てくる係数比較を $1$ 度だけ済ませておくと、「和が $1$」という合言葉になって、連立を立てずに答えが出ます。",
+          figure: "<<HGH_math3_vec_independent_01_7>>",
         },
       ],
       formulaPreview:
         "直線 AB 上 ⟺ 係数の和が 1。(7/8)k + (1/4)k = 1 → (9/8)k = 1 → k = 8/9",
+      figureMarker: "<<HGS_math3_vec_independent_01_7>>",
     },
     {
       id: "step8",
@@ -1438,17 +1515,20 @@ export const M3V_INDEPENDENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "平行四辺形なので、向かい合う辺の矢印は等しく、$\\overrightarrow{AC} = \\overrightarrow{OB} = \\vec{b}$、$\\overrightarrow{BC} = \\overrightarrow{OA} = \\vec{a}$（対角線は $\\overrightarrow{OC} = \\vec{a} + \\vec{b}$）。ここを寄り道すれば、あとは step 4・5 と同じです。\n\n$AM:MC = 1:6$ より $\\overrightarrow{AM} = \\dfrac{1}{7}\\overrightarrow{AC} = \\dfrac{1}{7}\\vec{b}$、よって $\\overrightarrow{OM} = \\vec{a} + \\dfrac{1}{7}\\vec{b}$。\n$BN:NC = 2:7$ より $\\overrightarrow{BN} = \\dfrac{2}{9}\\overrightarrow{BC} = \\dfrac{2}{9}\\vec{a}$、よって $\\overrightarrow{ON} = \\dfrac{2}{9}\\vec{a} + \\vec{b}$。\n\nP は直線 BM 上なので $\\overrightarrow{OP} = (1-k)\\vec{b} + k\\overrightarrow{OM} = k\\vec{a} + \\left(1 - \\dfrac{6k}{7}\\right)\\vec{b}$ …①\n\nP は直線 AN 上なので $\\overrightarrow{AP} = u\\overrightarrow{AN}$ とおいて $\\overrightarrow{OP} = (1-u)\\vec{a} + u\\overrightarrow{ON} = \\left(1 - \\dfrac{7u}{9}\\right)\\vec{a} + u\\vec{b}$ …②\n\n$1$ 次独立だから係数比較して $k = 1 - \\dfrac{7u}{9}$、$1 - \\dfrac{6k}{7} = u$。第 $2$ 式を第 $1$ 式に入れると\n\n$k = 1 - \\dfrac{7}{9}\\left(1 - \\dfrac{6k}{7}\\right) = 1 - \\dfrac{7}{9} + \\dfrac{2k}{3} = \\dfrac{2}{9} + \\dfrac{2k}{3}$\n\n$k - \\dfrac{2k}{3} = \\dfrac{2}{9}$、$\\dfrac{k}{3} = \\dfrac{2}{9}$、よって $k = \\dfrac{2}{3}$。このとき $u = \\dfrac{3}{7}$ で、$\\overrightarrow{OP} = \\dfrac{2}{3}\\vec{a} + \\dfrac{3}{7}\\vec{b}$ です。\n\n中心の問いへの部分回答：**基準の $2$ 本から離れた点でも、寄り道 $1$ つで「$2$ つの数の組」に翻訳できる**。翻訳さえ済めば、あとは同じ連立です。",
+          text: "平行四辺形なので、向かい合う辺の矢印は等しく、$\\overrightarrow{AC} = \\overrightarrow{OB} = \\vec{b}$、$\\overrightarrow{BC} = \\overrightarrow{OA} = \\vec{a}$（対角線は $\\overrightarrow{OC} = \\vec{a} + \\vec{b}$）。図の赤い短い矢印 $\\overrightarrow{AM}$ と $\\overrightarrow{BN}$ を寄り道に使えば、あとは step 4・5 と同じです。\n\n$AM:MC = 1:6$ より $\\overrightarrow{AM} = \\dfrac{1}{7}\\overrightarrow{AC} = \\dfrac{1}{7}\\vec{b}$、よって $\\overrightarrow{OM} = \\vec{a} + \\dfrac{1}{7}\\vec{b}$。\n$BN:NC = 2:7$ より $\\overrightarrow{BN} = \\dfrac{2}{9}\\overrightarrow{BC} = \\dfrac{2}{9}\\vec{a}$、よって $\\overrightarrow{ON} = \\dfrac{2}{9}\\vec{a} + \\vec{b}$。\n\nP は直線 BM 上なので $\\overrightarrow{OP} = (1-k)\\vec{b} + k\\overrightarrow{OM} = k\\vec{a} + \\left(1 - \\dfrac{6k}{7}\\right)\\vec{b}$ …①\n\nP は直線 AN 上なので $\\overrightarrow{AP} = u\\overrightarrow{AN}$ とおいて $\\overrightarrow{OP} = (1-u)\\vec{a} + u\\overrightarrow{ON} = \\left(1 - \\dfrac{7u}{9}\\right)\\vec{a} + u\\vec{b}$ …②\n\n$1$ 次独立だから係数比較して $k = 1 - \\dfrac{7u}{9}$、$1 - \\dfrac{6k}{7} = u$。第 $2$ 式を第 $1$ 式に入れると\n\n$k = 1 - \\dfrac{7}{9}\\left(1 - \\dfrac{6k}{7}\\right) = 1 - \\dfrac{7}{9} + \\dfrac{2k}{3} = \\dfrac{2}{9} + \\dfrac{2k}{3}$\n\n$k - \\dfrac{2k}{3} = \\dfrac{2}{9}$、$\\dfrac{k}{3} = \\dfrac{2}{9}$、よって $k = \\dfrac{2}{3}$。このとき $u = \\dfrac{3}{7}$ で、$\\overrightarrow{OP} = \\dfrac{2}{3}\\vec{a} + \\dfrac{3}{7}\\vec{b}$ です。\n\n中心の問いへの部分回答：**基準の $2$ 本から離れた点でも、寄り道 $1$ つで「$2$ つの数の組」に翻訳できる**。翻訳さえ済めば、あとは同じ連立です。",
+          figure: "<<HGH_math3_vec_independent_01_8>>",
         },
       ],
       formulaPreview:
         "OM = a + b/7、ON = (2/9)a + b。① OP = ka + (1−6k/7)b　② OP = (1−7u/9)a + ub → k = 2/3",
+      figureMarker: "<<HGS_math3_vec_independent_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
       position: 9,
       questionText:
-        "同じ平行四辺形 OACB で、前題の交点 P について、直線 OP と直線 AB の交点を Q とします。\n\n$\\dfrac{OP}{PQ}$（線分 OP の長さと線分 PQ の長さの比）の値を既約分数で求めましょう。",
+        "図のように、平行四辺形 OACB の辺 AC 上に $AM:MC = 1:6$ となる点 M、辺 BC 上に $BN:NC = 2:7$ となる点 N をとり、直線 BM と直線 AN の交点を P とします（前題と同じ点 P です）。さらに、直線 OP と直線 AB の交点を Q とします。\n\n$\\dfrac{OP}{PQ}$（線分 OP の長さと線分 PQ の長さの比）の値を既約分数で求めましょう。",
       answer: 23 / 2,
       answerDisplay: "23/2",
       unit: "",
@@ -1466,11 +1546,13 @@ export const M3V_INDEPENDENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で $\\overrightarrow{OP} = \\dfrac{2}{3}\\vec{a} + \\dfrac{3}{7}\\vec{b}$。Q は直線 OP 上なので $\\overrightarrow{OQ} = m\\overrightarrow{OP} = \\dfrac{2m}{3}\\vec{a} + \\dfrac{3m}{7}\\vec{b}$ とおけます。\n\nQ は直線 AB 上にもあるので、step 7 の合言葉——**係数の和が $1$**——を使って\n\n$\\dfrac{2m}{3} + \\dfrac{3m}{7} = 1$　　$\\dfrac{14m + 9m}{21} = 1$　　$\\dfrac{23m}{21} = 1$　　$m = \\dfrac{21}{23}$\n\n$\\overrightarrow{OQ} = \\dfrac{21}{23}\\overrightarrow{OP}$ で、$m < 1$ なので Q は O と P のあいだにあります。長さで言えば $OQ = \\dfrac{21}{23}OP$、したがって\n\n$PQ = OP - OQ = \\left(1 - \\dfrac{21}{23}\\right)OP = \\dfrac{2}{23}OP$\n\nよって $\\dfrac{OP}{PQ} = \\dfrac{OP}{\\frac{2}{23}OP} = \\dfrac{23}{2}$。\n\nもし step 7 の合言葉を知らなければ、$\\overrightarrow{OQ} = (1-t)\\vec{a} + t\\vec{b}$ とおいて係数比較し、$\\dfrac{2m}{3} = 1-t$、$\\dfrac{3m}{7} = t$ を連立して同じ $m$ を出すことになります（$t = \\dfrac{9}{23}$）。どちらの道でも着く先は同じです。\n\n中心の問いへの部分回答：**「数の組」に翻訳しておくと、長さの比まで計算で出る**。$\\vec{a}$、$\\vec{b}$ の長さも角度も一度も使っていないのに、線分の比が決まりました。",
+          text: "前題で $\\overrightarrow{OP} = \\dfrac{2}{3}\\vec{a} + \\dfrac{3}{7}\\vec{b}$。Q は直線 OP 上なので $\\overrightarrow{OQ} = m\\overrightarrow{OP} = \\dfrac{2m}{3}\\vec{a} + \\dfrac{3m}{7}\\vec{b}$ とおけます。\n\nQ は直線 AB 上にもあるので、step 7 の合言葉——**係数の和が $1$**——を使って\n\n$\\dfrac{2m}{3} + \\dfrac{3m}{7} = 1$　　$\\dfrac{14m + 9m}{21} = 1$　　$\\dfrac{23m}{21} = 1$　　$m = \\dfrac{21}{23}$\n\n$\\overrightarrow{OQ} = \\dfrac{21}{23}\\overrightarrow{OP}$ で、$m < 1$ なので Q は O と P のあいだにあります。図の赤い $OQ$ を $21$ とすると、青い $QP$ は $2$。長さで言えば $OQ = \\dfrac{21}{23}OP$、したがって\n\n$PQ = OP - OQ = \\left(1 - \\dfrac{21}{23}\\right)OP = \\dfrac{2}{23}OP$\n\nよって $\\dfrac{OP}{PQ} = \\dfrac{OP}{\\frac{2}{23}OP} = \\dfrac{23}{2}$。\n\nもし step 7 の合言葉を知らなければ、$\\overrightarrow{OQ} = (1-t)\\vec{a} + t\\vec{b}$ とおいて係数比較し、$\\dfrac{2m}{3} = 1-t$、$\\dfrac{3m}{7} = t$ を連立して同じ $m$ を出すことになります（$t = \\dfrac{9}{23}$）。どちらの道でも着く先は同じです。\n\n中心の問いへの部分回答：**「数の組」に翻訳しておくと、長さの比まで計算で出る**。$\\vec{a}$、$\\vec{b}$ の長さも角度も一度も使っていないのに、線分の比が決まりました。",
+          figure: "<<HGH_math3_vec_independent_01_9>>",
         },
       ],
       formulaPreview:
         "OQ = mOP の係数の和 = 23m/21 = 1 → m = 21/23。PQ = (2/23)OP → OP/PQ = 23/2",
+      figureMarker: "<<HGS_math3_vec_independent_01_9>>",
     },
     {
       id: "step10",
@@ -1494,11 +1576,14 @@ export const M3V_INDEPENDENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 4・5 と同じ $2$ 本の式を立てて、今度は**分からない場所を入れかえて**解きます。\n\nまず $AP:PD = 5:6$ より、P は線分 AD を $5:6$ に内分する点なので $\\overrightarrow{AP} = \\dfrac{5}{11}\\overrightarrow{AD}$。つまり step 4・5 の $k$ が、はじめから $\\dfrac{5}{11}$ と分かっています。$OD:DB = 1:6$ より $\\overrightarrow{OD} = \\dfrac{1}{7}\\vec{b}$ なので\n\n$\\overrightarrow{OP} = \\left(1 - \\dfrac{5}{11}\\right)\\vec{a} + \\dfrac{5}{11} \\cdot \\dfrac{1}{7}\\vec{b} = \\dfrac{6}{11}\\vec{a} + \\dfrac{5}{77}\\vec{b}$ …①\n\nつぎに、分からない比のほうを文字にします。$\\overrightarrow{OC} = c\\vec{a}$（$c$ は $0 < c < 1$ の実数）とおくと、P は線分 BC 上にあるので $\\overrightarrow{BP} = l\\overrightarrow{BC}$ として\n\n$\\overrightarrow{OP} = lc\\vec{a} + (1-l)\\vec{b}$ …②\n\n$\\vec{a}$、$\\vec{b}$ は $1$ 次独立だから係数比較して\n\n$lc = \\dfrac{6}{11}$ …(i)　　$1 - l = \\dfrac{5}{77}$ …(ii)\n\n(ii) から $l = \\dfrac{72}{77}$。(i) に入れて $c = \\dfrac{6}{11} \\cdot \\dfrac{77}{72} = \\dfrac{42}{72} = \\dfrac{7}{12}$。\n\n$\\overrightarrow{OC} = \\dfrac{7}{12}\\vec{a}$ は「C が線分 OA を $OC:OA = 7:12$ の位置で分ける」ということなので、$CA$ のぶんは $12 - 7 = 5$。したがって $OC:CA = 7:5$、$\\dfrac{OC}{CA} = \\dfrac{7}{5}$。\n\n（確かめ：$OC:CA = 7:5$ として step 4 と同じ向きに解くと、$\\overrightarrow{OC} = \\dfrac{7}{12}\\vec{a}$ から $1-k = \\dfrac{7l}{12}$、$\\dfrac{k}{7} = 1-l$ が出て $k = \\dfrac{5}{11}$、つまり $AP:PD = 5:6$。ちゃんと戻ってきます。）\n\n**やってしまいがちな誤り**：$\\overrightarrow{OC} = \\dfrac{7}{12}\\vec{a}$ を見て $OC:CA = 7:12$ と答えること。$\\dfrac{7}{12}$ は OA 全体に対する OC の割合なので、残りの CA は $\\dfrac{5}{12}$。比は $7:5$ です。\n\n中心の問いへの答え：**「ただ $1$ 通り」が効いているかぎり、連立はどちら向きにも使える**。分かっているものが $2$ つの内分比なら交点が決まり、分かっているものが交点の比なら内分比が決まる。図形の中では「C を動かして P を合わせる」という試行錯誤になるところが、翻訳した先では**同じ $2$ 本の式のどこを文字にするか**の違いでしかありませんでした。",
+          text: "step 4・5 と同じ $2$ 本の式を立てて、今度は**分からない場所を入れかえて**解きます。\n\nまず $AP:PD = 5:6$ より、P は線分 AD を $5:6$ に内分する点なので $\\overrightarrow{AP} = \\dfrac{5}{11}\\overrightarrow{AD}$。つまり step 4・5 の $k$ が、はじめから $\\dfrac{5}{11}$ と分かっています。$OD:DB = 1:6$ より $\\overrightarrow{OD} = \\dfrac{1}{7}\\vec{b}$ なので\n\n$\\overrightarrow{OP} = \\left(1 - \\dfrac{5}{11}\\right)\\vec{a} + \\dfrac{5}{11} \\cdot \\dfrac{1}{7}\\vec{b} = \\dfrac{6}{11}\\vec{a} + \\dfrac{5}{77}\\vec{b}$ …①\n\nP の位置が先に決まりました。図のように B と P を結んでのばすと、辺 OA とぶつかる所が C です。そこで、分からない比のほうを文字にします。$\\overrightarrow{OC} = c\\vec{a}$（$c$ は $0 < c < 1$ の実数）とおくと、P は線分 BC 上にあるので $\\overrightarrow{BP} = l\\overrightarrow{BC}$ として\n\n$\\overrightarrow{OP} = lc\\vec{a} + (1-l)\\vec{b}$ …②\n\n$\\vec{a}$、$\\vec{b}$ は $1$ 次独立だから係数比較して\n\n$lc = \\dfrac{6}{11}$ …(i)　　$1 - l = \\dfrac{5}{77}$ …(ii)\n\n(ii) から $l = \\dfrac{72}{77}$。(i) に入れて $c = \\dfrac{6}{11} \\cdot \\dfrac{77}{72} = \\dfrac{42}{72} = \\dfrac{7}{12}$。\n\n$\\overrightarrow{OC} = \\dfrac{7}{12}\\vec{a}$ は「C が線分 OA を $OC:OA = 7:12$ の位置で分ける」ということなので、$CA$ のぶんは $12 - 7 = 5$（図の赤い $7$ と $5$）。したがって $OC:CA = 7:5$、$\\dfrac{OC}{CA} = \\dfrac{7}{5}$。\n\n（確かめ：$OC:CA = 7:5$ として step 4 と同じ向きに解くと、$\\overrightarrow{OC} = \\dfrac{7}{12}\\vec{a}$ から $1-k = \\dfrac{7l}{12}$、$\\dfrac{k}{7} = 1-l$ が出て $k = \\dfrac{5}{11}$、つまり $AP:PD = 5:6$。ちゃんと戻ってきます。）\n\n**やってしまいがちな誤り**：$\\overrightarrow{OC} = \\dfrac{7}{12}\\vec{a}$ を見て $OC:CA = 7:12$ と答えること。$\\dfrac{7}{12}$ は OA 全体に対する OC の割合なので、残りの CA は $\\dfrac{5}{12}$。比は $7:5$ です。\n\n中心の問いへの答え：**「ただ $1$ 通り」が効いているかぎり、連立はどちら向きにも使える**。分かっているものが $2$ つの内分比なら交点が決まり、分かっているものが交点の比なら内分比が決まる。図形の中では「C を動かして P を合わせる」という試行錯誤になるところが、翻訳した先では**同じ $2$ 本の式のどこを文字にするか**の違いでしかありませんでした。",
+          figure: "<<HGH_math3_vec_independent_01_10>>",
         },
       ],
       formulaPreview:
         "AP:PD = 5:6 → k = 5/11 → OP = (6/11)a + (5/77)b。OC = ca とおいて lc = 6/11, 1−l = 5/77 → c = 7/12 → OC:CA = 7:5",
+      figureMarker: "<<HGS_math3_vec_independent_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 基準の矢印を $2$ 本決めると、**どんな矢印も「$2$ つの数の組」にただ $1$ 通りで翻訳される**——なぜ「ただ $1$ 通り」なのか。そしてその「ただ $1$ 通り」が、比の分からない交点を**計算だけで**決めてしまうのはなぜ？
@@ -1598,6 +1683,7 @@ $$\\overrightarrow{OP} = s\\overrightarrow{OA} + t\\overrightarrow{OB},\\quad s 
  *  山場 step10 は係数に動く文字が入っても、内部の条件が不等式で書けること。 */
 export const M3V_POSITION_SERIES: LearnerSeries = {
   id: "math3_vec_position_01",
+  showComparedFigure: true,
   title: "位置ベクトル（座標軸をカスタマイズする）",
   subtitle:
     "数Ⅲ・C ベクトルより — 基準点を $1$ つ決めると、点は $2$ つの数の組になる。始点をそろえる入口から、$(s, t)$ を「斜めに傾いた座標」として読み、動く係数の範囲まで出す山場まで $10$ 問。",
@@ -1630,7 +1716,8 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "始点を A にそろえます。「終点を指す矢印 − 始点を指す矢印」より $\\overrightarrow{BP} = \\overrightarrow{AP} - \\overrightarrow{AB}$、$\\overrightarrow{CP} = \\overrightarrow{AP} - \\overrightarrow{AC}$。これを与えられた式に入れると\n\n$3\\overrightarrow{AP} + 6(\\overrightarrow{AP} - \\overrightarrow{AB}) + 5(\\overrightarrow{AP} - \\overrightarrow{AC}) = \\vec{0}$\n\n$\\overrightarrow{AP}$ でまとめて $(3 + 6 + 5)\\overrightarrow{AP} = 6\\overrightarrow{AB} + 5\\overrightarrow{AC}$、すなわち $14\\overrightarrow{AP} = 6\\overrightarrow{AB} + 5\\overrightarrow{AC}$。よって\n\n$\\overrightarrow{AP} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{14} = \\dfrac{6}{14}\\overrightarrow{AB} + \\dfrac{5}{14}\\overrightarrow{AC}$\n\nしたがって $s = \\dfrac{6}{14} = \\dfrac{3}{7}$。\n\nいま起きたことを見てください。基準点に A を、基準の矢印に $\\overrightarrow{AB}$ と $\\overrightarrow{AC}$ を選んだだけで、点 P は「$\\overrightarrow{AB}$ の $\\dfrac{3}{7}$ 倍と $\\overrightarrow{AC}$ の $\\dfrac{5}{14}$ 倍を足した位置」という **$2$ つの数**で言い表せました。基準点を決めたベクトルで点の位置を指すとき、それを [位置ベクトル] といいます。中心の問いへの最初の部分回答：**基準点を $1$ つ決めると、点は数の組になる**。",
+          text: "始点を A にそろえます。「終点を指す矢印 − 始点を指す矢印」より $\\overrightarrow{BP} = \\overrightarrow{AP} - \\overrightarrow{AB}$、$\\overrightarrow{CP} = \\overrightarrow{AP} - \\overrightarrow{AC}$。これを与えられた式に入れると\n\n$3\\overrightarrow{AP} + 6(\\overrightarrow{AP} - \\overrightarrow{AB}) + 5(\\overrightarrow{AP} - \\overrightarrow{AC}) = \\vec{0}$\n\n$\\overrightarrow{AP}$ でまとめて $(3 + 6 + 5)\\overrightarrow{AP} = 6\\overrightarrow{AB} + 5\\overrightarrow{AC}$、すなわち $14\\overrightarrow{AP} = 6\\overrightarrow{AB} + 5\\overrightarrow{AC}$。よって\n\n$\\overrightarrow{AP} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{14} = \\dfrac{6}{14}\\overrightarrow{AB} + \\dfrac{5}{14}\\overrightarrow{AC}$\n\nしたがって $s = \\dfrac{6}{14} = \\dfrac{3}{7}$。\n\n図の赤い $2$ 本を見てください。基準点に A を、基準の矢印に $\\overrightarrow{AB}$ と $\\overrightarrow{AC}$ を選んだだけで、点 P は「$\\overrightarrow{AB}$ の $\\dfrac{3}{7}$ 倍と $\\overrightarrow{AC}$ の $\\dfrac{5}{14}$ 倍を足した位置」という **$2$ つの数**で言い表せました。基準点を決めたベクトルで点の位置を指すとき、それを [位置ベクトル] といいます。中心の問いへの最初の部分回答：**基準点を $1$ つ決めると、点は数の組になる**。",
+          figure: "<<HGH_math3_vec_position_01_1>>",
         },
       ],
       formulaPreview: "14AP = 6AB + 5AC → AP = (6/14)AB + (5/14)AC、s = 3/7",
@@ -1640,7 +1727,7 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
       id: "step2",
       position: 2,
       questionText:
-        "同じ三角形 ABC と同じ点 P（$3\\overrightarrow{AP} + 6\\overrightarrow{BP} + 5\\overrightarrow{CP} = \\vec{0}$ を満たす点）について考えます。\n\n直線 AP と辺 BC の交点を D とするとき、**$\\dfrac{BD}{DC}$ の値**を求めましょう（$BD : DC = m : n$ のときの $\\dfrac{m}{n}$ の値です）。答えは既約分数で答えましょう。",
+        "図のように、三角形 ABC と点 P があり、\n\n$3\\overrightarrow{AP} + 6\\overrightarrow{BP} + 5\\overrightarrow{CP} = \\vec{0}$\n\nが成り立っています（前題と同じ点 P です）。\n\n直線 AP と辺 BC の交点を D とするとき、**$\\dfrac{BD}{DC}$ の値**を求めましょう（$BD : DC = m : n$ のときの $\\dfrac{m}{n}$ の値です）。答えは既約分数で答えましょう。",
       answer: 5 / 6,
       answerDisplay: "5/6",
       unit: "",
@@ -1658,16 +1745,18 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題の解式で $\\overrightarrow{AP} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{14}$ を得ました。D は直線 AP 上にあるので $\\overrightarrow{AD} = k\\overrightarrow{AP}$ とおけます。同時に D は直線 BC 上にあるので、$\\overrightarrow{AD}$ を $\\overrightarrow{AB}$ と $\\overrightarrow{AC}$ で表したときの**係数の和が $1$**（系列4 の共線条件）。\n\n$\\overrightarrow{AD} = k \\cdot \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{14}$ の係数の和は $\\dfrac{6k}{14} + \\dfrac{5k}{14} = \\dfrac{11k}{14}$ なので、$\\dfrac{11k}{14} = 1$ より $k = \\dfrac{14}{11}$。したがって\n\n$\\overrightarrow{AD} = \\dfrac{14}{11} \\cdot \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{14} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{11}$\n\nこれは内分点の式そのものです。$BD : DC = m : n$ のとき $\\overrightarrow{AD} = \\dfrac{n\\overrightarrow{AB} + m\\overrightarrow{AC}}{m + n}$ でしたから、$n = 6$、$m = 5$、つまり $BD : DC = 5 : 6$、$\\dfrac{BD}{DC} = \\dfrac{5}{6}$。\n\n分母を $14$ から $11$ にそろえ直しただけで、辺の切れ方が読めました。中心の問いへの部分回答：**基準点を A に選ぶと、辺 BC の切れ方まで係数だけで読める**——補助線もひらめきも要りません。",
+          text: "前題の解式で $\\overrightarrow{AP} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{14}$ を得ました。D は直線 AP 上にあるので $\\overrightarrow{AD} = k\\overrightarrow{AP}$ とおけます。同時に D は直線 BC 上にあるので、$\\overrightarrow{AD}$ を $\\overrightarrow{AB}$ と $\\overrightarrow{AC}$ で表したときの**係数の和が $1$**（系列4 の共線条件）。\n\n$\\overrightarrow{AD} = k \\cdot \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{14}$ の係数の和は $\\dfrac{6k}{14} + \\dfrac{5k}{14} = \\dfrac{11k}{14}$ なので、$\\dfrac{11k}{14} = 1$ より $k = \\dfrac{14}{11}$。したがって\n\n$\\overrightarrow{AD} = \\dfrac{14}{11} \\cdot \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{14} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{11}$\n\n図の青い $2$ 本が、この $\\dfrac{6}{11}\\overrightarrow{AB}$ と $\\dfrac{5}{11}\\overrightarrow{AC}$ です。これは内分点の式そのものです。$BD : DC = m : n$ のとき $\\overrightarrow{AD} = \\dfrac{n\\overrightarrow{AB} + m\\overrightarrow{AC}}{m + n}$ でしたから、$n = 6$、$m = 5$、つまり図の赤い辺のとおり $BD : DC = 5 : 6$、$\\dfrac{BD}{DC} = \\dfrac{5}{6}$。\n\n分母を $14$ から $11$ にそろえ直しただけで、辺の切れ方が読めました。中心の問いへの部分回答：**基準点を A に選ぶと、辺 BC の切れ方まで係数だけで読める**——補助線もひらめきも要りません。",
+          figure: "<<HGH_math3_vec_position_01_2>>",
         },
       ],
       formulaPreview: "係数の和 11k/14 = 1 → k = 14/11、AD = (6AB + 5AC)/11 は BC を 5:6 に内分 → BD/DC = 5/6",
+      figureMarker: "<<HGS_math3_vec_position_01_2>>",
     },
     {
       id: "step3",
       position: 3,
       questionText:
-        "同じ三角形 ABC で、**係数の組を替えた**別の点 Q を考えます。Q は\n\n$4\\overrightarrow{AQ} + 8\\overrightarrow{BQ} + 7\\overrightarrow{CQ} = \\vec{0}$\n\nを満たします。直線 AQ と辺 BC の交点を E とするとき、**$\\dfrac{AQ}{QE}$ の値**を求めましょう。答えは既約分数で答えましょう。",
+        "こんどは**係数の組を替えます**。図のように、三角形 ABC と点 Q があり、Q は\n\n$4\\overrightarrow{AQ} + 8\\overrightarrow{BQ} + 7\\overrightarrow{CQ} = \\vec{0}$\n\nを満たします。直線 AQ と辺 BC の交点を E とするとき、**$\\dfrac{AQ}{QE}$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: 15 / 4,
       answerDisplay: "15/4",
       unit: "",
@@ -1685,16 +1774,18 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題とまったく同じ手つきです。始点を A にそろえると $4\\overrightarrow{AQ} + 8(\\overrightarrow{AQ} - \\overrightarrow{AB}) + 7(\\overrightarrow{AQ} - \\overrightarrow{AC}) = \\vec{0}$ から $19\\overrightarrow{AQ} = 8\\overrightarrow{AB} + 7\\overrightarrow{AC}$、すなわち\n\n$\\overrightarrow{AQ} = \\dfrac{8\\overrightarrow{AB} + 7\\overrightarrow{AC}}{19}$\n\nE は直線 BC 上なので、係数の和が $1$ になるようにそろえ直して $\\overrightarrow{AE} = \\dfrac{8\\overrightarrow{AB} + 7\\overrightarrow{AC}}{15}$。$2$ 本を見比べると\n\n$\\overrightarrow{AQ} = \\dfrac{15}{19}\\overrightarrow{AE}$\n\nつまり A から E までを $19$ 等分すると Q は $15$ 目盛りのところ。よって $AQ : QE = 15 : (19 - 15) = 15 : 4$、$\\dfrac{AQ}{QE} = \\dfrac{15}{4}$。\n\n前題の点 P についても、同じことをすれば線分 AD の切れ方が出ます。$\\overrightarrow{AP} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{14}$ と $\\overrightarrow{AD} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{11}$ を見比べると $\\overrightarrow{AP} = \\dfrac{11}{14}\\overrightarrow{AD}$ なので $AP : PD = 11 : 3$。**始点をそろえた $1$ 本の式は、辺の切れ方と、中線の切れ方の両方を同時に持っている**のです。中心の問いへの部分回答：**基準点を選んで書き直した式 $1$ 本に、三角形の中の比がまとめて入っている**。",
+          text: "前題とまったく同じ手つきです。始点を A にそろえると $4\\overrightarrow{AQ} + 8(\\overrightarrow{AQ} - \\overrightarrow{AB}) + 7(\\overrightarrow{AQ} - \\overrightarrow{AC}) = \\vec{0}$ から $19\\overrightarrow{AQ} = 8\\overrightarrow{AB} + 7\\overrightarrow{AC}$、すなわち\n\n$\\overrightarrow{AQ} = \\dfrac{8\\overrightarrow{AB} + 7\\overrightarrow{AC}}{19}$\n\nE は直線 BC 上なので、係数の和が $1$ になるようにそろえ直して $\\overrightarrow{AE} = \\dfrac{8\\overrightarrow{AB} + 7\\overrightarrow{AC}}{15}$。$2$ 本を見比べると\n\n$\\overrightarrow{AQ} = \\dfrac{15}{19}\\overrightarrow{AE}$\n\n図の目盛りのとおり、A から E までを $19$ 等分すると Q は $15$ 目盛りのところ。よって $AQ : QE = 15 : (19 - 15) = 15 : 4$、$\\dfrac{AQ}{QE} = \\dfrac{15}{4}$。\n\n前題の点 P についても、同じことをすれば線分 AD の切れ方が出ます。$\\overrightarrow{AP} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{14}$ と $\\overrightarrow{AD} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{11}$ を見比べると $\\overrightarrow{AP} = \\dfrac{11}{14}\\overrightarrow{AD}$ なので $AP : PD = 11 : 3$。**始点をそろえた $1$ 本の式は、辺の切れ方と、線分 AD の切れ方の両方を同時に持っている**のです。中心の問いへの部分回答：**基準点を選んで書き直した式 $1$ 本に、三角形の中の比がまとめて入っている**。",
+          figure: "<<HGH_math3_vec_position_01_3>>",
         },
       ],
       formulaPreview: "AQ = (8AB + 7AC)/19、AE = (8AB + 7AC)/15 → AQ = (15/19)AE → AQ:QE = 15:4",
+      figureMarker: "<<HGS_math3_vec_position_01_3>>",
     },
     {
       id: "step4",
       position: 4,
       questionText:
-        "step 2 の点 P（$3\\overrightarrow{AP} + 6\\overrightarrow{BP} + 5\\overrightarrow{CP} = \\vec{0}$ を満たす点）に戻ります。\n\n三角形 PBC の面積は、三角形 ABC の面積の**何倍**でしょうか。答えは既約分数で答えましょう。",
+        "step 2 の点 P に戻ります。図のように、三角形 ABC と点 P があり、\n\n$3\\overrightarrow{AP} + 6\\overrightarrow{BP} + 5\\overrightarrow{CP} = \\vec{0}$\n\nが成り立っています。\n\n三角形 PBC の面積は、三角形 ABC の面積の**何倍**でしょうか。答えは既約分数で答えましょう。",
       answer: 3 / 14,
       answerDisplay: "3/14",
       unit: "倍",
@@ -1712,10 +1803,12 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず点 P の位置を step 1・2 と同じように出します。$\\overrightarrow{AP} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{14}$、$\\overrightarrow{AD} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{11}$ を見比べると $\\overrightarrow{AP} = \\dfrac{11}{14}\\overrightarrow{AD}$。つまり $AP : PD = 11 : 3$ で、$\\dfrac{PD}{AD} = \\dfrac{3}{14}$。\n\nここから面積へ渡ります。三角形 PBC と三角形 ABC は底辺 BC が共通。D は辺 BC 上にあるので、P から BC までの高さと A から BC までの高さの比は、線分 AD 上の $PD$ と $AD$ の比にそのまま等しい。底辺が同じなら面積の比は高さの比ですから\n\n$\\dfrac{\\triangle PBC}{\\triangle ABC} = \\dfrac{PD}{AD} = \\dfrac{3}{14}$\n\nよって $\\dfrac{3}{14}$ 倍。\n\n数Ⅰ の図形の性質で「高さが同じ $2$ つの三角形の面積の比は、底辺の比に等しい」を使いました。ここではその裏返しで、底辺が同じなら高さの比。どちらも**面積という量が、長さの比に翻訳される**という同じ仕組みです。中心の問いへの部分回答：**基準点を選んだ式 $1$ 本から出た比は、長さだけでなく面積まで決めてしまう**。",
+          text: "まず点 P の位置を step 1・2 と同じように出します。$\\overrightarrow{AP} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{14}$、$\\overrightarrow{AD} = \\dfrac{6\\overrightarrow{AB} + 5\\overrightarrow{AC}}{11}$ を見比べると $\\overrightarrow{AP} = \\dfrac{11}{14}\\overrightarrow{AD}$。つまり図の $AP : PD = 11 : 3$ で、$\\dfrac{PD}{AD} = \\dfrac{3}{14}$。\n\nここから面積へ渡ります。三角形 PBC と三角形 ABC は底辺 BC が共通。D は辺 BC 上にあるので、P から BC までの高さと A から BC までの高さ（図の青い点線 $2$ 本）の比は、線分 AD 上の $PD$ と $AD$ の比にそのまま等しい。底辺が同じなら面積の比は高さの比ですから\n\n$\\dfrac{\\triangle PBC}{\\triangle ABC} = \\dfrac{PD}{AD} = \\dfrac{3}{14}$\n\nよって $\\dfrac{3}{14}$ 倍。\n\n数A の図形の性質で「高さが同じ $2$ つの三角形の面積の比は、底辺の比に等しい」を使いました。ここではその裏返しで、底辺が同じなら高さの比。どちらも**面積という量が、長さの比に翻訳される**という同じ仕組みです。中心の問いへの部分回答：**基準点を選んだ式 $1$ 本から出た比は、長さだけでなく面積まで決めてしまう**。",
+          figure: "<<HGH_math3_vec_position_01_4>>",
         },
       ],
       formulaPreview: "AP = (11/14)AD → AP:PD = 11:3 → PD/AD = 3/14。底辺 BC 共通なので 面積比 = 高さの比 = 3/14",
+      figureMarker: "<<HGS_math3_vec_position_01_4>>",
     },
     {
       id: "step5",
@@ -1738,10 +1831,13 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ道を、逆に歩きます。始点を A にそろえると $2\\overrightarrow{AR} + 3(\\overrightarrow{AR} - \\overrightarrow{AB}) + c(\\overrightarrow{AR} - \\overrightarrow{AC}) = \\vec{0}$ から\n\n$(5 + c)\\overrightarrow{AR} = 3\\overrightarrow{AB} + c\\overrightarrow{AC}$\n\n$c$ は正なので $5 + c$ も正で、$0$ で割る心配はありません。直線 AR と辺 BC の交点を F とすると、係数の和を $1$ にそろえ直して $\\overrightarrow{AF} = \\dfrac{3\\overrightarrow{AB} + c\\overrightarrow{AC}}{3 + c}$。$2$ 本を見比べると $\\overrightarrow{AR} = \\dfrac{3 + c}{5 + c}\\overrightarrow{AF}$ なので\n\n$\\dfrac{RF}{AF} = 1 - \\dfrac{3 + c}{5 + c} = \\dfrac{2}{5 + c}$\n\n前題と同じ理屈（底辺 BC が共通・面積の比は高さの比）で $\\dfrac{\\triangle RBC}{\\triangle ABC} = \\dfrac{RF}{AF} = \\dfrac{2}{5 + c}$。これが $\\dfrac{1}{5}$ に等しいので $5 + c = 10$、$c = 5$。\n\n振り返ると、この面積の倍率は「$\\overrightarrow{AR}$ についていた係数（ここでは $2$）を、$3$ つの係数の和で割ったもの」でした。中心の問いへの部分回答：**係数を動かせば点が動く**——位置と係数は、行きも帰りも同じ $1$ 本の道でつながっています。",
+          text: "前題と同じ道を、逆に歩きます。始点を A にそろえると $2\\overrightarrow{AR} + 3(\\overrightarrow{AR} - \\overrightarrow{AB}) + c(\\overrightarrow{AR} - \\overrightarrow{AC}) = \\vec{0}$ から\n\n$(5 + c)\\overrightarrow{AR} = 3\\overrightarrow{AB} + c\\overrightarrow{AC}$\n\n$c$ は正なので $5 + c$ も正で、$0$ で割る心配はありません。直線 AR と辺 BC の交点を F とすると、係数の和を $1$ にそろえ直して $\\overrightarrow{AF} = \\dfrac{3\\overrightarrow{AB} + c\\overrightarrow{AC}}{3 + c}$。$2$ 本を見比べると $\\overrightarrow{AR} = \\dfrac{3 + c}{5 + c}\\overrightarrow{AF}$ なので\n\n$\\dfrac{RF}{AF} = 1 - \\dfrac{3 + c}{5 + c} = \\dfrac{2}{5 + c}$\n\n図で言えば、AF を $5 + c$ と見たとき、AR が $3 + c$、赤い RF が $2$ です。\n\n前題と同じ理屈（底辺 BC が共通・面積の比は高さの比）で $\\dfrac{\\triangle RBC}{\\triangle ABC} = \\dfrac{RF}{AF} = \\dfrac{2}{5 + c}$。これが $\\dfrac{1}{5}$ に等しいので $5 + c = 10$、$c = 5$。\n\n振り返ると、この面積の倍率は「$\\overrightarrow{AR}$ についていた係数（ここでは $2$）を、$3$ つの係数の和で割ったもの」でした。中心の問いへの部分回答：**係数を動かせば点が動く**——位置と係数は、行きも帰りも同じ $1$ 本の道でつながっています。",
+          figure: "<<HGH_math3_vec_position_01_5>>",
         },
       ],
       formulaPreview: "(5+c)AR = 3AB + cAC → RF/AF = 2/(5+c) = 面積比。2/(5+c) = 1/5 より 5+c = 10、c = 5",
+      figureMarker: "<<HGS_math3_vec_position_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -1765,7 +1861,8 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "かぎは、条件を「係数の和が $1$」の形にそろえ直すことです。$4t$ をひとかたまりと見て\n\n$\\overrightarrow{OP} = s\\overrightarrow{OA} + t\\overrightarrow{OB} = s\\overrightarrow{OA} + (4t) \\cdot \\dfrac{\\overrightarrow{OB}}{4}$\n\nと書き直します。$\\overrightarrow{OB'} = \\dfrac{\\overrightarrow{OB}}{4}$ とおけば $\\overrightarrow{OP} = s\\overrightarrow{OA} + (4t)\\overrightarrow{OB'}$ で、$s + 4t = 1$ ですから $2$ つの係数の和はちょうど $1$。つまり **P は直線 AB' の上**を動きます。B' は $\\overrightarrow{OB}$ を $\\dfrac{1}{4}$ 倍した点なので $\\dfrac{OB'}{OB} = \\dfrac{1}{4}$。\n\nここが、この系列でいちばん景色の変わるところです。$\\overrightarrow{OP} = s\\overrightarrow{OA} + t\\overrightarrow{OB}$ と書いたとき、**$(s, t)$ は点 P の「座標」**です。ただし直交する目盛りではなく、$\\overrightarrow{OA}$ と $\\overrightarrow{OB}$ に沿って傾いた目盛りの座標。そう読むと「$s + 4t = 1$」は、その傾いた世界での**直線の方程式**そのもの。数Ⅱ で $x + 4y = 1$ が直線を表したのと、まったく同じことが起きています（[領域]）。\n\n**やってしまいがちな誤り**：$s + t = 1$ や $s + 4t = 1$ を「内分」の式だと思い込むこと。$s$ や $t$ は負でもよいので、P は線分 AB' の内側だけでなく**直線 AB' の全体**を動きます。[内分] の公式は、この直線のうち両端にはさまれた部分だけを切り取った特別な場合です。\n\n中心の問いへの部分回答：**基準点と $2$ 本の矢印を自分で選べるから、図形の条件を「傾いた座標の方程式」として読める**。",
+          text: "かぎは、条件を「係数の和が $1$」の形にそろえ直すことです。$4t$ をひとかたまりと見て\n\n$\\overrightarrow{OP} = s\\overrightarrow{OA} + t\\overrightarrow{OB} = s\\overrightarrow{OA} + (4t) \\cdot \\dfrac{\\overrightarrow{OB}}{4}$\n\nと書き直します。$\\overrightarrow{OB'} = \\dfrac{\\overrightarrow{OB}}{4}$ とおけば $\\overrightarrow{OP} = s\\overrightarrow{OA} + (4t)\\overrightarrow{OB'}$ で、$s + 4t = 1$ ですから $2$ つの係数の和はちょうど $1$。つまり **P は直線 AB' の上**を動きます。B' は $\\overrightarrow{OB}$ を $\\dfrac{1}{4}$ 倍した点なので $\\dfrac{OB'}{OB} = \\dfrac{1}{4}$。\n\n図の赤い直線が、P の動く道です。ここが、この系列でいちばん景色の変わるところです。$\\overrightarrow{OP} = s\\overrightarrow{OA} + t\\overrightarrow{OB}$ と書いたとき、**$(s, t)$ は点 P の「座標」**です。ただし直交する目盛りではなく、$\\overrightarrow{OA}$ と $\\overrightarrow{OB}$ に沿って傾いた目盛りの座標。そう読むと「$s + 4t = 1$」は、その傾いた世界での**直線の方程式**そのもの。数Ⅱ で $x + 4y = 1$ が直線を表したのと、まったく同じことが起きています（[領域]）。\n\n**やってしまいがちな誤り**：$s + t = 1$ や $s + 4t = 1$ を「内分」の式だと思い込むこと。$s$ や $t$ は負でもよいので、P は線分 AB' の内側だけでなく**直線 AB' の全体**を動きます。[内分] の公式は、この直線のうち両端にはさまれた部分だけを切り取った特別な場合です。\n\n中心の問いへの部分回答：**基準点と $2$ 本の矢印を自分で選べるから、図形の条件を「傾いた座標の方程式」として読める**。",
+          figure: "<<HGH_math3_vec_position_01_6>>",
         },
       ],
       formulaPreview: "OP = sOA + (4t)(OB/4)、s + 4t = 1 は係数の和 1 → P は直線 AB' 上、OB'/OB = 1/4",
@@ -1775,7 +1872,7 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
       id: "step7",
       position: 7,
       questionText:
-        "同じ三角形 OAB と $\\overrightarrow{OP} = s\\overrightarrow{OA} + t\\overrightarrow{OB}$ について、こんどは実数 $s$, $t$ が\n\n$s \\ge 0$、$t \\ge 0$、$s + t \\le 2$\n\nを満たしながら動きます。このとき点 P が動きうる範囲（存在範囲）の面積は、三角形 OAB の面積の**何倍**でしょうか。",
+        "三角形 OAB があり、点 P が $\\overrightarrow{OP} = s\\overrightarrow{OA} + t\\overrightarrow{OB}$ と表されています。こんどは実数 $s$, $t$ が\n\n$s \\ge 0$、$t \\ge 0$、$s + t \\le 2$\n\nを満たしながら動きます。このとき点 P が動きうる範囲（存在範囲）の面積は、三角形 OAB の面積の**何倍**でしょうか。",
       answer: 4,
       unit: "倍",
       unknownLabel: "存在範囲の面積は三角形 OAB の何倍か",
@@ -1792,7 +1889,8 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じく $(s, t)$ を「傾いた座標」と読みます。数Ⅱ の $x \\ge 0$、$y \\ge 0$、$x + y \\le 2$ は、$3$ 点 $(0, 0)$、$(2, 0)$、$(0, 2)$ を頂点とする三角形の周と内部でした（[領域]）。傾いた座標でも、読み方はまったく同じです。\n\n$(s, t) = (0, 0)$ は点 O、$(2, 0)$ は $\\overrightarrow{OP} = 2\\overrightarrow{OA}$ の点、$(0, 2)$ は $\\overrightarrow{OP} = 2\\overrightarrow{OB}$ の点。つまり P の存在範囲は、**三角形 OAB を、O を中心に $2$ 倍に拡大した三角形**（の周と内部）です。\n\n相似な図形では、相似比が $2$ なら面積の比はその $2$ 乗。よって面積は三角形 OAB の $4$ 倍です。\n\n$2$ 倍に広げたのに面積は $2$ 倍ではなく $4$ 倍——長さの世界と面積の世界のずれが、傾いた座標でもそのまま成り立っています。傾けても「面積の比」は変わらない、というのがここの効きどころです。中心の問いへの部分回答：**傾いた座標でも、不等式は領域を表し、面積の比まで読める**。",
+          text: "前題と同じく $(s, t)$ を「傾いた座標」と読みます。数Ⅱ の $x \\ge 0$、$y \\ge 0$、$x + y \\le 2$ は、$3$ 点 $(0, 0)$、$(2, 0)$、$(0, 2)$ を頂点とする三角形の周と内部でした（[領域]）。傾いた座標でも、読み方はまったく同じです。\n\n$(s, t) = (0, 0)$ は点 O、$(2, 0)$ は $\\overrightarrow{OP} = 2\\overrightarrow{OA}$ の点、$(0, 2)$ は $\\overrightarrow{OP} = 2\\overrightarrow{OB}$ の点。つまり P の存在範囲は、**三角形 OAB を、O を中心に $2$ 倍に拡大した三角形**（の周と内部。図の赤い三角形）です。\n\n相似な図形では、相似比が $2$ なら面積の比はその $2$ 乗。よって面積は三角形 OAB の $4$ 倍です。図でも、三角形 OAB と合同な三角形がちょうど $4$ 枚入っています。\n\n$2$ 倍に広げたのに面積は $2$ 倍ではなく $4$ 倍——長さの世界と面積の世界のずれが、傾いた座標でもそのまま成り立っています。傾けても「面積の比」は変わらない、というのがここの効きどころです。中心の問いへの部分回答：**傾いた座標でも、不等式は領域を表し、面積の比まで読める**。",
+          figure: "<<HGH_math3_vec_position_01_7>>",
         },
       ],
       formulaPreview: "s,t ≥ 0, s+t ≤ 2 → 三角形 OAB を O 中心に 2 倍拡大した三角形。相似比 2 → 面積比 2 の 2 乗 = 4",
@@ -1801,7 +1899,7 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
       id: "step8",
       position: 8,
       questionText:
-        "同じ設定で、条件を\n\n$s \\ge 0$、$t \\ge 0$、$s + t \\le k$（$k$ は正の定数）\n\nとします。点 P の存在範囲の面積が三角形 OAB の面積の $\\dfrac{16}{9}$ 倍になるとき、**$k$ の値**を求めましょう。答えは既約分数で答えましょう。",
+        "三角形 OAB があり、点 P が $\\overrightarrow{OP} = s\\overrightarrow{OA} + t\\overrightarrow{OB}$ と表されています。実数 $s$, $t$ の条件を\n\n$s \\ge 0$、$t \\ge 0$、$s + t \\le k$（$k$ は正の定数）\n\nとします。点 P の存在範囲の面積が三角形 OAB の面積の $\\dfrac{16}{9}$ 倍になるとき、**$k$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: 4 / 3,
       answerDisplay: "4/3",
       unit: "",
@@ -1819,7 +1917,8 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ道です。$s \\ge 0$、$t \\ge 0$、$s + t \\le k$ の存在範囲は、三角形 OAB を O を中心に $k$ 倍に拡大した三角形（の周と内部）。相似比が $k$ なので面積の比は $k^2$ です。よって $k^2 = \\dfrac{16}{9}$。\n\n$k$ は正の定数なので $k = \\dfrac{4}{3}$（$k$ が正であることを使わないと $-\\dfrac{4}{3}$ も残ってしまいます。長さの倍率なので正のほうだけです）。\n\n確かめ：$k = \\dfrac{4}{3}$ のとき存在範囲は $3$ 点 $(0, 0)$、$\\left(\\dfrac{4}{3}, 0\\right)$、$\\left(0, \\dfrac{4}{3}\\right)$ を頂点とする三角形にあたり、面積は三角形 OAB の $\\left(\\dfrac{4}{3}\\right)^2 = \\dfrac{16}{9}$ 倍。合っています。\n\n中心の問いへの部分回答：**面積の倍率のほうから、条件の式を逆に決められる**——傾いた座標の世界でも、行きと帰りは同じ道です。",
+          text: "前題と同じ道です。$s \\ge 0$、$t \\ge 0$、$s + t \\le k$ の存在範囲は、三角形 OAB を O を中心に $k$ 倍に拡大した三角形（の周と内部）。相似比が $k$ なので面積の比は $k^2$ です。よって $k^2 = \\dfrac{16}{9}$。\n\n$k$ は正の定数なので $k = \\dfrac{4}{3}$（$k$ が正であることを使わないと $-\\dfrac{4}{3}$ も残ってしまいます。長さの倍率なので正のほうだけです）。\n\n確かめ：$k = \\dfrac{4}{3}$ のとき存在範囲は $3$ 点 $(0, 0)$、$\\left(\\dfrac{4}{3}, 0\\right)$、$\\left(0, \\dfrac{4}{3}\\right)$ を頂点とする三角形にあたり、面積は三角形 OAB の $\\left(\\dfrac{4}{3}\\right)^2 = \\dfrac{16}{9}$ 倍。図の小さい三角形で数えても、三角形 OAB が $9$ 枚、赤い三角形が $16$ 枚で、合っています。\n\n中心の問いへの部分回答：**面積の倍率のほうから、条件の式を逆に決められる**——傾いた座標の世界でも、行きと帰りは同じ道です。",
+          figure: "<<HGH_math3_vec_position_01_8>>",
         },
       ],
       formulaPreview: "面積比 = k の 2 乗 = 16/9、k > 0 より k = 4/3",
@@ -1828,7 +1927,7 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
       id: "step9",
       position: 9,
       questionText:
-        "同じ三角形 OAB と $\\overrightarrow{OP} = s\\overrightarrow{OA} + t\\overrightarrow{OB}$ について、こんどは実数 $s$, $t$ が\n\n$s \\ge 0$、$t \\ge 0$、$3s + 2t \\le 4$\n\nを満たしながら動きます。点 P の存在範囲の面積は、三角形 OAB の面積の**何倍**でしょうか。答えは既約分数で答えましょう。",
+        "三角形 OAB があり、点 P が $\\overrightarrow{OP} = s\\overrightarrow{OA} + t\\overrightarrow{OB}$ と表されています。こんどは実数 $s$, $t$ が\n\n$s \\ge 0$、$t \\ge 0$、$3s + 2t \\le 4$\n\nを満たしながら動きます。点 P の存在範囲の面積は、三角形 OAB の面積の**何倍**でしょうか。答えは既約分数で答えましょう。",
       answer: 8 / 3,
       answerDisplay: "8/3",
       unit: "倍",
@@ -1846,7 +1945,8 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 6 の読み替えを、両方の軸で同時にやります。\n\n$\\overrightarrow{OP} = s\\overrightarrow{OA} + t\\overrightarrow{OB} = (3s) \\cdot \\dfrac{\\overrightarrow{OA}}{3} + (2t) \\cdot \\dfrac{\\overrightarrow{OB}}{2}$\n\n$\\overrightarrow{OA'} = \\dfrac{\\overrightarrow{OA}}{3}$、$\\overrightarrow{OB'} = \\dfrac{\\overrightarrow{OB}}{2}$ とおき、新しい係数を $S = 3s$、$T = 2t$ と呼ぶと、$\\overrightarrow{OP} = S\\overrightarrow{OA'} + T\\overrightarrow{OB'}$ で、条件は $S \\ge 0$、$T \\ge 0$、$S + T \\le 4$。step 7・8 とそっくり同じ形になりました。\n\nだから P の存在範囲は、三角形 OA'B' を O を中心に $4$ 倍に拡大した三角形（の周と内部）で、その面積は三角形 OA'B' の $16$ 倍。\n\nあとは三角形 OA'B' が三角形 OAB の何倍かです。$\\overrightarrow{OA'}$ は $\\overrightarrow{OA}$ の $\\dfrac{1}{3}$ 倍、$\\overrightarrow{OB'}$ は $\\overrightarrow{OB}$ の $\\dfrac{1}{2}$ 倍で、はさむ角は共通。$2$ 辺がそれぞれ $\\dfrac{1}{3}$ 倍・$\\dfrac{1}{2}$ 倍になるので、面積は $\\dfrac{1}{3} \\times \\dfrac{1}{2} = \\dfrac{1}{6}$ 倍です。\n\nしたがって存在範囲の面積は、三角形 OAB の $16 \\times \\dfrac{1}{6} = \\dfrac{8}{3}$ 倍。\n\n軸を $2$ 本とも取り替えても、やることは「係数の和を見る」だけでした。基準を自分で選べるというのは、**問題に合わせて目盛りを両方とも付け替えてよい**ということ。中心の問いへの部分回答：**軸の目盛りを両方付け替えれば、どんな $1$ 次不等式の領域も、見慣れた形に戻せる**。",
+          text: "step 6 の読み替えを、両方の軸で同時にやります。\n\n$\\overrightarrow{OP} = s\\overrightarrow{OA} + t\\overrightarrow{OB} = (3s) \\cdot \\dfrac{\\overrightarrow{OA}}{3} + (2t) \\cdot \\dfrac{\\overrightarrow{OB}}{2}$\n\n$\\overrightarrow{OA'} = \\dfrac{\\overrightarrow{OA}}{3}$、$\\overrightarrow{OB'} = \\dfrac{\\overrightarrow{OB}}{2}$ とおき、新しい係数を $S = 3s$、$T = 2t$ と呼ぶと、$\\overrightarrow{OP} = S\\overrightarrow{OA'} + T\\overrightarrow{OB'}$ で、条件は $S \\ge 0$、$T \\ge 0$、$S + T \\le 4$。step 7・8 とそっくり同じ形になりました。\n\nだから P の存在範囲は、三角形 OA'B' を O を中心に $4$ 倍に拡大した三角形（の周と内部。図の赤い三角形）で、その面積は三角形 OA'B' の $16$ 倍。\n\nあとは三角形 OA'B' が三角形 OAB の何倍かです。$\\overrightarrow{OA'}$ は $\\overrightarrow{OA}$ の $\\dfrac{1}{3}$ 倍、$\\overrightarrow{OB'}$ は $\\overrightarrow{OB}$ の $\\dfrac{1}{2}$ 倍で、はさむ角は共通。$2$ 辺がそれぞれ $\\dfrac{1}{3}$ 倍・$\\dfrac{1}{2}$ 倍になるので、面積は $\\dfrac{1}{3} \\times \\dfrac{1}{2} = \\dfrac{1}{6}$ 倍です。\n\nしたがって存在範囲の面積は、三角形 OAB の $16 \\times \\dfrac{1}{6} = \\dfrac{8}{3}$ 倍。\n\n軸を $2$ 本とも取り替えても、やることは「係数の和を見る」だけでした。基準を自分で選べるというのは、**問題に合わせて目盛りを両方とも付け替えてよい**ということ。中心の問いへの部分回答：**軸の目盛りを両方付け替えれば、どんな $1$ 次不等式の領域も、見慣れた形に戻せる**。",
+          figure: "<<HGH_math3_vec_position_01_9>>",
         },
       ],
       formulaPreview:
@@ -1873,7 +1973,8 @@ export const M3V_POSITION_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 1 と同じように始点を A にそろえます。$\\overrightarrow{BP} = \\overrightarrow{AP} - \\overrightarrow{AB}$、$\\overrightarrow{CP} = \\overrightarrow{AP} - \\overrightarrow{AC}$ を入れると\n\n$\\left((c - 2) + 5 + (9 - c)\\right)\\overrightarrow{AP} = 5\\overrightarrow{AB} + (9 - c)\\overrightarrow{AC}$\n\n左のかっこの中は $c$ が打ち消し合って $12$。$c$ がどんな値でも $0$ にならないので、P はいつでもただ $1$ つに決まります。よって\n\n$\\overrightarrow{AP} = \\dfrac{5}{12}\\overrightarrow{AB} + \\dfrac{9 - c}{12}\\overrightarrow{AC}$\n\nここで $s = \\dfrac{5}{12}$、$t = \\dfrac{9 - c}{12}$ とおけば、step 6・7 と同じ「傾いた座標」です。基準点 A・基準の矢印 $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ で見ると、三角形の頂点は $(0, 0)$、$(1, 0)$、$(0, 1)$。P が三角形の内部（周を含まない）にある条件は\n\n$s > 0$ かつ $t > 0$ かつ $s + t < 1$\n\nです。順に見ます。$s = \\dfrac{5}{12}$ は正なので、$1$ つめはいつでも成り立つ。$t > 0$ は $9 - c > 0$、つまり $c < 9$。$s + t = \\dfrac{5 + (9 - c)}{12} = \\dfrac{14 - c}{12}$ が $1$ より小さいのは $14 - c < 12$、つまり $c > 2$。\n\nまとめると $2 < c < 9$。この範囲に入る整数は $3, 4, 5, 6, 7, 8$ の **$6$ 個**です。\n\n**端をよく見てください**。$c = 2$ のときは $s + t = 1$ で P は辺 BC の上、$c = 9$ のときは $t = 0$ で P は辺 AB の上——どちらも「周」なので内部には入りません。もし周を含めてよいなら $c = 2$ と $c = 9$ も数えて $8$ 個になり、答えが $2$ つずれます。「内部」と書いてあるかどうかを、必ず読むこと。\n\n**やってしまいがちな誤り**：図をかいて $c$ をいくつか代入し、目で範囲を決めようとすること。$c$ が動けば P も動くので、$1$ 枚の図では決まりません。始点をそろえて $(s, t)$ に翻訳してはじめて、範囲が不等式として書けます。\n\n中心の問いへの答え：**基準点と $2$ 本の矢印を自分で選べるから、三角形の頂点を $(0, 0)$、$(1, 0)$、$(0, 1)$ にしてしまえる**。すると「三角形の内部」というひらめきの要りそうな図形の条件が、$s > 0$、$t > 0$、$s + t < 1$ というただの連立不等式になり、動く文字の範囲まで計算だけで出せるのです。\n\nひとつ、言えないことも添えておきます。$s + t = 1$ という条件だけでは、点は「直線 BC 上のどこか」としか言えません。位置を $1$ 点に決めるには、条件がもう $1$ つ要ります。",
+          text: "step 1 と同じように始点を A にそろえます。$\\overrightarrow{BP} = \\overrightarrow{AP} - \\overrightarrow{AB}$、$\\overrightarrow{CP} = \\overrightarrow{AP} - \\overrightarrow{AC}$ を入れると\n\n$\\left((c - 2) + 5 + (9 - c)\\right)\\overrightarrow{AP} = 5\\overrightarrow{AB} + (9 - c)\\overrightarrow{AC}$\n\n左のかっこの中は $c$ が打ち消し合って $12$。$c$ がどんな値でも $0$ にならないので、P はいつでもただ $1$ つに決まります。よって\n\n$\\overrightarrow{AP} = \\dfrac{5}{12}\\overrightarrow{AB} + \\dfrac{9 - c}{12}\\overrightarrow{AC}$\n\nここで $s = \\dfrac{5}{12}$、$t = \\dfrac{9 - c}{12}$ とおけば、step 6・7 と同じ「傾いた座標」です。基準点 A・基準の矢印 $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ で見ると、三角形の頂点は $(0, 0)$、$(1, 0)$、$(0, 1)$。P が三角形の内部（周を含まない）にある条件は\n\n$s > 0$ かつ $t > 0$ かつ $s + t < 1$\n\nです。順に見ます。$s = \\dfrac{5}{12}$ は正なので、$1$ つめはいつでも成り立つ。$t > 0$ は $9 - c > 0$、つまり $c < 9$。$s + t = \\dfrac{5 + (9 - c)}{12} = \\dfrac{14 - c}{12}$ が $1$ より小さいのは $14 - c < 12$、つまり $c > 2$。\n\nまとめると $2 < c < 9$。図の赤い線分が、このとき P の動く道です。この範囲に入る整数は $3, 4, 5, 6, 7, 8$ の **$6$ 個**です。\n\n**端をよく見てください**。$c = 2$ のときは $s + t = 1$ で P は辺 BC の上、$c = 9$ のときは $t = 0$ で P は辺 AB の上——どちらも「周」なので内部には入りません。もし周を含めてよいなら $c = 2$ と $c = 9$ も数えて $8$ 個になり、答えが $2$ つずれます。「内部」と書いてあるかどうかを、必ず読むこと。\n\n**やってしまいがちな誤り**：図をかいて $c$ をいくつか代入し、目で範囲を決めようとすること。$c$ が動けば P も動くので、$1$ 枚の図では決まりません。始点をそろえて $(s, t)$ に翻訳してはじめて、範囲が不等式として書けます。\n\n中心の問いへの答え：**基準点と $2$ 本の矢印を自分で選べるから、三角形の頂点を $(0, 0)$、$(1, 0)$、$(0, 1)$ にしてしまえる**。すると「三角形の内部」というひらめきの要りそうな図形の条件が、$s > 0$、$t > 0$、$s + t < 1$ というただの連立不等式になり、動く文字の範囲まで計算だけで出せるのです。\n\nひとつ、言えないことも添えておきます。$s + t = 1$ という条件だけでは、点は「直線 BC 上のどこか」としか言えません。位置を $1$ 点に決めるには、条件がもう $1$ つ要ります。",
+          figure: "<<HGH_math3_vec_position_01_10>>",
         },
       ],
       formulaPreview:
@@ -1969,6 +2070,7 @@ Step 1 で $1$ 本の式に翻訳した点 P から、辺の比も、線分 AD �
  *  問題の値・場面はすべてオリジナルに変更（copyright-credit-vs-copy）。 */
 export const M3V_DOT_SERIES: LearnerSeries = {
   id: "math3_vec_dot_01",
+  showComparedFigure: true,
   title: "内積——影で測る",
   subtitle:
     "数Ⅲ・C ベクトルより — 内積は「地面のベクトルの長さ」×「影の長さ」。影の長さを読む入口から、$2$ 乗の展開が余弦定理そのものになる山場まで $10$ 問。",
@@ -2000,11 +2102,12 @@ export const M3V_DOT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\cos 60° = \\dfrac{1}{2}$ なので、$\\vec{b}$ の影の長さは $5 \\times \\dfrac{1}{2} = \\dfrac{5}{2}$。これに地面の役をしている $\\vec{a}$ の長さ $6$ をかけて、$\\vec{a}\\cdot\\vec{b} = 6 \\times \\dfrac{5}{2} = 15$。定義の式にそのまま入れても同じで、$6 \\times 5 \\times \\dfrac{1}{2} = 15$ です。\n\nここで確かめておきたいことが $1$ つ。$\\vec{a}$ も $\\vec{b}$ もベクトルなのに、$\\vec{a}\\cdot\\vec{b} = 15$ は**ただの実数**です。「$\\cdot$」は数のかけ算と同じ記号を使っていますが、内積はベクトルどうしのかけ算ではなく、**$2$ つのベクトルに $1$ つの実数を返す新しい演算**——いま決めている最中の演算です。\n\n中心の問いへの最初の部分回答：**内積とは「地面のベクトルの長さ $\\times$ 影の長さ」**。奇妙に見える $\\cos\\theta$ は、まず「影の長さを作る係数」として入っています。",
+          text: "$\\cos 60° = \\dfrac{1}{2}$ なので、$\\vec{b}$ の影（図の赤い矢印）の長さは $5 \\times \\dfrac{1}{2} = \\dfrac{5}{2}$。これに地面の役をしている $\\vec{a}$ の長さ $6$ をかけて、$\\vec{a}\\cdot\\vec{b} = 6 \\times \\dfrac{5}{2} = 15$。定義の式にそのまま入れても同じで、$6 \\times 5 \\times \\dfrac{1}{2} = 15$ です。\n\nここで確かめておきたいことが $1$ つ。$\\vec{a}$ も $\\vec{b}$ もベクトルなのに、$\\vec{a}\\cdot\\vec{b} = 15$ は**ただの実数**です。「$\\cdot$」は数のかけ算と同じ記号を使っていますが、内積はベクトルどうしのかけ算ではなく、**$2$ つのベクトルに $1$ つの実数を返す新しい演算**——いま決めている最中の演算です。\n\n中心の問いへの最初の部分回答：**内積とは「地面のベクトルの長さ $\\times$ 影の長さ」**。奇妙に見える $\\cos\\theta$ は、まず「影の長さを作る係数」として入っています。",
+          figure: "<<HGH_math3_vec_dot_01_1>>",
         },
       ],
       formulaPreview: "a・b = 6 × 5 × cos60° = 6 × 5/2 = 15（a の長さ × b の影の長さ）",
-      figureMarker: "<<M3V_SHADOW>>",
+      figureMarker: "<<HGS_math3_vec_dot_01_1>>",
     },
     {
       id: "step2",
@@ -2027,10 +2130,13 @@ export const M3V_DOT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ道です。$\\cos 120° = -\\dfrac{1}{2}$ なので $\\vec{a}\\cdot\\vec{b} = 6 \\times 7 \\times \\left(-\\dfrac{1}{2}\\right) = -21$。\n\n影の言葉で読むと、$\\vec{b}$ の影は $\\vec{a}$ と**反対側**に伸びています。そこで「影の長さ」に符号をもたせ、$\\vec{a}$ と同じ向きに伸びる影を正、反対向きに伸びる影を負と決めておきます。$\\vec{b}$ の影の長さは $7 \\times \\left(-\\dfrac{1}{2}\\right) = -\\dfrac{7}{2}$、これに $6$ をかけて $-21$。\n\n中心の問いへの部分回答：**内積の符号は、影がどちら側に伸びるかを教えている**。同じ「地面の長さ $\\times$ 影の長さ」という $1$ つの決め方が、鋭角でも鈍角でもそのまま通ります。",
+          text: "前題と同じ道です。$\\cos 120° = -\\dfrac{1}{2}$ なので $\\vec{a}\\cdot\\vec{b} = 6 \\times 7 \\times \\left(-\\dfrac{1}{2}\\right) = -21$。\n\n影の言葉で読むと、図の赤い矢印のとおり、$\\vec{b}$ の影は $\\vec{a}$ と**反対側**に伸びています。そこで「影の長さ」に符号をもたせ、$\\vec{a}$ と同じ向きに伸びる影を正、反対向きに伸びる影を負と決めておきます。$\\vec{b}$ の影の長さは $7 \\times \\left(-\\dfrac{1}{2}\\right) = -\\dfrac{7}{2}$、これに $6$ をかけて $-21$。\n\n中心の問いへの部分回答：**内積の符号は、影がどちら側に伸びるかを教えている**。同じ「地面の長さ $\\times$ 影の長さ」という $1$ つの決め方が、鋭角でも鈍角でもそのまま通ります。",
+          figure: "<<HGH_math3_vec_dot_01_2>>",
         },
       ],
       formulaPreview: "a・b = 6 × 7 × cos120° = 6 × 7 × (−1/2) = −21（影が反対側に伸びる＝負）",
+      figureMarker: "<<HGS_math3_vec_dot_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -2053,10 +2159,13 @@ export const M3V_DOT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題までは $\\vec{a}\\cdot\\vec{b} = \\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\cos\\theta$ の右辺をそのまま計算しました。今度は左辺の値が分かっているので、同じ式を $\\cos\\theta$ について解きます。$12\\sqrt{3} = 4 \\times 6 \\times \\cos\\theta$ より $\\cos\\theta = \\dfrac{12\\sqrt{3}}{24} = \\dfrac{\\sqrt{3}}{2}$。$0° \\le \\theta \\le 180°$ でこれを満たす角は $\\theta = 30°$ ただ $1$ つです。\n\n影の言葉では、$\\vec{b}$ の影の長さが $\\dfrac{12\\sqrt{3}}{4} = 3\\sqrt{3}$ で、$\\vec{b}$ そのものの長さ $6$ の $\\dfrac{\\sqrt{3}}{2}$ 倍。この「縮み具合」が開き方を決めています。\n\n中心の問いへの部分回答：**内積は角の情報を隠し持っている**。長さ $2$ つと内積 $1$ つの、たった $3$ つの数から角が復元できる——のちに「$3$ つの値さえあれば長さも角も面積も出る」という道につながります。",
+          text: "前題までは $\\vec{a}\\cdot\\vec{b} = \\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\cos\\theta$ の右辺をそのまま計算しました。今度は左辺の値が分かっているので、同じ式を $\\cos\\theta$ について解きます。$12\\sqrt{3} = 4 \\times 6 \\times \\cos\\theta$ より $\\cos\\theta = \\dfrac{12\\sqrt{3}}{24} = \\dfrac{\\sqrt{3}}{2}$。$0° \\le \\theta \\le 180°$ でこれを満たす角は $\\theta = 30°$ ただ $1$ つです。\n\n影の言葉では、$\\vec{b}$ の影（図の赤い矢印）の長さが $\\dfrac{12\\sqrt{3}}{4} = 3\\sqrt{3}$ で、$\\vec{b}$ そのものの長さ $6$ の $\\dfrac{\\sqrt{3}}{2}$ 倍。この「縮み具合」が開き方を決めています。\n\n中心の問いへの部分回答：**内積は角の情報を隠し持っている**。長さ $2$ つと内積 $1$ つの、たった $3$ つの数から角が復元できる——のちに「$3$ つの値さえあれば長さも角も面積も出る」という道につながります。",
+          figure: "<<HGH_math3_vec_dot_01_3>>",
         },
       ],
       formulaPreview: "12√3 = 4 × 6 × cosθ より cosθ = √3/2、0°≦θ≦180° で θ = 30°",
+      figureMarker: "<<HGS_math3_vec_dot_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -2079,10 +2188,13 @@ export const M3V_DOT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "必要なのは $3$ つ——$\\lvert\\overrightarrow{AB}\\rvert$、$\\lvert\\overrightarrow{BD}\\rvert$、そしてなす角です。\n\nまず長さ。三角形 ABD は $AB = AD = 6$ で $\\angle DAB = 60°$ だから正三角形になり、$\\lvert\\overrightarrow{BD}\\rvert = BD = 6$。\n\n次になす角。ここが急所です。$\\overrightarrow{AB}$ は A から、$\\overrightarrow{BD}$ は B から出ているので、**始点をそろえてから**測らなければなりません。$\\overrightarrow{AB}$ を平行移動して始点を B に持ってくると、それは B から A の**反対向き**、つまり $\\overrightarrow{BA}$ とは逆を向きます。正三角形 ABD で $\\angle ABD = 60°$、すなわち $\\overrightarrow{BA}$ と $\\overrightarrow{BD}$ のなす角が $60°$ ですから、$\\overrightarrow{AB}$ と $\\overrightarrow{BD}$ のなす角は $180° - 60° = 120°$ です。\n\nよって $\\overrightarrow{AB}\\cdot\\overrightarrow{BD} = 6 \\times 6 \\times \\left(-\\dfrac{1}{2}\\right) = -18$。\n\n**やってしまいがちな誤り**：図の上で $\\angle ABD = 60°$ が見えるので、そのまま $6 \\times 6 \\times \\dfrac{1}{2} = 18$ としてしまうこと。符号まで逆になります。なす角は「そこに見えている角」ではなく、**始点をそろえた $2$ 本の開き**です。$\\overrightarrow{AB}$ の始点は A、$\\overrightarrow{BD}$ の始点は B——別々の場所にある矢印を、そのまま角度だけ読んではいけません。\n\n中心の問いへの部分回答：**内積は「向きの相性」を測る演算**なので、向きを正しく読むことが計算のすべて。図形の中で使うときは、まず始点をそろえるのが手順の $0$ 番目です。",
+          text: "必要なのは $3$ つ——$\\lvert\\overrightarrow{AB}\\rvert$、$\\lvert\\overrightarrow{BD}\\rvert$、そしてなす角です。\n\nまず長さ。三角形 ABD は $AB = AD = 6$ で $\\angle DAB = 60°$ だから正三角形になり、$\\lvert\\overrightarrow{BD}\\rvert = BD = 6$。\n\n次になす角。ここが急所です。$\\overrightarrow{AB}$ は A から、$\\overrightarrow{BD}$ は B から出ているので、**始点をそろえてから**測らなければなりません。$\\overrightarrow{AB}$ を平行移動して始点を B に持ってくると（図の赤い矢印）、それは B から A の**反対向き**、つまり $\\overrightarrow{BA}$ とは逆を向きます。正三角形 ABD で $\\angle ABD = 60°$、すなわち $\\overrightarrow{BA}$ と $\\overrightarrow{BD}$ のなす角が $60°$ ですから、$\\overrightarrow{AB}$ と $\\overrightarrow{BD}$ のなす角は $180° - 60° = 120°$（図の赤い角）です。\n\nよって $\\overrightarrow{AB}\\cdot\\overrightarrow{BD} = 6 \\times 6 \\times \\left(-\\dfrac{1}{2}\\right) = -18$。\n\n**やってしまいがちな誤り**：図の上で $\\angle ABD = 60°$ が見えるので、そのまま $6 \\times 6 \\times \\dfrac{1}{2} = 18$ としてしまうこと。符号まで逆になります。なす角は「そこに見えている角」ではなく、**始点をそろえた $2$ 本の開き**です。$\\overrightarrow{AB}$ の始点は A、$\\overrightarrow{BD}$ の始点は B——別々の場所にある矢印を、そのまま角度だけ読んではいけません。\n\n中心の問いへの部分回答：**内積は「向きの相性」を測る演算**なので、向きを正しく読むことが計算のすべて。図形の中で使うときは、まず始点をそろえるのが手順の $0$ 番目です。",
+          figure: "<<HGH_math3_vec_dot_01_4>>",
         },
       ],
       formulaPreview: "BD = 6（三角形 ABD は正三角形）。AB と BD は始点をそろえると 180° − 60° = 120°。6 × 6 × (−1/2) = −18",
+      figureMarker: "<<HGS_math3_vec_dot_01_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
@@ -2105,10 +2217,13 @@ export const M3V_DOT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\overrightarrow{OA}$ も $\\overrightarrow{OB}$ も O が始点で、O, A, B がこの順に並んでいるので、$2$ 本は最初から同じ向き。なす角は $0°$ で $\\cos 0° = 1$ です。だから $\\overrightarrow{OA}\\cdot\\overrightarrow{OB} = 4 \\times 7 \\times 1 = 28$。\n\n影の言葉で読むと、$\\overrightarrow{OB}$ は地面（$\\overrightarrow{OA}$ に沿う直線）に寝そべっているので、影は縮まず、影の長さは $\\overrightarrow{OB}$ の長さそのもの $7$。それに $\\overrightarrow{OA}$ の長さ $4$ をかけて $28$ です。\n\nこの場合だけは、内積が「長さと長さのふつうのかけ算」に見えます。**内積がかけ算に見えるのは、向きがぴったりそろった特別な場合だけ**——ふだんは $\\cos\\theta$ のぶんだけ縮んでいる、と言い換えることもできます。とくに $\\vec{a}$ と $\\vec{a}$ 自身のなす角は $0°$ なので、$\\vec{a}\\cdot\\vec{a} = \\lvert\\vec{a}\\rvert\\lvert\\vec{a}\\rvert\\cos 0° = \\lvert\\vec{a}\\rvert^2$。この形は step 8 以降で効いてきます。\n\n中心の問いへの部分回答：**内積は「かけ算の親戚」**。ただし親戚である理由は記号が似ているからではなく、向きがそろったときにかけ算と一致し、そこから外れるぶんだけ $\\cos\\theta$ で縮むから、です。",
+          text: "$\\overrightarrow{OA}$ も $\\overrightarrow{OB}$ も O が始点で、O, A, B がこの順に並んでいるので、$2$ 本は最初から同じ向き。なす角は $0°$ で $\\cos 0° = 1$ です。だから $\\overrightarrow{OA}\\cdot\\overrightarrow{OB} = 4 \\times 7 \\times 1 = 28$。\n\n影の言葉で読むと、$\\overrightarrow{OB}$ は地面（$\\overrightarrow{OA}$ に沿う直線）に寝そべっているので、影は縮まず、影の長さは $\\overrightarrow{OB}$ の長さそのもの $7$（図の赤い矢印）。それに $\\overrightarrow{OA}$ の長さ $4$ をかけて $28$ です。\n\nこの場合だけは、内積が「長さと長さのふつうのかけ算」に見えます。**内積がかけ算に見えるのは、向きがぴったりそろった特別な場合だけ**——ふだんは $\\cos\\theta$ のぶんだけ縮んでいる、と言い換えることもできます。とくに $\\vec{a}$ と $\\vec{a}$ 自身のなす角は $0°$ なので、$\\vec{a}\\cdot\\vec{a} = \\lvert\\vec{a}\\rvert\\lvert\\vec{a}\\rvert\\cos 0° = \\lvert\\vec{a}\\rvert^2$。この形は step 8 以降で効いてきます。\n\n中心の問いへの部分回答：**内積は「かけ算の親戚」**。ただし親戚である理由は記号が似ているからではなく、向きがそろったときにかけ算と一致し、そこから外れるぶんだけ $\\cos\\theta$ で縮むから、です。",
+          figure: "<<HGH_math3_vec_dot_01_5>>",
         },
       ],
       formulaPreview: "同じ向きだから θ = 0°、cos0° = 1。4 × 7 × 1 = 28（a・a = |a| の 2 乗 の前触れ）",
+      figureMarker: "<<HGS_math3_vec_dot_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -2131,11 +2246,12 @@ export const M3V_DOT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず、定義の式では動けないことを確かめます。$\\vec{b}$ の大きさが与えられていないのだから、$\\vec{b}+\\vec{c}$ の大きさも、$\\vec{a}$ とのなす角も決まりません。$\\lvert\\vec{a}\\rvert\\lvert\\vec{b}+\\vec{c}\\rvert\\cos\\theta$ には入れようがない。\n\nそこで**影**に戻ります。$\\vec{a}$ に沿う地面の上で、$\\vec{b}$ の影の長さを $B'$、$\\vec{c}$ の影の長さを $C'$、$\\vec{b}+\\vec{c}$ の影の長さを $X'$ とします。$\\vec{b}$ の先に $\\vec{c}$ をつないだ折れ線を真上から見ると、$B'$ と $C'$ が地面の上でそのままつながって $X'$ になります（符号つきの長さなので、$\\vec{c}$ の影が反対向きに伸びる場合も含めて）。つまり\n\n$$B' + C' = X'$$\n\nこの両辺に $\\vec{a}$ の長さをかければ、そのまま\n\n$$\\vec{a}\\cdot\\vec{b} + \\vec{a}\\cdot\\vec{c} = \\vec{a}\\cdot(\\vec{b}+\\vec{c})$$\n\n——分配法則です。あとは $\\vec{a}\\cdot\\vec{c} = 4 \\times 5 \\times \\cos 120° = -10$ を出して、$22 + (-10) = 12$。\n\n**ここで長さのままだったら成り立ちません**。$\\lvert\\vec{b}\\rvert + \\lvert\\vec{c}\\rvert$ は $\\lvert\\vec{b}+\\vec{c}\\rvert$ とは一致しない（三角形の $2$ 辺の長さの和は、残りの $1$ 辺より長い）。もし内積が「長さと長さのかけ算」だったら、分配法則は壊れていたのです。影に直したときだけ足し算がそのまま残る——$\\cos\\theta$ は、まさにそれを起こすために置かれていました。\n\n中心の問いへの部分回答：**$\\cos\\theta$ は「足し算を保存させる」ために選ばれている**。奇妙に見えた定義は、分配法則という一点のために理にかなった形だったのです。",
+          text: "まず、定義の式では動けないことを確かめます。$\\vec{b}$ の大きさが与えられていないのだから、$\\vec{b}+\\vec{c}$ の大きさも、$\\vec{a}$ とのなす角も決まりません。$\\lvert\\vec{a}\\rvert\\lvert\\vec{b}+\\vec{c}\\rvert\\cos\\theta$ には入れようがない。\n\nそこで**影**に戻ります。$\\vec{a}$ に沿う地面の上で、$\\vec{b}$ の影の長さを $B'$、$\\vec{c}$ の影の長さを $C'$、$\\vec{b}+\\vec{c}$ の影の長さを $X'$ とします。$\\vec{b}$ の先に $\\vec{c}$ をつないだ折れ線を真上から見ると、$B'$ と $C'$ が地面の上でそのままつながって $X'$ になります（符号つきの長さなので、$\\vec{c}$ の影が反対向きに伸びる場合も含めて）。図の地面の下にかいた $3$ 本の影が、その足し算です。つまり\n\n$$B' + C' = X'$$\n\nこの両辺に $\\vec{a}$ の長さをかければ、そのまま\n\n$$\\vec{a}\\cdot\\vec{b} + \\vec{a}\\cdot\\vec{c} = \\vec{a}\\cdot(\\vec{b}+\\vec{c})$$\n\n——分配法則です。あとは $\\vec{a}\\cdot\\vec{c} = 4 \\times 5 \\times \\cos 120° = -10$ を出して、$22 + (-10) = 12$。図の数で言えば、$\\vec{b}$ の影 $5.5$ と $\\vec{c}$ の影 $-2.5$ をつないだ赤い影が $3$ で、$4 \\times 3 = 12$ です。\n\n**ここで長さのままだったら成り立ちません**。$\\lvert\\vec{b}\\rvert + \\lvert\\vec{c}\\rvert$ は $\\lvert\\vec{b}+\\vec{c}\\rvert$ とは一致しない（三角形の $2$ 辺の長さの和は、残りの $1$ 辺より長い）。もし内積が「長さと長さのかけ算」だったら、分配法則は壊れていたのです。影に直したときだけ足し算がそのまま残る——$\\cos\\theta$ は、まさにそれを起こすために置かれていました。\n\n中心の問いへの部分回答：**$\\cos\\theta$ は「足し算を保存させる」ために選ばれている**。奇妙に見えた定義は、分配法則という一点のために理にかなった形だったのです。",
+          figure: "<<HGH_math3_vec_dot_01_6>>",
         },
       ],
       formulaPreview: "b+c の大きさは決まらない。影の足し算 B' + C' = X' の両辺に |a| をかけて分配法則。a・c = 4 × 5 × (−1/2) = −10、22 + (−10) = 12",
-      figureMarker: "<<M3V_SHADOW_ADD>>",
+      figureMarker: "<<HGS_math3_vec_dot_01_6>>",
     },
     {
       id: "step7",
@@ -2184,7 +2300,8 @@ export const M3V_DOT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 5 で見たとおり、どんなベクトル $\\vec{p}$ についても $\\vec{p}\\cdot\\vec{p} = \\lvert\\vec{p}\\rvert^2$（自分自身とのなす角は $0°$）。この式を逆向きに使うと、**大きさの $2$ 乗は内積に書き換えられる**——これが「大きさは $2$ 乗して初めて動き出す」ということです。$\\lvert\\vec{a}+2\\vec{b}\\rvert$ のままでは手も足も出ませんが、$2$ 乗すれば\n\n$$\\lvert\\vec{a}+2\\vec{b}\\rvert^2 = (\\vec{a}+2\\vec{b})\\cdot(\\vec{a}+2\\vec{b}) = \\lvert\\vec{a}\\rvert^2 + 4\\,\\vec{a}\\cdot\\vec{b} + 4\\lvert\\vec{b}\\rvert^2$$\n\nと、前題と同じ展開で開けます（数の $(x+2y)^2 = x^2+4xy+4y^2$ と同じ形）。step 1 で求めたとおり $\\vec{a}\\cdot\\vec{b} = 15$ なので\n\n$$36 + 4 \\times 15 + 4 \\times 25 = 36 + 60 + 100 = 196$$\n\n**やってしまいがちな誤り**：$\\lvert\\vec{a}+2\\vec{b}\\rvert = \\lvert\\vec{a}\\rvert + 2\\lvert\\vec{b}\\rvert = 16$ としてしまうこと。大きさは分配できません（実際 $\\sqrt{196} = 14$ で $16$ とは違う）。step 6 で見た「長さの足し算は成り立たない」が、ここでも効いています。\n\n中心の問いへの部分回答：**$\\lvert\\vec{a}\\rvert$、$\\lvert\\vec{b}\\rvert$、$\\vec{a}\\cdot\\vec{b}$ の $3$ つの数さえ持っていれば、$\\vec{a}$ と $\\vec{b}$ を混ぜたどんなベクトルの大きさも計算で出る**。内積は、長さを計算に乗せる入口だったのです。",
+          text: "step 5 で見たとおり、どんなベクトル $\\vec{p}$ についても $\\vec{p}\\cdot\\vec{p} = \\lvert\\vec{p}\\rvert^2$（自分自身とのなす角は $0°$）。この式を逆向きに使うと、**大きさの $2$ 乗は内積に書き換えられる**——これが「大きさは $2$ 乗して初めて動き出す」ということです。$\\lvert\\vec{a}+2\\vec{b}\\rvert$ のままでは手も足も出ませんが、$2$ 乗すれば\n\n$$\\lvert\\vec{a}+2\\vec{b}\\rvert^2 = (\\vec{a}+2\\vec{b})\\cdot(\\vec{a}+2\\vec{b}) = \\lvert\\vec{a}\\rvert^2 + 4\\,\\vec{a}\\cdot\\vec{b} + 4\\lvert\\vec{b}\\rvert^2$$\n\nと、前題と同じ展開で開けます（数の $(x+2y)^2 = x^2+4xy+4y^2$ と同じ形）。step 1 で求めたとおり $\\vec{a}\\cdot\\vec{b} = 15$ なので\n\n$$36 + 4 \\times 15 + 4 \\times 25 = 36 + 60 + 100 = 196$$\n\n**やってしまいがちな誤り**：$\\lvert\\vec{a}+2\\vec{b}\\rvert = \\lvert\\vec{a}\\rvert + 2\\lvert\\vec{b}\\rvert = 16$ としてしまうこと。大きさは分配できません。図のように、$\\vec{a}$、$\\vec{b}$、$\\vec{b}$ とつないだ寄り道の長さが $16$ で、赤い矢印 $\\vec{a}+2\\vec{b}$ の長さは $\\sqrt{196} = 14$ です。step 6 で見た「長さの足し算は成り立たない」が、ここでも効いています。\n\n中心の問いへの部分回答：**$\\lvert\\vec{a}\\rvert$、$\\lvert\\vec{b}\\rvert$、$\\vec{a}\\cdot\\vec{b}$ の $3$ つの数さえ持っていれば、$\\vec{a}$ と $\\vec{b}$ を混ぜたどんなベクトルの大きさも計算で出る**。内積は、長さを計算に乗せる入口だったのです。",
+          figure: "<<HGH_math3_vec_dot_01_8>>",
         },
       ],
       formulaPreview: "|a+2b| の 2 乗 = (a+2b)・(a+2b) = 36 + 4 × 15 + 4 × 25 = 196",
@@ -2211,7 +2328,8 @@ export const M3V_DOT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題とまったく同じ展開を、倍率を $k$ のままで行います。\n\n$$\\lvert\\vec{a}+k\\vec{b}\\rvert^2 = \\lvert\\vec{a}\\rvert^2 + 2k\\,\\vec{a}\\cdot\\vec{b} + k^2\\lvert\\vec{b}\\rvert^2 = 36 + 30k + 25k^2$$\n\nこれが $76$ に等しいので $25k^2 + 30k - 40 = 0$、両辺を $5$ で割って $5k^2 + 6k - 8 = 0$。因数分解すると $(5k - 4)(k + 2) = 0$ なので $k = \\dfrac{4}{5}$ または $k = -2$。$k$ は正の数という条件から $k = \\dfrac{4}{5}$ です。\n\n捨てたほうの解にも意味があります。$k = -2$ は $\\vec{b}$ と**反対向き**に $2$ 倍伸ばした場合で、そのときも大きさの $2$ 乗はちょうど $76$。$\\lvert\\vec{a}+k\\vec{b}\\rvert^2$ は $k$ の $2$ 次式なので、同じ値をとる $k$ は一般に $2$ つあり、「正の数」という条件が $1$ つを選んでいます。\n\n中心の問いへの部分回答：**内積で書き直したあとは、もう図形の問題ではなく $2$ 次方程式**。ひらめきの要る作図が、解いて選ぶだけの計算に変わりました。",
+          text: "前題とまったく同じ展開を、倍率を $k$ のままで行います。\n\n$$\\lvert\\vec{a}+k\\vec{b}\\rvert^2 = \\lvert\\vec{a}\\rvert^2 + 2k\\,\\vec{a}\\cdot\\vec{b} + k^2\\lvert\\vec{b}\\rvert^2 = 36 + 30k + 25k^2$$\n\nこれが $76$ に等しいので $25k^2 + 30k - 40 = 0$、両辺を $5$ で割って $5k^2 + 6k - 8 = 0$。因数分解すると $(5k - 4)(k + 2) = 0$ なので $k = \\dfrac{4}{5}$ または $k = -2$。$k$ は正の数という条件から $k = \\dfrac{4}{5}$（図の赤い矢印）です。\n\n捨てたほうの解にも意味があります。$k = -2$ は $\\vec{b}$ と**反対向き**に $2$ 倍伸ばした場合で、そのときも大きさの $2$ 乗はちょうど $76$。図では、半径 $\\sqrt{76}$ の円と直線のもう $1$ つの交点です。$\\lvert\\vec{a}+k\\vec{b}\\rvert^2$ は $k$ の $2$ 次式なので、同じ値をとる $k$ は一般に $2$ つあり、「正の数」という条件が $1$ つを選んでいます。\n\n中心の問いへの部分回答：**内積で書き直したあとは、もう図形の問題ではなく $2$ 次方程式**。ひらめきの要る作図が、解いて選ぶだけの計算に変わりました。",
+          figure: "<<HGH_math3_vec_dot_01_9>>",
         },
       ],
       formulaPreview: "36 + 30k + 25k の 2 乗 = 76 より 5k の 2 乗 + 6k − 8 = 0、(5k − 4)(k + 2) = 0。k > 0 より k = 4/5",
@@ -2237,10 +2355,13 @@ export const M3V_DOT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\overrightarrow{AB}$ は、始点を O にそろえた $2$ 本の引き算で $\\overrightarrow{AB} = \\vec{b} - \\vec{a}$。したがって $AB^2 = \\lvert\\vec{b}-\\vec{a}\\rvert^2$ で、あとは前題までとまったく同じ展開です。\n\n$$AB^2 = \\lvert\\vec{b}-\\vec{a}\\rvert^2 = \\lvert\\vec{b}\\rvert^2 - 2\\,\\vec{a}\\cdot\\vec{b} + \\lvert\\vec{a}\\rvert^2$$\n\n$\\vec{a}\\cdot\\vec{b} = 7 \\times 3 \\times \\cos 120° = -\\dfrac{21}{2}$ なので\n\n$$AB^2 = 9 - 2 \\times \\left(-\\dfrac{21}{2}\\right) + 49 = 9 + 21 + 49 = 79$$\n\n**同じ答えに、別の道からも着きます**。数Ⅰ の [余弦定理] を三角形 OAB に当てると $AB^2 = OA^2 + OB^2 - 2 \\cdot OA \\cdot OB\\cos\\angle AOB = 49 + 9 - 2 \\times 7 \\times 3 \\times \\left(-\\dfrac{1}{2}\\right) = 79$。ぴったり一致しました。\n\n偶然ではありません。展開の式に $\\vec{a}\\cdot\\vec{b} = OA \\cdot OB\\cos\\theta$ を入れると\n\n$$AB^2 = OB^2 - 2 \\cdot OA \\cdot OB\\cos\\theta + OA^2$$\n\n——これは**余弦定理そのもの**です。数Ⅰ で「三角形の辺と角を結ぶ定理」として覚えた式は、内積の言葉では $(x-y)^2 = x^2 - 2xy + y^2$ という中学の展開公式にすぎなかった。\n\n中心の問いへの答え：**$\\cos\\theta$ を含む奇妙な定義は、影の足し算を保存するために選ばれていた**。足し算が保存されるから分配法則が成り立ち、分配法則が成り立つから数の展開公式がそのまま使え、その展開公式が余弦定理に化けた——だから、補助線とひらめきが要った図形の計量が、式を展開するだけの計算になったのです。",
+          text: "$\\overrightarrow{AB}$ は、始点を O にそろえた $2$ 本の引き算で $\\overrightarrow{AB} = \\vec{b} - \\vec{a}$（図の赤い矢印）。したがって $AB^2 = \\lvert\\vec{b}-\\vec{a}\\rvert^2$ で、あとは前題までとまったく同じ展開です。\n\n$$AB^2 = \\lvert\\vec{b}-\\vec{a}\\rvert^2 = \\lvert\\vec{b}\\rvert^2 - 2\\,\\vec{a}\\cdot\\vec{b} + \\lvert\\vec{a}\\rvert^2$$\n\n$\\vec{a}\\cdot\\vec{b} = 7 \\times 3 \\times \\cos 120° = -\\dfrac{21}{2}$ なので\n\n$$AB^2 = 9 - 2 \\times \\left(-\\dfrac{21}{2}\\right) + 49 = 9 + 21 + 49 = 79$$\n\n**同じ答えに、別の道からも着きます**。数Ⅰ の [余弦定理] を三角形 OAB に当てると $AB^2 = OA^2 + OB^2 - 2 \\cdot OA \\cdot OB\\cos\\angle AOB = 49 + 9 - 2 \\times 7 \\times 3 \\times \\left(-\\dfrac{1}{2}\\right) = 79$。ぴったり一致しました。\n\n偶然ではありません。展開の式に $\\vec{a}\\cdot\\vec{b} = OA \\cdot OB\\cos\\theta$ を入れると\n\n$$AB^2 = OB^2 - 2 \\cdot OA \\cdot OB\\cos\\theta + OA^2$$\n\n——これは**余弦定理そのもの**です。数Ⅰ で「三角形の辺と角を結ぶ定理」として覚えた式は、内積の言葉では $(x-y)^2 = x^2 - 2xy + y^2$ という中学の展開公式にすぎなかった。\n\n中心の問いへの答え：**$\\cos\\theta$ を含む奇妙な定義は、影の足し算を保存するために選ばれていた**。足し算が保存されるから分配法則が成り立ち、分配法則が成り立つから数の展開公式がそのまま使え、その展開公式が余弦定理に化けた——だから、補助線とひらめきが要った図形の計量が、式を展開するだけの計算になったのです。",
+          figure: "<<HGH_math3_vec_dot_01_10>>",
         },
       ],
       formulaPreview: "AB = b − a なので AB の 2 乗 = |b| の 2 乗 − 2 a・b + |a| の 2 乗 = 9 + 21 + 49 = 79（余弦定理と一致）",
+      figureMarker: "<<HGS_math3_vec_dot_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ ベクトルどうしの「かけ算」を、なぜ $\\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\cos\\theta$ という**奇妙な式**で決めるのか？——$\\cos\\theta$ が「影の長さ」だとしたら、この決め方は何を**保存する**ために選ばれているのか？
@@ -2385,6 +2506,7 @@ $\\vec{a}\\cdot\\vec{b} = OA \\cdot OB\\cos\\theta$ を入れれば $AB^2 = OA^2
  *  山場 step10 は垂心。垂直条件 2 本を連立するので、3 つの値をそろえないと 1 本も式が立たない。 */
 export const M3V_MEASURE_SERIES: LearnerSeries = {
   id: "math3_vec_measure_01",
+  showComparedFigure: true,
   title: "3 つの値で長さ・角・面積",
   subtitle:
     "数Ⅲ・C ベクトルより — 基準の $2$ 本について $\\lvert\\vec{a}\\rvert$、$\\lvert\\vec{b}\\rvert$、$\\vec{a}\\cdot\\vec{b}$ の $3$ つの数をそろえると、長さも角も面積も計算で出る。$2$ 乗して動き出す入口から、垂心を連立で決める山場まで $10$ 問。",
@@ -2417,12 +2539,13 @@ export const M3V_MEASURE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず $3$ つの数をそろえます。$\\lvert\\vec{a}\\rvert = 4$、$\\lvert\\vec{b}\\rvert = 6$、そして [内積] の定義から $\\vec{a}\\cdot\\vec{b} = 4 \\times 6 \\times \\cos 60° = 4 \\times 6 \\times \\dfrac{1}{2} = 12$。\n\n次に P の位置です。$AP : PB = 5 : 1$ の [内分] なので $\\overrightarrow{OP} = \\dfrac{1 \\cdot \\vec{a} + 5 \\cdot \\vec{b}}{5 + 1} = \\dfrac{1}{6}\\vec{a} + \\dfrac{5}{6}\\vec{b}$。\n\nここからが急所です。$\\left\\lvert \\dfrac{1}{6}\\vec{a} + \\dfrac{5}{6}\\vec{b} \\right\\rvert$ は、このままではどうにもなりません。ところが**$2$ 乗すると動き出します**——大きさの $2$ 乗は、自分自身との内積だからです（$\\lvert\\vec{p}\\rvert^2 = \\vec{p}\\cdot\\vec{p}$）。あとは数の式 $\\left(\\dfrac{1}{6}a + \\dfrac{5}{6}b\\right)^2$ を展開するのと同じ手つきで開けます。\n\n$\\lvert\\overrightarrow{OP}\\rvert^2 = \\dfrac{1}{36}\\lvert\\vec{a}\\rvert^2 + 2 \\times \\dfrac{1}{6} \\times \\dfrac{5}{6}(\\vec{a}\\cdot\\vec{b}) + \\dfrac{25}{36}\\lvert\\vec{b}\\rvert^2 = \\dfrac{16 + 120 + 900}{36} = \\dfrac{1036}{36} = \\dfrac{259}{9}$。\n\n**やってしまいがちな誤り**：$\\left\\lvert \\dfrac{1}{6}\\vec{a} + \\dfrac{5}{6}\\vec{b} \\right\\rvert = \\dfrac{1}{6}\\lvert\\vec{a}\\rvert + \\dfrac{5}{6}\\lvert\\vec{b}\\rvert$ と、大きさの記号を配ってしまうこと。この右辺は $\\dfrac{4}{6} + \\dfrac{30}{6} = \\dfrac{17}{3}$ で、$2$ 乗すると $\\dfrac{289}{9}$。正しい $\\dfrac{259}{9}$ とは違います。$\\vec{a}$ と $\\vec{b}$ が同じ向きに一直線に並んでいるときだけ足し算になり、それ以外は必ず短くなる——だから大きさは配れません。\n\n中心の問いへの最初の部分回答：**長さは、$2$ 乗した瞬間に $\\lvert\\vec{a}\\rvert^2$、$\\vec{a}\\cdot\\vec{b}$、$\\lvert\\vec{b}\\rvert^2$ の $3$ つだけの式になる**。",
+          text: "まず $3$ つの数をそろえます。$\\lvert\\vec{a}\\rvert = 4$、$\\lvert\\vec{b}\\rvert = 6$、そして [内積] の定義から $\\vec{a}\\cdot\\vec{b} = 4 \\times 6 \\times \\cos 60° = 4 \\times 6 \\times \\dfrac{1}{2} = 12$。\n\n次に P の位置です。$AP : PB = 5 : 1$ の [内分] なので $\\overrightarrow{OP} = \\dfrac{1 \\cdot \\vec{a} + 5 \\cdot \\vec{b}}{5 + 1} = \\dfrac{1}{6}\\vec{a} + \\dfrac{5}{6}\\vec{b}$。図の赤い $2$ 本——$\\vec{a}$ を $\\dfrac{1}{6}$、続けて $\\vec{b}$ を $\\dfrac{5}{6}$——をつなぐと P に着きます。\n\nここからが急所です。$\\left\\lvert \\dfrac{1}{6}\\vec{a} + \\dfrac{5}{6}\\vec{b} \\right\\rvert$ は、このままではどうにもなりません。ところが**$2$ 乗すると動き出します**——大きさの $2$ 乗は、自分自身との内積だからです（$\\lvert\\vec{p}\\rvert^2 = \\vec{p}\\cdot\\vec{p}$）。あとは数の式 $\\left(\\dfrac{1}{6}a + \\dfrac{5}{6}b\\right)^2$ を展開するのと同じ手つきで開けます。\n\n$\\lvert\\overrightarrow{OP}\\rvert^2 = \\dfrac{1}{36}\\lvert\\vec{a}\\rvert^2 + 2 \\times \\dfrac{1}{6} \\times \\dfrac{5}{6}(\\vec{a}\\cdot\\vec{b}) + \\dfrac{25}{36}\\lvert\\vec{b}\\rvert^2 = \\dfrac{16 + 120 + 900}{36} = \\dfrac{1036}{36} = \\dfrac{259}{9}$。\n\n**やってしまいがちな誤り**：$\\left\\lvert \\dfrac{1}{6}\\vec{a} + \\dfrac{5}{6}\\vec{b} \\right\\rvert = \\dfrac{1}{6}\\lvert\\vec{a}\\rvert + \\dfrac{5}{6}\\lvert\\vec{b}\\rvert$ と、大きさの記号を配ってしまうこと。この右辺は $\\dfrac{4}{6} + \\dfrac{30}{6} = \\dfrac{17}{3}$ で、$2$ 乗すると $\\dfrac{289}{9}$。正しい $\\dfrac{259}{9}$ とは違います。$\\vec{a}$ と $\\vec{b}$ が同じ向きに一直線に並んでいるときだけ足し算になり、それ以外は必ず短くなる——だから大きさは配れません。\n\n中心の問いへの最初の部分回答：**長さは、$2$ 乗した瞬間に $\\lvert\\vec{a}\\rvert^2$、$\\vec{a}\\cdot\\vec{b}$、$\\lvert\\vec{b}\\rvert^2$ の $3$ つだけの式になる**。",
+          figure: "<<HGH_math3_vec_measure_01_1>>",
         },
       ],
       formulaPreview:
         "3 つの値 |a| = 4, |b| = 6, a・b = 12。OP = a/6 + 5b/6 を 2 乗して (16 + 120 + 900)/36 = 259/9",
-      figureMarker: "<<M3V_THREE_VALUES>>",
+      figureMarker: "<<HGS_math3_vec_measure_01_1>>",
     },
     {
       id: "step2",
@@ -2446,11 +2569,14 @@ export const M3V_MEASURE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で $\\lvert\\vec{a}\\rvert = 4$、$\\lvert\\vec{b}\\rvert = 6$、$\\vec{a}\\cdot\\vec{b} = 12$ をそろえました。三角形が同じなので、この $3$ つはそのまま使えます（$1$ 度そろえれば、その三角形の中の計量は全部これで足ります）。\n\n$AR : RB = 2 : 9$ より $\\overrightarrow{OR} = \\dfrac{9\\vec{a} + 2\\vec{b}}{2 + 9} = \\dfrac{9}{11}\\vec{a} + \\dfrac{2}{11}\\vec{b}$。前題と同じく $2$ 乗して開くと\n\n$\\lvert\\overrightarrow{OR}\\rvert^2 = \\dfrac{81}{121}\\lvert\\vec{a}\\rvert^2 + 2 \\times \\dfrac{9}{11} \\times \\dfrac{2}{11}(\\vec{a}\\cdot\\vec{b}) + \\dfrac{4}{121}\\lvert\\vec{b}\\rvert^2 = \\dfrac{81 \\times 16 + 36 \\times 12 + 4 \\times 36}{121} = \\dfrac{1296 + 432 + 144}{121} = \\dfrac{1872}{121}$。\n\n$\\dfrac{1872}{121}$ は $15.47\\cdots$ で、$\\lvert\\vec{a}\\rvert^2 = 16$ よりわずかに小さい——R は A のすぐ近くにありますが、O から見ると A よりほんの少しだけ手前です。答えが図と合っているかは、こうして端の値と比べると確かめられます。\n\n中心の問いへの部分回答：**$3$ つの数は、その三角形について $1$ 度そろえれば使い回せる**。点が変わっても、変わるのは係数だけです。",
+          text: "前題で $\\lvert\\vec{a}\\rvert = 4$、$\\lvert\\vec{b}\\rvert = 6$、$\\vec{a}\\cdot\\vec{b} = 12$ をそろえました。三角形が同じなので、この $3$ つはそのまま使えます（$1$ 度そろえれば、その三角形の中の計量は全部これで足ります）。\n\n$AR : RB = 2 : 9$ より $\\overrightarrow{OR} = \\dfrac{9\\vec{a} + 2\\vec{b}}{2 + 9} = \\dfrac{9}{11}\\vec{a} + \\dfrac{2}{11}\\vec{b}$（図の赤い $2$ 本）。前題と同じく $2$ 乗して開くと\n\n$\\lvert\\overrightarrow{OR}\\rvert^2 = \\dfrac{81}{121}\\lvert\\vec{a}\\rvert^2 + 2 \\times \\dfrac{9}{11} \\times \\dfrac{2}{11}(\\vec{a}\\cdot\\vec{b}) + \\dfrac{4}{121}\\lvert\\vec{b}\\rvert^2 = \\dfrac{81 \\times 16 + 36 \\times 12 + 4 \\times 36}{121} = \\dfrac{1296 + 432 + 144}{121} = \\dfrac{1872}{121}$。\n\n$\\dfrac{1872}{121}$ は $15.47\\cdots$ で、$\\lvert\\vec{a}\\rvert^2 = 16$ よりわずかに小さい——R は A のすぐ近くにありますが、O から見ると A よりほんの少しだけ手前です。答えが図と合っているかは、こうして端の値と比べると確かめられます。\n\n中心の問いへの部分回答：**$3$ つの数は、その三角形について $1$ 度そろえれば使い回せる**。点が変わっても、変わるのは係数だけです。",
+          figure: "<<HGH_math3_vec_measure_01_2>>",
         },
       ],
       formulaPreview:
         "OR = 9a/11 + 2b/11。2 乗して (81×16 + 36×12 + 4×36)/121 = 1872/121",
+      figureMarker: "<<HGS_math3_vec_measure_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -2474,11 +2600,14 @@ export const M3V_MEASURE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$AS : SB = t : (1 - t)$（$0 < t < 1$）とおくと、前題と同じ [内分] の書き方で $\\overrightarrow{OS} = (1 - t)\\vec{a} + t\\vec{b}$ です。前題までとまったく同じように $2$ 乗して開きます。\n\n$\\lvert\\overrightarrow{OS}\\rvert^2 = (1-t)^2 \\lvert\\vec{a}\\rvert^2 + 2t(1-t)(\\vec{a}\\cdot\\vec{b}) + t^2 \\lvert\\vec{b}\\rvert^2 = 16(1-t)^2 + 24t(1-t) + 36t^2$。\n\n整理すると $16 - 32t + 16t^2 + 24t - 24t^2 + 36t^2 = 28t^2 - 8t + 16$。ここで $t^2$ の係数 $28$ は $\\lvert\\vec{b} - \\vec{a}\\rvert^2 = 36 - 2 \\times 12 + 16 = 28$、つまり $AB^2$ そのものです（これは [余弦定理] にほかなりません）。\n\n$28t^2 - 8t + 16 = 27$ より $28t^2 - 8t - 11 = 0$。左辺は $(14t - 11)(2t + 1)$ と因数分解できるので $t = \\dfrac{11}{14}$、$t = -\\dfrac{1}{2}$。$t = -\\dfrac{1}{2}$ は辺 AB の外（A の側へはみ出した点）なので落とし、$t = \\dfrac{11}{14}$ だけが残ります。\n\nよって $AS : SB = \\dfrac{11}{14} : \\dfrac{3}{14} = 11 : 3$、$\\dfrac{AS}{SB} = \\dfrac{11}{3}$。\n\n$2$ 次方程式が解を $2$ つ出したのに答えが $1$ つに決まったのは、「辺 AB 上」という条件が片方を切ったからです。中心の問いへの部分回答：**$3$ つの数で書いた式は、逆にも読める**——長さから位置を決める問題が、$2$ 次方程式に翻訳されました。",
+          text: "$AS : SB = t : (1 - t)$（$0 < t < 1$）とおくと、前題と同じ [内分] の書き方で $\\overrightarrow{OS} = (1 - t)\\vec{a} + t\\vec{b}$ です。前題までとまったく同じように $2$ 乗して開きます。\n\n$\\lvert\\overrightarrow{OS}\\rvert^2 = (1-t)^2 \\lvert\\vec{a}\\rvert^2 + 2t(1-t)(\\vec{a}\\cdot\\vec{b}) + t^2 \\lvert\\vec{b}\\rvert^2 = 16(1-t)^2 + 24t(1-t) + 36t^2$。\n\n整理すると $16 - 32t + 16t^2 + 24t - 24t^2 + 36t^2 = 28t^2 - 8t + 16$。ここで $t^2$ の係数 $28$ は $\\lvert\\vec{b} - \\vec{a}\\rvert^2 = 36 - 2 \\times 12 + 16 = 28$、つまり $AB^2$ そのものです（これは [余弦定理] にほかなりません）。\n\n$28t^2 - 8t + 16 = 27$ より $28t^2 - 8t - 11 = 0$。左辺は $(14t - 11)(2t + 1)$ と因数分解できるので $t = \\dfrac{11}{14}$、$t = -\\dfrac{1}{2}$。図で見ると、O から $\\sqrt{27}$ の距離にある点は赤い円の上に並び、直線 AB とは $2$ か所で出会います。$t = -\\dfrac{1}{2}$ のほうは辺 AB の外（A の側へはみ出した白丸）なので落とし、$t = \\dfrac{11}{14}$ だけが残ります。\n\nよって $AS : SB = \\dfrac{11}{14} : \\dfrac{3}{14} = 11 : 3$、$\\dfrac{AS}{SB} = \\dfrac{11}{3}$。\n\n$2$ 次方程式が解を $2$ つ出したのに答えが $1$ つに決まったのは、「辺 AB 上」という条件が片方を切ったからです。中心の問いへの部分回答：**$3$ つの数で書いた式は、逆にも読める**——長さから位置を決める問題が、$2$ 次方程式に翻訳されました。",
+          figure: "<<HGH_math3_vec_measure_01_3>>",
         },
       ],
       formulaPreview:
         "OS = (1−t)a + tb を 2 乗して 28t² − 8t + 16 = 27。(14t − 11)(2t + 1) = 0、辺の上は t = 11/14、AS:SB = 11:3",
+      figureMarker: "<<HGS_math3_vec_measure_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -2501,11 +2630,14 @@ export const M3V_MEASURE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\lvert\\vec{b}\\rvert = 9$、$\\lvert\\vec{c}\\rvert = 10$ はすぐ書けます。足りないのは $\\vec{b}\\cdot\\vec{c}$ です。\n\n残った材料は $BC = 17$。基本変形（終点 $-$ 始点）で $\\overrightarrow{BC} = \\vec{c} - \\vec{b}$ なので、$\\lvert\\vec{c} - \\vec{b}\\rvert = 17$。前題までと同じで、この形はそのままでは動きません——**$2$ 乗します**。\n\n$\\lvert\\vec{c} - \\vec{b}\\rvert^2 = \\lvert\\vec{c}\\rvert^2 - 2(\\vec{b}\\cdot\\vec{c}) + \\lvert\\vec{b}\\rvert^2 = 100 - 2(\\vec{b}\\cdot\\vec{c}) + 81$。これが $17^2 = 289$ に等しいので $181 - 2(\\vec{b}\\cdot\\vec{c}) = 289$、$\\vec{b}\\cdot\\vec{c} = -54$。\n\nこれで $\\lvert\\vec{b}\\rvert = 9$、$\\lvert\\vec{c}\\rvert = 10$、$\\vec{b}\\cdot\\vec{c} = -54$ の $3$ つがそろいました。内積が負になったのは、角 A が鈍角だからです（$9 + 10$ とほとんど変わらない長さの $17$ が向かい側にあるので、A のところは大きく開いています）。\n\nこの計算は、実は [余弦定理] $BC^2 = AB^2 + AC^2 - 2 \\cdot AB \\cdot AC \\cos A$ をそのまま逆に使ったのと同じことです。**$2$ 乗の展開公式と余弦定理は同じ式**でした。\n\n中心の問いへの部分回答：**$3$ つ目の数は、与えられていなければ作ればよい**。$2$ 乗の展開が、$3$ 辺という材料を $\\vec{b}\\cdot\\vec{c}$ に変えてくれます。",
+          text: "$\\lvert\\vec{b}\\rvert = 9$、$\\lvert\\vec{c}\\rvert = 10$ はすぐ書けます。足りないのは $\\vec{b}\\cdot\\vec{c}$ です。\n\n残った材料は $BC = 17$。図の赤い矢印 $\\overrightarrow{BC}$ は、基本変形（終点 $-$ 始点）で $\\vec{c} - \\vec{b}$ なので、$\\lvert\\vec{c} - \\vec{b}\\rvert = 17$。前題までと同じで、この形はそのままでは動きません——**$2$ 乗します**。\n\n$\\lvert\\vec{c} - \\vec{b}\\rvert^2 = \\lvert\\vec{c}\\rvert^2 - 2(\\vec{b}\\cdot\\vec{c}) + \\lvert\\vec{b}\\rvert^2 = 100 - 2(\\vec{b}\\cdot\\vec{c}) + 81$。これが $17^2 = 289$ に等しいので $181 - 2(\\vec{b}\\cdot\\vec{c}) = 289$、$\\vec{b}\\cdot\\vec{c} = -54$。\n\nこれで $\\lvert\\vec{b}\\rvert = 9$、$\\lvert\\vec{c}\\rvert = 10$、$\\vec{b}\\cdot\\vec{c} = -54$ の $3$ つがそろいました。内積が負になったのは、角 A が鈍角だからです（$9 + 10$ とほとんど変わらない長さの $17$ が向かい側にあるので、A のところは大きく開いています）。\n\nこの計算は、実は [余弦定理] $BC^2 = AB^2 + AC^2 - 2 \\cdot AB \\cdot AC \\cos A$ をそのまま逆に使ったのと同じことです。**$2$ 乗の展開公式と余弦定理は同じ式**でした。\n\n中心の問いへの部分回答：**$3$ つ目の数は、与えられていなければ作ればよい**。$2$ 乗の展開が、$3$ 辺という材料を $\\vec{b}\\cdot\\vec{c}$ に変えてくれます。",
+          figure: "<<HGH_math3_vec_measure_01_4>>",
         },
       ],
       formulaPreview:
         "BC = c − b を 2 乗して 100 − 2(b・c) + 81 = 289、b・c = −54",
+      figureMarker: "<<HGS_math3_vec_measure_01_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
@@ -2529,10 +2661,13 @@ export const M3V_MEASURE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "[内積] の定義は $\\vec{b}\\cdot\\vec{c} = \\lvert\\vec{b}\\rvert \\lvert\\vec{c}\\rvert \\cos\\theta$ でした。この式に入っているのは $3$ つの数と $\\cos\\theta$ だけです。だから $\\cos\\theta$ について解けば\n\n$\\cos\\theta = \\dfrac{\\vec{b}\\cdot\\vec{c}}{\\lvert\\vec{b}\\rvert \\lvert\\vec{c}\\rvert} = \\dfrac{-54}{9 \\times 10} = \\dfrac{-54}{90} = -\\dfrac{3}{5}$。\n\n前題で作った $-54$ が、そのまま角の情報に化けました。値が負なので $\\theta$ は鈍角——$\\theta$ はおよそ $127°$ です（角そのものの値は求めなくてよく、$\\cos$ の分数が分かれば計算はすべて進みます）。\n\n中心の問いへの部分回答：**角は、$3$ つの数の割り算 $1$ つで出る**。$3$ つの数さえそろっていれば、角のために新しい材料は要りません。",
+          text: "[内積] の定義は $\\vec{b}\\cdot\\vec{c} = \\lvert\\vec{b}\\rvert \\lvert\\vec{c}\\rvert \\cos\\theta$ でした。この式に入っているのは $3$ つの数と $\\cos\\theta$ だけです。だから $\\cos\\theta$ について解けば\n\n$\\cos\\theta = \\dfrac{\\vec{b}\\cdot\\vec{c}}{\\lvert\\vec{b}\\rvert \\lvert\\vec{c}\\rvert} = \\dfrac{-54}{9 \\times 10} = \\dfrac{-54}{90} = -\\dfrac{3}{5}$。\n\n前題で作った $-54$ が、そのまま角の情報に化けました。図の赤い太線は、$\\vec{c}$ が直線 AB の上に落とす影です。$-54 = 9 \\times (-6)$ なので影は $-6$、つまり $\\vec{b}$ と反対の側に $6$。AC の $10$ に対する影の割合 $\\dfrac{-6}{10} = -\\dfrac{3}{5}$ が $\\cos\\theta$ です。値が負なので $\\theta$ は鈍角——$\\theta$ はおよそ $127°$ です（角そのものの値は求めなくてよく、$\\cos$ の分数が分かれば計算はすべて進みます）。\n\n中心の問いへの部分回答：**角は、$3$ つの数の割り算 $1$ つで出る**。$3$ つの数さえそろっていれば、角のために新しい材料は要りません。",
+          figure: "<<HGH_math3_vec_measure_01_5>>",
         },
       ],
       formulaPreview: "cos θ = (b・c)/(|b||c|) = −54/(9×10) = −3/5",
+      figureMarker: "<<HGS_math3_vec_measure_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -2555,11 +2690,14 @@ export const M3V_MEASURE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "数Ⅰ の面積の式は $S = \\dfrac{1}{2} \\cdot AB \\cdot AC \\cdot \\sin\\theta$ でした。要るのは $\\sin\\theta$ ですが、手元にあるのは前題の $\\cos\\theta = -\\dfrac{3}{5}$。[三角比] の相互関係 $\\sin^2\\theta + \\cos^2\\theta = 1$ から作れます。\n\n$\\sin^2\\theta = 1 - \\dfrac{9}{25} = \\dfrac{16}{25}$。三角形の内角なので $\\sin\\theta > 0$ より $\\sin\\theta = \\dfrac{4}{5}$。よって $S = \\dfrac{1}{2} \\times 9 \\times 10 \\times \\dfrac{4}{5} = 36$。\n\n**同じ答えに、もう $1$ つの道でも着きます**。いまの流れをそのまま文字でたどると、$S = \\dfrac{1}{2}\\lvert\\vec{b}\\rvert\\lvert\\vec{c}\\rvert\\sqrt{1 - \\cos^2\\theta}$ に $\\cos\\theta = \\dfrac{\\vec{b}\\cdot\\vec{c}}{\\lvert\\vec{b}\\rvert\\lvert\\vec{c}\\rvert}$ を入れて、根号の外の $\\lvert\\vec{b}\\rvert\\lvert\\vec{c}\\rvert$ を中へ入れると\n\n$S = \\dfrac{1}{2}\\sqrt{\\lvert\\vec{b}\\rvert^2\\lvert\\vec{c}\\rvert^2 - (\\vec{b}\\cdot\\vec{c})^2}$。\n\n数を入れると $S = \\dfrac{1}{2}\\sqrt{81 \\times 100 - 54^2} = \\dfrac{1}{2}\\sqrt{8100 - 2916} = \\dfrac{1}{2}\\sqrt{5184} = \\dfrac{1}{2} \\times 72 = 36$。$2$ つの道が同じ $36$ に着きました。根号の中は $90^2 - 54^2 = (90 - 54)(90 + 54) = 36 \\times 144$ と見ると暗算でも開けます。\n\nこの式は $3$ つの数だけでできています——角を経由せずに面積が出る。中心の問いへの部分回答：**長さ・角・面積の $3$ つとも、$3$ つの数の式に書けた**。これが「この $3$ つで足りる」の中身です。",
+          text: "数Ⅰ の面積の式は $S = \\dfrac{1}{2} \\cdot AB \\cdot AC \\cdot \\sin\\theta$ でした。要るのは $\\sin\\theta$ ですが、手元にあるのは前題の $\\cos\\theta = -\\dfrac{3}{5}$。[三角比] の相互関係 $\\sin^2\\theta + \\cos^2\\theta = 1$ から作れます。\n\n$\\sin^2\\theta = 1 - \\dfrac{9}{25} = \\dfrac{16}{25}$。三角形の内角なので $\\sin\\theta > 0$ より $\\sin\\theta = \\dfrac{4}{5}$。よって $S = \\dfrac{1}{2} \\times 9 \\times 10 \\times \\dfrac{4}{5} = 36$。図でいえば、赤い線が底辺 $AB = 9$ に対する高さ $10 \\times \\dfrac{4}{5} = 8$ です。\n\n**同じ答えに、もう $1$ つの道でも着きます**。いまの流れをそのまま文字でたどると、$S = \\dfrac{1}{2}\\lvert\\vec{b}\\rvert\\lvert\\vec{c}\\rvert\\sqrt{1 - \\cos^2\\theta}$ に $\\cos\\theta = \\dfrac{\\vec{b}\\cdot\\vec{c}}{\\lvert\\vec{b}\\rvert\\lvert\\vec{c}\\rvert}$ を入れて、根号の外の $\\lvert\\vec{b}\\rvert\\lvert\\vec{c}\\rvert$ を中へ入れると\n\n$S = \\dfrac{1}{2}\\sqrt{\\lvert\\vec{b}\\rvert^2\\lvert\\vec{c}\\rvert^2 - (\\vec{b}\\cdot\\vec{c})^2}$。\n\n数を入れると $S = \\dfrac{1}{2}\\sqrt{81 \\times 100 - 54^2} = \\dfrac{1}{2}\\sqrt{8100 - 2916} = \\dfrac{1}{2}\\sqrt{5184} = \\dfrac{1}{2} \\times 72 = 36$。$2$ つの道が同じ $36$ に着きました。根号の中は $90^2 - 54^2 = (90 - 54)(90 + 54) = 36 \\times 144$ と見ると暗算でも開けます。\n\nこの式は $3$ つの数だけでできています——角を経由せずに面積が出る。中心の問いへの部分回答：**長さ・角・面積の $3$ つとも、$3$ つの数の式に書けた**。これが「この $3$ つで足りる」の中身です。",
+          figure: "<<HGH_math3_vec_measure_01_6>>",
         },
       ],
       formulaPreview:
         "sin θ = 4/5 より S = (1/2)×9×10×(4/5) = 36。別の道: S = (1/2)√(81×100 − 54²) = (1/2)×72 = 36",
+      figureMarker: "<<HGS_math3_vec_measure_01_6>>",
+      figureFolded: true,
     },
     {
       id: "step7",
@@ -2583,18 +2721,19 @@ export const M3V_MEASURE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$3$ つの数は step 1 と同じ $\\lvert\\vec{a}\\rvert = 4$、$\\lvert\\vec{b}\\rvert = 6$、$\\vec{a}\\cdot\\vec{b} = 12$ です。\n\nまず相手の矢印を書きます。$OC : CB = 5 : 4$ より $\\overrightarrow{OC} = \\dfrac{5}{9}\\vec{b}$、よって $\\overrightarrow{AC} = \\overrightarrow{OC} - \\overrightarrow{OA} = \\dfrac{5}{9}\\vec{b} - \\vec{a}$。\n\nここが転換点です。**[垂直] であることは、[内積] が $0$ であることと同じ**でした。図形の言葉（直角）が、数の条件に翻訳されます：\n\n$\\left\\{(1-t)\\vec{a} + t\\vec{b}\\right\\} \\cdot \\left(\\dfrac{5}{9}\\vec{b} - \\vec{a}\\right) = 0$。\n\n左辺を、数の式を展開するのと同じ手つきで開くと\n\n$\\dfrac{5}{9}(1-t)(\\vec{a}\\cdot\\vec{b}) - (1-t)\\lvert\\vec{a}\\rvert^2 + \\dfrac{5}{9}t\\lvert\\vec{b}\\rvert^2 - t(\\vec{a}\\cdot\\vec{b}) = 0$。\n\n$3$ つの数を入れます。$\\dfrac{5}{9} \\times 12 = \\dfrac{20}{3}$、$\\dfrac{5}{9} \\times 36 = 20$ なので\n\n$(1-t)\\left(\\dfrac{20}{3} - 16\\right) + t(20 - 12) = 0$、つまり $-\\dfrac{28}{3}(1-t) + 8t = 0$。\n\n両辺を $3$ 倍して $-28(1-t) + 24t = 0$、$52t = 28$、$t = \\dfrac{7}{13}$。\n\n$t$ が求まると P の位置は完全に決まります（ついでに言えば $\\overrightarrow{AP} = t\\overrightarrow{AB}$ なので $AP : PB = 7 : 6$ です）。ここで起きたことを見てください——**未知数が長さの側から位置の側に移ったのに、使った式は step 1 と同じ「$3$ つの数で開く」だけ**。直角という $1$ つの条件が、$t$ についての $1$ 次方程式に化けました。\n\n中心の問いへの部分回答：**「直角」も $3$ つの数の言葉に翻訳できる**。だから、補助線を探さずに点の位置が計算で決まります。",
+          text: "$3$ つの数は step 1 と同じ $\\lvert\\vec{a}\\rvert = 4$、$\\lvert\\vec{b}\\rvert = 6$、$\\vec{a}\\cdot\\vec{b} = 12$ です。\n\nまず相手の矢印を書きます。$OC : CB = 5 : 4$ より $\\overrightarrow{OC} = \\dfrac{5}{9}\\vec{b}$、よって $\\overrightarrow{AC} = \\overrightarrow{OC} - \\overrightarrow{OA} = \\dfrac{5}{9}\\vec{b} - \\vec{a}$。\n\nここが転換点です。図の赤い $2$ 本 $\\overrightarrow{OP}$ と $\\overrightarrow{AC}$ は直角に交わっています。**[垂直] であることは、[内積] が $0$ であることと同じ**でした。図形の言葉（直角）が、数の条件に翻訳されます：\n\n$\\left\\{(1-t)\\vec{a} + t\\vec{b}\\right\\} \\cdot \\left(\\dfrac{5}{9}\\vec{b} - \\vec{a}\\right) = 0$。\n\n左辺を、数の式を展開するのと同じ手つきで開くと\n\n$\\dfrac{5}{9}(1-t)(\\vec{a}\\cdot\\vec{b}) - (1-t)\\lvert\\vec{a}\\rvert^2 + \\dfrac{5}{9}t\\lvert\\vec{b}\\rvert^2 - t(\\vec{a}\\cdot\\vec{b}) = 0$。\n\n$3$ つの数を入れます。$\\dfrac{5}{9} \\times 12 = \\dfrac{20}{3}$、$\\dfrac{5}{9} \\times 36 = 20$ なので\n\n$(1-t)\\left(\\dfrac{20}{3} - 16\\right) + t(20 - 12) = 0$、つまり $-\\dfrac{28}{3}(1-t) + 8t = 0$。\n\n両辺を $3$ 倍して $-28(1-t) + 24t = 0$、$52t = 28$、$t = \\dfrac{7}{13}$。\n\n$t$ が求まると P の位置は完全に決まります（ついでに言えば $\\overrightarrow{AP} = t\\overrightarrow{AB}$ なので $AP : PB = 7 : 6$ です）。ここで起きたことを見てください——**未知数が長さの側から位置の側に移ったのに、使った式は step 1 と同じ「$3$ つの数で開く」だけ**。直角という $1$ つの条件が、$t$ についての $1$ 次方程式に化けました。\n\n中心の問いへの部分回答：**「直角」も $3$ つの数の言葉に翻訳できる**。だから、補助線を探さずに点の位置が計算で決まります。",
+          figure: "<<HGH_math3_vec_measure_01_7>>",
         },
       ],
       formulaPreview:
         "AC = (5/9)b − a。OP・AC = 0 を開いて −28(1−t) + 24t = 0、t = 7/13",
-      figureMarker: "<<M3V_SQUARE_TO_MOVE>>",
+      figureMarker: "<<HGS_math3_vec_measure_01_7>>",
     },
     {
       id: "step8",
       position: 8,
       questionText:
-        "同じ三角形 OAB（$OA = 4$、$OB = 6$、$\\angle AOB = 60°$）で、こんどは頂点 A から辺 OB に垂線を下ろします。その足を Q とします。\n\nQ は辺 OB 上の点なので $\\overrightarrow{OQ} = u\\vec{b}$ と書けます。**$u$ の値**を求めましょう。答えは既約分数で答えましょう。",
+        "同じ三角形 OAB（$OA = 4$、$OB = 6$、$\\angle AOB = 60°$、$\\overrightarrow{OB} = \\vec{b}$）で、こんどは頂点 A から辺 OB に垂線を下ろします。その足を Q とします。\n\nQ は辺 OB 上の点なので $\\overrightarrow{OQ} = u\\vec{b}$ と書けます。**$u$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: 1 / 3,
       answerDisplay: "1/3",
       unit: "",
@@ -2612,11 +2751,13 @@ export const M3V_MEASURE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ立て方です。$\\overrightarrow{AQ} = \\overrightarrow{OQ} - \\overrightarrow{OA} = u\\vec{b} - \\vec{a}$。A から辺 OB へ下ろした垂線なので、$\\overrightarrow{AQ}$ は辺 OB の向き、つまり $\\vec{b}$ と [垂直] です。\n\n$(u\\vec{b} - \\vec{a}) \\cdot \\vec{b} = 0$ を開くと $u\\lvert\\vec{b}\\rvert^2 - \\vec{a}\\cdot\\vec{b} = 0$、すなわち $36u - 12 = 0$、$u = \\dfrac{1}{3}$。\n\n**同じ答えに、もう $1$ つの道でも着きます**。$OQ$ は、$\\vec{a}$ が $\\vec{b}$ の上に落とす「影の長さ」でした（[内積] を影で読んだときの話）。影の長さは $OA\\cos 60° = 4 \\times \\dfrac{1}{2} = 2$ なので、$OB = 6$ に対して $u = \\dfrac{2}{6} = \\dfrac{1}{3}$。式で出した $u = \\dfrac{\\vec{a}\\cdot\\vec{b}}{\\lvert\\vec{b}\\rvert^2}$ は、まさに「影の長さ $\\div$ $OB$」を表していたわけです。\n\n前題との違いは、垂直の相手が $\\overrightarrow{AC}$ から $\\vec{b}$ に変わっただけ。それだけで未知数が $t$ から $u$ に移り、式が別のものになりました。中心の問いへの部分回答：**垂直の条件は、どの $2$ 本についても同じ形で立つ**。$3$ つの数さえあれば、どの垂線の足も同じ手つきで出せます。",
+          text: "前題と同じ立て方です。$\\overrightarrow{AQ} = \\overrightarrow{OQ} - \\overrightarrow{OA} = u\\vec{b} - \\vec{a}$。A から辺 OB へ下ろした垂線なので、$\\overrightarrow{AQ}$ は辺 OB の向き、つまり $\\vec{b}$ と [垂直] です。\n\n$(u\\vec{b} - \\vec{a}) \\cdot \\vec{b} = 0$ を開くと $u\\lvert\\vec{b}\\rvert^2 - \\vec{a}\\cdot\\vec{b} = 0$、すなわち $36u - 12 = 0$、$u = \\dfrac{1}{3}$。\n\n**同じ答えに、もう $1$ つの道でも着きます**。図の赤い太線 $OQ$ は、$\\vec{a}$ が $\\vec{b}$ の上に落とす「影の長さ」でした（[内積] を影で読んだときの話）。影の長さは $OA\\cos 60° = 4 \\times \\dfrac{1}{2} = 2$ なので、$OB = 6$ に対して $u = \\dfrac{2}{6} = \\dfrac{1}{3}$。式で出した $u = \\dfrac{\\vec{a}\\cdot\\vec{b}}{\\lvert\\vec{b}\\rvert^2}$ は、まさに「影の長さ $\\div$ $OB$」を表していたわけです。\n\n前題との違いは、垂直の相手が $\\overrightarrow{AC}$ から $\\vec{b}$ に変わっただけ。それだけで未知数が $t$ から $u$ に移り、式が別のものになりました。中心の問いへの部分回答：**垂直の条件は、どの $2$ 本についても同じ形で立つ**。$3$ つの数さえあれば、どの垂線の足も同じ手つきで出せます。",
+          figure: "<<HGH_math3_vec_measure_01_8>>",
         },
       ],
       formulaPreview:
         "AQ = ub − a。AQ・b = 0 より 36u − 12 = 0、u = 1/3（影の長さ 2 ÷ OB 6 と一致）",
+      figureMarker: "<<HGS_math3_vec_measure_01_8>>",
     },
     {
       id: "step9",
@@ -2640,11 +2781,14 @@ export const M3V_MEASURE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 7 と同じ式を、役割を入れかえて立てます。$OC : CB = k : (1 - k)$ とおくと $\\overrightarrow{OC} = k\\vec{b}$、$\\overrightarrow{AC} = k\\vec{b} - \\vec{a}$。P のほうは位置が決まっていて、$AP : PB = 5 : 6$ より $\\overrightarrow{OP} = \\dfrac{6}{11}\\vec{a} + \\dfrac{5}{11}\\vec{b}$ です（step 7 の $t$ が $\\dfrac{5}{11}$ に決まっている状態）。\n\n[垂直] の条件は step 7 とまったく同じ形：\n\n$\\left(\\dfrac{6}{11}\\vec{a} + \\dfrac{5}{11}\\vec{b}\\right) \\cdot (k\\vec{b} - \\vec{a}) = 0$。\n\n開くと $\\dfrac{6k}{11}(\\vec{a}\\cdot\\vec{b}) - \\dfrac{6}{11}\\lvert\\vec{a}\\rvert^2 + \\dfrac{5k}{11}\\lvert\\vec{b}\\rvert^2 - \\dfrac{5}{11}(\\vec{a}\\cdot\\vec{b}) = 0$。両辺を $11$ 倍して $3$ つの数を入れると\n\n$72k - 96 + 180k - 60 = 0$、$252k = 156$、$k = \\dfrac{13}{21}$。\n\n$k$ は $OC : OB$ の比なので $OC : CB = \\dfrac{13}{21} : \\dfrac{8}{21} = 13 : 8$、よって $\\dfrac{OC}{CB} = \\dfrac{13}{8}$。\n\n$k$ が $1$ 次で出てきたので、答えはただ $1$ つ。「P をその位置にする C は、辺 OB 上にちょうど $1$ 個ある」ことまで、この式が言っています。step 7 で C を与えて P を出した式と、今回 P を与えて C を出した式は、**同じ $1$ 本の式を別の文字について解いただけ**です。\n\n中心の問いへの部分回答：**$3$ つの数で書いた条件式は、どちらの向きにも読める**——位置から直角を、直角から位置を。同じ式が両方をつなぎます。",
+          text: "step 7 と同じ式を、役割を入れかえて立てます。$OC : CB = k : (1 - k)$ とおくと $\\overrightarrow{OC} = k\\vec{b}$、$\\overrightarrow{AC} = k\\vec{b} - \\vec{a}$。P のほうは位置が決まっていて、$AP : PB = 5 : 6$ より $\\overrightarrow{OP} = \\dfrac{6}{11}\\vec{a} + \\dfrac{5}{11}\\vec{b}$ です（step 7 の $t$ が $\\dfrac{5}{11}$ に決まっている状態）。\n\n図では、赤い $\\overrightarrow{AC}$ が、もう決まっている $\\overrightarrow{OP}$ に直角に当たっています。[垂直] の条件は step 7 とまったく同じ形：\n\n$\\left(\\dfrac{6}{11}\\vec{a} + \\dfrac{5}{11}\\vec{b}\\right) \\cdot (k\\vec{b} - \\vec{a}) = 0$。\n\n開くと $\\dfrac{6k}{11}(\\vec{a}\\cdot\\vec{b}) - \\dfrac{6}{11}\\lvert\\vec{a}\\rvert^2 + \\dfrac{5k}{11}\\lvert\\vec{b}\\rvert^2 - \\dfrac{5}{11}(\\vec{a}\\cdot\\vec{b}) = 0$。両辺を $11$ 倍して $3$ つの数を入れると\n\n$72k - 96 + 180k - 60 = 0$、$252k = 156$、$k = \\dfrac{13}{21}$。\n\n$k$ は $OC : OB$ の比なので $OC : CB = \\dfrac{13}{21} : \\dfrac{8}{21} = 13 : 8$、よって $\\dfrac{OC}{CB} = \\dfrac{13}{8}$。\n\n$k$ が $1$ 次で出てきたので、答えはただ $1$ つ。「P をその位置にする C は、辺 OB 上にちょうど $1$ 個ある」ことまで、この式が言っています。step 7 で C を与えて P を出した式と、今回 P を与えて C を出した式は、**同じ $1$ 本の式を別の文字について解いただけ**です。\n\n中心の問いへの部分回答：**$3$ つの数で書いた条件式は、どちらの向きにも読める**——位置から直角を、直角から位置を。同じ式が両方をつなぎます。",
+          figure: "<<HGH_math3_vec_measure_01_9>>",
         },
       ],
       formulaPreview:
         "OP = (6a + 5b)/11、AC = kb − a。内積 = 0 を開いて 252k = 156、k = 13/21、OC:CB = 13:8",
+      figureMarker: "<<HGS_math3_vec_measure_01_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -2668,11 +2812,14 @@ export const M3V_MEASURE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず、いつもどおり $3$ つの数をそろえます。ここは step 4 と同じ道です。$\\lvert\\vec{b}\\rvert = 7$、$\\lvert\\vec{c}\\rvert = 8$。$\\overrightarrow{BC} = \\vec{c} - \\vec{b}$ で $BC = 9$ なので、$2$ 乗して\n\n$64 - 2(\\vec{b}\\cdot\\vec{c}) + 49 = 81$、$\\vec{b}\\cdot\\vec{c} = 16$。\n\n**$3$ つの数がそろわないと、このあと $1$ 本も式が立ちません**——ここが、この山場の入口です。\n\n次に垂直条件を $2$ 本立てます。$\\overrightarrow{AH} = s\\vec{b} + t\\vec{c}$ とおきます。\n\n$1$ 本目：A から下ろした垂線は辺 BC に垂直なので $\\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0$。\n$(s\\vec{b} + t\\vec{c}) \\cdot (\\vec{c} - \\vec{b}) = s(\\vec{b}\\cdot\\vec{c}) + t\\lvert\\vec{c}\\rvert^2 - s\\lvert\\vec{b}\\rvert^2 - t(\\vec{b}\\cdot\\vec{c}) = 16s + 64t - 49s - 16t = -33s + 48t = 0$。\n\n$2$ 本目：B から下ろした垂線は辺 AC に垂直なので $\\overrightarrow{BH} \\cdot \\overrightarrow{AC} = 0$。$\\overrightarrow{BH} = \\overrightarrow{AH} - \\vec{b} = (s-1)\\vec{b} + t\\vec{c}$ なので\n$(s-1)(\\vec{b}\\cdot\\vec{c}) + t\\lvert\\vec{c}\\rvert^2 = 16(s-1) + 64t = 0$、両辺を $16$ で割って $s + 4t = 1$。\n\n$1$ 本目から $t = \\dfrac{33}{48}s = \\dfrac{11}{16}s$。これを $2$ 本目に入れて $s + \\dfrac{44}{16}s = 1$、$\\dfrac{15}{4}s = 1$、**$s = \\dfrac{4}{15}$**（ついでに $t = \\dfrac{11}{16} \\times \\dfrac{4}{15} = \\dfrac{11}{60}$ で、H の位置が完全に決まります）。\n\n$s$ も $t$ も正で $s + t = \\dfrac{9}{20} < 1$——H はちゃんと三角形の内部にあります（この三角形は $3$ 角とも鋭角だからです）。$3$ 本目の垂線 $\\overrightarrow{CH} \\cdot \\overrightarrow{AB}$ も $0$ になることは、$2$ 本の式から自動的に従います。\n\n**幾何のやり方**なら、垂心を出すのに補助線と円周角や相似の組み合わせを探すことになります。ベクトルでは、探すものが何もありません——$3$ つの数をそろえ、直角を $2$ 回 $0$ に置き、連立を解く。それだけです。\n\n中心の問いへの答え：**$3$ つの数は、その平面の「ものさし」だった**。位置を $s$、$t$ で翻訳し、計量を $3$ つの数で翻訳すると、長さも角も面積も垂直も、全部が同じ式計算の中に入ってきます。",
+          text: "まず、いつもどおり $3$ つの数をそろえます。ここは step 4 と同じ道です。$\\lvert\\vec{b}\\rvert = 7$、$\\lvert\\vec{c}\\rvert = 8$。$\\overrightarrow{BC} = \\vec{c} - \\vec{b}$ で $BC = 9$ なので、$2$ 乗して\n\n$64 - 2(\\vec{b}\\cdot\\vec{c}) + 49 = 81$、$\\vec{b}\\cdot\\vec{c} = 16$。\n\n**$3$ つの数がそろわないと、このあと $1$ 本も式が立ちません**——ここが、この山場の入口です。\n\n次に垂直条件を $2$ 本立てます（図の赤い点線 $2$ 本と、その直角の印）。$\\overrightarrow{AH} = s\\vec{b} + t\\vec{c}$ とおきます。\n\n$1$ 本目：A から下ろした垂線は辺 BC に垂直なので $\\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0$。\n$(s\\vec{b} + t\\vec{c}) \\cdot (\\vec{c} - \\vec{b}) = s(\\vec{b}\\cdot\\vec{c}) + t\\lvert\\vec{c}\\rvert^2 - s\\lvert\\vec{b}\\rvert^2 - t(\\vec{b}\\cdot\\vec{c}) = 16s + 64t - 49s - 16t = -33s + 48t = 0$。\n\n$2$ 本目：B から下ろした垂線は辺 AC に垂直なので $\\overrightarrow{BH} \\cdot \\overrightarrow{AC} = 0$。$\\overrightarrow{BH} = \\overrightarrow{AH} - \\vec{b} = (s-1)\\vec{b} + t\\vec{c}$ なので\n$(s-1)(\\vec{b}\\cdot\\vec{c}) + t\\lvert\\vec{c}\\rvert^2 = 16(s-1) + 64t = 0$、両辺を $16$ で割って $s + 4t = 1$。\n\n$1$ 本目から $t = \\dfrac{33}{48}s = \\dfrac{11}{16}s$。これを $2$ 本目に入れて $s + \\dfrac{44}{16}s = 1$、$\\dfrac{15}{4}s = 1$、**$s = \\dfrac{4}{15}$**（ついでに $t = \\dfrac{11}{16} \\times \\dfrac{4}{15} = \\dfrac{11}{60}$ で、H の位置が完全に決まります）。図の赤い矢印のとおり、A から $\\vec{b}$ を $\\dfrac{4}{15}$、続けて $\\vec{c}$ を $\\dfrac{11}{60}$ 進んだ所が H です。\n\n$s$ も $t$ も正で $s + t = \\dfrac{9}{20} < 1$——H はちゃんと三角形の内部にあります（この三角形は $3$ 角とも鋭角だからです）。$3$ 本目の垂線 $\\overrightarrow{CH} \\cdot \\overrightarrow{AB}$ も $0$ になることは、$2$ 本の式から自動的に従います。\n\n**幾何のやり方**なら、垂心を出すのに補助線と円周角や相似の組み合わせを探すことになります。ベクトルでは、探すものが何もありません——$3$ つの数をそろえ、直角を $2$ 回 $0$ に置き、連立を解く。それだけです。\n\n中心の問いへの答え：**$3$ つの数は、その平面の「ものさし」だった**。位置を $s$、$t$ で翻訳し、計量を $3$ つの数で翻訳すると、長さも角も面積も垂直も、全部が同じ式計算の中に入ってきます。",
+          figure: "<<HGH_math3_vec_measure_01_10>>",
         },
       ],
       formulaPreview:
         "b・c = 16。AH・BC = 0 より −33s + 48t = 0、BH・AC = 0 より s + 4t = 1。解いて s = 4/15",
+      figureMarker: "<<HGS_math3_vec_measure_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 基準の $2$ 本について $\\lvert\\vec{a}\\rvert$、$\\lvert\\vec{b}\\rvert$、$\\vec{a}\\cdot\\vec{b}$ の **$3$ つの数**さえ持っていれば、平面上のどんな線分の長さも、角も、面積も計算で出る——なぜ**この $3$ つで足りる**のか？ そして長さは、なぜ「$2$ 乗して初めて動き出す」のか？
@@ -2774,6 +2921,7 @@ $$S = \\dfrac{1}{2}\\sqrt{\\lvert\\vec{a}\\rvert^2\\lvert\\vec{b}\\rvert^2 - (\\
  *  大きさは旧系列・原典と重ならないピタゴラス数（12,35,37）(9,40,41) で整数に。角は特別角の度数。 */
 export const M3V_COMPONENT_SERIES: LearnerSeries = {
   id: "math3_vec_component_01",
+  showComparedFigure: true,
   title: "成分表示（直交する基準に固定する）",
   subtitle:
     "数Ⅲ・C ベクトルより — 基準の矢印を「長さ $1$・直交」の $2$ 本に固定すると、ベクトルは数の組になる。$2$ 点から成分を読む入口から、基準を斜めに戻す山場まで $10$ 問。",
@@ -2805,11 +2953,12 @@ export const M3V_COMPONENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "A の $x$ 座標は $-4$、B の $x$ 座標は $3$。A から B へは $x$ 軸の向きに $3 - (-4) = 7$ だけ進みます。だから $\\overrightarrow{AB}$ の $x$ 成分は $7$ です（ついでに $y$ 成分は $6 - 2 = 4$ なので $\\overrightarrow{AB} = (7, 4)$）。\n\n**やってしまいがちな誤り $1$**：$-4 - 3 = -7$ と、**始点から終点を引いてしまう**こと。成分は「**終点の座標 $-$ 始点の座標**」です。迷ったら「A から B へどちらへ動いたか」と口に出すと向きが決まります（$-4$ から $3$ へは右へ動いたので正）。\n\n**やってしまいがちな誤り $2$**：$(7, 4)$ という数の組を**点の座標だと読む**こと。$(7, 4)$ は「$x$ 軸の向きに $7$、$y$ 軸の向きに $4$ 進む矢印」であって、点 $(7,4)$ のことではありません。成分と座標は同じ形をしているので、どちらの話をしているのかは前後の文から読むしかありません（ベクトルは矢印、座標は場所）。\n\n中心の問いへの最初の部分回答：**矢印は、$x$ 方向の進みと $y$ 方向の進みという $2$ つの数に分解できる**。ここから、図形の話を数の話に翻訳する道が開きます。",
+          text: "図の赤い矢印が、$x$ 軸の向きの進みです。A の $x$ 座標は $-4$、B の $x$ 座標は $3$ なので、 $3 - (-4) = 7$ だけ進みます。だから $\\overrightarrow{AB}$ の $x$ 成分は $7$ です（ついでに $y$ 成分は $6 - 2 = 4$ なので $\\overrightarrow{AB} = (7, 4)$）。\n\n**やってしまいがちな誤り $1$**：$-4 - 3 = -7$ と、**始点から終点を引いてしまう**こと。成分は「**終点の座標 $-$ 始点の座標**」です。迷ったら「A から B へどちらへ動いたか」と口に出すと向きが決まります（$-4$ から $3$ へは右へ動いたので正）。\n\n**やってしまいがちな誤り $2$**：$(7, 4)$ という数の組を**点の座標だと読む**こと。$(7, 4)$ は「$x$ 軸の向きに $7$、$y$ 軸の向きに $4$ 進む矢印」であって、点 $(7,4)$ のことではありません。成分と座標は同じ形をしているので、どちらの話をしているのかは前後の文から読むしかありません（ベクトルは矢印、座標は場所）。\n\n中心の問いへの最初の部分回答：**矢印は、$x$ 方向の進みと $y$ 方向の進みという $2$ つの数に分解できる**。ここから、図形の話を数の話に翻訳する道が開きます。",
+          figure: "<<HGH_math3_vec_component_01_1>>",
         },
       ],
       formulaPreview: "AB =（終点 − 始点）= (3 − (−4), 6 − 2) = (7, 4)　x 成分は 7",
-      figureMarker: "<<M3V_COMPONENT_GRID>>",
+      figureMarker: "<<HGS_math3_vec_component_01_1>>",
     },
     {
       id: "step2",
@@ -2832,10 +2981,13 @@ export const M3V_COMPONENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じように、まず成分を出します。$\\overrightarrow{PQ} = (7 - (-5),\\ 37 - 2) = (12, 35)$。これは「$x$ 方向に $12$、$y$ 方向に $35$ 進む矢印」なので、$x$ 方向の進みと $y$ 方向の進みを直角をはさむ $2$ 辺とする直角三角形をつくると、**斜辺がちょうど $\\overrightarrow{PQ}$ そのもの**です。中学で習った [三平方の定理] がそのまま使えて\n\n$\\lvert\\overrightarrow{PQ}\\rvert^2 = 12^2 + 35^2 = 144 + 1225 = 1369$。\n\n$1369$ の $1$ の位は $9$ なので、$2$ 乗して $1369$ になる数の $1$ の位は $3$ か $7$。$33^2 = 1089$ では小さすぎ、$37^2 = 1369$ でぴたり合います。よって $\\lvert\\overrightarrow{PQ}\\rvert = 37$。\n\n中心の問いへの部分回答：**成分さえ分かれば、長さは中学の定理だけで出る**——ここまでに「角」の情報は一度も要りませんでした。基準の $2$ 本が直角に交わっているからこそ、三平方がそのまま当たるのです。",
+          text: "前題と同じように、まず成分を出します。$\\overrightarrow{PQ} = (7 - (-5),\\ 37 - 2) = (12, 35)$。これは「$x$ 方向に $12$、$y$ 方向に $35$ 進む矢印」なので、図のように $12$ と $35$ を直角をはさむ $2$ 辺とする直角三角形をつくると、**赤い斜辺がちょうど $\\overrightarrow{PQ}$ そのもの**です。中学で習った [三平方の定理] がそのまま使えて\n\n$\\lvert\\overrightarrow{PQ}\\rvert^2 = 12^2 + 35^2 = 144 + 1225 = 1369$。\n\n$1369$ の $1$ の位は $9$ なので、$2$ 乗して $1369$ になる数の $1$ の位は $3$ か $7$。$33^2 = 1089$ では小さすぎ、$37^2 = 1369$ でぴたり合います。よって $\\lvert\\overrightarrow{PQ}\\rvert = 37$。\n\n中心の問いへの部分回答：**成分さえ分かれば、長さは中学の定理だけで出る**——ここまでに「角」の情報は一度も要りませんでした。基準の $2$ 本が直角に交わっているからこそ、三平方がそのまま当たるのです。",
+          figure: "<<HGH_math3_vec_component_01_2>>",
         },
       ],
       formulaPreview: "PQ = (12, 35)、|PQ|² = 12² + 35² = 1369 = 37² より |PQ| = 37",
+      figureMarker: "<<HGS_math3_vec_component_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -2858,10 +3010,13 @@ export const M3V_COMPONENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題では $\\lvert\\overrightarrow{PQ}\\rvert^2 = 12^2 + 35^2$ と、$2$ つの成分から長さを出しました。今度は同じ式を逆から読みます。$y$ 成分を $y$ とおくと\n\n$9^2 + y^2 = 41^2$、つまり $81 + y^2 = 1681$、$y^2 = 1600$。\n\n$y^2 = 1600$ を満たすのは $y = 40$ と $y = -40$ の $2$ つですが、問題が「$y$ 成分は正」と言っているので $y = 40$。（条件がなければ $(9, 40)$ と $(9, -40)$ の $2$ 本があり、どちらも大きさは $41$ です。$x$ 軸について折り返した矢印は、長さが変わりませんから。）\n\n中心の問いへの部分回答：**成分と大きさは、$1$ 本の式で結ばれている**。だから、どちらからどちらへも行き来できます——長さを出すのも、長さから成分を逆算するのも、使う式は同じ $1$ 本です。",
+          text: "前題では $\\lvert\\overrightarrow{PQ}\\rvert^2 = 12^2 + 35^2$ と、$2$ つの成分から長さを出しました。今度は同じ式を逆から読みます。図の赤い縦の辺が分からない $1$ 辺です。$y$ 成分を $y$ とおくと\n\n$9^2 + y^2 = 41^2$、つまり $81 + y^2 = 1681$、$y^2 = 1600$。\n\n$y^2 = 1600$ を満たすのは $y = 40$ と $y = -40$ の $2$ つですが、問題が「$y$ 成分は正」と言っているので $y = 40$。（条件がなければ $(9, 40)$ と $(9, -40)$ の $2$ 本があり、どちらも大きさは $41$ です。図の点線のように $x$ 軸について折り返した矢印は、長さが変わりませんから。）\n\n中心の問いへの部分回答：**成分と大きさは、$1$ 本の式で結ばれている**。だから、どちらからどちらへも行き来できます——長さを出すのも、長さから成分を逆算するのも、使う式は同じ $1$ 本です。",
+          figure: "<<HGH_math3_vec_component_01_3>>",
         },
       ],
       formulaPreview: "9² + y² = 41² → y² = 1681 − 81 = 1600 → y = 40（y > 0 より）",
+      figureMarker: "<<HGS_math3_vec_component_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -2884,7 +3039,8 @@ export const M3V_COMPONENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$x$ 軸の正の向きをもつ長さ $1$ のベクトルを $\\vec{e}_1$、$y$ 軸の正の向きをもつ長さ $1$ のベクトルを $\\vec{e}_2$ と名づけます。成分表示 $\\vec{a} = (5, 2)$ は $\\vec{a} = 5\\vec{e}_1 + 2\\vec{e}_2$ ということ、$\\vec{b} = (3, 7)$ は $\\vec{b} = 3\\vec{e}_1 + 7\\vec{e}_2$ ということです。内積には分配法則が成り立つので、ふつうの文字式のように展開できます。\n\n$\\vec{a}\\cdot\\vec{b} = (5\\vec{e}_1 + 2\\vec{e}_2)\\cdot(3\\vec{e}_1 + 7\\vec{e}_2) = 15\\lvert\\vec{e}_1\\rvert^2 + 35\\,\\vec{e}_1\\cdot\\vec{e}_2 + 6\\,\\vec{e}_2\\cdot\\vec{e}_1 + 14\\lvert\\vec{e}_2\\rvert^2$\n\nここで $\\lvert\\vec{e}_1\\rvert = \\lvert\\vec{e}_2\\rvert = 1$、そして $\\vec{e}_1$ と $\\vec{e}_2$ は直角なので $\\vec{e}_1\\cdot\\vec{e}_2 = 0$。**まん中の交差した $2$ 項が丸ごと消えて**\n\n$\\vec{a}\\cdot\\vec{b} = 5\\cdot3 + 2\\cdot7 = 15 + 14 = 29$。\n\n角を使った定義でも同じ値になるか、確かめておきましょう。$\\lvert\\vec{a}\\rvert = \\sqrt{25+4} = \\sqrt{29}$、$\\lvert\\vec{b}\\rvert = \\sqrt{9+49} = \\sqrt{58} = \\sqrt{2}\\,\\sqrt{29}$。この $2$ 本のなす角はちょうど $45°$ で、$\\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\cos 45° = \\sqrt{29}\\cdot\\sqrt{2}\\sqrt{29}\\cdot\\dfrac{1}{\\sqrt{2}} = 29$。ぴたりと一致します。\n\n中心の問いへの部分回答：**角の情報は消えたのではなく、基準の $2$ 本を直交にそろえた時点で「交差項が $0$」という形で式の中に畳み込まれていた**のです。",
+          text: "$x$ 軸の正の向きをもつ長さ $1$ のベクトルを $\\vec{e}_1$、$y$ 軸の正の向きをもつ長さ $1$ のベクトルを $\\vec{e}_2$ と名づけます。成分表示 $\\vec{a} = (5, 2)$ は $\\vec{a} = 5\\vec{e}_1 + 2\\vec{e}_2$ ということ、$\\vec{b} = (3, 7)$ は $\\vec{b} = 3\\vec{e}_1 + 7\\vec{e}_2$ ということです（図の赤が横＝$\\vec{e}_1$ の向き、青が縦＝$\\vec{e}_2$ の向き）。内積には分配法則が成り立つので、ふつうの文字式のように展開できます。\n\n$\\vec{a}\\cdot\\vec{b} = (5\\vec{e}_1 + 2\\vec{e}_2)\\cdot(3\\vec{e}_1 + 7\\vec{e}_2) = 15\\lvert\\vec{e}_1\\rvert^2 + 35\\,\\vec{e}_1\\cdot\\vec{e}_2 + 6\\,\\vec{e}_2\\cdot\\vec{e}_1 + 14\\lvert\\vec{e}_2\\rvert^2$\n\nここで $\\lvert\\vec{e}_1\\rvert = \\lvert\\vec{e}_2\\rvert = 1$、そして $\\vec{e}_1$ と $\\vec{e}_2$ は直角なので $\\vec{e}_1\\cdot\\vec{e}_2 = 0$。**まん中の交差した $2$ 項が丸ごと消えて**\n\n$\\vec{a}\\cdot\\vec{b} = 5\\cdot3 + 2\\cdot7 = 15 + 14 = 29$。赤どうしの積と、青どうしの積だけが残りました。\n\n角を使った定義でも同じ値になるか、確かめておきましょう。$\\lvert\\vec{a}\\rvert = \\sqrt{25+4} = \\sqrt{29}$、$\\lvert\\vec{b}\\rvert = \\sqrt{9+49} = \\sqrt{58} = \\sqrt{2}\\,\\sqrt{29}$。この $2$ 本のなす角はちょうど $45°$ で、$\\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\cos 45° = \\sqrt{29}\\cdot\\sqrt{2}\\sqrt{29}\\cdot\\dfrac{1}{\\sqrt{2}} = 29$。ぴたりと一致します。\n\n中心の問いへの部分回答：**角の情報は消えたのではなく、基準の $2$ 本を直交にそろえた時点で「交差項が $0$」という形で式の中に畳み込まれていた**のです。",
+          figure: "<<HGH_math3_vec_component_01_4>>",
         },
       ],
       formulaPreview: "a・b = (5e1 + 2e2)・(3e1 + 7e2) = 5·3 + 2·7 = 29（e1・e2 = 0 で交差項が消える）",
@@ -2910,10 +3066,13 @@ export const M3V_COMPONENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 1 と前題を続けて使います。まず成分：$\\overrightarrow{AB} = (3-(-1),\\ 3-2) = (4, 1)$、$\\overrightarrow{AC} = (-6-(-1),\\ 5-2) = (-5, 3)$。前題の成分公式で内積は\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 4\\cdot(-5) + 1\\cdot3 = -20 + 3 = -17$。\n\n大きさは step 2 と同じ三平方で $\\lvert\\overrightarrow{AB}\\rvert = \\sqrt{16+1} = \\sqrt{17}$、$\\lvert\\overrightarrow{AC}\\rvert = \\sqrt{25+9} = \\sqrt{34} = \\sqrt{2}\\,\\sqrt{17}$。これを定義の式にあてはめると\n\n$-17 = \\sqrt{17}\\cdot\\sqrt{2}\\sqrt{17}\\,\\cos\\theta = 17\\sqrt{2}\\,\\cos\\theta$、すなわち $\\cos\\theta = -\\dfrac{1}{\\sqrt{2}}$。\n\nなす角は $0° \\le \\theta \\le 180°$ の範囲で測るので、これを満たすのは $\\theta = 135°$。答えは $135$ です。\n\n内積が**負**になった時点で、鈍角だと分かっていました（$\\lvert\\vec{a}\\rvert$ と $\\lvert\\vec{b}\\rvert$ はいつも正なので、内積の符号は $\\cos\\theta$ の符号そのもの）。\n\n中心の問いへの部分回答：**角も、成分だけから出る**。角を知らないまま内積を出し、その内積から角を取り出す——順序がすっかり逆転しています。",
+          text: "step 1 と前題を続けて使います。まず成分：$\\overrightarrow{AB} = (3-(-1),\\ 3-2) = (4, 1)$、$\\overrightarrow{AC} = (-6-(-1),\\ 5-2) = (-5, 3)$。前題の成分公式で内積は\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 4\\cdot(-5) + 1\\cdot3 = -20 + 3 = -17$。\n\n大きさは step 2 と同じ三平方で $\\lvert\\overrightarrow{AB}\\rvert = \\sqrt{16+1} = \\sqrt{17}$、$\\lvert\\overrightarrow{AC}\\rvert = \\sqrt{25+9} = \\sqrt{34} = \\sqrt{2}\\,\\sqrt{17}$。これを定義の式にあてはめると\n\n$-17 = \\sqrt{17}\\cdot\\sqrt{2}\\sqrt{17}\\,\\cos\\theta = 17\\sqrt{2}\\,\\cos\\theta$、すなわち $\\cos\\theta = -\\dfrac{1}{\\sqrt{2}}$。\n\nなす角は $0° \\le \\theta \\le 180°$ の範囲で測るので、これを満たすのは $\\theta = 135°$。答えは $135$ です。\n\n内積が**負**になった時点で、鈍角だと分かっていました（$\\lvert\\vec{a}\\rvert$ と $\\lvert\\vec{b}\\rvert$ はいつも正なので、内積の符号は $\\cos\\theta$ の符号そのもの）。図の赤い太線は、$\\overrightarrow{AC}$ が直線 AB の上に落とす影です。影は $-17 \\div \\sqrt{17} = -\\sqrt{17}$——B と反対の側に落ちています。C から下ろした垂線の長さも $\\sqrt{34 - 17} = \\sqrt{17}$ なので、外側にできるのは直角二等辺三角形。$180° - 45° = 135°$ と、図からも同じ角が出ます。\n\n中心の問いへの部分回答：**角も、成分だけから出る**。角を知らないまま内積を出し、その内積から角を取り出す——順序がすっかり逆転しています。",
+          figure: "<<HGH_math3_vec_component_01_5>>",
         },
       ],
       formulaPreview: "AB = (4,1)、AC = (−5,3)、内積 −17、|AB| = √17、|AC| = √34 → cos θ = −1/√2 → 135 度",
+      figureMarker: "<<HGS_math3_vec_component_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -2936,11 +3095,12 @@ export const M3V_COMPONENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "頂点が A, B, C, D の順に並ぶ平行四辺形では、辺 AB と辺 DC が平行で長さも等しく、たどる向きもそろっています。つまり $\\overrightarrow{AB} = \\overrightarrow{DC}$。そして**ベクトルが等しいとは、成分がそろうこと**なので、この $1$ 本の等式が $2$ つの数の等式になります。\n\n$\\overrightarrow{AB} = (3-(-6),\\ 4-2) = (9, 2)$。D の座標を $(x, y)$ とおくと $\\overrightarrow{DC} = (6 - x,\\ 7 - y)$。$x$ 成分どうしを比べて\n\n$6 - x = 9$、よって $x = -3$。\n\n（$y$ 成分どうしを比べれば $7 - y = 2$ で $y = 5$ ですが、いま聞かれているのは $x$ 座標だけです。）\n\n**やってしまいがちな誤り**：$\\overrightarrow{AB} = \\overrightarrow{CD}$ としてしまうこと。ABCD の順に一周する平行四辺形では、辺 AB をたどる向きと辺 CD をたどる向きは**反対**です（$\\overrightarrow{CD} = -\\overrightarrow{AB}$）。$\\overrightarrow{AB}$ と同じ向きなのは $\\overrightarrow{DC}$ のほう。図に頂点を順に打って、ぐるりと一周する矢印を描いてみると取り違えません。\n\n中心の問いへの部分回答：**「平行四辺形である」という図形の条件が、成分の等式 $2$ 本にそっくり翻訳された**。補助線を探す代わりに、引き算だけで $4$ つ目の頂点が決まります。ここが、この系列でいちばん景色の変わるところです。",
+          text: "頂点が A, B, C, D の順に並ぶ平行四辺形では、辺 AB と辺 DC が平行で長さも等しく、たどる向きもそろっています（図の赤い $2$ 本）。つまり $\\overrightarrow{AB} = \\overrightarrow{DC}$。そして**ベクトルが等しいとは、成分がそろうこと**なので、この $1$ 本の等式が $2$ つの数の等式になります。\n\n$\\overrightarrow{AB} = (3-(-6),\\ 4-2) = (9, 2)$。D の座標を $(x, y)$ とおくと $\\overrightarrow{DC} = (6 - x,\\ 7 - y)$。$x$ 成分どうしを比べて\n\n$6 - x = 9$、よって $x = -3$。\n\n（$y$ 成分どうしを比べれば $7 - y = 2$ で $y = 5$ ですが、いま聞かれているのは $x$ 座標だけです。）\n\n**やってしまいがちな誤り**：$\\overrightarrow{AB} = \\overrightarrow{CD}$ としてしまうこと。ABCD の順に一周する平行四辺形では、辺 AB をたどる向きと辺 CD をたどる向きは**反対**です（$\\overrightarrow{CD} = -\\overrightarrow{AB}$）。$\\overrightarrow{AB}$ と同じ向きなのは $\\overrightarrow{DC}$ のほう。図の頂点を A→B→C→D と指でぐるりと一周してみると、取り違えません。\n\n中心の問いへの部分回答：**「平行四辺形である」という図形の条件が、成分の等式 $2$ 本にそっくり翻訳された**。補助線を探す代わりに、引き算だけで $4$ つ目の頂点が決まります。ここが、この系列でいちばん景色の変わるところです。",
+          figure: "<<HGH_math3_vec_component_01_6>>",
         },
       ],
       formulaPreview: "平行四辺形 ABCD ⟺ AB = DC。(9, 2) = (6 − x, 7 − y)、x 成分から 6 − x = 9 → x = −3",
-      figureMarker: "<<M3V_PARALLELOGRAM_D>>",
+      figureMarker: "<<HGS_math3_vec_component_01_6>>",
     },
     {
       id: "step7",
@@ -2963,10 +3123,13 @@ export const M3V_COMPONENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 5 と同じ出だしです。$\\overrightarrow{AB} = (1-(-4),\\ 2-1) = (5, 1)$、$\\overrightarrow{AC} = (-2-(-4),\\ 7-1) = (2, 6)$。内積は $5\\cdot2 + 1\\cdot6 = 16$、長さの $2$ 乗は $\\lvert\\overrightarrow{AB}\\rvert^2 = 25 + 1 = 26$、$\\lvert\\overrightarrow{AC}\\rvert^2 = 4 + 36 = 40$。$2$ 本の矢印が張る三角形の面積は\n\n$S = \\dfrac{1}{2}\\sqrt{\\lvert\\vec{a}\\rvert^2\\lvert\\vec{b}\\rvert^2 - (\\vec{a}\\cdot\\vec{b})^2}$\n\nでした。あてはめると $S = \\dfrac{1}{2}\\sqrt{26\\cdot40 - 16^2} = \\dfrac{1}{2}\\sqrt{1040 - 256} = \\dfrac{1}{2}\\sqrt{784} = \\dfrac{28}{2} = 14$。\n\n**成分のときだけ使える近道**：$\\vec{a} = (a_1, a_2)$、$\\vec{b} = (b_1, b_2)$ を上の式に入れて展開すると、根号の中は $(a_1b_2 - a_2b_1)^2$ にきれいにまとまります。だから成分なら\n\n$S = \\dfrac{1}{2}\\lvert a_1b_2 - a_2b_1\\rvert$。\n\n今回なら $\\dfrac{1}{2}\\lvert 5\\cdot6 - 1\\cdot2\\rvert = \\dfrac{1}{2}\\cdot 28 = 14$ で、$1$ 行で同じ答えに着きます。しかも**根号がいつも外れる**（中身が必ず何かの $2$ 乗になる）——これが成分表示のごほうびです。\n\n中心の問いへの部分回答：**長さ・角に続いて、面積まで成分だけで出た**。図形の量が、$4$ つの数の四則計算になっています。",
+          text: "step 5 と同じ出だしです。$\\overrightarrow{AB} = (1-(-4),\\ 2-1) = (5, 1)$、$\\overrightarrow{AC} = (-2-(-4),\\ 7-1) = (2, 6)$。内積は $5\\cdot2 + 1\\cdot6 = 16$、長さの $2$ 乗は $\\lvert\\overrightarrow{AB}\\rvert^2 = 25 + 1 = 26$、$\\lvert\\overrightarrow{AC}\\rvert^2 = 4 + 36 = 40$。$2$ 本の矢印が張る三角形の面積は\n\n$S = \\dfrac{1}{2}\\sqrt{\\lvert\\vec{a}\\rvert^2\\lvert\\vec{b}\\rvert^2 - (\\vec{a}\\cdot\\vec{b})^2}$\n\nでした。あてはめると $S = \\dfrac{1}{2}\\sqrt{26\\cdot40 - 16^2} = \\dfrac{1}{2}\\sqrt{1040 - 256} = \\dfrac{1}{2}\\sqrt{784} = \\dfrac{28}{2} = 14$。\n\n**成分のときだけ使える近道**：$\\vec{a} = (a_1, a_2)$、$\\vec{b} = (b_1, b_2)$ を上の式に入れて展開すると、根号の中は $(a_1b_2 - a_2b_1)^2$ にきれいにまとまります。だから成分なら\n\n$S = \\dfrac{1}{2}\\lvert a_1b_2 - a_2b_1\\rvert$。\n\n今回なら $\\dfrac{1}{2}\\lvert 5\\cdot6 - 1\\cdot2\\rvert = \\dfrac{1}{2}\\cdot 28 = 14$ で、$1$ 行で同じ答えに着きます。しかも**根号がいつも外れる**（中身が必ず何かの $2$ 乗になる）——これが成分表示のごほうびです。図でいえば、$5\\cdot6 - 1\\cdot2 = 28$ が赤い平行四辺形の面積で、三角形 ABC はその半分です。\n\n中心の問いへの部分回答：**長さ・角に続いて、面積まで成分だけで出た**。図形の量が、$4$ つの数の四則計算になっています。",
+          figure: "<<HGH_math3_vec_component_01_7>>",
         },
       ],
       formulaPreview: "AB = (5,1)、AC = (2,6)、S = (1/2)√(26·40 − 16²) = (1/2)√784 = 14 ＝ (1/2)|5·6 − 1·2|",
+      figureMarker: "<<HGS_math3_vec_component_01_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
@@ -2989,7 +3152,8 @@ export const M3V_COMPONENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "なす角が $90°$ のとき $\\cos 90° = 0$ なので、定義 $\\vec{a}\\cdot\\vec{b} = \\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\cos\\theta$ から内積は $0$ です。逆に、どちらも $\\vec{0}$ でない $2$ 本の内積が $0$ なら $\\cos\\theta = 0$ で $\\theta = 90°$。だから「垂直」と「内積 $= 0$」は言いかえの関係にあります。\n\nそこで step 4 の成分公式で内積を $x$ の式にします。\n\n$\\vec{a}\\cdot\\vec{b} = 7\\cdot x + 2\\cdot 7 = 7x + 14$。これが $0$ になるのは $7x + 14 = 0$、よって $x = -2$。\n\n確かめると $\\vec{b} = (-2, 7)$ で、$\\vec{a} = (7, 2)$ の $2$ つの成分を入れかえて片方の符号を変えた形になっています——矢印を直角に曲げるとは、成分の上ではこういうことでした。\n\n中心の問いへの部分回答：**「垂直」という図形の条件も、成分の $1$ 次方程式 $1$ 本に翻訳される**。角度を測る道具は要りません。",
+          text: "なす角が $90°$ のとき $\\cos 90° = 0$ なので、定義 $\\vec{a}\\cdot\\vec{b} = \\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\cos\\theta$ から内積は $0$ です。逆に、どちらも $\\vec{0}$ でない $2$ 本の内積が $0$ なら $\\cos\\theta = 0$ で $\\theta = 90°$。だから「垂直」と「内積 $= 0$」は言いかえの関係にあります。\n\nそこで step 4 の成分公式で内積を $x$ の式にします。\n\n$\\vec{a}\\cdot\\vec{b} = 7\\cdot x + 2\\cdot 7 = 7x + 14$。これが $0$ になるのは $7x + 14 = 0$、よって $x = -2$。\n\n確かめると $\\vec{b} = (-2, 7)$ で、$\\vec{a} = (7, 2)$ の $2$ つの成分を入れかえて片方の符号を変えた形になっています。図の $2$ つの直角三角形は、横 $7$・縦 $2$ のものが、縦 $7$・横 $2$ に起き上がった同じ形です——矢印を直角に曲げるとは、成分の上ではこういうことでした。\n\n中心の問いへの部分回答：**「垂直」という図形の条件も、成分の $1$ 次方程式 $1$ 本に翻訳される**。角度を測る道具は要りません。",
+          figure: "<<HGH_math3_vec_component_01_8>>",
         },
       ],
       formulaPreview: "垂直 ⟺ 内積 0。a・b = 7x + 2·7 = 7x + 14 = 0 → x = −2",
@@ -3015,7 +3179,8 @@ export const M3V_COMPONENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\vec{c}$ が $\\vec{a}$ と平行とは、$\\vec{c} = k\\vec{a}$ となる実数 $k$ があること。成分で書くと\n\n$(x, 6) = k(7, 2) = (7k, 2k)$。\n\nベクトルが等しいとは成分がそろうこと（step 6 で使ったのと同じ言いかえ）なので、$y$ 成分どうしから $6 = 2k$、$k = 3$。これを $x$ 成分どうしに入れて $x = 7\\cdot3 = 21$。\n\n**垂直と平行を並べてみると**：垂直は $7x + 14 = 0$（内積を $0$ とおく $1$ 本の式）、平行は $(x, 6) = k(7, 2)$（成分ごとに $2$ 本の式と、新しい文字 $k$）。ずいぶん違う形をしていますが、平行のほうも $k$ を消せば $x\\cdot2 - 6\\cdot7 = 0$、つまり $a_1c_2 - a_2c_1 = 0$ という $1$ 本の式にまとまります。\n\nこの $a_1c_2 - a_2c_1$ は、step 7 の面積の式で根号の中にいた数そのものです。**$2$ 本が平行なら、その $2$ 本が張る三角形はつぶれて面積 $0$**——同じ $1$ つの数が「面積」と「平行かどうか」の両方を持っていました。\n\n中心の問いへの部分回答：**垂直も平行も、成分の式に翻訳される**。しかも翻訳された式どうしが、面積の式と地続きにつながっています。",
+          text: "$\\vec{c}$ が $\\vec{a}$ と平行とは、$\\vec{c} = k\\vec{a}$ となる実数 $k$ があること。成分で書くと\n\n$(x, 6) = k(7, 2) = (7k, 2k)$。\n\nベクトルが等しいとは成分がそろうこと（step 6 で使ったのと同じ言いかえ）なので、$y$ 成分どうしから $6 = 2k$、$k = 3$——図のように、$\\vec{a}$ を同じ向きに $3$ つつなぐと高さ $6$ に届きます。これを $x$ 成分どうしに入れて $x = 7\\cdot3 = 21$。\n\n**垂直と平行を並べてみると**：垂直は $7x + 14 = 0$（内積を $0$ とおく $1$ 本の式）、平行は $(x, 6) = k(7, 2)$（成分ごとに $2$ 本の式と、新しい文字 $k$）。ずいぶん違う形をしていますが、平行のほうも $k$ を消せば $x\\cdot2 - 6\\cdot7 = 0$、つまり $a_1c_2 - a_2c_1 = 0$ という $1$ 本の式にまとまります。\n\nこの $a_1c_2 - a_2c_1$ は、step 7 の面積の式で、根号の中に $2$ 乗の形でいた数です。**$2$ 本が平行なら、その $2$ 本が張る三角形はつぶれて面積 $0$**——同じ $1$ つの数が「面積」と「平行かどうか」の両方を持っていました。\n\n中心の問いへの部分回答：**垂直も平行も、成分の式に翻訳される**。しかも翻訳された式どうしが、面積の式と地続きにつながっています。",
+          figure: "<<HGH_math3_vec_component_01_9>>",
         },
       ],
       formulaPreview: "(x, 6) = k(7, 2)。y 成分から 6 = 2k で k = 3、x 成分から x = 7·3 = 21",
@@ -3042,10 +3207,13 @@ export const M3V_COMPONENT_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず step 1 と同じで $\\overrightarrow{AP} = (1-(-4),\\ 7-1) = (5, 6)$。次に右辺を成分で書きます。\n\n$s\\vec{a} + t\\vec{b} = s(3, 2) + t(1, 3) = (3s + t,\\ 2s + 3t)$。\n\nベクトルが等しいとは成分がそろうこと（step 6・9 で使ったのと同じ言いかえ）なので\n\n$3s + t = 5$、$2s + 3t = 6$。\n\n第 $1$ 式から $t = 5 - 3s$。第 $2$ 式に入れて $2s + 3(5 - 3s) = 6$、$2s + 15 - 9s = 6$、$-7s = -9$、$s = \\dfrac{9}{7}$。（このとき $t = 5 - \\dfrac{27}{7} = \\dfrac{8}{7}$。$s$ と $t$ は同じ連立から一度に落ちるので、片方が出れば、もう片方はもう手の中にあります。確かめると $\\dfrac{9}{7}(3,2) + \\dfrac{8}{7}(1,3) = \\left(\\dfrac{27+8}{7},\\ \\dfrac{18+24}{7}\\right) = (5, 6)$ で、たしかに $\\overrightarrow{AP}$ に戻ります。）\n\nここで起きたことを、step 1〜9 と比べてください。基準が $\\vec{e}_1$、$\\vec{e}_2$ のときは、$\\overrightarrow{AP} = (5, 6)$ と書いた瞬間に**係数がそのまま読めていました**（$5$ 枚と $6$ 枚）。ところが基準を斜めにしたとたん、係数を出すのに連立方程式を解く仕事が戻ってきます。\n\n**やってしまいがちな誤り**：$\\vec{a}$ の $x$ 成分 $3$ と $\\overrightarrow{AP}$ の $x$ 成分 $5$ だけを見て $s = \\dfrac{5}{3}$ としてしまうこと。$\\vec{b}$ も $x$ 成分を $1$ 持っているので、$x$ 方向の $5$ は $\\vec{a}$ と $\\vec{b}$ が分け合っています。$1$ 本の式だけでは決まりません。\n\n中心の問いへの答え：**成分表示とは、基準を「長さ $1$・直交」の $2$ 本に固定した、特別な位置ベクトル**でした。固定したごほうびが、交差項が消える内積の公式であり、根号が外れる面積の公式であり、係数をそのまま読める気楽さです。基準を斜めに戻したとたん、そのごほうびは消えます。成分表示は万能の魔法ではなく、**基準を直交にそろえたときにだけ手に入る、特別に気持ちのよい顔**なのです。",
+          text: "まず step 1 と同じで $\\overrightarrow{AP} = (1-(-4),\\ 7-1) = (5, 6)$。次に右辺を成分で書きます。\n\n$s\\vec{a} + t\\vec{b} = s(3, 2) + t(1, 3) = (3s + t,\\ 2s + 3t)$。\n\nベクトルが等しいとは成分がそろうこと（step 6・9 で使ったのと同じ言いかえ）なので\n\n$3s + t = 5$、$2s + 3t = 6$。\n\n第 $1$ 式から $t = 5 - 3s$。第 $2$ 式に入れて $2s + 3(5 - 3s) = 6$、$2s + 15 - 9s = 6$、$-7s = -9$、$s = \\dfrac{9}{7}$。（このとき $t = 5 - \\dfrac{27}{7} = \\dfrac{8}{7}$。$s$ と $t$ は同じ連立から一度に落ちるので、片方が出れば、もう片方はもう手の中にあります。確かめると $\\dfrac{9}{7}(3,2) + \\dfrac{8}{7}(1,3) = \\left(\\dfrac{27+8}{7},\\ \\dfrac{18+24}{7}\\right) = (5, 6)$ で、たしかに $\\overrightarrow{AP}$ に戻ります。）図の赤い $2$ 本が、$\\vec{a}$ を $\\dfrac{9}{7}$、続けて $\\vec{b}$ を $\\dfrac{8}{7}$ 進んで P に着く道です。\n\nここで起きたことを、step 1〜9 と比べてください。基準が $\\vec{e}_1$、$\\vec{e}_2$ のときは、$\\overrightarrow{AP} = (5, 6)$ と書いた瞬間に**係数がそのまま読めていました**（$5$ 枚と $6$ 枚）。ところが基準を斜めにしたとたん、係数を出すのに連立方程式を解く仕事が戻ってきます。\n\n**やってしまいがちな誤り**：$\\vec{a}$ の $x$ 成分 $3$ と $\\overrightarrow{AP}$ の $x$ 成分 $5$ だけを見て $s = \\dfrac{5}{3}$ としてしまうこと。$\\vec{b}$ も $x$ 成分を $1$ 持っているので、$x$ 方向の $5$ は $\\vec{a}$ と $\\vec{b}$ が分け合っています。$1$ 本の式だけでは決まりません。\n\n中心の問いへの答え：**成分表示とは、基準を「長さ $1$・直交」の $2$ 本に固定した、特別な位置ベクトル**でした。固定したごほうびが、交差項が消える内積の公式であり、根号が外れる面積の公式であり、係数をそのまま読める気楽さです。基準を斜めに戻したとたん、そのごほうびは消えます。成分表示は万能の魔法ではなく、**基準を直交にそろえたときにだけ手に入る、特別に気持ちのよい顔**なのです。",
+          figure: "<<HGH_math3_vec_component_01_10>>",
         },
       ],
       formulaPreview: "AP = (5,6)、s(3,2) + t(1,3) = (3s+t, 2s+3t)。3s+t = 5・2s+3t = 6 → s = 9/7",
+      figureMarker: "<<HGS_math3_vec_component_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 基準の矢印を「長さ $1$・直交」の $2$ 本に**固定**すると、ベクトルは座標と同じ顔の**数の組**になる——そのとき内積が「成分どうしの積の和」という、**角の情報を一度も使わない式**で出せてしまうのはなぜ？
@@ -3180,6 +3348,7 @@ $$\\vec{a}\\cdot\\vec{b} = a_1b_1 + a_2b_2$$
  *  座標・|BH|^2 はすべて有理数（無理数を出さない）。 */
 export const M3V_LINE_SERIES: LearnerSeries = {
   id: "math3_vec_line_01",
+  showComparedFigure: true,
   title: "直線のベクトル方程式と垂線の足",
   subtitle:
     "数Ⅲ・C ベクトルより — 直線は「ここから」と「この向きに」の $2$ つで決まる。実数 $t$ を $1$ つ添えた式で直線上の点をたどる入口から、へだたりが最小になる点と垂線の足が同じ $t$ に着く山場まで $10$ 問。",
@@ -3211,17 +3380,18 @@ export const M3V_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "ベクトルの実数倍は成分をそれぞれ何倍かすることなので $t\\vec{d} = 3(4,\\ 3) = (12,\\ 9)$。これを $\\overrightarrow{OA} = (-1,\\ 4)$ に足して $\\overrightarrow{OP} = (-1,\\ 4) + (12,\\ 9) = (11,\\ 13)$。よって P の $x$ 座標は $11$ です。\n\nここで起きていることを $1$ 行で言うと——**A という「ここから」に、$\\vec{d}$ という「この向きに」を何倍かして足した**。この $2$ つが決まれば直線は $1$ 本に決まります（[共線条件] で見た「始点ベクトル ＋ 方向ベクトル」の形です）。中心の問いへの最初の部分回答：**直線上の点には、A から見て「$\\vec{d}$ の何倍か」という $1$ つの数で名前がつく**。その数が $t$ です。",
+          text: "図の赤い矢印のように、A から $\\vec{d}$ を $3$ つつないだ先が P です。ベクトルの実数倍は成分をそれぞれ何倍かすることなので $t\\vec{d} = 3(4,\\ 3) = (12,\\ 9)$。これを $\\overrightarrow{OA} = (-1,\\ 4)$ に足して $\\overrightarrow{OP} = (-1,\\ 4) + (12,\\ 9) = (11,\\ 13)$。よって P の $x$ 座標は $11$ です。\n\nここで起きていることを $1$ 行で言うと——**A という「ここから」に、$\\vec{d}$ という「この向きに」を何倍かして足した**。この $2$ つが決まれば直線は $1$ 本に決まります（[共線条件] で見た「始点ベクトル ＋ 方向ベクトル」の形です）。中心の問いへの最初の部分回答：**直線上の点には、A から見て「$\\vec{d}$ の何倍か」という $1$ つの数で名前がつく**。その数が $t$ です。",
+          figure: "<<HGH_math3_vec_line_01_1>>",
         },
       ],
       formulaPreview: "OP = OA + 3d = (−1, 4) + (12, 9) = (11, 13)　x 座標は 11",
-      figureMarker: "<<M3V_LINE_PARAM>>",
+      figureMarker: "<<HGS_math3_vec_line_01_1>>",
     },
     {
       id: "step2",
       position: 2,
       questionText:
-        "同じ直線 $l$（点 A$(-1,\\ 4)$ を通り $\\vec{d} = (4,\\ 3)$ に平行）の上に、**$x$ 座標が $-3$** である点 P があります。\n\nこのときの **$t$ の値**を求めましょう。答えは既約分数で答えましょう。",
+        "点 A$(-1,\\ 4)$ を通り $\\vec{d} = (4,\\ 3)$ に平行な直線 $l$ があります。$l$ 上の点 P は、実数 $t$ を使って $\\overrightarrow{OP} = \\overrightarrow{OA} + t\\vec{d}$ と表せます。\n\nP の **$x$ 座標が $-3$** であるときの、**$t$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: -1 / 2,
       answerDisplay: "−1/2",
       unit: "",
@@ -3239,16 +3409,18 @@ export const M3V_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題では $t = 3$ を代入してから計算しました。今度は $t$ を文字のままにしておきます。$t\\vec{d} = (4t,\\ 3t)$ なので\n\n$\\overrightarrow{OP} = (-1,\\ 4) + (4t,\\ 3t) = (-1 + 4t,\\ \\ 4 + 3t)$\n\nと、$l$ 上の点が $t$ の式で書けます。この $x$ 成分が $-3$ に等しいので $-1 + 4t = -3$、$4t = -2$、$t = -\\dfrac{1}{2}$。\n\n$t$ が負なのは、P が A から $\\vec{d}$ とは**反対の向き**にあるということです。中心の問いへの部分回答：**$t$ は直線につけた目盛りで、直線上の点と実数 $t$ はちょうど $1$ 対 $1$ に対応する**。だから座標のほうから $t$ を逆にたどることもできます。",
+          text: "前題では $t = 3$ を代入してから計算しました。今度は $t$ を文字のままにしておきます。$t\\vec{d} = (4t,\\ 3t)$ なので\n\n$\\overrightarrow{OP} = (-1,\\ 4) + (4t,\\ 3t) = (-1 + 4t,\\ \\ 4 + 3t)$\n\nと、$l$ 上の点が $t$ の式で書けます。この $x$ 成分が $-3$ に等しいので $-1 + 4t = -3$、$4t = -2$、$t = -\\dfrac{1}{2}$。\n\n$t$ が負なのは、P が A から $\\vec{d}$ とは**反対の向き**にあるということです。図の赤い矢印は、$\\vec{d}$ の半分の長さで、逆を向いています。中心の問いへの部分回答：**$t$ は直線につけた目盛りで、直線上の点と実数 $t$ はちょうど $1$ 対 $1$ に対応する**。だから座標のほうから $t$ を逆にたどることもできます。",
+          figure: "<<HGH_math3_vec_line_01_2>>",
         },
       ],
       formulaPreview: "l 上の点は (−1 + 4t, 4 + 3t)。x 成分より −1 + 4t = −3、t = −1/2",
+      figureMarker: "<<HGS_math3_vec_line_01_2>>",
     },
     {
       id: "step3",
       position: 3,
       questionText:
-        "同じ直線 $l$ の、同じ点 P（$x$ 座標が $-3$）について、こんどは **$y$ 座標**を求めましょう。答えは既約分数で答えましょう。",
+        "点 A$(-1,\\ 4)$ を通り $\\vec{d} = (4,\\ 3)$ に平行な直線 $l$ の上に、$x$ 座標が $-3$ である点 P があります。\n\nこんどは、この点 P の **$y$ 座標**を求めましょう。答えは既約分数で答えましょう。",
       answer: 5 / 2,
       answerDisplay: "5/2",
       unit: "",
@@ -3266,16 +3438,18 @@ export const M3V_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題の解式で、$l$ 上の点は $(-1 + 4t,\\ \\ 4 + 3t)$ と書けていました。$y$ 成分は $4 + 3t$ です。前題で $t = -\\dfrac{1}{2}$ と分かっているので、代入して\n\n$4 + 3\\left(-\\dfrac{1}{2}\\right) = 4 - \\dfrac{3}{2} = \\dfrac{5}{2}$\n\nよって P$\\left(-3,\\ \\dfrac{5}{2}\\right)$。\n\n**$x$ から $t$ へ、$t$ から $y$ へ**——$x$ と $y$ を直接つながずに、$t$ をいったん経由しました。$x$ と $y$ が別々に $t$ の式で書いてあるからこそ、片方から $t$ を出して、もう片方に渡せます。この書き方は数Ⅱ の [媒介変数表示] とまったく同じ構造です。中心の問いへの部分回答：**$t$ は $x$ と $y$ の間に立つ仲立ち**。$1$ つの文字が直線という $1$ 次元ぶんを引き受けています。",
+          text: "前題の解式で、$l$ 上の点は $(-1 + 4t,\\ \\ 4 + 3t)$ と書けていました。$y$ 成分は $4 + 3t$ です。前題で $t = -\\dfrac{1}{2}$ と分かっているので、代入して\n\n$4 + 3\\left(-\\dfrac{1}{2}\\right) = 4 - \\dfrac{3}{2} = \\dfrac{5}{2}$\n\nよって P$\\left(-3,\\ \\dfrac{5}{2}\\right)$。図の赤い矢印が、A の高さ $4$ から $\\dfrac{3}{2}$ だけ下がるところです。\n\n**$x$ から $t$ へ、$t$ から $y$ へ**——$x$ と $y$ を直接つながずに、$t$ をいったん経由しました。$x$ と $y$ が別々に $t$ の式で書いてあるからこそ、片方から $t$ を出して、もう片方に渡せます。この書き方は数Ⅱ の [媒介変数表示] とまったく同じ構造です。中心の問いへの部分回答：**$t$ は $x$ と $y$ の間に立つ仲立ち**。$1$ つの文字が直線という $1$ 次元ぶんを引き受けています。",
+          figure: "<<HGH_math3_vec_line_01_3>>",
         },
       ],
       formulaPreview: "y 成分は 4 + 3t。t = −1/2 を入れて 4 − 3/2 = 5/2",
+      figureMarker: "<<HGS_math3_vec_line_01_3>>",
     },
     {
       id: "step4",
       position: 4,
       questionText:
-        "同じ直線 $l$ が **$x$ 軸と交わる点**の **$x$ 座標**を求めましょう。答えは既約分数で答えましょう。",
+        "点 A$(-1,\\ 4)$ を通り $\\vec{d} = (4,\\ 3)$ に平行な直線 $l$ が、**$x$ 軸と交わる点**の **$x$ 座標**を求めましょう。答えは既約分数で答えましょう。",
       answer: -19 / 3,
       answerDisplay: "−19/3",
       unit: "",
@@ -3293,10 +3467,12 @@ export const M3V_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$x$ 軸上の点は $y$ 座標が $0$ です。$l$ 上の点は $(-1 + 4t,\\ \\ 4 + 3t)$ でしたから、$y$ 成分を $0$ とおいて\n\n$4 + 3t = 0$、$t = -\\dfrac{4}{3}$\n\nこの $t$ を $x$ 成分に入れて $-1 + 4\\left(-\\dfrac{4}{3}\\right) = -1 - \\dfrac{16}{3} = -\\dfrac{19}{3}$。\n\n**同じ直線を、数Ⅱ の式で書くと**：$x = -1 + 4t$、$y = 4 + 3t$ から $t$ を消してみます。$x + 1 = 4t$、$y - 4 = 3t$ なので $3(x+1) = 12t = 4(y-4)$、整理して $3x - 4y + 19 = 0$。この式に $y = 0$ を入れても $3x = -19$、$x = -\\dfrac{19}{3}$ で、同じ答えに着きます。**$t$ を使う書き方と $x$、$y$ だけの書き方は、同じ $1$ 本の直線の $2$ つの顔**です。中心の問いへの部分回答：**「$x$ 軸上」のような図形の条件も、$t$ についての式 $1$ 本になる**。",
+          text: "$x$ 軸上の点は $y$ 座標が $0$ です。$l$ 上の点は $(-1 + 4t,\\ \\ 4 + 3t)$ でしたから、$y$ 成分を $0$ とおいて\n\n$4 + 3t = 0$、$t = -\\dfrac{4}{3}$\n\n図の赤い矢印のように、A の高さ $4$ を下りきるには、$\\vec{d}$ と反対の向きに $\\dfrac{4}{3}$ 倍ぶん進みます。この $t$ を $x$ 成分に入れて $-1 + 4\\left(-\\dfrac{4}{3}\\right) = -1 - \\dfrac{16}{3} = -\\dfrac{19}{3}$。\n\n**同じ直線を、数Ⅱ の式で書くと**：$x = -1 + 4t$、$y = 4 + 3t$ から $t$ を消してみます。$x + 1 = 4t$、$y - 4 = 3t$ なので $3(x+1) = 12t = 4(y-4)$、整理して $3x - 4y + 19 = 0$。この式に $y = 0$ を入れても $3x = -19$、$x = -\\dfrac{19}{3}$ で、同じ答えに着きます。**$t$ を使う書き方と $x$、$y$ だけの書き方は、同じ $1$ 本の直線の $2$ つの顔**です。中心の問いへの部分回答：**「$x$ 軸上」のような図形の条件も、$t$ についての式 $1$ 本になる**。",
+          figure: "<<HGH_math3_vec_line_01_4>>",
         },
       ],
       formulaPreview: "y = 4 + 3t = 0 より t = −4/3。x = −1 + 4(−4/3) = −1 − 16/3 = −19/3",
+      figureMarker: "<<HGS_math3_vec_line_01_4>>",
     },
     {
       id: "step5",
@@ -3319,10 +3495,13 @@ export const M3V_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "E が $l'$ 上にあるとは、ある実数 $t$ について $\\overrightarrow{OE} = \\overrightarrow{OA} + t\\vec{e}$ となること、つまり $\\overrightarrow{AE} = t\\vec{e}$ ということです。成分で $\\overrightarrow{AE} = (3,\\ -4) - (-1,\\ 4) = (4,\\ -8)$。よって $(4,\\ -8) = t(2,\\ m)$。$x$ 成分から $4 = 2t$、$t = 2$。この $t$ を $y$ 成分に入れて $-8 = 2m$、$m = -4$。\n\n**やってしまいがちな誤り**：方向ベクトルを $1$ 通りだと思うこと。$\\vec{e} = (2,\\ -4)$ でも $(1,\\ -2)$ でも $(-3,\\ 6)$ でも、指している向きは同じで、表す直線も同じ $l'$ です——**実数倍はどれも方向ベクトル**。だから「方向ベクトルを求めよ」だけでは答えが $1$ つに決まりません。この問題が $x$ 成分を $2$ と決めているのは、そのためです。同じ理由で、**$t$ の値も方向ベクトルの取り方で変わります**（$\\vec{e}$ を $(1,\\ -2)$ にとれば同じ E に着く $t$ は $4$）。中心の問いへの部分回答：**直線を決めるのは「ここから」と「この向きに」の $2$ つだけ。向きは長さを問わない**——だから同じ直線に、方向ベクトルは何通りもあります。",
+          text: "E が $l'$ 上にあるとは、ある実数 $t$ について $\\overrightarrow{OE} = \\overrightarrow{OA} + t\\vec{e}$ となること、つまり $\\overrightarrow{AE} = t\\vec{e}$ ということです。成分で $\\overrightarrow{AE} = (3,\\ -4) - (-1,\\ 4) = (4,\\ -8)$。よって $(4,\\ -8) = t(2,\\ m)$。$x$ 成分から $4 = 2t$、$t = 2$——図の赤い矢印のとおり、$\\vec{e}$ を $2$ つつなぐと E に着きます。この $t$ を $y$ 成分に入れて $-8 = 2m$、$m = -4$。\n\n**やってしまいがちな誤り**：方向ベクトルを $1$ 通りだと思うこと。$\\vec{e} = (2,\\ -4)$ でも $(1,\\ -2)$ でも $(-3,\\ 6)$ でも、指している向きは同じで、表す直線も同じ $l'$ です——**実数倍はどれも方向ベクトル**。だから「方向ベクトルを求めよ」だけでは答えが $1$ つに決まりません。この問題が $x$ 成分を $2$ と決めているのは、そのためです。同じ理由で、**$t$ の値も方向ベクトルの取り方で変わります**（$\\vec{e}$ を $(1,\\ -2)$ にとれば同じ E に着く $t$ は $4$）。中心の問いへの部分回答：**直線を決めるのは「ここから」と「この向きに」の $2$ つだけ。向きは長さを問わない**——だから同じ直線に、方向ベクトルは何通りもあります。",
+          figure: "<<HGH_math3_vec_line_01_5>>",
         },
       ],
       formulaPreview: "AE = (4, −8) = t(2, m)。x 成分より t = 2、y 成分より −8 = 2m、m = −4",
+      figureMarker: "<<HGS_math3_vec_line_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -3346,17 +3525,18 @@ export const M3V_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "H は $l$ 上の点なので $\\overrightarrow{OH} = (-1 + 4t,\\ \\ 4 + 3t)$。ここから B を引いて\n\n$\\overrightarrow{BH} = \\overrightarrow{OH} - \\overrightarrow{OB} = (-1 + 4t - 3,\\ \\ 4 + 3t - 2) = (4t - 4,\\ \\ 3t + 2)$\n\nBH が $l$ に垂直だということは、$\\overrightarrow{BH}$ が $l$ の方向ベクトル $\\vec{d}$ に垂直だということ。$2$ つのベクトルが垂直 ⟺ [内積] が $0$ なので $\\overrightarrow{BH}\\cdot\\vec{d} = 0$、すなわち\n\n$(4t - 4)\\cdot 4 + (3t + 2)\\cdot 3 = 0$、$16t - 16 + 9t + 6 = 0$、$25t - 10 = 0$、$t = \\dfrac{2}{5}$\n\n**ここが転換点です**。「垂線の足」は、図の上では定規を当てて探すものでした。それが、$t$ についての **$1$ 次方程式 $1$ 本**になった——$1$ 次方程式の解はただ $1$ つなので、垂線の足がただ $1$ つ決まることまで式が言っています。中心の問いへの部分回答：**「垂直」という図形の関係が、内積を通って $t$ の $1$ 次方程式になる**。直線を $t$ で書いておいたおかげです。",
+          text: "H は $l$ 上の点なので $\\overrightarrow{OH} = (-1 + 4t,\\ \\ 4 + 3t)$。ここから B を引いて\n\n$\\overrightarrow{BH} = \\overrightarrow{OH} - \\overrightarrow{OB} = (-1 + 4t - 3,\\ \\ 4 + 3t - 2) = (4t - 4,\\ \\ 3t + 2)$\n\n図の赤い矢印 $\\overrightarrow{BH}$ が $l$ に垂直だということは、$\\overrightarrow{BH}$ が $l$ の方向ベクトル $\\vec{d}$ に垂直だということ。$2$ つのベクトルが垂直 ⟺ [内積] が $0$ なので $\\overrightarrow{BH}\\cdot\\vec{d} = 0$、すなわち\n\n$(4t - 4)\\cdot 4 + (3t + 2)\\cdot 3 = 0$、$16t - 16 + 9t + 6 = 0$、$25t - 10 = 0$、$t = \\dfrac{2}{5}$\n\n**ここが転換点です**。「垂線の足」は、図の上では定規を当てて探すものでした。それが、$t$ についての **$1$ 次方程式 $1$ 本**になった——$1$ 次方程式の解はただ $1$ つなので、垂線の足がただ $1$ つ決まることまで式が言っています。中心の問いへの部分回答：**「垂直」という図形の関係が、内積を通って $t$ の $1$ 次方程式になる**。直線を $t$ で書いておいたおかげです。",
+          figure: "<<HGH_math3_vec_line_01_6>>",
         },
       ],
       formulaPreview: "BH = (4t − 4, 3t + 2)。BH・d = (4t−4)·4 + (3t+2)·3 = 25t − 10 = 0 より t = 2/5",
-      figureMarker: "<<M3V_FOOT>>",
+      figureMarker: "<<HGS_math3_vec_line_01_6>>",
     },
     {
       id: "step7",
       position: 7,
       questionText:
-        "同じ垂線の足 H について、**$x$ 座標**を求めましょう。答えは既約分数で答えましょう。",
+        "点 A$(-1,\\ 4)$ を通り $\\vec{d} = (4,\\ 3)$ に平行な直線 $l$ に、点 B$(3,\\ 2)$ から垂線を下ろし、その足を H とします。\n\nH の **$x$ 座標**を求めましょう。答えは既約分数で答えましょう。",
       answer: 3 / 5,
       answerDisplay: "3/5",
       unit: "",
@@ -3374,16 +3554,18 @@ export const M3V_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 3 とまったく同じ手つきです。$l$ 上の点は $(-1 + 4t,\\ \\ 4 + 3t)$ で、$x$ 成分は $-1 + 4t$。前題で $t = \\dfrac{2}{5}$ でしたから\n\n$-1 + 4\\cdot\\dfrac{2}{5} = -1 + \\dfrac{8}{5} = \\dfrac{3}{5}$\n\nよって H の $x$ 座標は $\\dfrac{3}{5}$。同じように $y$ 成分は $4 + 3\\cdot\\dfrac{2}{5} = \\dfrac{26}{5}$ なので、H$\\left(\\dfrac{3}{5},\\ \\dfrac{26}{5}\\right)$ です。\n\n$t$ を出す仕事（垂直の式を解く）と、座標に直す仕事（$t$ を成分に入れる）は別物で、**$t$ を先に出しておけば座標はいつでも取り出せます**。中心の問いへの部分回答：**$t$ さえ決まれば、点は座標として手に入る**——直線上の点の「本名」は $t$ のほうだと言ってもよいくらいです。",
+          text: "step 3 とまったく同じ手つきです。$l$ 上の点は $(-1 + 4t,\\ \\ 4 + 3t)$ で、$x$ 成分は $-1 + 4t$。前題で $t = \\dfrac{2}{5}$ でしたから\n\n$-1 + 4\\cdot\\dfrac{2}{5} = -1 + \\dfrac{8}{5} = \\dfrac{3}{5}$\n\nよって H の $x$ 座標は $\\dfrac{3}{5}$。図では、A から横に $\\dfrac{8}{5}$（赤い横の矢印）進んだところです。同じように $y$ 成分は $4 + 3\\cdot\\dfrac{2}{5} = \\dfrac{26}{5}$ なので、H$\\left(\\dfrac{3}{5},\\ \\dfrac{26}{5}\\right)$ です。\n\n$t$ を出す仕事（垂直の式を解く）と、座標に直す仕事（$t$ を成分に入れる）は別物で、**$t$ を先に出しておけば座標はいつでも取り出せます**。中心の問いへの部分回答：**$t$ さえ決まれば、点は座標として手に入る**——直線上の点の「本名」は $t$ のほうだと言ってもよいくらいです。",
+          figure: "<<HGH_math3_vec_line_01_7>>",
         },
       ],
       formulaPreview: "x 成分は −1 + 4t。t = 2/5 を入れて −1 + 8/5 = 3/5",
+      figureMarker: "<<HGS_math3_vec_line_01_7>>",
     },
     {
       id: "step8",
       position: 8,
       questionText:
-        "点 B$(3,\\ 2)$ と直線 $l$ の距離は、線分 BH の長さです。\n\n$\\lvert\\overrightarrow{BH}\\rvert^{2}$ の値を求めましょう。",
+        "点 A$(-1,\\ 4)$ を通り $\\vec{d} = (4,\\ 3)$ に平行な直線 $l$ に、点 B$(3,\\ 2)$ から垂線を下ろし、その足を H とします。点 B と直線 $l$ の距離は、線分 BH の長さです。\n\n$\\lvert\\overrightarrow{BH}\\rvert^{2}$ の値を求めましょう。",
       answer: 16,
       unit: "",
       unknownLabel: "$\\lvert\\overrightarrow{BH}\\rvert^{2}$",
@@ -3400,16 +3582,18 @@ export const M3V_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 6 で $\\overrightarrow{BH} = (4t - 4,\\ \\ 3t + 2)$ と書いてありました。$t = \\dfrac{2}{5}$ を入れると\n\n$\\overrightarrow{BH} = \\left(\\dfrac{8}{5} - 4,\\ \\ \\dfrac{6}{5} + 2\\right) = \\left(-\\dfrac{12}{5},\\ \\ \\dfrac{16}{5}\\right)$\n\n大きさの $2$ 乗は成分の $2$ 乗の和なので\n\n$\\lvert\\overrightarrow{BH}\\rvert^{2} = \\dfrac{144}{25} + \\dfrac{256}{25} = \\dfrac{400}{25} = 16$\n\n**同じ値へ、もう $1$ 本の道**：step 4 で、この直線は $3x - 4y + 19 = 0$ とも書けると見ました。数Ⅱ で習った点と直線の距離の公式に B$(3,\\ 2)$ を入れると\n\n$\\dfrac{\\lvert 3\\cdot 3 - 4\\cdot 2 + 19\\rvert}{\\sqrt{3^{2} + (-4)^{2}}} = \\dfrac{20}{5} = 4$\n\n$2$ 乗すれば $16$——ベクトルで出した値とぴったり一致します。片方は垂線の足を実際に求めてから測る道、もう片方は足を求めずに距離だけを出す道。**同じ事実に $2$ 本の道が通じている**ので、たがいに確かめ算になります。中心の問いへの部分回答：**足の場所（$t$）が分かれば、へだたりも計算で出る**。大きさは $2$ 乗のまま扱うと、根号を作らずに済みます。",
+          text: "step 6 で $\\overrightarrow{BH} = (4t - 4,\\ \\ 3t + 2)$ と書いてありました。$t = \\dfrac{2}{5}$ を入れると\n\n$\\overrightarrow{BH} = \\left(\\dfrac{8}{5} - 4,\\ \\ \\dfrac{6}{5} + 2\\right) = \\left(-\\dfrac{12}{5},\\ \\ \\dfrac{16}{5}\\right)$\n\n図のように、横 $\\dfrac{12}{5}$・縦 $\\dfrac{16}{5}$ の直角三角形の斜辺（赤）が BH です。大きさの $2$ 乗は成分の $2$ 乗の和なので\n\n$\\lvert\\overrightarrow{BH}\\rvert^{2} = \\dfrac{144}{25} + \\dfrac{256}{25} = \\dfrac{400}{25} = 16$\n\n**同じ値へ、もう $1$ 本の道**：step 4 で、この直線は $3x - 4y + 19 = 0$ とも書けると見ました。数Ⅱ で習った点と直線の距離の公式に B$(3,\\ 2)$ を入れると\n\n$\\dfrac{\\lvert 3\\cdot 3 - 4\\cdot 2 + 19\\rvert}{\\sqrt{3^{2} + (-4)^{2}}} = \\dfrac{20}{5} = 4$\n\n$2$ 乗すれば $16$——ベクトルで出した値とぴったり一致します。片方は垂線の足を実際に求めてから測る道、もう片方は足を求めずに距離だけを出す道。**同じ事実に $2$ 本の道が通じている**ので、たがいに確かめ算になります。中心の問いへの部分回答：**足の場所（$t$）が分かれば、へだたりも計算で出る**。大きさは $2$ 乗のまま扱うと、根号を作らずに済みます。",
+          figure: "<<HGH_math3_vec_line_01_8>>",
         },
       ],
       formulaPreview: "BH = (−12/5, 16/5)。|BH|² = 144/25 + 256/25 = 400/25 = 16",
+      figureMarker: "<<HGS_math3_vec_line_01_8>>",
     },
     {
       id: "step9",
       position: 9,
       questionText:
-        "もう $1$ 本、直線を用意します。点 C$(-4,\\ 5)$ を通り $\\vec{f} = (3,\\ 1)$ に平行な直線を $m$ とし、$m$ 上の点 Q を、実数 $s$ を使って $\\overrightarrow{OQ} = \\overrightarrow{OC} + s\\vec{f}$ と表します。\n\n直線 $l$ と直線 $m$ は $1$ 点で交わります。その交点を $l$ のほうの式で表したときの、**$t$ の値**を求めましょう。答えは既約分数で答えましょう。",
+        "点 A$(-1,\\ 4)$ を通り $\\vec{d} = (4,\\ 3)$ に平行な直線 $l$ の上の点 P を、実数 $t$ を使って $\\overrightarrow{OP} = \\overrightarrow{OA} + t\\vec{d}$ と表します。\n\nもう $1$ 本、直線を用意します。点 C$(-4,\\ 5)$ を通り $\\vec{f} = (3,\\ 1)$ に平行な直線を $m$ とし、$m$ 上の点 Q を、実数 $s$ を使って $\\overrightarrow{OQ} = \\overrightarrow{OC} + s\\vec{f}$ と表します。\n\n直線 $l$ と直線 $m$ は $1$ 点で交わります。その交点を $l$ のほうの式で表したときの、**$t$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: 6 / 5,
       answerDisplay: "6/5",
       unit: "",
@@ -3427,10 +3611,12 @@ export const M3V_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$l$ 上の点は $(-1 + 4t,\\ \\ 4 + 3t)$、$m$ 上の点は $(-4 + 3s,\\ \\ 5 + s)$ と書けます。交点はどちらの書き方でも同じ点ですから、$x$ 座標どうし・$y$ 座標どうしが等しく\n\n$-1 + 4t = -4 + 3s$ …①　　$4 + 3t = 5 + s$ …②\n\n②から $s = 3t - 1$。①に入れて $-1 + 4t = -4 + 3(3t - 1) = 9t - 7$、$6 = 5t$、$t = \\dfrac{6}{5}$。\n\n（このとき $s = 3\\cdot\\dfrac{6}{5} - 1 = \\dfrac{13}{5}$ で、交点は $\\left(\\dfrac{19}{5},\\ \\dfrac{38}{5}\\right)$。$m$ の式に $s = \\dfrac{13}{5}$ を入れても同じ点になり、計算が合っていることが確かめられます。）\n\n**なぜ交点が $1$ つだと言えるのか**：$\\vec{d} = (4,\\ 3)$ と $\\vec{f} = (3,\\ 1)$ は平行ではありません（$\\vec{f} = k\\vec{d}$ となる実数 $k$ は無い）。方向が違う $2$ 直線は、ちょうど $1$ 点で交わります。中心の問いへの部分回答：**それぞれの直線が自分の文字（$t$ と $s$）を $1$ つずつ持ち、$2$ 本の式で $2$ つの文字が決まる**。図で交点を読み取らなくても、連立方程式が場所を教えてくれます。",
+          text: "$l$ 上の点は $(-1 + 4t,\\ \\ 4 + 3t)$、$m$ 上の点は $(-4 + 3s,\\ \\ 5 + s)$ と書けます。交点は、A から $\\vec{d}$ の $t$ 倍進んでも、C から $\\vec{f}$ の $s$ 倍進んでも着く同じ点（図の赤い $2$ 本の先）ですから、$x$ 座標どうし・$y$ 座標どうしが等しく\n\n$-1 + 4t = -4 + 3s$ …①　　$4 + 3t = 5 + s$ …②\n\n②から $s = 3t - 1$。①に入れて $-1 + 4t = -4 + 3(3t - 1) = 9t - 7$、$6 = 5t$、$t = \\dfrac{6}{5}$。\n\n（このとき $s = 3\\cdot\\dfrac{6}{5} - 1 = \\dfrac{13}{5}$ で、交点は $\\left(\\dfrac{19}{5},\\ \\dfrac{38}{5}\\right)$。$m$ の式に $s = \\dfrac{13}{5}$ を入れても同じ点になり、計算が合っていることが確かめられます。）\n\n**なぜ交点が $1$ つだと言えるのか**：$\\vec{d} = (4,\\ 3)$ と $\\vec{f} = (3,\\ 1)$ は平行ではありません（$\\vec{f} = k\\vec{d}$ となる実数 $k$ は無い）。方向が違う $2$ 直線は、ちょうど $1$ 点で交わります。中心の問いへの部分回答：**それぞれの直線が自分の文字（$t$ と $s$）を $1$ つずつ持ち、$2$ 本の式で $2$ つの文字が決まる**。図で交点を読み取らなくても、連立方程式が場所を教えてくれます。",
+          figure: "<<HGH_math3_vec_line_01_9>>",
         },
       ],
       formulaPreview: "−1 + 4t = −4 + 3s、4 + 3t = 5 + s。s = 3t − 1 を代入して −1 + 4t = 9t − 7、t = 6/5",
+      figureMarker: "<<HGS_math3_vec_line_01_9>>",
     },
     {
       id: "step10",
@@ -3454,11 +3640,14 @@ export const M3V_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 6 と同じように、まず $t$ の式で書きます。$\\overrightarrow{KP} = \\overrightarrow{OP} - \\overrightarrow{OK} = (-1 + 4t - 0,\\ \\ 4 + 3t + 4) = (4t - 1,\\ \\ 3t + 8)$。大きさの $2$ 乗は\n\n$\\lvert\\overrightarrow{KP}\\rvert^{2} = (4t - 1)^{2} + (3t + 8)^{2} = 16t^{2} - 8t + 1 + 9t^{2} + 48t + 64 = 25t^{2} + 40t + 65$\n\n$t$ の $2$ 次式で、$t^{2}$ の係数 $25$ が正なので下に凸。[平方完成] して $25\\left(t + \\dfrac{4}{5}\\right)^{2} + 49$。よって $t = -\\dfrac{4}{5}$ のとき最小で、最小値は $49$（つまり最短のへだたりは $7$）です。\n\n**同じ $t$ へ、もう $1$ 本の道**：K から $l$ に垂線を下ろした足を、step 6 と同じやり方で出してみます。$\\overrightarrow{KP}\\cdot\\vec{d} = (4t - 1)\\cdot 4 + (3t + 8)\\cdot 3 = 16t - 4 + 9t + 24 = 25t + 20 = 0$ から $t = -\\dfrac{4}{5}$——**$2$ 次関数の最小と、垂線の足が、同じ $t$ に着きました**。step 8 で使った点と直線の距離の公式でも $\\dfrac{\\lvert 3\\cdot 0 - 4\\cdot(-4) + 19\\rvert}{5} = \\dfrac{35}{5} = 7$ で、$2$ 乗すれば $49$。$3$ 本の道が $1$ 点に集まります。\n\n**なぜ一致するのか**：$\\lvert\\overrightarrow{KP}\\rvert^{2}$ を $t$ で展開すると、$t$ の $1$ 次の項の係数は $2\\,\\overrightarrow{KA}\\cdot\\vec{d}$、$2$ 次の項の係数は $\\lvert\\vec{d}\\rvert^{2}$ になります。この $2$ 次式の頂点を出す計算と、$\\overrightarrow{KP}\\cdot\\vec{d} = 0$ を解く計算は、**同じ $1$ 次方程式**なのです（微分で言えば、$2$ 乗した距離の $t$ についての変化率がちょうど $2\\,\\overrightarrow{KP}\\cdot\\vec{d}$）。「最短距離は垂線」という小学校以来の事実が、ここで式として証明されました。\n\n中心の問いへの答え：**直線を「始点 ＋ $t$ × 方向」で書いた瞬間、直線上の点は実数 $t$ ひとつで名前がつき、直線にまつわる問いはすべて $t$ の式になる**。垂直も、$2$ 直線の交わりも、最短も——形は違って見えても、たどり着くのは $t$ についての方程式 $1$ 本でした。",
+          text: "step 6 と同じように、まず $t$ の式で書きます。$\\overrightarrow{KP} = \\overrightarrow{OP} - \\overrightarrow{OK} = (-1 + 4t - 0,\\ \\ 4 + 3t + 4) = (4t - 1,\\ \\ 3t + 8)$。大きさの $2$ 乗は\n\n$\\lvert\\overrightarrow{KP}\\rvert^{2} = (4t - 1)^{2} + (3t + 8)^{2} = 16t^{2} - 8t + 1 + 9t^{2} + 48t + 64 = 25t^{2} + 40t + 65$\n\n$t$ の $2$ 次式で、$t^{2}$ の係数 $25$ が正なので下に凸。[平方完成] して $25\\left(t + \\dfrac{4}{5}\\right)^{2} + 49$。よって $t = -\\dfrac{4}{5}$ のとき最小で、最小値は $49$（つまり最短のへだたりは $7$）です。\n\n**同じ $t$ へ、もう $1$ 本の道**：K から $l$ に垂線を下ろした足を、step 6 と同じやり方で出してみます。図の赤い線 KP が $l$ に直角に当たるところです。$\\overrightarrow{KP}\\cdot\\vec{d} = (4t - 1)\\cdot 4 + (3t + 8)\\cdot 3 = 16t - 4 + 9t + 24 = 25t + 20 = 0$ から $t = -\\dfrac{4}{5}$——**$2$ 次関数の最小と、垂線の足が、同じ $t$ に着きました**。step 8 で使った点と直線の距離の公式でも $\\dfrac{\\lvert 3\\cdot 0 - 4\\cdot(-4) + 19\\rvert}{5} = \\dfrac{35}{5} = 7$ で、$2$ 乗すれば $49$。$3$ 本の道が $1$ 点に集まります。\n\n**なぜ一致するのか**：$\\lvert\\overrightarrow{KP}\\rvert^{2}$ を $t$ で展開すると、$t$ の $1$ 次の項の係数は $2\\,\\overrightarrow{KA}\\cdot\\vec{d}$、$2$ 次の項の係数は $\\lvert\\vec{d}\\rvert^{2}$ になります。この $2$ 次式の頂点を出す計算と、$\\overrightarrow{KP}\\cdot\\vec{d} = 0$ を解く計算は、**同じ $1$ 次方程式**なのです（微分で言えば、$2$ 乗した距離の $t$ についての変化率がちょうど $2\\,\\overrightarrow{KP}\\cdot\\vec{d}$）。「最短距離は垂線」という小学校以来の事実が、ここで式として証明されました。\n\n中心の問いへの答え：**直線を「始点 ＋ $t$ × 方向」で書いた瞬間、直線上の点は実数 $t$ ひとつで名前がつき、直線にまつわる問いはすべて $t$ の式になる**。垂直も、$2$ 直線の交わりも、最短も——形は違って見えても、たどり着くのは $t$ についての方程式 $1$ 本でした。",
+          figure: "<<HGH_math3_vec_line_01_10>>",
         },
       ],
       formulaPreview:
         "|KP|² = (4t − 1)² + (3t + 8)² = 25t² + 40t + 65 = 25(t + 4/5)² + 49。最小は t = −4/5（最小値 49）",
+      figureMarker: "<<HGS_math3_vec_line_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 直線は「**ここから**」と「**この向きに**」の $2$ つで決まる——始点ベクトルと方向ベクトルに実数 $t$ を $1$ つ添えるだけで、なぜ直線上の**すべての点**が書けてしまうのか？ そして「垂線の足」が、たった **$1$ 本の式**で決まるのはなぜ？
@@ -3546,6 +3735,7 @@ $\\overrightarrow{BH}$ の成分は $t$ の $1$ 次式なので、この内積�
  *  6 つの値がそろっていないと 1 行も書けない。 */
 export const M3V_SPACE_SERIES: LearnerSeries = {
   id: "math3_vec_space_01",
+  showComparedFigure: true,
   title: "空間ベクトル（基準が 3 本になるだけ）",
   subtitle:
     "数Ⅲ・C ベクトルより — 平面で手に入れた内分・重心・共線・内積が、基準を $1$ 本足すだけでそのまま空間で動く。四面体の内分点から、平面に下ろした垂線の足まで $10$ 問。",
@@ -3578,17 +3768,18 @@ export const M3V_SPACE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "平面で三角形の辺を分ける点を書いたときと、手つきはまったく同じです。M は線分 CD を $CM : MD = 3 : 7$ に分ける点なので、C から D の向きへ $\\overrightarrow{CD}$ の $\\dfrac{3}{10}$ だけ進んだ位置。A から寄り道してつなぐと\n\n$\\overrightarrow{AM} = \\overrightarrow{AC} + \\overrightarrow{CM} = \\vec{c} + \\dfrac{3}{10}(\\vec{d} - \\vec{c}) = \\dfrac{7}{10}\\vec{c} + \\dfrac{3}{10}\\vec{d}$\n\nよって $\\vec{c}$ の係数は $\\dfrac{7}{10}$（$\\vec{b}$ の係数は $0$ で、M の位置に B は関わりません）。\n\n**やってしまいがちな誤り**：比の $3$ をそのまま $\\vec{c}$ の係数にしてしまうこと。$CM : MD = 3 : 7$ のとき、**遠いほうの数が近いほうの点につきます**（C に $7$、D に $3$）。M は C 寄りなのだから C の係数のほうが大きいはずだ、と図で確かめられます。\n\n中心の問いへの最初の部分回答：**内分の公式は、平面でも空間でもまったく同じ**。変わったのは、基準の矢印が $\\vec{b}$、$\\vec{c}$、$\\vec{d}$ の $3$ 本になったことだけです。",
+          text: "平面で三角形の辺を分ける点を書いたときと、手つきはまったく同じです。図の赤い道のように、A から C を通って M へ寄り道します。CM は $\\overrightarrow{CD}$ の $\\dfrac{3}{10}$ なので\n\n$\\overrightarrow{AM} = \\overrightarrow{AC} + \\overrightarrow{CM} = \\vec{c} + \\dfrac{3}{10}(\\vec{d} - \\vec{c}) = \\dfrac{7}{10}\\vec{c} + \\dfrac{3}{10}\\vec{d}$\n\nよって $\\vec{c}$ の係数は $\\dfrac{7}{10}$（$\\vec{b}$ の係数は $0$ で、M の位置に B は関わりません）。\n\n**やってしまいがちな誤り**：比の $3$ をそのまま $\\vec{c}$ の係数にしてしまうこと。$CM : MD = 3 : 7$ のとき、**遠いほうの数が近いほうの点につきます**（C に $7$、D に $3$）。M は C 寄りなのだから C の係数のほうが大きいはずだ、と図で確かめられます。\n\n中心の問いへの最初の部分回答：**内分の公式は、平面でも空間でもまったく同じ**。変わったのは、基準の矢印が $\\vec{b}$、$\\vec{c}$、$\\vec{d}$ の $3$ 本になったことだけです。",
+          figure: "<<HGH_math3_vec_space_01_1>>",
         },
       ],
       formulaPreview: "AM = AC + CM = c + (3/10)(d − c) = (7/10)c + (3/10)d",
-      figureMarker: "<<M3V_HANDSIGN_3>>",
+      figureMarker: "<<HGS_math3_vec_space_01_1>>",
     },
     {
       id: "step2",
       position: 2,
       questionText:
-        "同じ四面体 ABCD で、辺 AB を $AK : KB = 5 : 3$ に内分する点を K、辺 BC を $BL : LC = 3 : 1$ に内分する点を L とします。M は前題と同じ点（辺 CD を $CM : MD = 3 : 7$ に内分）です。\n\n三角形 KLM の [重心] を G' とするとき、$\\overrightarrow{AG'}$ を $\\vec{b}$、$\\vec{c}$、$\\vec{d}$ で表したときの **$\\vec{c}$ の係数**を、既約分数で答えましょう。",
+        "図のように、四面体 ABCD の辺 AB を $AK : KB = 5 : 3$ に内分する点を K、辺 BC を $BL : LC = 3 : 1$ に内分する点を L、辺 CD を $CM : MD = 3 : 7$ に内分する点を M とします。また、$\\overrightarrow{AB} = \\vec{b}$、$\\overrightarrow{AC} = \\vec{c}$、$\\overrightarrow{AD} = \\vec{d}$ とおきます。\n\n三角形 KLM の [重心] を G' とするとき、$\\overrightarrow{AG'}$ を $\\vec{b}$、$\\vec{c}$、$\\vec{d}$ で表したときの **$\\vec{c}$ の係数**を、既約分数で答えましょう。",
       answer: 0.48333333333333334,
       answerDisplay: "29/60",
       unit: "",
@@ -3606,16 +3797,18 @@ export const M3V_SPACE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ寄り道で、$3$ 点をそれぞれ書きます。\n$\\overrightarrow{AK} = \\dfrac{5}{8}\\vec{b}$（AB を $5 : 3$）、$\\overrightarrow{AL} = \\vec{b} + \\dfrac{3}{4}(\\vec{c} - \\vec{b}) = \\dfrac{1}{4}\\vec{b} + \\dfrac{3}{4}\\vec{c}$（BC を $3 : 1$）、$\\overrightarrow{AM} = \\dfrac{7}{10}\\vec{c} + \\dfrac{3}{10}\\vec{d}$（$\\vec{c}$ の係数 $\\dfrac{7}{10}$ が前題の答えでした）。\n\n重心は $3$ つの平均なので $\\overrightarrow{AG'} = \\dfrac{\\overrightarrow{AK} + \\overrightarrow{AL} + \\overrightarrow{AM}}{3}$。$\\vec{c}$ の係数だけ集めると\n\n$\\dfrac{1}{3}\\left(\\dfrac{3}{4} + \\dfrac{7}{10}\\right) = \\dfrac{1}{3} \\times \\dfrac{29}{20} = \\dfrac{29}{60}$。\n\nついでに $\\vec{b}$ の係数は $\\dfrac{1}{3}\\left(\\dfrac{5}{8} + \\dfrac{1}{4}\\right) = \\dfrac{7}{24}$、$\\vec{d}$ の係数は $\\dfrac{1}{3} \\times \\dfrac{3}{10} = \\dfrac{1}{10}$。**$3$ つの係数はばらばら**です——これは次の問題で効いてきます。\n\n中心の問いへの部分回答：**重心の公式も、平面と空間で一文字も変わりません**。$3$ つの平均を取るだけ。増えたのは、平均を書き表すときに並ぶ基準の本数だけです。",
+          text: "前題と同じ寄り道で、図の三角形 KLM の $3$ つの頂点をそれぞれ書きます。\n$\\overrightarrow{AK} = \\dfrac{5}{8}\\vec{b}$（AB を $5 : 3$）、$\\overrightarrow{AL} = \\vec{b} + \\dfrac{3}{4}(\\vec{c} - \\vec{b}) = \\dfrac{1}{4}\\vec{b} + \\dfrac{3}{4}\\vec{c}$（BC を $3 : 1$）、$\\overrightarrow{AM} = \\dfrac{7}{10}\\vec{c} + \\dfrac{3}{10}\\vec{d}$（$\\vec{c}$ の係数 $\\dfrac{7}{10}$ が前題の答えでした）。\n\n重心は $3$ つの平均なので $\\overrightarrow{AG'} = \\dfrac{\\overrightarrow{AK} + \\overrightarrow{AL} + \\overrightarrow{AM}}{3}$。図の左上に赤で並べた $\\vec{c}$ の係数 $0$、$\\dfrac{3}{4}$、$\\dfrac{7}{10}$ を平均すると\n\n$\\dfrac{1}{3}\\left(\\dfrac{3}{4} + \\dfrac{7}{10}\\right) = \\dfrac{1}{3} \\times \\dfrac{29}{20} = \\dfrac{29}{60}$。\n\nついでに $\\vec{b}$ の係数は $\\dfrac{1}{3}\\left(\\dfrac{5}{8} + \\dfrac{1}{4}\\right) = \\dfrac{7}{24}$、$\\vec{d}$ の係数は $\\dfrac{1}{3} \\times \\dfrac{3}{10} = \\dfrac{1}{10}$。**$3$ つの係数はばらばら**です——これは次の問題で効いてきます。\n\n中心の問いへの部分回答：**重心の公式も、平面と空間で一文字も変わりません**。$3$ つの平均を取るだけ。増えたのは、平均を書き表すときに並ぶ基準の本数だけです。",
+          figure: "<<HGH_math3_vec_space_01_2>>",
         },
       ],
       formulaPreview: "AG' = (AK + AL + AM)/3、c の係数 = (3/4 + 7/10)/3 = (29/20)/3 = 29/60",
+      figureMarker: "<<HGS_math3_vec_space_01_2>>",
     },
     {
       id: "step3",
       position: 3,
       questionText:
-        "同じ四面体 ABCD で、$3$ 点の取り方だけを変えます。辺 AB を $AK : KB = 1 : 6$、辺 BC を $BL : LC = 3 : 4$、辺 CD を $CM : MD = 5 : 2$ に内分する点を、それぞれ K, L, M とします。三角形 KLM の重心を G'、三角形 BCD の重心を G とします。\n\nこの取り方だと、$3$ 点 A, G', G は同じ直線の上に並びます。$\\overrightarrow{AG'} = k\\,\\overrightarrow{AG}$ となる **$k$ の値**を、既約分数で答えましょう。",
+        "図のように、四面体 ABCD の辺 AB を $AK : KB = 1 : 6$、辺 BC を $BL : LC = 3 : 4$、辺 CD を $CM : MD = 5 : 2$ に内分する点を、それぞれ K, L, M とします。三角形 KLM の重心を G'、三角形 BCD の重心を G とします。\n\nこの取り方だと、$3$ 点 A, G', G は同じ直線の上に並びます。$\\overrightarrow{AG'} = k\\,\\overrightarrow{AG}$ となる **$k$ の値**を、既約分数で答えましょう。",
       answer: 0.7142857142857143,
       answerDisplay: "5/7",
       unit: "",
@@ -3633,16 +3826,18 @@ export const M3V_SPACE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題とまったく同じ手つきで $3$ 点を書きます。\n$\\overrightarrow{AK} = \\dfrac{1}{7}\\vec{b}$、$\\overrightarrow{AL} = \\dfrac{4}{7}\\vec{b} + \\dfrac{3}{7}\\vec{c}$、$\\overrightarrow{AM} = \\dfrac{2}{7}\\vec{c} + \\dfrac{5}{7}\\vec{d}$。\n\n重心を取ると\n$\\overrightarrow{AG'} = \\dfrac{1}{3}\\left\\{\\left(\\dfrac{1}{7} + \\dfrac{4}{7}\\right)\\vec{b} + \\left(\\dfrac{3}{7} + \\dfrac{2}{7}\\right)\\vec{c} + \\dfrac{5}{7}\\vec{d}\\right\\} = \\dfrac{5}{21}(\\vec{b} + \\vec{c} + \\vec{d})$。\n\n今度は $3$ つの係数が $\\dfrac{5}{21}$ でそろいました。一方 $\\overrightarrow{AG} = \\dfrac{1}{3}(\\vec{b} + \\vec{c} + \\vec{d})$ なので\n\n$\\overrightarrow{AG'} = \\dfrac{5}{7} \\times \\dfrac{1}{3}(\\vec{b} + \\vec{c} + \\vec{d}) = \\dfrac{5}{7}\\overrightarrow{AG}$、つまり $k = \\dfrac{5}{7}$。\n\n**同じ答えへのもう $1$ つの道**：$\\vec{b}$ の係数から出しても、$\\vec{c}$ からでも、$\\vec{d}$ からでも $\\dfrac{5}{7}$。$3$ つが一致したこと自体が「$\\overrightarrow{AG'}$ は $\\overrightarrow{AG}$ の実数倍」＝ A, G', G が同じ直線の上にある証拠です。前題の $3$ つ（$\\dfrac{7}{24}$、$\\dfrac{29}{60}$、$\\dfrac{1}{10}$）はそろっていなかったので、あちらでは並びませんでした。\n\n中心の問いへの部分回答：**平面で「同じ直線の上」を言うのに使った合言葉（$1$ 本の矢印の実数倍で書ける）が、空間でもそのまま合言葉になります**。確かめる係数が $2$ つから $3$ つに増えただけです。",
+          text: "前題とまったく同じ手つきで $3$ 点を書きます。\n$\\overrightarrow{AK} = \\dfrac{1}{7}\\vec{b}$、$\\overrightarrow{AL} = \\dfrac{4}{7}\\vec{b} + \\dfrac{3}{7}\\vec{c}$、$\\overrightarrow{AM} = \\dfrac{2}{7}\\vec{c} + \\dfrac{5}{7}\\vec{d}$。\n\n重心を取ると\n$\\overrightarrow{AG'} = \\dfrac{1}{3}\\left\\{\\left(\\dfrac{1}{7} + \\dfrac{4}{7}\\right)\\vec{b} + \\left(\\dfrac{3}{7} + \\dfrac{2}{7}\\right)\\vec{c} + \\dfrac{5}{7}\\vec{d}\\right\\} = \\dfrac{5}{21}(\\vec{b} + \\vec{c} + \\vec{d})$。\n\n今度は $3$ つの係数が $\\dfrac{5}{21}$ でそろいました。図の赤い矢印 $\\overrightarrow{AG'}$ が、$\\overrightarrow{AG}$ にぴったり重なるのはこのためです。一方 $\\overrightarrow{AG} = \\dfrac{1}{3}(\\vec{b} + \\vec{c} + \\vec{d})$ なので\n\n$\\overrightarrow{AG'} = \\dfrac{5}{7} \\times \\dfrac{1}{3}(\\vec{b} + \\vec{c} + \\vec{d}) = \\dfrac{5}{7}\\overrightarrow{AG}$、つまり $k = \\dfrac{5}{7}$。\n\n**同じ答えへのもう $1$ つの道**：$\\vec{b}$ の係数から出しても、$\\vec{c}$ からでも、$\\vec{d}$ からでも $\\dfrac{5}{7}$。$3$ つが一致したこと自体が「$\\overrightarrow{AG'}$ は $\\overrightarrow{AG}$ の実数倍」＝ A, G', G が同じ直線の上にある証拠です。前題の $3$ つ（$\\dfrac{7}{24}$、$\\dfrac{29}{60}$、$\\dfrac{1}{10}$）はそろっていなかったので、あちらでは並びませんでした。\n\n中心の問いへの部分回答：**平面で「同じ直線の上」を言うのに使った合言葉（$1$ 本の矢印の実数倍で書ける）が、空間でもそのまま合言葉になります**。確かめる係数が $2$ つから $3$ つに増えただけです。",
+          figure: "<<HGH_math3_vec_space_01_3>>",
         },
       ],
       formulaPreview: "AG' = (5/21)(b + c + d) = (5/7)·(1/3)(b + c + d) = (5/7)AG",
+      figureMarker: "<<HGS_math3_vec_space_01_3>>",
     },
     {
       id: "step4",
       position: 4,
       questionText:
-        "同じ四面体 ABCD で、こんどは点の取り方が分かっていません。辺 AB 上に点 K、辺 BC を $BL : LC = 4 : 1$ に内分する点 L、辺 CD 上に点 M をとり、三角形 KLM の重心を G' とします。三角形 BCD の重心は前題と同じ G です。\n\nこのとき $\\overrightarrow{AG'} = \\dfrac{9}{10}\\overrightarrow{AG}$ となりました。$\\dfrac{AK}{KB}$ の値を既約分数で答えましょう。",
+        "図のように、四面体 ABCD の辺 AB 上に点 K、辺 BC を $BL : LC = 4 : 1$ に内分する点 L、辺 CD 上に点 M をとり、三角形 KLM の重心を G' とします。また、三角形 BCD の重心を G とします。\n\nこのとき $\\overrightarrow{AG'} = \\dfrac{9}{10}\\overrightarrow{AG}$ となりました。$\\dfrac{AK}{KB}$ の値を既約分数で答えましょう。",
       answer: 2.3333333333333335,
       answerDisplay: "7/3",
       unit: "",
@@ -3660,10 +3855,12 @@ export const M3V_SPACE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "K の位置を比のまま置くより、$\\overrightarrow{AK} = \\beta\\,\\vec{b}$（$\\beta$ は $0$ と $1$ のあいだの数）と置いたほうが式が軽くなります。前題と同じように $3$ 点を書くと\n$\\overrightarrow{AK} = \\beta\\vec{b}$、$\\overrightarrow{AL} = \\dfrac{1}{5}\\vec{b} + \\dfrac{4}{5}\\vec{c}$（BC を $4 : 1$）、$\\overrightarrow{AM}$ は $\\vec{c}$ と $\\vec{d}$ だけでできています。\n\n右辺のほうは $\\overrightarrow{AG'} = \\dfrac{9}{10}\\overrightarrow{AG} = \\dfrac{9}{10} \\times \\dfrac{1}{3}(\\vec{b} + \\vec{c} + \\vec{d}) = \\dfrac{3}{10}(\\vec{b} + \\vec{c} + \\vec{d})$。\n\n$\\vec{b}$ の係数だけ見比べれば $1$ 本で決まります：\n$\\dfrac{1}{3}\\left(\\beta + \\dfrac{1}{5}\\right) = \\dfrac{3}{10}$ より $\\beta + \\dfrac{1}{5} = \\dfrac{9}{10}$、$\\beta = \\dfrac{7}{10}$。\n\nつまり $\\overrightarrow{AK} = \\dfrac{7}{10}\\vec{b}$ で $AK : KB = 7 : 3$、$\\dfrac{AK}{KB} = \\dfrac{7}{3}$。\n\n（M の位置も自動的に決まります。$\\vec{d}$ の係数を見比べると $CM : MD = 9 : 1$。そのとき $\\vec{c}$ の係数もちょうど $\\dfrac{1}{3}\\left(\\dfrac{4}{5} + \\dfrac{1}{10}\\right) = \\dfrac{3}{10}$ になっていて、$3$ 本とも辻褄が合います。）\n\n中心の問いへの部分回答：**「係数を見比べる」という平面での道具が、空間では $3$ 本ぶんの見比べになる**だけ。見比べる本数が $1$ つ増えても、解き方は変わりません。",
+          text: "図の赤い矢印を $\\overrightarrow{AK} = \\beta\\,\\vec{b}$（$\\beta$ は $0$ と $1$ のあいだの数）と置きます。比のまま置くより式が軽くなります。前題と同じように $3$ 点を書くと\n$\\overrightarrow{AK} = \\beta\\vec{b}$、$\\overrightarrow{AL} = \\dfrac{1}{5}\\vec{b} + \\dfrac{4}{5}\\vec{c}$（BC を $4 : 1$）、$\\overrightarrow{AM}$ は $\\vec{c}$ と $\\vec{d}$ だけでできています。\n\n右辺のほうは $\\overrightarrow{AG'} = \\dfrac{9}{10}\\overrightarrow{AG} = \\dfrac{9}{10} \\times \\dfrac{1}{3}(\\vec{b} + \\vec{c} + \\vec{d}) = \\dfrac{3}{10}(\\vec{b} + \\vec{c} + \\vec{d})$。\n\n$\\vec{b}$ の係数だけ見比べれば $1$ 本で決まります。図の左上に並べた K の $\\beta$、L の $\\dfrac{1}{5}$、M の $0$ の平均が $\\dfrac{3}{10}$ です：\n$\\dfrac{1}{3}\\left(\\beta + \\dfrac{1}{5}\\right) = \\dfrac{3}{10}$ より $\\beta + \\dfrac{1}{5} = \\dfrac{9}{10}$、$\\beta = \\dfrac{7}{10}$。\n\nつまり $\\overrightarrow{AK} = \\dfrac{7}{10}\\vec{b}$ で $AK : KB = 7 : 3$、$\\dfrac{AK}{KB} = \\dfrac{7}{3}$。\n\n（M の位置も自動的に決まります。$\\vec{d}$ の係数を見比べると $CM : MD = 9 : 1$。そのとき $\\vec{c}$ の係数もちょうど $\\dfrac{1}{3}\\left(\\dfrac{4}{5} + \\dfrac{1}{10}\\right) = \\dfrac{3}{10}$ になっていて、$3$ 本とも辻褄が合います。）\n\n中心の問いへの部分回答：**「係数を見比べる」という平面での道具が、空間では $3$ 本ぶんの見比べになる**だけ。見比べる本数が $1$ つ増えても、解き方は変わりません。",
+          figure: "<<HGH_math3_vec_space_01_4>>",
         },
       ],
       formulaPreview: "b の係数 (β + 1/5)/3 = 3/10 より β = 7/10、AK:KB = 7:3",
+      figureMarker: "<<HGS_math3_vec_space_01_4>>",
     },
     {
       id: "step5",
@@ -3686,16 +3883,19 @@ export const M3V_SPACE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "[内積] の定義は平面のときとまったく同じです：$\\vec{b} \\cdot \\vec{c} = \\lvert\\vec{b}\\rvert\\,\\lvert\\vec{c}\\rvert\\cos\\angle BOC$。ここでは $\\lvert\\vec{b}\\rvert = OB = 2$、$\\lvert\\vec{c}\\rvert = OC = 6$、$\\angle BOC = 120°$ なので\n\n$\\vec{b} \\cdot \\vec{c} = 2 \\times 6 \\times \\cos 120° = 12 \\times \\left(-\\dfrac{1}{2}\\right) = -6$。\n\n同じように $\\vec{a} \\cdot \\vec{b} = 3 \\times 2 \\times \\cos 120° = -3$、$\\vec{c} \\cdot \\vec{a} = 6 \\times 3 \\times \\cos 60° = 9$。長さのほうは $\\lvert\\vec{a}\\rvert = 3$、$\\lvert\\vec{b}\\rvert = 2$、$\\lvert\\vec{c}\\rvert = 6$。この **$6$ つの値**が、これから先の計量をぜんぶ支えます。\n\n**やってしまいがちな誤り $1$：正四面体だと思いこんで、内積を辺の長さの $2$ 乗にしてしまう**こと。たとえ $\\lvert\\vec{b}\\rvert = \\lvert\\vec{c}\\rvert$ であっても $\\vec{b} \\cdot \\vec{c}$ は $\\lvert\\vec{b}\\rvert^2$ にはなりません——あいだに $\\cos$ が必ず入るからです（$\\cos 0°$ のときだけ一致する、つまり $2$ 本が同じ向きのときだけ）。この四面体は辺の長さが $3$ 種類、なす角が $2$ 種類で、$6$ つの値は全部ばらばらです。\n\n**やってしまいがちな誤り $2$：$2$ 本でも足りると思うこと**。$\\vec{a}$ と $\\vec{b}$ だけでは、平面 OAB の上の点にしか届きません。C はその平面の外にあるので、$3$ 本目がどうしても要ります。\n\n中心の問いへの部分回答：**計量に要る値が $3$ つから $6$ つに増えるのは、基準 $2$ 本の組み合わせが $1$ 通りから $3$ 通りに増えるから**。長さが $3$ つ、内積が $3$ つ——それだけです。",
+          text: "[内積] の定義は平面のときとまったく同じです：$\\vec{b} \\cdot \\vec{c} = \\lvert\\vec{b}\\rvert\\,\\lvert\\vec{c}\\rvert\\cos\\angle BOC$。ここでは $\\lvert\\vec{b}\\rvert = OB = 2$、$\\lvert\\vec{c}\\rvert = OC = 6$、$\\angle BOC = 120°$ なので\n\n$\\vec{b} \\cdot \\vec{c} = 2 \\times 6 \\times \\cos 120° = 12 \\times \\left(-\\dfrac{1}{2}\\right) = -6$。\n\n図では、この計算が赤い影に見えます。$\\vec{b}$ を $\\vec{c}$ の向きに測ると $2 \\times \\cos 120° = -1$（反対向きに $1$）で、それに $\\vec{c}$ の長さ $6$ をかけて $-6$ です。\n\n同じように $\\vec{a} \\cdot \\vec{b} = 3 \\times 2 \\times \\cos 120° = -3$、$\\vec{c} \\cdot \\vec{a} = 6 \\times 3 \\times \\cos 60° = 9$。長さのほうは $\\lvert\\vec{a}\\rvert = 3$、$\\lvert\\vec{b}\\rvert = 2$、$\\lvert\\vec{c}\\rvert = 6$。この **$6$ つの値**が、これから先の計量をぜんぶ支えます。\n\n**やってしまいがちな誤り $1$：正四面体だと思いこんで、内積を辺の長さの $2$ 乗にしてしまう**こと。たとえ $\\lvert\\vec{b}\\rvert = \\lvert\\vec{c}\\rvert$ であっても $\\vec{b} \\cdot \\vec{c}$ は $\\lvert\\vec{b}\\rvert^2$ にはなりません——あいだに $\\cos$ が必ず入るからです（$\\cos 0°$ のときだけ一致する、つまり $2$ 本が同じ向きのときだけ）。この四面体は辺の長さが $3$ 種類、なす角が $2$ 種類で、$6$ つの値は全部ばらばらです。\n\n**やってしまいがちな誤り $2$：$2$ 本でも足りると思うこと**。$\\vec{a}$ と $\\vec{b}$ だけでは、平面 OAB の上の点にしか届きません。C はその平面の外にあるので、$3$ 本目がどうしても要ります。\n\n中心の問いへの部分回答：**計量に要る値が $3$ つから $6$ つに増えるのは、基準 $2$ 本の組み合わせが $1$ 通りから $3$ 通りに増えるから**。長さが $3$ つ、内積が $3$ つ——それだけです。",
+          figure: "<<HGH_math3_vec_space_01_5>>",
         },
       ],
       formulaPreview: "b・c = OB × OC × cos120° = 2 × 6 × (−1/2) = −6",
+      figureMarker: "<<HGS_math3_vec_space_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
       position: 6,
       questionText:
-        "同じ四面体 OABC（$6$ つの値は前題のとおり）で、辺 OA を $OP : PA = 7 : 3$ に内分する点を P、辺 BC を $BQ : QC = 3 : 7$ に内分する点を Q とします。\n\n$\\lvert\\overrightarrow{PQ}\\rvert^2$ の値を求めましょう。答えは既約分数で。",
+        "図のような四面体 OABC があります。$\\overrightarrow{OA} = \\vec{a}$、$\\overrightarrow{OB} = \\vec{b}$、$\\overrightarrow{OC} = \\vec{c}$ とおくと、$\\lvert\\vec{a}\\rvert = 3$、$\\lvert\\vec{b}\\rvert = 2$、$\\lvert\\vec{c}\\rvert = 6$、$\\vec{a} \\cdot \\vec{b} = -3$、$\\vec{b} \\cdot \\vec{c} = -6$、$\\vec{c} \\cdot \\vec{a} = 9$ です。\n\n辺 OA を $OP : PA = 7 : 3$ に内分する点を P、辺 BC を $BQ : QC = 3 : 7$ に内分する点を Q とします。\n\n$\\lvert\\overrightarrow{PQ}\\rvert^2$ の値を求めましょう。答えは既約分数で。",
       answer: 6.25,
       answerDisplay: "25/4",
       unit: "",
@@ -3713,17 +3913,18 @@ export const M3V_SPACE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず $\\overrightarrow{PQ}$ を基準の $3$ 本で書きます。$\\overrightarrow{OP} = \\dfrac{7}{10}\\vec{a}$、$\\overrightarrow{OQ} = \\dfrac{7\\vec{b} + 3\\vec{c}}{10}$（$BQ : QC = 3 : 7$ なので B に $7$、C に $3$）だから\n\n$\\overrightarrow{PQ} = \\overrightarrow{OQ} - \\overrightarrow{OP} = \\dfrac{1}{10}\\left(-7\\vec{a} + 7\\vec{b} + 3\\vec{c}\\right)$。\n\n長さは $2$ 乗して展開します（平面のときとまったく同じ手つきで、文字式のように）：\n\n$100\\,\\lvert\\overrightarrow{PQ}\\rvert^2 = 49\\lvert\\vec{a}\\rvert^2 + 49\\lvert\\vec{b}\\rvert^2 + 9\\lvert\\vec{c}\\rvert^2 - 98\\,\\vec{a} \\cdot \\vec{b} - 42\\,\\vec{c} \\cdot \\vec{a} + 42\\,\\vec{b} \\cdot \\vec{c}$\n\n$6$ つの値を入れると\n$49 \\times 9 + 49 \\times 4 + 9 \\times 36 - 98 \\times (-3) - 42 \\times 9 + 42 \\times (-6)$\n$= 441 + 196 + 324 + 294 - 378 - 252 = 625$。\n\nよって $\\lvert\\overrightarrow{PQ}\\rvert^2 = \\dfrac{625}{100} = \\dfrac{25}{4}$。\n\n**ここが折り返し**：平面では $\\lvert\\vec{a}\\rvert$、$\\lvert\\vec{b}\\rvert$、$\\vec{a} \\cdot \\vec{b}$ の $3$ つで長さが出ました。空間では $6$ つ。**展開して現れる項の種類が、ちょうどその $6$ つ**です。だから「$6$ つをそろえておく」だけで、四面体の中のどの $2$ 点の距離も計算で出せます。\n\n中心の問いへの部分回答：**図が描きにくい空間でも、$6$ つの値さえ持っていれば距離は式の展開で出ます**——ひらめきも補助線も要りません。",
+          text: "まず $\\overrightarrow{PQ}$ を基準の $3$ 本で書きます。図の赤い道のように、P から O へもどり、$\\vec{b}$ の向き、$\\vec{c}$ の向きと進めば Q に着きます。式では、$\\overrightarrow{OP} = \\dfrac{7}{10}\\vec{a}$、$\\overrightarrow{OQ} = \\dfrac{7\\vec{b} + 3\\vec{c}}{10}$（$BQ : QC = 3 : 7$ なので B に $7$、C に $3$）だから\n\n$\\overrightarrow{PQ} = \\overrightarrow{OQ} - \\overrightarrow{OP} = \\dfrac{1}{10}\\left(-7\\vec{a} + 7\\vec{b} + 3\\vec{c}\\right)$。\n\n長さは $2$ 乗して展開します（平面のときとまったく同じ手つきで、文字式のように）：\n\n$100\\,\\lvert\\overrightarrow{PQ}\\rvert^2 = 49\\lvert\\vec{a}\\rvert^2 + 49\\lvert\\vec{b}\\rvert^2 + 9\\lvert\\vec{c}\\rvert^2 - 98\\,\\vec{a} \\cdot \\vec{b} - 42\\,\\vec{c} \\cdot \\vec{a} + 42\\,\\vec{b} \\cdot \\vec{c}$\n\n$6$ つの値を入れると\n$49 \\times 9 + 49 \\times 4 + 9 \\times 36 - 98 \\times (-3) - 42 \\times 9 + 42 \\times (-6)$\n$= 441 + 196 + 324 + 294 - 378 - 252 = 625$。\n\nよって $\\lvert\\overrightarrow{PQ}\\rvert^2 = \\dfrac{625}{100} = \\dfrac{25}{4}$。\n\n**ここが折り返し**：平面では $\\lvert\\vec{a}\\rvert$、$\\lvert\\vec{b}\\rvert$、$\\vec{a} \\cdot \\vec{b}$ の $3$ つで長さが出ました。空間では $6$ つ。**展開して現れる項の種類が、ちょうどその $6$ つ**です。だから「$6$ つをそろえておく」だけで、四面体の中のどの $2$ 点の距離も計算で出せます。\n\n中心の問いへの部分回答：**図が描きにくい空間でも、$6$ つの値さえ持っていれば距離は式の展開で出ます**——ひらめきも補助線も要りません。",
+          figure: "<<HGH_math3_vec_space_01_6>>",
         },
       ],
       formulaPreview: "PQ = (−7a + 7b + 3c)/10、100|PQ|の2乗 = 441 + 196 + 324 + 294 − 378 − 252 = 625 より 25/4",
-      figureMarker: "<<M3V_SIX_VALUES>>",
+      figureMarker: "<<HGS_math3_vec_space_01_6>>",
     },
     {
       id: "step7",
       position: 7,
       questionText:
-        "同じ四面体・同じ P、Q について、$\\overrightarrow{PQ} \\cdot \\overrightarrow{BC}$ の値を求めましょう。答えは既約分数で。",
+        "図のような四面体 OABC があります。$\\overrightarrow{OA} = \\vec{a}$、$\\overrightarrow{OB} = \\vec{b}$、$\\overrightarrow{OC} = \\vec{c}$ とおくと、$\\lvert\\vec{a}\\rvert = 3$、$\\lvert\\vec{b}\\rvert = 2$、$\\lvert\\vec{c}\\rvert = 6$、$\\vec{a} \\cdot \\vec{b} = -3$、$\\vec{b} \\cdot \\vec{c} = -6$、$\\vec{c} \\cdot \\vec{a} = 9$ です。\n\n辺 OA を $OP : PA = 7 : 3$ に内分する点を P、辺 BC を $BQ : QC = 3 : 7$ に内分する点を Q とします。\n\n$\\overrightarrow{PQ} \\cdot \\overrightarrow{BC}$ の値を求めましょう。答えは既約分数で。",
       answer: -2.8,
       answerDisplay: "−14/5",
       unit: "",
@@ -3741,16 +3942,18 @@ export const M3V_SPACE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で $\\overrightarrow{PQ} = \\dfrac{1}{10}(-7\\vec{a} + 7\\vec{b} + 3\\vec{c})$ と書けていました。相手は $\\overrightarrow{BC} = \\vec{c} - \\vec{b}$（終点から始点を引くだけ。$\\vec{a}$ は顔を出しません）。あとは文字式のように展開して、$6$ つの値を入れます：\n\n$10\\,\\overrightarrow{PQ} \\cdot \\overrightarrow{BC} = (-7\\vec{a} + 7\\vec{b} + 3\\vec{c}) \\cdot (\\vec{c} - \\vec{b})$\n$= -7\\,\\vec{c} \\cdot \\vec{a} + 7\\,\\vec{a} \\cdot \\vec{b} + 7\\,\\vec{b} \\cdot \\vec{c} - 7\\lvert\\vec{b}\\rvert^2 + 3\\lvert\\vec{c}\\rvert^2 - 3\\,\\vec{b} \\cdot \\vec{c}$\n$= -7 \\times 9 + 7 \\times (-3) + 7 \\times (-6) - 7 \\times 4 + 3 \\times 36 - 3 \\times (-6)$\n$= -63 - 21 - 42 - 28 + 108 + 18 = -28$。\n\nよって $\\overrightarrow{PQ} \\cdot \\overrightarrow{BC} = \\dfrac{-28}{10} = -\\dfrac{14}{5}$。\n\n値が $0$ ではないので、**この位置の P では PQ と BC は垂直ではありません**。負なのは、$2$ 本を始点をそろえて測ったときのなす角が鈍角だということ。\n\n中心の問いへの部分回答：**内積の展開も、平面と空間でまったく同じ**。増えたのは、展開したあとに入れる値が $3$ つから $6$ つになったことだけです。",
+          text: "前題で $\\overrightarrow{PQ} = \\dfrac{1}{10}(-7\\vec{a} + 7\\vec{b} + 3\\vec{c})$ と書けていました。相手は $\\overrightarrow{BC} = \\vec{c} - \\vec{b}$（終点から始点を引くだけ。$\\vec{a}$ は顔を出しません）。あとは文字式のように展開して、$6$ つの値を入れます：\n\n$10\\,\\overrightarrow{PQ} \\cdot \\overrightarrow{BC} = (-7\\vec{a} + 7\\vec{b} + 3\\vec{c}) \\cdot (\\vec{c} - \\vec{b})$\n$= -7\\,\\vec{c} \\cdot \\vec{a} + 7\\,\\vec{a} \\cdot \\vec{b} + 7\\,\\vec{b} \\cdot \\vec{c} - 7\\lvert\\vec{b}\\rvert^2 + 3\\lvert\\vec{c}\\rvert^2 - 3\\,\\vec{b} \\cdot \\vec{c}$\n$= -7 \\times 9 + 7 \\times (-3) + 7 \\times (-6) - 7 \\times 4 + 3 \\times 36 - 3 \\times (-6)$\n$= -63 - 21 - 42 - 28 + 108 + 18 = -28$。\n\nよって $\\overrightarrow{PQ} \\cdot \\overrightarrow{BC} = \\dfrac{-28}{10} = -\\dfrac{14}{5}$。\n\n値が $0$ ではないので、**この位置の P では PQ と BC は垂直ではありません**。負なのは、$2$ 本を始点をそろえて測ったときのなす角が鈍角だということ。面 PBC を正面から見た図の、赤い角がそれです。直角（点線）から、すこしだけずれています。\n\n中心の問いへの部分回答：**内積の展開も、平面と空間でまったく同じ**。増えたのは、展開したあとに入れる値が $3$ つから $6$ つになったことだけです。",
+          figure: "<<HGH_math3_vec_space_01_7>>",
         },
       ],
       formulaPreview: "10 PQ・BC = −63 − 21 − 42 − 28 + 108 + 18 = −28 より PQ・BC = −14/5",
+      figureMarker: "<<HGS_math3_vec_space_01_7>>",
     },
     {
       id: "step8",
       position: 8,
       questionText:
-        "同じ四面体 OABC で、Q は前題と同じ点（辺 BC を $BQ : QC = 3 : 7$ に内分）のまま、P だけを辺 OA の上で動かします。\n\n$\\overrightarrow{PQ}$ と $\\overrightarrow{BC}$ が [垂直] になるのは、P が辺 OA をどんな比に分けるときでしょうか。$\\dfrac{OP}{PA}$ の値を既約分数で答えましょう。",
+        "図のような四面体 OABC があります。$\\overrightarrow{OA} = \\vec{a}$、$\\overrightarrow{OB} = \\vec{b}$、$\\overrightarrow{OC} = \\vec{c}$ とおくと、$\\lvert\\vec{a}\\rvert = 3$、$\\lvert\\vec{b}\\rvert = 2$、$\\lvert\\vec{c}\\rvert = 6$、$\\vec{a} \\cdot \\vec{b} = -3$、$\\vec{b} \\cdot \\vec{c} = -6$、$\\vec{c} \\cdot \\vec{a} = 9$ です。\n\n辺 BC を $BQ : QC = 3 : 7$ に内分する点を Q とし、点 P を辺 OA の上で動かします。\n\n$\\overrightarrow{PQ}$ と $\\overrightarrow{BC}$ が [垂直] になるのは、P が辺 OA をどんな比に分けるときでしょうか。$\\dfrac{OP}{PA}$ の値を既約分数で答えましょう。",
       answer: 0.875,
       answerDisplay: "7/8",
       unit: "",
@@ -3768,16 +3971,18 @@ export const M3V_SPACE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\overrightarrow{OP} = x\\,\\vec{a}$（$0 < x < 1$）と置きます。Q は前題のままなので $\\overrightarrow{OQ} = \\dfrac{7\\vec{b} + 3\\vec{c}}{10}$ で\n\n$\\overrightarrow{PQ} = -x\\,\\vec{a} + \\dfrac{7}{10}\\vec{b} + \\dfrac{3}{10}\\vec{c}$。\n\n前題とまったく同じ展開を、$x$ を文字のまま残して行います：\n$\\overrightarrow{PQ} \\cdot \\overrightarrow{BC} = -x\\left(\\vec{c} \\cdot \\vec{a} - \\vec{a} \\cdot \\vec{b}\\right) + \\dfrac{7}{10}\\left(\\vec{b} \\cdot \\vec{c} - \\lvert\\vec{b}\\rvert^2\\right) + \\dfrac{3}{10}\\left(\\lvert\\vec{c}\\rvert^2 - \\vec{b} \\cdot \\vec{c}\\right)$\n$= -x(9 + 3) + \\dfrac{7}{10}(-6 - 4) + \\dfrac{3}{10}(36 + 6) = -12x - 7 + \\dfrac{63}{5} = -12x + \\dfrac{28}{5}$。\n\n[垂直] は内積が $0$ ということなので $-12x + \\dfrac{28}{5} = 0$、$x = \\dfrac{7}{15}$。\n\nこのとき $OP : PA = \\dfrac{7}{15} : \\dfrac{8}{15} = 7 : 8$ なので $\\dfrac{OP}{PA} = \\dfrac{7}{8}$。\n\n**確かめ**：前題の $x = \\dfrac{7}{10}$ を入れると $-12 \\times \\dfrac{7}{10} + \\dfrac{28}{5} = -\\dfrac{42}{5} + \\dfrac{28}{5} = -\\dfrac{14}{5}$ で、前題の答えとちゃんと一致します。文字のまま解いた式は、前題を含んでいるのです。\n\n中心の問いへの部分回答：**「垂直である」という図形の言葉が、空間でも $1$ 次方程式 $1$ 本に化けます**。空間だからといって、式が何本も増えるわけではありません。",
+          text: "$\\overrightarrow{OP} = x\\,\\vec{a}$（$0 < x < 1$）と置きます。Q は前題のままなので $\\overrightarrow{OQ} = \\dfrac{7\\vec{b} + 3\\vec{c}}{10}$ で\n\n$\\overrightarrow{PQ} = -x\\,\\vec{a} + \\dfrac{7}{10}\\vec{b} + \\dfrac{3}{10}\\vec{c}$。\n\n前題とまったく同じ展開を、$x$ を文字のまま残して行います：\n$\\overrightarrow{PQ} \\cdot \\overrightarrow{BC} = -x\\left(\\vec{c} \\cdot \\vec{a} - \\vec{a} \\cdot \\vec{b}\\right) + \\dfrac{7}{10}\\left(\\vec{b} \\cdot \\vec{c} - \\lvert\\vec{b}\\rvert^2\\right) + \\dfrac{3}{10}\\left(\\lvert\\vec{c}\\rvert^2 - \\vec{b} \\cdot \\vec{c}\\right)$\n$= -x(9 + 3) + \\dfrac{7}{10}(-6 - 4) + \\dfrac{3}{10}(36 + 6) = -12x - 7 + \\dfrac{63}{5} = -12x + \\dfrac{28}{5}$。\n\n[垂直] は内積が $0$ ということなので $-12x + \\dfrac{28}{5} = 0$、$x = \\dfrac{7}{15}$。\n\nこのとき $OP : PA = \\dfrac{7}{15} : \\dfrac{8}{15} = 7 : 8$ なので $\\dfrac{OP}{PA} = \\dfrac{7}{8}$。図のように、この P から見たときだけ、赤い PQ が BC とちょうど直角になります。\n\n**確かめ**：前題の $x = \\dfrac{7}{10}$ を入れると $-12 \\times \\dfrac{7}{10} + \\dfrac{28}{5} = -\\dfrac{42}{5} + \\dfrac{28}{5} = -\\dfrac{14}{5}$ で、前題の答えとちゃんと一致します。文字のまま解いた式は、前題を含んでいるのです。\n\n中心の問いへの部分回答：**「垂直である」という図形の言葉が、空間でも $1$ 次方程式 $1$ 本に化けます**。空間だからといって、式が何本も増えるわけではありません。",
+          figure: "<<HGH_math3_vec_space_01_8>>",
         },
       ],
       formulaPreview: "PQ・BC = −12x + 28/5 = 0 より x = 7/15、OP:PA = 7:8",
+      figureMarker: "<<HGS_math3_vec_space_01_8>>",
     },
     {
       id: "step9",
       position: 9,
       questionText:
-        "同じ四面体 OABC で、P は辺 OA を $OP : PA = 7 : 3$ に内分する点、Q は辺 BC を $BQ : QC = 3 : 7$ に内分する点とします（$\\lvert\\overrightarrow{PQ}\\rvert^2$ を求めたときと同じ $2$ 点です）。\n\n三角形 OPQ の、頂点 P のところの角 $\\angle OPQ$ について、$\\cos\\angle OPQ$ の値を求めましょう。答えは既約分数で。",
+        "図のような四面体 OABC があります。$\\overrightarrow{OA} = \\vec{a}$、$\\overrightarrow{OB} = \\vec{b}$、$\\overrightarrow{OC} = \\vec{c}$ とおくと、$\\lvert\\vec{a}\\rvert = 3$、$\\lvert\\vec{b}\\rvert = 2$、$\\lvert\\vec{c}\\rvert = 6$、$\\vec{a} \\cdot \\vec{b} = -3$、$\\vec{b} \\cdot \\vec{c} = -6$、$\\vec{c} \\cdot \\vec{a} = 9$ です。\n\nP は辺 OA を $OP : PA = 7 : 3$ に内分する点、Q は辺 BC を $BQ : QC = 3 : 7$ に内分する点とします（$\\lvert\\overrightarrow{PQ}\\rvert^2$ を求めたときと同じ $2$ 点です）。\n\n三角形 OPQ の、頂点 P のところの角 $\\angle OPQ$ について、$\\cos\\angle OPQ$ の値を求めましょう。答えは既約分数で。",
       answer: 0.76,
       answerDisplay: "19/25",
       unit: "",
@@ -3795,16 +4000,18 @@ export const M3V_SPACE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "角をはさむ $2$ 本を、始点を P にそろえて書きます。\n$\\overrightarrow{PO} = -\\dfrac{7}{10}\\vec{a}$、$\\overrightarrow{PQ} = \\dfrac{1}{10}(-7\\vec{a} + 7\\vec{b} + 3\\vec{c})$。\n\n**内積（分子）**：\n$100\\,\\overrightarrow{PO} \\cdot \\overrightarrow{PQ} = -7\\,\\vec{a} \\cdot (-7\\vec{a} + 7\\vec{b} + 3\\vec{c}) = -7\\left(-7\\lvert\\vec{a}\\rvert^2 + 7\\,\\vec{a} \\cdot \\vec{b} + 3\\,\\vec{c} \\cdot \\vec{a}\\right)$\n$= -7\\left(-63 - 21 + 27\\right) = -7 \\times (-57) = 399$、つまり $\\overrightarrow{PO} \\cdot \\overrightarrow{PQ} = \\dfrac{399}{100}$。\n\n**長さ（分母）**：$\\lvert\\overrightarrow{PO}\\rvert = \\dfrac{7}{10}\\lvert\\vec{a}\\rvert = \\dfrac{21}{10}$。$\\lvert\\overrightarrow{PQ}\\rvert$ は、さきに求めた $\\lvert\\overrightarrow{PQ}\\rvert^2 = \\dfrac{25}{4}$ から $\\dfrac{5}{2}$。\n\n$\\cos\\angle OPQ = \\dfrac{399/100}{\\dfrac{21}{10} \\times \\dfrac{5}{2}} = \\dfrac{399/100}{21/4} = \\dfrac{399}{100} \\times \\dfrac{4}{21} = \\dfrac{19}{25}$。\n\n$2$ 乗の形で持っておいた長さが、ここでちょうど根号の外に出ました（$\\dfrac{25}{4}$ は $\\dfrac{5}{2}$ の $2$ 乗）。長さを $2$ 乗のまま運ぶのは、こういうときのためです。\n\n中心の問いへの部分回答：**長さ・内積・角の $3$ つは、空間でも同じ $6$ つの値から出ます**。新しい公式は $1$ つも要りませんでした。",
+          text: "図の右の三角形が、面 OPQ を正面から見た形です。角をはさむ $2$ 本を、始点を P にそろえて書きます。\n$\\overrightarrow{PO} = -\\dfrac{7}{10}\\vec{a}$、$\\overrightarrow{PQ} = \\dfrac{1}{10}(-7\\vec{a} + 7\\vec{b} + 3\\vec{c})$。\n\n**内積（分子）**：\n$100\\,\\overrightarrow{PO} \\cdot \\overrightarrow{PQ} = -7\\,\\vec{a} \\cdot (-7\\vec{a} + 7\\vec{b} + 3\\vec{c}) = -7\\left(-7\\lvert\\vec{a}\\rvert^2 + 7\\,\\vec{a} \\cdot \\vec{b} + 3\\,\\vec{c} \\cdot \\vec{a}\\right)$\n$= -7\\left(-63 - 21 + 27\\right) = -7 \\times (-57) = 399$、つまり $\\overrightarrow{PO} \\cdot \\overrightarrow{PQ} = \\dfrac{399}{100}$。\n\n**長さ（分母）**：$\\lvert\\overrightarrow{PO}\\rvert = \\dfrac{7}{10}\\lvert\\vec{a}\\rvert = \\dfrac{21}{10}$。$\\lvert\\overrightarrow{PQ}\\rvert$ は、さきに求めた $\\lvert\\overrightarrow{PQ}\\rvert^2 = \\dfrac{25}{4}$ から $\\dfrac{5}{2}$。\n\n$\\cos\\angle OPQ = \\dfrac{399/100}{\\dfrac{21}{10} \\times \\dfrac{5}{2}} = \\dfrac{399/100}{21/4} = \\dfrac{399}{100} \\times \\dfrac{4}{21} = \\dfrac{19}{25}$。\n\n図の赤い影は、$\\overrightarrow{PQ}$ を $\\overrightarrow{PO}$ の向きに測った長さ $\\dfrac{399}{100} \\div \\dfrac{21}{10} = \\dfrac{19}{10}$ です。$\\dfrac{19}{10} \\div \\dfrac{5}{2} = \\dfrac{19}{25}$ と、影 $\\div$ もとの長さでも同じ値になります。\n\n$2$ 乗の形で持っておいた長さが、ここでちょうど根号の外に出ました（$\\dfrac{25}{4}$ は $\\dfrac{5}{2}$ の $2$ 乗）。長さを $2$ 乗のまま運ぶのは、こういうときのためです。\n\n中心の問いへの部分回答：**長さ・内積・角の $3$ つは、空間でも同じ $6$ つの値から出ます**。新しい公式は $1$ つも要りませんでした。",
+          figure: "<<HGH_math3_vec_space_01_9>>",
         },
       ],
       formulaPreview: "PO・PQ = 399/100、|PO| = 21/10、|PQ| = 5/2 より cos∠OPQ = 19/25",
+      figureMarker: "<<HGS_math3_vec_space_01_9>>",
     },
     {
       id: "step10",
       position: 10,
       questionText:
-        "同じ四面体 OABC（$6$ つの値は同じ）で、平面 ABC の上に点 H をとったところ、$\\overrightarrow{OH} \\perp \\overrightarrow{BC}$ かつ $\\overrightarrow{OH} \\perp \\overrightarrow{AC}$ になりました。\n\n平面 ABC の上の点は、実数 $s$、$t$ を使って $\\overrightarrow{OH} = (1 - s - t)\\vec{a} + s\\,\\vec{b} + t\\,\\vec{c}$ の形に書けます。このときの **$s$ の値**を既約分数で答えましょう。",
+        "図のような四面体 OABC があります。$\\overrightarrow{OA} = \\vec{a}$、$\\overrightarrow{OB} = \\vec{b}$、$\\overrightarrow{OC} = \\vec{c}$ とおくと、$\\lvert\\vec{a}\\rvert = 3$、$\\lvert\\vec{b}\\rvert = 2$、$\\lvert\\vec{c}\\rvert = 6$、$\\vec{a} \\cdot \\vec{b} = -3$、$\\vec{b} \\cdot \\vec{c} = -6$、$\\vec{c} \\cdot \\vec{a} = 9$ です。\n\n平面 ABC の上に点 H をとったところ、$\\overrightarrow{OH} \\perp \\overrightarrow{BC}$ かつ $\\overrightarrow{OH} \\perp \\overrightarrow{AC}$ になりました。\n\n平面 ABC の上の点は、実数 $s$、$t$ を使って $\\overrightarrow{OH} = (1 - s - t)\\vec{a} + s\\,\\vec{b} + t\\,\\vec{c}$ の形に書けます。このときの **$s$ の値**を既約分数で答えましょう。",
       answer: 0.6428571428571429,
       answerDisplay: "9/14",
       unit: "",
@@ -3822,10 +4029,12 @@ export const M3V_SPACE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "H を作図で出すのは、空間では至難です——紙に四面体を描いても、平面 ABC に下ろした垂線の足がどこに落ちるかは目で追えません。けれど計算なら、平面のときと同じ手つきで届きます。\n\n$\\overrightarrow{OH} = (1 - s - t)\\vec{a} + s\\vec{b} + t\\vec{c}$ とおいて、$6$ つの値で $3$ つの内積を作ります：\n$\\overrightarrow{OH} \\cdot \\vec{a} = 9(1 - s - t) - 3s + 9t = 9 - 12s$\n$\\overrightarrow{OH} \\cdot \\vec{b} = -3(1 - s - t) + 4s - 6t = -3 + 7s - 3t$\n$\\overrightarrow{OH} \\cdot \\vec{c} = 9(1 - s - t) - 6s + 36t = 9 - 15s + 27t$\n\n$\\overrightarrow{OH} \\cdot \\overrightarrow{BC} = 0$ は $\\overrightarrow{OH} \\cdot \\vec{c} - \\overrightarrow{OH} \\cdot \\vec{b} = 0$ のこと、$\\overrightarrow{OH} \\cdot \\overrightarrow{AC} = 0$ は $\\overrightarrow{OH} \\cdot \\vec{c} - \\overrightarrow{OH} \\cdot \\vec{a} = 0$ のこと。整理すると\n\n・$12 - 22s + 30t = 0$\n・$-3s + 27t = 0$\n\n下の式から $s = 9t$。上に入れて $12 - 198t + 30t = 0$、$168t = 12$、$t = \\dfrac{1}{14}$。よって $s = \\dfrac{9}{14}$。\n\n（$t$ は同じ連立から一緒に落ちてくる相方なので、ここで見せておきます。$1 - s - t = \\dfrac{2}{7}$ で $3$ つとも正——H は三角形 ABC の内部にあります。ついでに $\\lvert\\overrightarrow{OH}\\rvert^2 = \\dfrac{9}{7}$ で、これがこの四面体の、底面 ABC から見た高さの $2$ 乗です。）\n\n**なぜ条件が $2$ 本で足りるのか**：$\\overrightarrow{OH}$ が $\\overrightarrow{BC}$ とも $\\overrightarrow{AC}$ とも垂直なら、平面 ABC の中のどの向きとも垂直になります（平面の中のどの矢印も、この $2$ 本の組み合わせで書けるから）。$2$ 本の条件が、$2$ つの文字をちょうど決めるのです。\n\n**この問題は、$6$ つの値がそろっていないと $1$ 行も書けません**。長さだけでも角だけでも足りず、$3$ つの長さと $3$ つの内積が全部要ります——空間の計量が「$6$ つ」でできていることが、ここでいちばんはっきりします。\n\n中心の問いへの答え：**平面が空間に変わっても、内分・重心・同じ直線の上・内積・垂直の道具は一文字も変わりません**。変わるのは、基準の矢印が $2$ 本から $3$ 本へ、計量の材料が $3$ つから $6$ つへ増えることだけ。見比べる係数が $1$ つ、立てる式が $1$ 本増える——それだけで、図に描けない点にまで計算が届きました。",
+          text: "図は、平面 ABC を床に見て、O から下ろした赤い矢印 OH をかいたものです。ただし、この H は計算で出した位置に打ってあります。作図で H を出すのは、空間では至難です——紙に四面体を描いても、垂線の足がどこに落ちるかは目で追えません。けれど計算なら、平面のときと同じ手つきで届きます。\n\n$\\overrightarrow{OH} = (1 - s - t)\\vec{a} + s\\vec{b} + t\\vec{c}$ とおいて、$6$ つの値で $3$ つの内積を作ります：\n$\\overrightarrow{OH} \\cdot \\vec{a} = 9(1 - s - t) - 3s + 9t = 9 - 12s$\n$\\overrightarrow{OH} \\cdot \\vec{b} = -3(1 - s - t) + 4s - 6t = -3 + 7s - 3t$\n$\\overrightarrow{OH} \\cdot \\vec{c} = 9(1 - s - t) - 6s + 36t = 9 - 15s + 27t$\n\n$\\overrightarrow{OH} \\cdot \\overrightarrow{BC} = 0$ は $\\overrightarrow{OH} \\cdot \\vec{c} - \\overrightarrow{OH} \\cdot \\vec{b} = 0$ のこと、$\\overrightarrow{OH} \\cdot \\overrightarrow{AC} = 0$ は $\\overrightarrow{OH} \\cdot \\vec{c} - \\overrightarrow{OH} \\cdot \\vec{a} = 0$ のこと。整理すると\n\n・$12 - 22s + 30t = 0$\n・$-3s + 27t = 0$\n\n下の式から $s = 9t$。上に入れて $12 - 198t + 30t = 0$、$168t = 12$、$t = \\dfrac{1}{14}$。よって $s = \\dfrac{9}{14}$。\n\n（$t$ は同じ連立から一緒に落ちてくる相方なので、ここで見せておきます。$1 - s - t = \\dfrac{2}{7}$ で $3$ つとも正——H は三角形 ABC の内部にあります。ついでに $\\lvert\\overrightarrow{OH}\\rvert^2 = \\dfrac{9}{7}$ で、これがこの四面体の、底面 ABC から見た高さの $2$ 乗です。）\n\n**なぜ条件が $2$ 本で足りるのか**：図の H のところに、赤い直角の印が $2$ つあります。$\\overrightarrow{OH}$ が $\\overrightarrow{BC}$ とも $\\overrightarrow{AC}$ とも垂直なら、平面 ABC の中のどの向きとも垂直になります（平面の中のどの矢印も、この $2$ 本の組み合わせで書けるから）。$2$ 本の条件が、$2$ つの文字をちょうど決めるのです。\n\n**この問題は、$6$ つの値がそろっていないと $1$ 行も書けません**。長さだけでも角だけでも足りず、$3$ つの長さと $3$ つの内積が全部要ります——空間の計量が「$6$ つ」でできていることが、ここでいちばんはっきりします。\n\n中心の問いへの答え：**平面が空間に変わっても、内分・重心・同じ直線の上・内積・垂直の道具は一文字も変わりません**。変わるのは、基準の矢印が $2$ 本から $3$ 本へ、計量の材料が $3$ つから $6$ つへ増えることだけ。見比べる係数が $1$ つ、立てる式が $1$ 本増える——それだけで、図に描けない点にまで計算が届きました。",
+          figure: "<<HGH_math3_vec_space_01_10>>",
         },
       ],
       formulaPreview: "12 − 22s + 30t = 0 と −3s + 27t = 0 より s = 9t、168t = 12、s = 9/14",
+      figureMarker: "<<HGS_math3_vec_space_01_10>>",
     },
   ],
   derivation: `**中心の問い** ｜ 平面が空間に変わっても、内分も重心も「同じ直線の上」も**一文字も変えずに**使えるのはなぜか？ 基準の矢印が「$3$ 本」でなければならないのは**なぜ**で、長さや角を出すのに要る値が $3$ つから **$6$ つ**に増えるのはなぜか？
@@ -3930,6 +4139,7 @@ $2$ つめ、**「その計算に要る値は、何種類か」**。$2$ 乗し�
  *  山場 step10 は直線 LM と平面 ABC の交点で、交点が線分の外（k が負）に出る。 */
 export const M3V_COPLANAR_SERIES: LearnerSeries = {
   id: "math3_vec_coplanar_01",
+  showComparedFigure: true,
   title: "共面条件（当たり前が、条件になる）",
   subtitle:
     "数Ⅲ・C ベクトルより — 平面の中では当たり前だった「$2$ 方向で書ける」が、空間では「その平面の上にいる」という条件になる。係数の和が $1$ を読む入口から、交点が線分の外へ飛び出す山場まで $10$ 問。",
@@ -3962,17 +4172,18 @@ export const M3V_COPLANAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "点 P が平面 ABC 上にあるとは、A を始点にして $\\overrightarrow{AP}=s\\overrightarrow{AB}+t\\overrightarrow{AC}$ と書ける実数 $s$、$t$ がとれるということです。これを O 始点に直すと\n\n$\\overrightarrow{OP}=\\overrightarrow{OA}+s(\\vec{b}-\\vec{a})+t(\\vec{c}-\\vec{a})=(1-s-t)\\vec{a}+s\\vec{b}+t\\vec{c}$\n\nとなり、$3$ つの係数を足すと $(1-s-t)+s+t=1$。つまり**平面 ABC 上の点は、係数の和が $1$**（[共面条件]）。\n\n次に $\\alpha$ と $\\beta$ を読みます。$OL:LA=1:7$ なので L は OA を $8$ 等分した $1$ つめ、$\\overrightarrow{OL}=\\dfrac{1}{8}\\vec{a}$ で $\\alpha=\\dfrac{1}{8}$。M は OB の中点なので $\\overrightarrow{OM}=\\dfrac{1}{2}\\vec{b}$ で $\\beta=\\dfrac{1}{2}$。よって\n\n$\\gamma=1-\\dfrac{1}{8}-\\dfrac{1}{2}=\\dfrac{8-1-4}{8}=\\dfrac{3}{8}$。\n\n中心の問いへの最初の部分回答：**「平面 ABC 上にある」という図形の言葉が、「係数の和が $1$」という数の言葉になった**。平面の中で暮らしていたら、どの点もこう書けたので言うまでもないことでした。空間では、それが条件になります。",
+          text: "点 P が平面 ABC 上にあるとは、図の赤い道のように、A から AB の向きに $s$ 倍、AC の向きに $t$ 倍と進めば届く（$\\overrightarrow{AP}=s\\overrightarrow{AB}+t\\overrightarrow{AC}$ と書ける）ということです。これを O 始点に直すと\n\n$\\overrightarrow{OP}=\\overrightarrow{OA}+s(\\vec{b}-\\vec{a})+t(\\vec{c}-\\vec{a})=(1-s-t)\\vec{a}+s\\vec{b}+t\\vec{c}$\n\nとなり、$3$ つの係数を足すと $(1-s-t)+s+t=1$。つまり**平面 ABC 上の点は、係数の和が $1$**（[共面条件]）。\n\n次に $\\alpha$ と $\\beta$ を読みます。$OL:LA=1:7$ なので L は OA を $8$ 等分した $1$ つめ、$\\overrightarrow{OL}=\\dfrac{1}{8}\\vec{a}$ で $\\alpha=\\dfrac{1}{8}$。M は OB の中点なので $\\overrightarrow{OM}=\\dfrac{1}{2}\\vec{b}$ で $\\beta=\\dfrac{1}{2}$。よって\n\n$\\gamma=1-\\dfrac{1}{8}-\\dfrac{1}{2}=\\dfrac{8-1-4}{8}=\\dfrac{3}{8}$。図の道で言えば、$s=\\dfrac{1}{2}$ が $\\beta$、$t=\\dfrac{3}{8}$ が $\\gamma$ です。\n\n中心の問いへの最初の部分回答：**「平面 ABC 上にある」という図形の言葉が、「係数の和が $1$」という数の言葉になった**。平面の中で暮らしていたら、どの点もこう書けたので言うまでもないことでした。空間では、それが条件になります。",
+          figure: "<<HGH_math3_vec_coplanar_01_1>>",
         },
       ],
       formulaPreview: "平面 ABC 上なら α+β+γ = 1。α = 1/8、β = 1/2 → γ = 1 − 1/8 − 1/2 = 3/8",
-      figureMarker: "<<M3V_COPLANAR>>",
+      figureMarker: "<<HGS_math3_vec_coplanar_01_1>>",
     },
     {
       id: "step2",
       position: 2,
       questionText:
-        "同じ四面体 OABC で、辺 OA を $OL:LA=1:7$ に内分する点を L、辺 OB の中点を M、辺 OC を $ON:NC=4:3$ に内分する点を N とします。\n\n点 P は**平面 LMN 上**にあり、$\\overrightarrow{OP}=p\\vec{a}+q\\vec{b}+r\\vec{c}$ と書けています。$p=\\dfrac{1}{16}$、$q=\\dfrac{1}{8}$ のとき、**$r$ の値**を求めましょう。答えは既約分数で答えましょう。",
+        "図のような四面体 OABC で、$\\overrightarrow{OA}=\\vec{a}$、$\\overrightarrow{OB}=\\vec{b}$、$\\overrightarrow{OC}=\\vec{c}$ とします。\n\n辺 OA を $OL:LA=1:7$ に内分する点を L、辺 OB の中点を M、辺 OC を $ON:NC=4:3$ に内分する点を N とします。\n\n点 P は**平面 LMN 上**にあり、$\\overrightarrow{OP}=p\\vec{a}+q\\vec{b}+r\\vec{c}$ と書けています。$p=\\dfrac{1}{16}$、$q=\\dfrac{1}{8}$ のとき、**$r$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: 0.14285714285714285,
       answerDisplay: "1/7",
       unit: "",
@@ -3990,10 +4201,12 @@ export const M3V_COPLANAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題とまったく同じ道を、基準の $3$ 点を L, M, N に取り替えて歩きます。P が平面 LMN 上にあるとは、$x+y+z=1$ となる実数で\n\n$\\overrightarrow{OP}=x\\overrightarrow{OL}+y\\overrightarrow{OM}+z\\overrightarrow{ON}$\n\nと書けること。ここで $\\overrightarrow{OL}=\\dfrac{1}{8}\\vec{a}$、$\\overrightarrow{OM}=\\dfrac{1}{2}\\vec{b}$、$\\overrightarrow{ON}=\\dfrac{4}{7}\\vec{c}$ なので、$\\vec{a}$、$\\vec{b}$、$\\vec{c}$ の係数を見比べて $p=\\dfrac{x}{8}$、$q=\\dfrac{y}{2}$、$r=\\dfrac{4z}{7}$、すなわち $x=8p$、$y=2q$、$z=\\dfrac{7}{4}r$。これを $x+y+z=1$ に入れて\n\n$8p+2q+\\dfrac{7}{4}r=1$、$\\ \\dfrac{1}{2}+\\dfrac{1}{4}+\\dfrac{7}{4}r=1$、$\\ \\dfrac{7}{4}r=\\dfrac{1}{4}$、$\\ r=\\dfrac{1}{7}$。\n\nためしに $p+q+r=\\dfrac{1}{16}+\\dfrac{1}{8}+\\dfrac{1}{7}$ を計算すると $1$ にはなりません。**「係数の和が $1$」が使えるのは、平面を決める $3$ 点そのものを基準に取ったとき**です。中心の問いへの部分回答：合言葉は形を変えずに引っ越せる——ただし「誰を基準にしているか」を取り違えないこと。",
+          text: "前題とまったく同じ道を、基準の $3$ 点を L, M, N に取り替えて歩きます。図の赤い道は、平面 LMN の中を L から進んで P に着く道です。P が平面 LMN 上にあるとは、$x+y+z=1$ となる実数で\n\n$\\overrightarrow{OP}=x\\overrightarrow{OL}+y\\overrightarrow{OM}+z\\overrightarrow{ON}$\n\nと書けること。ここで $\\overrightarrow{OL}=\\dfrac{1}{8}\\vec{a}$、$\\overrightarrow{OM}=\\dfrac{1}{2}\\vec{b}$、$\\overrightarrow{ON}=\\dfrac{4}{7}\\vec{c}$ なので、$\\vec{a}$、$\\vec{b}$、$\\vec{c}$ の係数を見比べて $p=\\dfrac{x}{8}$、$q=\\dfrac{y}{2}$、$r=\\dfrac{4z}{7}$、すなわち $x=8p$、$y=2q$、$z=\\dfrac{7}{4}r$。これを $x+y+z=1$ に入れて\n\n$8p+2q+\\dfrac{7}{4}r=1$、$\\ \\dfrac{1}{2}+\\dfrac{1}{4}+\\dfrac{7}{4}r=1$、$\\ \\dfrac{7}{4}r=\\dfrac{1}{4}$、$\\ r=\\dfrac{1}{7}$。\n\nこのとき $z=\\dfrac{7}{4}\\cdot\\dfrac{1}{7}=\\dfrac{1}{4}$ で、$x$、$y$、$z$ は $\\dfrac{1}{2}$、$\\dfrac{1}{4}$、$\\dfrac{1}{4}$。たしかに和が $1$ です。\n\nためしに $p+q+r=\\dfrac{1}{16}+\\dfrac{1}{8}+\\dfrac{1}{7}$ を計算すると $1$ にはなりません。**「係数の和が $1$」が使えるのは、平面を決める $3$ 点そのものを基準に取ったとき**です。中心の問いへの部分回答：合言葉は形を変えずに引っ越せる——ただし「誰を基準にしているか」を取り違えないこと。",
+          figure: "<<HGH_math3_vec_coplanar_01_2>>",
         },
       ],
       formulaPreview: "x = 8p、y = 2q、z = (7/4)r、x+y+z = 1 → 1/2 + 1/4 + (7/4)r = 1 → r = 1/7",
+      figureMarker: "<<HGS_math3_vec_coplanar_01_2>>",
     },
     {
       id: "step3",
@@ -4017,10 +4230,13 @@ export const M3V_COPLANAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "重心の公式から $\\overrightarrow{OG}=\\dfrac{1}{3}(\\vec{a}+\\vec{b}+\\vec{c})$ なので\n\n$\\overrightarrow{OK}=k\\overrightarrow{OG}=\\dfrac{k}{3}\\vec{a}+\\dfrac{k}{3}\\vec{b}+\\dfrac{k}{3}\\vec{c}$。\n\nこれが平面 LMN 上にある条件を、前題の形で書きます。$\\overrightarrow{OL}=\\dfrac{4}{7}\\vec{a}$、$\\overrightarrow{OM}=\\dfrac{1}{2}\\vec{b}$、$\\overrightarrow{ON}=\\dfrac{4}{7}\\vec{c}$ だったので、前題の $8p+2q+\\dfrac{7}{4}r=1$ にあたる式は\n\n$\\dfrac{7}{4}\\cdot\\dfrac{k}{3}+2\\cdot\\dfrac{k}{3}+\\dfrac{7}{4}\\cdot\\dfrac{k}{3}=1$、$\\ \\dfrac{k}{3}\\left(\\dfrac{7}{4}+2+\\dfrac{7}{4}\\right)=1$、$\\ \\dfrac{k}{3}\\cdot\\dfrac{11}{2}=1$、$\\ k=\\dfrac{6}{11}$。\n\n**同じ答えに、別の道からも着きます**。K が平面 LMN 上にあることを $\\overrightarrow{OK}=(1-s-t)\\overrightarrow{OL}+s\\overrightarrow{OM}+t\\overrightarrow{ON}$ と書いて、$\\vec{a}$、$\\vec{b}$、$\\vec{c}$ の係数を $1$ つずつ見比べると $\\dfrac{4}{7}(1-s-t)=\\dfrac{k}{3}$、$\\dfrac{s}{2}=\\dfrac{k}{3}$、$\\dfrac{4t}{7}=\\dfrac{k}{3}$ の $3$ 本。ここから $s=\\dfrac{2k}{3}$、$t=\\dfrac{7k}{12}$ を第 $1$ 式に入れても $k=\\dfrac{6}{11}$ が出ます。中心の問いへの部分回答：**共線条件（直線の上）と共面条件（平面の上）を同時に立てると、位置が $1$ 点に決まる**。",
+          text: "図の赤い矢印 OK は、O から G へ向かう直線の上にあり、先がちょうど赤い平面 LMN に届いています。重心の公式から $\\overrightarrow{OG}=\\dfrac{1}{3}(\\vec{a}+\\vec{b}+\\vec{c})$ なので\n\n$\\overrightarrow{OK}=k\\overrightarrow{OG}=\\dfrac{k}{3}\\vec{a}+\\dfrac{k}{3}\\vec{b}+\\dfrac{k}{3}\\vec{c}$。\n\nこれが平面 LMN 上にある条件を、前題の形で書きます。$\\overrightarrow{OL}=\\dfrac{4}{7}\\vec{a}$、$\\overrightarrow{OM}=\\dfrac{1}{2}\\vec{b}$、$\\overrightarrow{ON}=\\dfrac{4}{7}\\vec{c}$ だったので、前題の $8p+2q+\\dfrac{7}{4}r=1$ にあたる式は\n\n$\\dfrac{7}{4}\\cdot\\dfrac{k}{3}+2\\cdot\\dfrac{k}{3}+\\dfrac{7}{4}\\cdot\\dfrac{k}{3}=1$、$\\ \\dfrac{k}{3}\\left(\\dfrac{7}{4}+2+\\dfrac{7}{4}\\right)=1$、$\\ \\dfrac{k}{3}\\cdot\\dfrac{11}{2}=1$、$\\ k=\\dfrac{6}{11}$。\n\n**同じ答えに、別の道からも着きます**。K が平面 LMN 上にあることを $\\overrightarrow{OK}=(1-s-t)\\overrightarrow{OL}+s\\overrightarrow{OM}+t\\overrightarrow{ON}$ と書いて、$\\vec{a}$、$\\vec{b}$、$\\vec{c}$ の係数を $1$ つずつ見比べると $\\dfrac{4}{7}(1-s-t)=\\dfrac{k}{3}$、$\\dfrac{s}{2}=\\dfrac{k}{3}$、$\\dfrac{4t}{7}=\\dfrac{k}{3}$ の $3$ 本。ここから $s=\\dfrac{2k}{3}$、$t=\\dfrac{7k}{12}$ を第 $1$ 式に入れても $k=\\dfrac{6}{11}$ が出ます。中心の問いへの部分回答：**共線条件（直線の上）と共面条件（平面の上）を同時に立てると、位置が $1$ 点に決まる**。",
+          figure: "<<HGH_math3_vec_coplanar_01_3>>",
         },
       ],
       formulaPreview: "OK = (k/3)(a+b+c)、(7/4 + 2 + 7/4)(k/3) = 1 → (11/2)(k/3) = 1 → k = 6/11",
+      figureMarker: "<<HGS_math3_vec_coplanar_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -4044,16 +4260,19 @@ export const M3V_COPLANAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "L の位置を $\\overrightarrow{OL}=l\\vec{a}$（$0<l<1$）と置きます。前題の式は、L の位置だけを文字にすると\n\n$\\dfrac{1}{l}\\cdot\\dfrac{k}{3}+2\\cdot\\dfrac{k}{3}+\\dfrac{7}{4}\\cdot\\dfrac{k}{3}=1$、すなわち $\\dfrac{1}{l}+2+\\dfrac{7}{4}=\\dfrac{3}{k}$。\n\n（前題は $l=\\dfrac{4}{7}$、つまり $\\dfrac{1}{l}=\\dfrac{7}{4}$ の場合でした。）$k=\\dfrac{3}{7}$ を入れると $\\dfrac{3}{k}=7$ なので\n\n$\\dfrac{1}{l}=7-2-\\dfrac{7}{4}=\\dfrac{13}{4}$、$\\ l=\\dfrac{4}{13}$。\n\n$\\overrightarrow{OL}=\\dfrac{4}{13}\\vec{a}$ とは、OA を $13$ 等分して O 側から $4$ つめということ。したがって $OL:LA=4:(13-4)=4:9$ で、$\\dfrac{OL}{LA}=\\dfrac{4}{9}$。\n\n中心の問いへの部分回答：**条件は、どちら向きにも読める**。「この位置なら交点はここ」も、「交点をここにしたいなら位置はここ」も、同じ $1$ 本の式です。",
+          text: "M と N、そして先に決まった K の $3$ 点で、平面は決まります。その平面が辺 OA と出会う所が L です。図の赤い矢印を $\\overrightarrow{OL}=l\\vec{a}$（$0<l<1$）と置きます。前題の式は、L の位置だけを文字にすると\n\n$\\dfrac{1}{l}\\cdot\\dfrac{k}{3}+2\\cdot\\dfrac{k}{3}+\\dfrac{7}{4}\\cdot\\dfrac{k}{3}=1$、すなわち $\\dfrac{1}{l}+2+\\dfrac{7}{4}=\\dfrac{3}{k}$。\n\n（前題は $l=\\dfrac{4}{7}$、つまり $\\dfrac{1}{l}=\\dfrac{7}{4}$ の場合でした。）$k=\\dfrac{3}{7}$ を入れると $\\dfrac{3}{k}=7$ なので\n\n$\\dfrac{1}{l}=7-2-\\dfrac{7}{4}=\\dfrac{13}{4}$、$\\ l=\\dfrac{4}{13}$。\n\n$\\overrightarrow{OL}=\\dfrac{4}{13}\\vec{a}$ とは、OA を $13$ 等分して O 側から $4$ つめということ。したがって $OL:LA=4:(13-4)=4:9$ で、$\\dfrac{OL}{LA}=\\dfrac{4}{9}$。\n\n中心の問いへの部分回答：**条件は、どちら向きにも読める**。「この位置なら交点はここ」も、「交点をここにしたいなら位置はここ」も、同じ $1$ 本の式です。",
+          figure: "<<HGH_math3_vec_coplanar_01_4>>",
         },
       ],
       formulaPreview: "1/l + 2 + 7/4 = 3/k。k = 3/7 のとき 1/l = 7 − 2 − 7/4 = 13/4 → OL = (4/13)OA → OL:LA = 4:9",
+      figureMarker: "<<HGS_math3_vec_coplanar_01_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
       position: 5,
       questionText:
-        "四面体 OABC で、辺 OA を $OL:LA=4:3$ に内分する点を L、辺 OB の中点を M、辺 OC を $ON:NC=1:7$ に内分する点を N、三角形 ABC の重心を G とします。\n\n直線 LG と平面 AMN の交点を K とするとき、$\\overrightarrow{OK}=\\alpha\\vec{a}+\\beta\\vec{b}+\\gamma\\vec{c}$ の **$\\alpha$ の値**を求めましょう。答えは既約分数で答えましょう。",
+        "四面体 OABC で、$\\overrightarrow{OA}=\\vec{a}$、$\\overrightarrow{OB}=\\vec{b}$、$\\overrightarrow{OC}=\\vec{c}$ とします。辺 OA を $OL:LA=4:3$ に内分する点を L、辺 OB の中点を M、辺 OC を $ON:NC=1:7$ に内分する点を N、三角形 ABC の重心を G とします。\n\n直線 LG と平面 AMN の交点を K とするとき、$\\overrightarrow{OK}=\\alpha\\vec{a}+\\beta\\vec{b}+\\gamma\\vec{c}$ の **$\\alpha$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: 0.5384615384615384,
       answerDisplay: "7/13",
       unit: "",
@@ -4071,18 +4290,19 @@ export const M3V_COPLANAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "K を $2$ 通りに書きます。$\\overrightarrow{OL}=\\dfrac{4}{7}\\vec{a}$、$\\overrightarrow{OM}=\\dfrac{1}{2}\\vec{b}$、$\\overrightarrow{ON}=\\dfrac{1}{8}\\vec{c}$、$\\overrightarrow{OG}=\\dfrac{1}{3}(\\vec{a}+\\vec{b}+\\vec{c})$ です。\n\n①K は直線 LG 上（共線条件・文字 $k$）：\n$\\overrightarrow{OK}=(1-k)\\overrightarrow{OL}+k\\overrightarrow{OG}=\\left(\\dfrac{4}{7}(1-k)+\\dfrac{k}{3}\\right)\\vec{a}+\\dfrac{k}{3}\\vec{b}+\\dfrac{k}{3}\\vec{c}$\n\n②K は平面 AMN 上（共面条件・文字 $s$、$t$）：\n$\\overrightarrow{OK}=(1-s-t)\\overrightarrow{OA}+s\\overrightarrow{OM}+t\\overrightarrow{ON}=(1-s-t)\\vec{a}+\\dfrac{s}{2}\\vec{b}+\\dfrac{t}{8}\\vec{c}$\n\n$\\vec{a}$、$\\vec{b}$、$\\vec{c}$ は $1$ 次独立なので、書き表し方はただ $1$ 通り。だから①②の係数どうしが等しく、式が $3$ 本立ちます。$\\vec{b}$ から $\\dfrac{s}{2}=\\dfrac{k}{3}$ より $s=\\dfrac{2k}{3}$、$\\vec{c}$ から $\\dfrac{t}{8}=\\dfrac{k}{3}$ より $t=\\dfrac{8k}{3}$。これを $\\vec{a}$ の式へ：\n\n$\\dfrac{4}{7}(1-k)+\\dfrac{k}{3}=1-\\dfrac{2k}{3}-\\dfrac{8k}{3}=1-\\dfrac{10k}{3}$\n\n$\\dfrac{4}{7}+k\\left(-\\dfrac{4}{7}+\\dfrac{1}{3}+\\dfrac{10}{3}\\right)=1$、$\\ k\\cdot\\dfrac{65}{21}=\\dfrac{3}{7}$、$\\ k=\\dfrac{9}{65}$。\n\nあとは①に戻して $\\vec{a}$ の係数を計算します。$1-k=\\dfrac{56}{65}$ なので $\\dfrac{4}{7}\\cdot\\dfrac{56}{65}=\\dfrac{32}{65}$、また $\\dfrac{k}{3}=\\dfrac{3}{65}$。足して\n\n$\\alpha=\\dfrac{32}{65}+\\dfrac{3}{65}=\\dfrac{35}{65}=\\dfrac{7}{13}$。\n\nついでに見えてしまうことも書いておきます。$k=\\dfrac{9}{65}$ とは $LK:KG=9:56$ ということ。また $\\vec{b}$ と $\\vec{c}$ の係数はどちらも $\\dfrac{k}{3}=\\dfrac{3}{65}$ です。\n\n中心の問いへの部分回答：**空間で交点を出す道は、図の中には無い**。ここは図を描いても位置がつかめないところで、「共線条件で $1$ 文字・共面条件で $2$ 文字・$1$ 次独立で $3$ 本の式」という計算だけが交点まで連れて行ってくれます。",
+          text: "図の赤い道は $2$ 本あります。L から G へまっすぐ進む道と、A から平面 AMN の中を折れて進む道です。どちらも同じ K に着くので、K を $2$ 通りに書きます。$\\overrightarrow{OL}=\\dfrac{4}{7}\\vec{a}$、$\\overrightarrow{OM}=\\dfrac{1}{2}\\vec{b}$、$\\overrightarrow{ON}=\\dfrac{1}{8}\\vec{c}$、$\\overrightarrow{OG}=\\dfrac{1}{3}(\\vec{a}+\\vec{b}+\\vec{c})$ です。\n\n①K は直線 LG 上（共線条件・文字 $k$）：\n$\\overrightarrow{OK}=(1-k)\\overrightarrow{OL}+k\\overrightarrow{OG}=\\left(\\dfrac{4}{7}(1-k)+\\dfrac{k}{3}\\right)\\vec{a}+\\dfrac{k}{3}\\vec{b}+\\dfrac{k}{3}\\vec{c}$\n\n②K は平面 AMN 上（共面条件・文字 $s$、$t$）：\n$\\overrightarrow{OK}=(1-s-t)\\overrightarrow{OA}+s\\overrightarrow{OM}+t\\overrightarrow{ON}=(1-s-t)\\vec{a}+\\dfrac{s}{2}\\vec{b}+\\dfrac{t}{8}\\vec{c}$\n\n$\\vec{a}$、$\\vec{b}$、$\\vec{c}$ は $1$ 次独立なので、書き表し方はただ $1$ 通り。だから①②の係数どうしが等しく、式が $3$ 本立ちます。$\\vec{b}$ から $\\dfrac{s}{2}=\\dfrac{k}{3}$ より $s=\\dfrac{2k}{3}$、$\\vec{c}$ から $\\dfrac{t}{8}=\\dfrac{k}{3}$ より $t=\\dfrac{8k}{3}$。これを $\\vec{a}$ の式へ：\n\n$\\dfrac{4}{7}(1-k)+\\dfrac{k}{3}=1-\\dfrac{2k}{3}-\\dfrac{8k}{3}=1-\\dfrac{10k}{3}$\n\n$\\dfrac{4}{7}+k\\left(-\\dfrac{4}{7}+\\dfrac{1}{3}+\\dfrac{10}{3}\\right)=1$、$\\ k\\cdot\\dfrac{65}{21}=\\dfrac{3}{7}$、$\\ k=\\dfrac{9}{65}$。\n\nあとは①に戻して $\\vec{a}$ の係数を計算します。$1-k=\\dfrac{56}{65}$ なので $\\dfrac{4}{7}\\cdot\\dfrac{56}{65}=\\dfrac{32}{65}$、また $\\dfrac{k}{3}=\\dfrac{3}{65}$。足して\n\n$\\alpha=\\dfrac{32}{65}+\\dfrac{3}{65}=\\dfrac{35}{65}=\\dfrac{7}{13}$。\n\nついでに見えてしまうことも書いておきます。$k=\\dfrac{9}{65}$ とは $LK:KG=9:56$ ということ。また $\\vec{b}$ と $\\vec{c}$ の係数はどちらも $\\dfrac{k}{3}=\\dfrac{3}{65}$ です。\n\n中心の問いへの部分回答：**空間で交点を出す道は、図の中には無い**。上の図の K も、計算で出した比 $9:56$ の所に打ったものです。図だけでは位置がつかめないところで、「共線条件で $1$ 文字・共面条件で $2$ 文字・$1$ 次独立で $3$ 本の式」という計算だけが交点まで連れて行ってくれます。",
+          figure: "<<HGH_math3_vec_coplanar_01_5>>",
         },
       ],
       formulaPreview:
         "①(4/7)(1−k) + k/3, k/3, k/3　②1−s−t, s/2, t/8 → s = 2k/3, t = 8k/3, k = 9/65 → α = 32/65 + 3/65 = 7/13",
-      figureMarker: "<<M3V_TWO_WAYS_3D>>",
+      figureMarker: "<<HGS_math3_vec_coplanar_01_5>>",
     },
     {
       id: "step6",
       position: 6,
       questionText:
-        "同じ四面体 OABC で、M（辺 OB の中点）、N（辺 OC を $ON:NC=1:7$ に内分する点）、G（三角形 ABC の重心）はそのままにして、**L を辺 OA の中点に取り替えます**。\n\n直線 LG と平面 AMN の交点を K とするとき、$\\overrightarrow{OK}$ の **$\\vec{b}$ の係数**を求めましょう。答えは既約分数で答えましょう。",
+        "図のような四面体 OABC で、$\\overrightarrow{OA}=\\vec{a}$、$\\overrightarrow{OB}=\\vec{b}$、$\\overrightarrow{OC}=\\vec{c}$ とします。辺 OB の中点を M、辺 OC を $ON:NC=1:7$ に内分する点を N、三角形 ABC の重心を G とします。ここまでは前題と同じで、**L を辺 OA の中点に取り替えます**。\n\n直線 LG と平面 AMN の交点を K とするとき、$\\overrightarrow{OK}$ の **$\\vec{b}$ の係数**を求めましょう。答えは既約分数で答えましょう。",
       answer: 0.05263157894736842,
       answerDisplay: "1/19",
       unit: "",
@@ -4100,16 +4320,18 @@ export const M3V_COPLANAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題とまったく同じ $2$ 通りの書き方をします。今度は $\\overrightarrow{OL}=\\dfrac{1}{2}\\vec{a}$ なので、①は\n\n$\\overrightarrow{OK}=\\left(\\dfrac{1}{2}(1-k)+\\dfrac{k}{3}\\right)\\vec{a}+\\dfrac{k}{3}\\vec{b}+\\dfrac{k}{3}\\vec{c}$\n\n②は前題と同じ $(1-s-t)\\vec{a}+\\dfrac{s}{2}\\vec{b}+\\dfrac{t}{8}\\vec{c}$。$\\vec{b}$、$\\vec{c}$ の比較から $s=\\dfrac{2k}{3}$、$t=\\dfrac{8k}{3}$ となるのも前題と同じで、変わるのは $\\vec{a}$ の式だけ：\n\n$\\dfrac{1}{2}(1-k)+\\dfrac{k}{3}=1-\\dfrac{10k}{3}$、$\\ \\dfrac{1}{2}+k\\left(-\\dfrac{1}{2}+\\dfrac{1}{3}+\\dfrac{10}{3}\\right)=1$、$\\ k\\cdot\\dfrac{19}{6}=\\dfrac{1}{2}$、$\\ k=\\dfrac{3}{19}$。\n\n$\\vec{b}$ の係数は $\\dfrac{k}{3}=\\dfrac{1}{19}$。（ついでに $\\vec{a}$ の係数は $\\dfrac{1}{2}\\cdot\\dfrac{16}{19}+\\dfrac{1}{19}=\\dfrac{9}{19}$ です。）\n\n中心の問いへの部分回答：**手つきは配置に左右されない**。L がどこにいても、立てる式は $3$ 本・使う条件は共線と共面の $2$ つ。動いた $1$ か所だけが式の $1$ 本を書き換えます。",
+          text: "図の灰色の点線が前題の直線、赤い線が今度の直線 LG です。平面 AMN は同じなので、前題とまったく同じ $2$ 通りの書き方をします。今度は $\\overrightarrow{OL}=\\dfrac{1}{2}\\vec{a}$ なので、①は\n\n$\\overrightarrow{OK}=\\left(\\dfrac{1}{2}(1-k)+\\dfrac{k}{3}\\right)\\vec{a}+\\dfrac{k}{3}\\vec{b}+\\dfrac{k}{3}\\vec{c}$\n\n②は前題と同じ $(1-s-t)\\vec{a}+\\dfrac{s}{2}\\vec{b}+\\dfrac{t}{8}\\vec{c}$。$\\vec{b}$、$\\vec{c}$ の比較から $s=\\dfrac{2k}{3}$、$t=\\dfrac{8k}{3}$ となるのも前題と同じで、変わるのは $\\vec{a}$ の式だけ：\n\n$\\dfrac{1}{2}(1-k)+\\dfrac{k}{3}=1-\\dfrac{10k}{3}$、$\\ \\dfrac{1}{2}+k\\left(-\\dfrac{1}{2}+\\dfrac{1}{3}+\\dfrac{10}{3}\\right)=1$、$\\ k\\cdot\\dfrac{19}{6}=\\dfrac{1}{2}$、$\\ k=\\dfrac{3}{19}$。\n\n$\\vec{b}$ の係数は $\\dfrac{k}{3}=\\dfrac{1}{19}$。（ついでに $\\vec{a}$ の係数は $\\dfrac{1}{2}\\cdot\\dfrac{16}{19}+\\dfrac{1}{19}=\\dfrac{9}{19}$ です。）\n\n中心の問いへの部分回答：**手つきは配置に左右されない**。L がどこにいても、立てる式は $3$ 本・使う条件は共線と共面の $2$ つ。動いた $1$ か所だけが式の $1$ 本を書き換えます。",
+          figure: "<<HGH_math3_vec_coplanar_01_6>>",
         },
       ],
       formulaPreview: "(1/2)(1−k) + k/3 = 1 − 10k/3 → k(19/6) = 1/2 → k = 3/19 → b の係数 = k/3 = 1/19",
+      figureMarker: "<<HGS_math3_vec_coplanar_01_6>>",
     },
     {
       id: "step7",
       position: 7,
       questionText:
-        "四面体 OABC で、辺 OA を $OL:LA=4:3$ に内分する点を L、辺 OB を $OM:MB=1:7$ に内分する点を M、辺 OC の中点を N とします。\n\n平面 LMN と平面 ABC は、$1$ 本の直線で交わります。その交線上の点 P のうち、$\\overrightarrow{OP}=\\alpha\\vec{a}+\\beta\\vec{b}+\\gamma\\vec{c}$ が $\\alpha=0$ となるものについて、**$\\beta$ の値**を求めましょう。答えは既約分数で答えましょう。",
+        "四面体 OABC で、$\\overrightarrow{OA}=\\vec{a}$、$\\overrightarrow{OB}=\\vec{b}$、$\\overrightarrow{OC}=\\vec{c}$ とします。辺 OA を $OL:LA=4:3$ に内分する点を L、辺 OB を $OM:MB=1:7$ に内分する点を M、辺 OC の中点を N とします。\n\n平面 LMN と平面 ABC は、$1$ 本の直線で交わります。その交線上の点 P のうち、$\\overrightarrow{OP}=\\alpha\\vec{a}+\\beta\\vec{b}+\\gamma\\vec{c}$ が $\\alpha=0$ となるものについて、**$\\beta$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: -0.16666666666666666,
       answerDisplay: "−1/6",
       unit: "",
@@ -4127,16 +4349,19 @@ export const M3V_COPLANAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$2$ つの条件を、どちらも係数の言葉に翻訳します。\n\n①平面 ABC 上（step 1 の合言葉）：$\\alpha+\\beta+\\gamma=1$。$\\alpha=0$ だから $\\beta+\\gamma=1$。\n\n②平面 LMN 上（step 2 の形）：$\\overrightarrow{OL}=\\dfrac{4}{7}\\vec{a}$、$\\overrightarrow{OM}=\\dfrac{1}{8}\\vec{b}$、$\\overrightarrow{ON}=\\dfrac{1}{2}\\vec{c}$ なので $\\dfrac{7}{4}\\alpha+8\\beta+2\\gamma=1$。$\\alpha=0$ だから $8\\beta+2\\gamma=1$。\n\n②に $\\gamma=1-\\beta$ を入れて $8\\beta+2-2\\beta=1$、$6\\beta=-1$、$\\beta=-\\dfrac{1}{6}$（このとき $\\gamma=\\dfrac{7}{6}$）。\n\n$\\alpha=0$ で $\\beta+\\gamma=1$ とは、この点が**直線 BC 上**にあるということ。しかも $\\beta$ が負なので、線分 BC の外——C の側へはみ出した位置です。$2$ 平面の交線は、三角形 ABC の外まで伸びています。\n\n中心の問いへの部分回答：**条件は重ねられる**。$1$ つの平面が「係数の和が $1$」、もう $1$ つの平面が別の $1$ 次式——重ねると点が $1$ つに決まり、$1$ つゆるめると直線が残ります。",
+          text: "$2$ つの条件を、どちらも係数の言葉に翻訳します。\n\n①平面 ABC 上（step 1 の合言葉）：$\\alpha+\\beta+\\gamma=1$。$\\alpha=0$ だから $\\beta+\\gamma=1$。\n\n②平面 LMN 上（step 2 の形）：$\\overrightarrow{OL}=\\dfrac{4}{7}\\vec{a}$、$\\overrightarrow{OM}=\\dfrac{1}{8}\\vec{b}$、$\\overrightarrow{ON}=\\dfrac{1}{2}\\vec{c}$ なので $\\dfrac{7}{4}\\alpha+8\\beta+2\\gamma=1$。$\\alpha=0$ だから $8\\beta+2\\gamma=1$。\n\n②に $\\gamma=1-\\beta$ を入れて $8\\beta+2-2\\beta=1$、$6\\beta=-1$、$\\beta=-\\dfrac{1}{6}$（このとき $\\gamma=\\dfrac{7}{6}$）。\n\n$\\alpha=0$ で $\\beta+\\gamma=1$ とは、この点が**直線 BC 上**にあるということ。しかも $\\beta$ が負なので、線分 BC の外——図のように、C の側へはみ出した位置です。$\\alpha=0$ は平面 OBC の上ということでもあるので、P は直線 MN の上にもあります。図の赤い $2$ 本が出会う所です。$2$ 平面の交線は、三角形 ABC の外まで伸びています。\n\n中心の問いへの部分回答：**条件は重ねられる**。$1$ つの平面が「係数の和が $1$」、もう $1$ つの平面が別の $1$ 次式——重ねると点が $1$ つに決まり、$1$ つゆるめると直線が残ります。",
+          figure: "<<HGH_math3_vec_coplanar_01_7>>",
         },
       ],
       formulaPreview: "β+γ = 1（平面 ABC・α=0）と 8β+2γ = 1（平面 LMN・α=0）→ 6β = −1 → β = −1/6（γ = 7/6）",
+      figureMarker: "<<HGS_math3_vec_coplanar_01_7>>",
+      figureFolded: true,
     },
     {
       id: "step8",
       position: 8,
       questionText:
-        "四面体 OABC について、$\\lvert\\vec{a}\\rvert=3$、$\\lvert\\vec{b}\\rvert=5$、$\\lvert\\vec{c}\\rvert=2$、$\\vec{a}\\cdot\\vec{b}=6$、$\\vec{b}\\cdot\\vec{c}=4$、$\\vec{c}\\cdot\\vec{a}=3$ が分かっています。\n\n辺 BC の中点を D、線分 AD の中点を P とするとき、**$\\overrightarrow{OP}\\cdot\\vec{a}$ の値**を求めましょう。答えは既約分数で答えましょう。",
+        "四面体 OABC で、$\\overrightarrow{OA}=\\vec{a}$、$\\overrightarrow{OB}=\\vec{b}$、$\\overrightarrow{OC}=\\vec{c}$ とします。$\\lvert\\vec{a}\\rvert=3$、$\\lvert\\vec{b}\\rvert=5$、$\\lvert\\vec{c}\\rvert=2$、$\\vec{a}\\cdot\\vec{b}=6$、$\\vec{b}\\cdot\\vec{c}=4$、$\\vec{c}\\cdot\\vec{a}=3$ が分かっています。\n\n辺 BC の中点を D、線分 AD の中点を P とするとき、**$\\overrightarrow{OP}\\cdot\\vec{a}$ の値**を求めましょう。答えは既約分数で答えましょう。",
       answer: 6.75,
       answerDisplay: "27/4",
       unit: "",
@@ -4154,10 +4379,13 @@ export const M3V_COPLANAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず位置です。D は BC の中点なので $\\overrightarrow{OD}=\\dfrac{\\vec{b}+\\vec{c}}{2}$、P は AD の中点なので\n\n$\\overrightarrow{OP}=\\dfrac{\\overrightarrow{OA}+\\overrightarrow{OD}}{2}=\\dfrac{1}{2}\\vec{a}+\\dfrac{1}{4}\\vec{b}+\\dfrac{1}{4}\\vec{c}$。\n\n係数の和は $\\dfrac{1}{2}+\\dfrac{1}{4}+\\dfrac{1}{4}=1$ なので、P はたしかに平面 ABC 上にあります（step 1 の合言葉が検算になっています）。\n\nここに $\\vec{a}$ との内積をとると、内積は分配法則と実数倍について式の展開と同じように扱えるので\n\n$\\overrightarrow{OP}\\cdot\\vec{a}=\\dfrac{1}{2}\\lvert\\vec{a}\\rvert^2+\\dfrac{1}{4}(\\vec{b}\\cdot\\vec{a})+\\dfrac{1}{4}(\\vec{c}\\cdot\\vec{a})=\\dfrac{1}{2}\\cdot 9+\\dfrac{1}{4}\\cdot 6+\\dfrac{1}{4}\\cdot 3$\n\n$=\\dfrac{9}{2}+\\dfrac{3}{2}+\\dfrac{3}{4}=\\dfrac{18+6+3}{4}=\\dfrac{27}{4}$。\n\n$\\vec{b}\\cdot\\vec{c}=4$ は一度も使いませんでした——$\\vec{a}$ との内積だから、$\\vec{b}$ と $\\vec{c}$ どうしの関係は効かないのです。中心の問いへの部分回答：**位置を係数に翻訳しておくと、計量はそのまま数の計算になる**。空間で必要な材料は $6$ つの値、そのうちどれが要るかは、何と内積をとるかで決まります。",
+          text: "まず位置です。図の赤い道は、O から $\\vec{a}$、$\\vec{b}$、$\\vec{c}$ の向きに順に進んで P に着きます。D は BC の中点なので $\\overrightarrow{OD}=\\dfrac{\\vec{b}+\\vec{c}}{2}$、P は AD の中点なので\n\n$\\overrightarrow{OP}=\\dfrac{\\overrightarrow{OA}+\\overrightarrow{OD}}{2}=\\dfrac{1}{2}\\vec{a}+\\dfrac{1}{4}\\vec{b}+\\dfrac{1}{4}\\vec{c}$。\n\n係数の和は $\\dfrac{1}{2}+\\dfrac{1}{4}+\\dfrac{1}{4}=1$ なので、P はたしかに平面 ABC 上にあります（step 1 の合言葉が検算になっています）。\n\nここに $\\vec{a}$ との内積をとると、内積は分配法則と実数倍について式の展開と同じように扱えるので\n\n$\\overrightarrow{OP}\\cdot\\vec{a}=\\dfrac{1}{2}\\lvert\\vec{a}\\rvert^2+\\dfrac{1}{4}(\\vec{b}\\cdot\\vec{a})+\\dfrac{1}{4}(\\vec{c}\\cdot\\vec{a})=\\dfrac{1}{2}\\cdot 9+\\dfrac{1}{4}\\cdot 6+\\dfrac{1}{4}\\cdot 3$\n\n$=\\dfrac{9}{2}+\\dfrac{3}{2}+\\dfrac{3}{4}=\\dfrac{18+6+3}{4}=\\dfrac{27}{4}$。\n\n$\\vec{b}\\cdot\\vec{c}=4$ は一度も使いませんでした——$\\vec{a}$ との内積だから、$\\vec{b}$ と $\\vec{c}$ どうしの関係は効かないのです。中心の問いへの部分回答：**位置を係数に翻訳しておくと、計量はそのまま数の計算になる**。空間で必要な材料は $6$ つの値、そのうちどれが要るかは、何と内積をとるかで決まります。",
+          figure: "<<HGH_math3_vec_coplanar_01_8>>",
         },
       ],
       formulaPreview: "OP = (1/2)a + (1/4)b + (1/4)c（係数の和 1）、OP・a = (1/2)(9) + (1/4)(6) + (1/4)(3) = 27/4",
+      figureMarker: "<<HGS_math3_vec_coplanar_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -4181,7 +4409,8 @@ export const M3V_COPLANAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 1 で見たとおり、P が平面 ABC 上にあることと「$3$ つの係数の和が $1$」は同じことでした。だから\n\nP が平面 ABC 上 $\\iff \\dfrac{1}{2}+\\dfrac{1}{5}+\\gamma=1 \\iff \\gamma=1-\\dfrac{7}{10}=\\dfrac{3}{10}$。\n\n$\\gamma$ の値ごとに P はただ $1$ つ決まり、平面に乗ってしまうのは $\\gamma=\\dfrac{3}{10}$ の $1$ 回だけ。よって「平面 ABC 上にない」は $\\gamma\\ne\\dfrac{3}{10}$、避けるべき値は $\\dfrac{3}{10}$ です。$\\gamma$ がこれより大きければ P は平面より O と反対の側へ、小さければ O のある側へ離れます（$\\gamma=0$ なら係数の和は $\\dfrac{7}{10}$ で、O と同じ側です）。\n\n中心の問いへの部分回答：**条件が $1$ 本の等式だからこそ、外れ方は「たった $1$ つの値を避ける」という形になる**。もしこれが「直線 AB 上にない」だったら、条件は $2$ 本（係数の和が $1$、$\\vec{c}$ の係数が $0$）なので、そのどちらかを破ればよく、避け方の形はもっと込み入ります。",
+          text: "step 1 で見たとおり、P が平面 ABC 上にあることと「$3$ つの係数の和が $1$」は同じことでした。だから\n\nP が平面 ABC 上 $\\iff \\dfrac{1}{2}+\\dfrac{1}{5}+\\gamma=1 \\iff \\gamma=1-\\dfrac{7}{10}=\\dfrac{3}{10}$。\n\n$\\gamma$ の値ごとに P はただ $1$ つ決まります。$\\gamma$ を動かすと、P は図の赤い線（$\\vec{c}$ に平行な直線）の上を動き、平面に乗ってしまうのは $\\gamma=\\dfrac{3}{10}$ の $1$ 回だけ。よって「平面 ABC 上にない」は $\\gamma\\ne\\dfrac{3}{10}$、避けるべき値は $\\dfrac{3}{10}$ です。$\\gamma$ がこれより大きければ P は平面より O と反対の側へ、小さければ O のある側へ離れます（$\\gamma=0$ なら係数の和は $\\dfrac{7}{10}$ で、O と同じ側です）。\n\n中心の問いへの部分回答：**条件が $1$ 本の等式だからこそ、外れ方は「たった $1$ つの値を避ける」という形になる**。もしこれが「直線 AB 上にない」だったら、条件は $2$ 本（係数の和が $1$、$\\vec{c}$ の係数が $0$）なので、そのどちらかを破ればよく、避け方の形はもっと込み入ります。",
+          figure: "<<HGH_math3_vec_coplanar_01_9>>",
         },
       ],
       formulaPreview: "平面 ABC 上 ⟺ 1/2 + 1/5 + γ = 1 ⟺ γ = 3/10。平面上にない ⟺ γ ≠ 3/10",
@@ -4207,10 +4436,13 @@ export const M3V_COPLANAR_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "直線 LM 上の点は文字 $1$ つで書けます（共線条件）。$\\overrightarrow{OL}=\\dfrac{4}{7}\\vec{a}$、$\\overrightarrow{OM}=\\dfrac{1}{2}\\vec{b}$ なので\n\n$\\overrightarrow{OP}=(1-k)\\overrightarrow{OL}+k\\overrightarrow{OM}=\\dfrac{4}{7}(1-k)\\vec{a}+\\dfrac{k}{2}\\vec{b}+0\\cdot\\vec{c}$。\n\nこれが平面 ABC 上にある条件は、係数の和が $1$：\n\n$\\dfrac{4}{7}(1-k)+\\dfrac{k}{2}=1$、$\\ \\dfrac{4}{7}-\\dfrac{4k}{7}+\\dfrac{k}{2}=1$、$\\ k\\left(-\\dfrac{8}{14}+\\dfrac{7}{14}\\right)=\\dfrac{3}{7}$、$\\ -\\dfrac{k}{14}=\\dfrac{3}{7}$、$\\ k=-6$。\n\n**$k$ が負**ということは、交点は線分 LM の内側ではなく、M と反対の側へ、LM の $6$ 倍だけ進んだところにあります。実際 $\\overrightarrow{OP}=4\\vec{a}-3\\vec{b}$ で、係数の和は $4-3=1$、$\\vec{c}$ の係数は $0$。つまり P は直線 AB の上、しかも B のはるか向こうです。L も M も四面体の辺の上にあるのに、直線 LM が平面 ABC と出会うのは三角形 ABC のずっと外でした。\n\n**やってしまいがちな誤り**：「平面 ABC 上」と「直線 AB 上」を取り違えること。$3$ 点 A, B, C が一直線上にない限り、この $3$ 点を通る平面はただ $1$ つに決まりますが、$3$ 点を通る直線は**存在しません**。「平面 ABC 上」は係数の和が $1$ という条件 $1$ 本、「直線 AB 上」はそれに加えて $\\vec{c}$ の係数が $0$ という条件がもう $1$ 本——条件の本数が違います。今回 P がたまたま直線 AB 上に来たのは、L と M が $\\vec{c}$ を含まない辺の上にあったからで、はじめから直線 AB を探していたわけではありません。\n\n中心の問いへの答え：**平面の中では「$2$ 方向で書ける」は全員に当てはまる当たり前でした。空間では、それが「平面 ABC 上にいる」という $1$ 本の条件になる**——係数の和が $1$、という形で。そしてこの条件は、線分の内側という気持ちよさを保証してはくれません。式が $k=-6$ と言えば、交点はそこにあるのです。",
+          text: "直線 LM 上の点は文字 $1$ つで書けます（共線条件）。$\\overrightarrow{OL}=\\dfrac{4}{7}\\vec{a}$、$\\overrightarrow{OM}=\\dfrac{1}{2}\\vec{b}$ なので\n\n$\\overrightarrow{OP}=(1-k)\\overrightarrow{OL}+k\\overrightarrow{OM}=\\dfrac{4}{7}(1-k)\\vec{a}+\\dfrac{k}{2}\\vec{b}+0\\cdot\\vec{c}$。\n\nこれが平面 ABC 上にある条件は、係数の和が $1$：\n\n$\\dfrac{4}{7}(1-k)+\\dfrac{k}{2}=1$、$\\ \\dfrac{4}{7}-\\dfrac{4k}{7}+\\dfrac{k}{2}=1$、$\\ k\\left(-\\dfrac{8}{14}+\\dfrac{7}{14}\\right)=\\dfrac{3}{7}$、$\\ -\\dfrac{k}{14}=\\dfrac{3}{7}$、$\\ k=-6$。\n\n**$k$ が負**ということは、交点は線分 LM の内側ではなく、図の赤い線のように、M と反対の側へ、LM の $6$ 倍だけ進んだところにあります。実際 $\\overrightarrow{OP}=4\\vec{a}-3\\vec{b}$ で、係数の和は $4-3=1$、$\\vec{c}$ の係数は $0$。つまり P は直線 AB の上、しかも A をこえたはるか向こうです。L も M も四面体の辺の上にあるのに、直線 LM が平面 ABC と出会うのは三角形 ABC のずっと外でした。\n\n**やってしまいがちな誤り**：「平面 ABC 上」と「直線 AB 上」を取り違えること。$3$ 点 A, B, C が一直線上にない限り、この $3$ 点を通る平面はただ $1$ つに決まりますが、$3$ 点を通る直線は**存在しません**。「平面 ABC 上」は係数の和が $1$ という条件 $1$ 本、「直線 AB 上」はそれに加えて $\\vec{c}$ の係数が $0$ という条件がもう $1$ 本——条件の本数が違います。今回 P がたまたま直線 AB 上に来たのは、L と M が $\\vec{c}$ を含まない辺の上にあったからで、はじめから直線 AB を探していたわけではありません。\n\n中心の問いへの答え：**平面の中では「$2$ 方向で書ける」は全員に当てはまる当たり前でした。空間では、それが「平面 ABC 上にいる」という $1$ 本の条件になる**——係数の和が $1$、という形で。そしてこの条件は、線分の内側という気持ちよさを保証してはくれません。式が $k=-6$ と言えば、交点はそこにあるのです。",
+          figure: "<<HGH_math3_vec_coplanar_01_10>>",
         },
       ],
       formulaPreview: "OP = (4/7)(1−k)a + (k/2)b、係数の和 = 1 → 4/7 − 4k/7 + k/2 = 1 → k = −6（交点は線分の外）",
+      figureMarker: "<<HGS_math3_vec_coplanar_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 平面の世界では、どんな点も $\\overrightarrow{AP}=s\\overrightarrow{AB}+t\\overrightarrow{AC}$ と書けるのは**当たり前**だった。空間に出た瞬間、それが「点 P が平面 ABC 上にある**条件**」に変わる——世界が広がると、なぜ当たり前が条件になるのか？ そして直線のときの合言葉「係数の和が $1$」は、平面になっても生きているのか？
@@ -4334,6 +4566,7 @@ $$\\dfrac{p}{l}+\\dfrac{q}{m}+\\dfrac{r}{n}=1$$
  *  面積は根号の中が平方数（729）になる組を全探索で選び、素朴な流用が外れることを機械で確認した。 */
 export const M3V_SPACE_COORD_SERIES: LearnerSeries = {
   id: "math3_vec_space_coord_01",
+  showComparedFigure: true,
   title: "空間座標（成分で計量する）",
   subtitle:
     "数Ⅲ・C ベクトルより — 座標を $1$ つ足して $(a,\\ b,\\ c)$ にするだけで、長さも角も面積も計算で出る。直方体の対角線を測る入口から、空間の三角形の面積という山場を越えて、$3$ 点が一直線に並ぶ条件まで $10$ 問。",
@@ -4365,11 +4598,12 @@ export const M3V_SPACE_COORD_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "平面のときとまったく同じで、**終点の座標から始点の座標をとります**。$\\overrightarrow{PQ}$ の $z$ 成分は、Q の $z$ 座標 $-3$ から P の $z$ 座標 $4$ をとって $-3 - 4 = -7$。ついでに $x$ 成分は $2 - (-2) = 4$、$y$ 成分は $1 - (-3) = 4$ なので $\\overrightarrow{PQ} = (4,\\ 4,\\ -7)$ です。\n\n**やってしまいがちな誤り**：始点から終点を見て $4 - (-3) = 7$ としてしまうこと。これは $\\overrightarrow{QP}$ の $z$ 成分、つまり [逆ベクトル] のほうの数です。\n\n中心の問いへの最初の部分回答：**座標が $1$ つ増えても、成分の出し方は「終点 $-$ 始点」のまま**。増えたぶんの $z$ を、$x$ や $y$ とまったく同じ扱いで、もう $1$ 行足しただけです。",
+          text: "平面のときとまったく同じで、**終点の座標から始点の座標をとります**。図の赤い矢印が、$z$ の向きの動きです。高さ $4$ から $-3$ まで下がっています。$\\overrightarrow{PQ}$ の $z$ 成分は、Q の $z$ 座標 $-3$ から P の $z$ 座標 $4$ をとって $-3 - 4 = -7$。ついでに $x$ 成分は $2 - (-2) = 4$、$y$ 成分は $1 - (-3) = 4$ なので $\\overrightarrow{PQ} = (4,\\ 4,\\ -7)$ です。\n\n**やってしまいがちな誤り**：始点から終点を見て $4 - (-3) = 7$ としてしまうこと。これは $\\overrightarrow{QP}$ の $z$ 成分、つまり [逆ベクトル] のほうの数です。\n\n中心の問いへの最初の部分回答：**座標が $1$ つ増えても、成分の出し方は「終点 $-$ 始点」のまま**。増えたぶんの $z$ を、$x$ や $y$ とまったく同じ扱いで、もう $1$ 行足しただけです。",
+          figure: "<<HGH_math3_vec_space_coord_01_1>>",
         },
       ],
       formulaPreview: "PQ = (2−(−2), 1−(−3), −3−4) = (4, 4, −7)　z 成分は −7",
-      figureMarker: "<<M3V_SPACE_COORD>>",
+      figureMarker: "<<HGS_math3_vec_space_coord_01_1>>",
     },
     {
       id: "step2",
@@ -4392,10 +4626,13 @@ export const M3V_SPACE_COORD_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "平面では $\\lvert\\vec{a}\\rvert = \\sqrt{a_1^2 + a_2^2}$ でした。空間でも、[三平方の定理] を **$2$ 回**重ねれば同じことができます。\n\n前題で $\\overrightarrow{PQ} = (4,\\ 4,\\ -7)$ でした。まず $x$ と $y$ の向きに進んだぶん（$xy$ 平面に落ちた影）の長さを考えると、その $2$ 乗は $4^2 + 4^2 = 32$。次に、その影と $z$ の向きの進み $-7$ は直角に交わるので、もう一度三平方の定理を当てて $\\lvert\\overrightarrow{PQ}\\rvert^2 = 32 + (-7)^2 = 32 + 49 = 81$。よって $\\lvert\\overrightarrow{PQ}\\rvert = 9$。\n\n途中に出た $\\sqrt{32}$ は整数になりませんが、**$2$ 乗のまま持ち歩けば根号は一度も顔を出しません**。まとめると $\\lvert\\vec{a}\\rvert = \\sqrt{a_1^2 + a_2^2 + a_3^2}$——平面の式に、項が $1$ つ増えただけの形です。\n\n中心の問いへの部分回答：**「項が $1$ つ増えるだけ」の正体は、三平方の定理を $2$ 回重ねたこと**。$z$ 軸が $x$ 軸にも $y$ 軸にも直角だから、$2$ 回目が使えました。",
+          text: "平面では $\\lvert\\vec{a}\\rvert = \\sqrt{a_1^2 + a_2^2}$ でした。空間でも、[三平方の定理] を **$2$ 回**重ねれば同じことができます。\n\n前題で $\\overrightarrow{PQ} = (4,\\ 4,\\ -7)$ でした。まず $x$ と $y$ の向きに進んだぶん（図の赤い点線。$xy$ 平面に落ちた影と同じ長さです）を考えると、その $2$ 乗は $4^2 + 4^2 = 32$。次に、その点線と $z$ の向きの進み $-7$ は直角に交わるので、もう一度三平方の定理を当てて $\\lvert\\overrightarrow{PQ}\\rvert^2 = 32 + (-7)^2 = 32 + 49 = 81$。よって $\\lvert\\overrightarrow{PQ}\\rvert = 9$。\n\n途中に出た $\\sqrt{32}$ は整数になりませんが、**$2$ 乗のまま持ち歩けば根号は一度も顔を出しません**。まとめると $\\lvert\\vec{a}\\rvert = \\sqrt{a_1^2 + a_2^2 + a_3^2}$——平面の式に、項が $1$ つ増えただけの形です。\n\n中心の問いへの部分回答：**「項が $1$ つ増えるだけ」の正体は、三平方の定理を $2$ 回重ねたこと**。$z$ 軸が $x$ 軸にも $y$ 軸にも直角だから、$2$ 回目が使えました。",
+          figure: "<<HGH_math3_vec_space_coord_01_2>>",
         },
       ],
       formulaPreview: "|PQ|² = (4² + 4²) + (−7)² = 32 + 49 = 81 → |PQ| = 9",
+      figureMarker: "<<HGS_math3_vec_space_coord_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -4418,7 +4655,8 @@ export const M3V_SPACE_COORD_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で $\\lvert\\vec{a}\\rvert^2 = a_1^2 + a_2^2 + a_3^2$ でした。この式は、どこが分かっていなくても同じように成り立ちます。$y$ 成分を $y$ とおくと $11^2 + y^2 + (-2)^2 = 15^2$、つまり $121 + y^2 + 4 = 225$。よって $y^2 = 100$ で、$y > 0$ より $y = 10$ です。\n\n$z$ 成分の $-2$ は、$2$ 乗した時点で符号が消えて $4$ になりました。**符号は大きさに効かない**——ここも平面のときと同じです。だからこそ $y = -10$ も式は満たしてしまう。問題文が「正の数」と断っていて、はじめて答えが $1$ つに決まります。\n\n中心の問いへの部分回答：**大きさの式は、どの成分から見ても同じ $1$ 本の関係**。$3$ つの成分と長さのうち、どれか $3$ つが分かれば残り $1$ つが決まります。",
+          text: "前題で $\\lvert\\vec{a}\\rvert^2 = a_1^2 + a_2^2 + a_3^2$ でした。この式は、どこが分かっていなくても同じように成り立ちます。図の赤い $1$ 本だけが、まだ分かっていない成分です。これを $y$ とおくと $11^2 + y^2 + (-2)^2 = 15^2$、つまり $121 + y^2 + 4 = 225$。よって $y^2 = 100$ で、$y > 0$ より $y = 10$ です。\n\n$z$ 成分の $-2$ は、$2$ 乗した時点で符号が消えて $4$ になりました。**符号は大きさに効かない**——ここも平面のときと同じです。だからこそ $y = -10$ も式は満たしてしまう。問題文が「正の数」と断っていて、はじめて答えが $1$ つに決まります。\n\n中心の問いへの部分回答：**大きさの式は、どの成分から見ても同じ $1$ 本の関係**。$3$ つの成分と長さのうち、どれか $3$ つが分かれば残り $1$ つが決まります。",
+          figure: "<<HGH_math3_vec_space_coord_01_3>>",
         },
       ],
       formulaPreview: "11² + y² + (−2)² = 15² → y² = 225 − 121 − 4 = 100 → y = 10（y > 0）",
@@ -4470,10 +4708,13 @@ export const M3V_SPACE_COORD_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "まず step 1 と同じ「終点 $-$ 始点」で $\\overrightarrow{AB} = (1,\\ -1,\\ 2)$、$\\overrightarrow{AC} = (2,\\ 1,\\ 1)$。前題の要領で内積は $1\\cdot2 + (-1)\\cdot1 + 2\\cdot1 = 3$。大きさは $\\lvert\\overrightarrow{AB}\\rvert^2 = 1 + 1 + 4 = 6$、$\\lvert\\overrightarrow{AC}\\rvert^2 = 4 + 1 + 1 = 6$ なので、どちらも $\\sqrt{6}$ です。\n\n内積の定義 $\\vec{a}\\cdot\\vec{b} = \\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\cos\\theta$ を角について読み直すと $\\cos\\angle BAC = \\dfrac{3}{\\sqrt{6}\\cdot\\sqrt{6}} = \\dfrac{3}{6} = \\dfrac{1}{2}$。$0°$ 以上 $180°$ 以下でこれを満たす角は $\\angle BAC = 60°$。\n\n**同じ答えへ、もう $1$ つの道**：$\\overrightarrow{BC} = (1,\\ 2,\\ -1)$ の大きさも $\\sqrt{6}$ で、三角形 ABC は $3$ 辺が等しい正三角形でした。正三角形の $1$ つの角は $60°$——計算とぴたり合います。\n\n中心の問いへの部分回答：**角も「項が $1$ つ増えるだけ」で出る**。空間だからといって新しい道具は要りません。内積と大きさという、平面と同じ $2$ つで角が決まります。",
+          text: "まず step 1 と同じ「終点 $-$ 始点」で $\\overrightarrow{AB} = (1,\\ -1,\\ 2)$、$\\overrightarrow{AC} = (2,\\ 1,\\ 1)$。前題の要領で内積は $1\\cdot2 + (-1)\\cdot1 + 2\\cdot1 = 3$。大きさは $\\lvert\\overrightarrow{AB}\\rvert^2 = 1 + 1 + 4 = 6$、$\\lvert\\overrightarrow{AC}\\rvert^2 = 4 + 1 + 1 = 6$ なので、どちらも $\\sqrt{6}$ です。\n\n内積の定義 $\\vec{a}\\cdot\\vec{b} = \\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\cos\\theta$ を角について読み直すと $\\cos\\angle BAC = \\dfrac{3}{\\sqrt{6}\\cdot\\sqrt{6}} = \\dfrac{3}{6} = \\dfrac{1}{2}$。$0°$ 以上 $180°$ 以下でこれを満たす角は $\\angle BAC = 60°$。\n\n**同じ答えへ、もう $1$ つの道**：$\\overrightarrow{BC} = (1,\\ 2,\\ -1)$ の大きさも $\\sqrt{6}$ で、三角形 ABC は $3$ 辺が等しい正三角形でした。図の右が、その三角形を正面から見た形です。正三角形の $1$ つの角は $60°$——計算とぴたり合います。\n\n中心の問いへの部分回答：**角も「項が $1$ つ増えるだけ」で出る**。空間だからといって新しい道具は要りません。内積と大きさという、平面と同じ $2$ つで角が決まります。",
+          figure: "<<HGH_math3_vec_space_coord_01_5>>",
         },
       ],
       formulaPreview: "cos∠BAC = 3/(√6·√6) = 1/2 → ∠BAC = 60 度（3 辺とも √6 の正三角形）",
+      figureMarker: "<<HGS_math3_vec_space_coord_01_5>>",
+      figureFolded: true,
     },
     {
       id: "step6",
@@ -4497,12 +4738,13 @@ export const M3V_SPACE_COORD_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "**やってしまいがちな誤り（この単元の急所）**：平面で使えた $S = \\dfrac{1}{2}\\lvert a_1b_2 - a_2b_1\\rvert$ を、そのまま空間へ持ち込むこと。$\\overrightarrow{AB} = (4,\\ 1,\\ 1)$、$\\overrightarrow{AC} = (6,\\ -5,\\ 2)$ で $x$ 成分と $y$ 成分だけを拾うと $\\dfrac{1}{2}\\lvert 4\\cdot(-5) - 1\\cdot6\\rvert = 13$。$y$ と $z$ を拾えば $\\dfrac{7}{2}$、$z$ と $x$ を拾えば $1$——**どの $2$ つを選ぶかで答えが変わってしまいます**。この式が測っていたのは三角形そのものではなく、**座標平面に落ちた影**の面積でした。平面では三角形と影が同じものだったので、気づかずに済んでいたのです。\n\n**通れる道**：$3$ つの値だけで面積を書いた式 $S = \\dfrac{1}{2}\\sqrt{\\lvert\\vec{a}\\rvert^2\\lvert\\vec{b}\\rvert^2 - (\\vec{a}\\cdot\\vec{b})^2}$ を使います。これは $S = \\dfrac{1}{2}\\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\sin\\theta$ と $\\sin^2\\theta + \\cos^2\\theta = 1$ から出た式で、**成分が何個あるかを一度も使っていません**。だから次元をまたいでも、そのまま効きます。\n\n数を入れると $\\lvert\\overrightarrow{AB}\\rvert^2 = 16 + 1 + 1 = 18$、$\\lvert\\overrightarrow{AC}\\rvert^2 = 36 + 25 + 4 = 65$、$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 24 - 5 + 2 = 21$。よって $S = \\dfrac{1}{2}\\sqrt{18\\cdot65 - 21^2} = \\dfrac{1}{2}\\sqrt{1170 - 441} = \\dfrac{1}{2}\\sqrt{729} = \\dfrac{27}{2}$。\n\n**確かめの道**：始点を B に取り直しても、同じ三角形です。$\\overrightarrow{BA} = (-4,\\ -1,\\ -1)$、$\\overrightarrow{BC} = (2,\\ -6,\\ 1)$ で $18$、$41$、$-3$ となり、$\\dfrac{1}{2}\\sqrt{18\\cdot41 - (-3)^2} = \\dfrac{1}{2}\\sqrt{729} = \\dfrac{27}{2}$。途中の数はまるで違うのに、根号の中は同じ $729$ に着きます。\n\n中心の問いへの部分回答：**「足すだけ」が通じないのは、成分の個数に寄りかかった式のほう**。$3$ つの値だけで書かれた式は、空間へ出てもそのまま生き延びました。",
+          text: "**やってしまいがちな誤り（この単元の急所）**：平面で使えた $S = \\dfrac{1}{2}\\lvert a_1b_2 - a_2b_1\\rvert$ を、そのまま空間へ持ち込むこと。$\\overrightarrow{AB} = (4,\\ 1,\\ 1)$、$\\overrightarrow{AC} = (6,\\ -5,\\ 2)$ で $x$ 成分と $y$ 成分だけを拾うと $\\dfrac{1}{2}\\lvert 4\\cdot(-5) - 1\\cdot6\\rvert = 13$。$y$ と $z$ を拾えば $\\dfrac{7}{2}$、$z$ と $x$ を拾えば $1$——**どの $2$ つを選ぶかで答えが変わってしまいます**。この式が測っていたのは三角形そのものではなく、**座標平面に落ちた影**の面積でした（図の赤い点線の三角形が、$xy$ 平面に落ちた影です）。平面では三角形と影が同じものだったので、気づかずに済んでいたのです。\n\n**通れる道**：$3$ つの値だけで面積を書いた式 $S = \\dfrac{1}{2}\\sqrt{\\lvert\\vec{a}\\rvert^2\\lvert\\vec{b}\\rvert^2 - (\\vec{a}\\cdot\\vec{b})^2}$ を使います。これは $S = \\dfrac{1}{2}\\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\sin\\theta$ と $\\sin^2\\theta + \\cos^2\\theta = 1$ から出た式で、**成分が何個あるかを一度も使っていません**。だから次元をまたいでも、そのまま効きます。\n\n数を入れると $\\lvert\\overrightarrow{AB}\\rvert^2 = 16 + 1 + 1 = 18$、$\\lvert\\overrightarrow{AC}\\rvert^2 = 36 + 25 + 4 = 65$、$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 24 - 5 + 2 = 21$。よって $S = \\dfrac{1}{2}\\sqrt{18\\cdot65 - 21^2} = \\dfrac{1}{2}\\sqrt{1170 - 441} = \\dfrac{1}{2}\\sqrt{729} = \\dfrac{27}{2}$。\n\n**確かめの道**：始点を B に取り直しても、同じ三角形です。$\\overrightarrow{BA} = (-4,\\ -1,\\ -1)$、$\\overrightarrow{BC} = (2,\\ -6,\\ 1)$ で $18$、$41$、$-3$ となり、$\\dfrac{1}{2}\\sqrt{18\\cdot41 - (-3)^2} = \\dfrac{1}{2}\\sqrt{729} = \\dfrac{27}{2}$。途中の数はちがうのに、根号の中は同じ $729$ に着きます。\n\n中心の問いへの部分回答：**「足すだけ」が通じないのは、成分の個数に寄りかかった式のほう**。$3$ つの値だけで書かれた式は、空間へ出てもそのまま生き延びました。",
+          figure: "<<HGH_math3_vec_space_coord_01_6>>",
         },
       ],
       formulaPreview:
         "S = (1/2)√(18·65 − 21²) = (1/2)√729 = 27/2　（成分の近道 13・7/2・1 はどれも影の面積）",
-      figureMarker: "<<M3V_SPACE_TRIANGLE>>",
+      figureMarker: "<<HGS_math3_vec_space_coord_01_6>>",
     },
     {
       id: "step7",
@@ -4526,7 +4768,8 @@ export const M3V_SPACE_COORD_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "内積の定義は $\\vec{a}\\cdot\\vec{b} = \\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\cos\\theta$。$\\theta = 90°$ のとき $\\cos 90° = 0$ なので、（どちらも $\\vec{0}$ でないとき）**$2$ 本が垂直であることと、内積が $0$ であることは同じ**です。これは平面でも空間でも変わりません。\n\nそこで step 4 の要領で内積を $c$ の式にすると $3\\cdot5 + 2\\cdot(-4) + (-4)\\cdot c = 15 - 8 - 4c = 7 - 4c$。これが $0$ になるのは $c = \\dfrac{7}{4}$。\n\n確かめ：$\\vec{b} = \\left(5,\\ -4,\\ \\dfrac{7}{4}\\right)$ として $15 - 8 - 7 = 0$ です。\n\nこの問題が「垂直ですか」ではなく「垂直になる $c$ は」と聞いているのには、わけがあります。前者は答えが $0$ に決まっていて、どんな矢印を持ってきても値が動かない。後者は、**垂直という図形の条件が、$c$ という $1$ つの数に翻訳されている**のです。\n\n中心の問いへの部分回答：**図形の条件が、成分についての $1$ 次方程式になる**。空間でも項が $1$ つ増えるだけで、解き方は平面とそっくり同じでした。",
+          text: "内積の定義は $\\vec{a}\\cdot\\vec{b} = \\lvert\\vec{a}\\rvert\\lvert\\vec{b}\\rvert\\cos\\theta$。$\\theta = 90°$ のとき $\\cos 90° = 0$ なので、（どちらも $\\vec{0}$ でないとき）**$2$ 本が垂直であることと、内積が $0$ であることは同じ**です。これは平面でも空間でも変わりません。\n\n図の赤い縦の点線の上で、$\\vec{b}$ の先の高さ $c$ を動かしてみましょう。$\\vec{a}$ とのあいだの角が、ちょうど直角になる高さが $1$ つあります。それを式で探します。step 4 の要領で内積を $c$ の式にすると $3\\cdot5 + 2\\cdot(-4) + (-4)\\cdot c = 15 - 8 - 4c = 7 - 4c$。これが $0$ になるのは $c = \\dfrac{7}{4}$。\n\n確かめ：$\\vec{b} = \\left(5,\\ -4,\\ \\dfrac{7}{4}\\right)$ として $15 - 8 - 7 = 0$ です。\n\nこの問題が「垂直ですか」ではなく「垂直になる $c$ は」と聞いているのには、わけがあります。前者は答えが $0$ に決まっていて、どんな矢印を持ってきても値が動かない。後者は、**垂直という図形の条件が、$c$ という $1$ つの数に翻訳されている**のです。\n\n中心の問いへの部分回答：**図形の条件が、成分についての $1$ 次方程式になる**。空間でも項が $1$ つ増えるだけで、解き方は平面とそっくり同じでした。",
+          figure: "<<HGH_math3_vec_space_coord_01_7>>",
         },
       ],
       formulaPreview: "3·5 + 2·(−4) + (−4)c = 7 − 4c = 0 → c = 7/4",
@@ -4553,7 +4796,8 @@ export const M3V_SPACE_COORD_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "平行とは、片方がもう片方の実数倍だということ、つまり $\\vec{c} = k\\vec{a}$ です。成分で書くと $x = 3k$、$-5 = 2k$、$10 = -4k$ の $3$ 本が同時に成り立ちます。\n\n$k$ が読める $2$ 本から先に決めましょう。$-5 = 2k$ より $k = -\\dfrac{5}{2}$、$10 = -4k$ からも $k = -\\dfrac{5}{2}$——$2$ 本が同じ $k$ を指しているので、この $2$ 方向については確かに比がそろっています。残る $1$ 本に入れて $x = 3\\cdot\\left(-\\dfrac{5}{2}\\right) = -\\dfrac{15}{2}$。\n\n確かめ：$-\\dfrac{5}{2}(3,\\ 2,\\ -4) = \\left(-\\dfrac{15}{2},\\ -5,\\ 10\\right)$ です。\n\n**空間ならではの注意**：平面では成分が $2$ つなので、$k$ を消して $a_1c_2 - a_2c_1 = 0$ という $1$ 本の式にまとめられました。空間では条件が $3$ 本になり、$1$ 本にはまとまりません。だから $k$ を経由するのがいちばん確かです。\n\n中心の問いへの部分回答：**増えた $1$ 項は、条件も $1$ 本増やす**。垂直（内積が $0$）は $1$ 本のままなのに、平行は $2$ 本から $3$ 本になりました。「足すだけ」で済むものと済まないものの境目が、ここにも顔を出しています。",
+          text: "平行とは、片方がもう片方の実数倍だということ、つまり $\\vec{c} = k\\vec{a}$ です。成分で書くと $x = 3k$、$-5 = 2k$、$10 = -4k$ の $3$ 本が同時に成り立ちます。\n\n$k$ が読める $2$ 本から先に決めましょう。$-5 = 2k$ より $k = -\\dfrac{5}{2}$、$10 = -4k$ からも $k = -\\dfrac{5}{2}$——$2$ 本が同じ $k$ を指しているので、この $2$ 方向については確かに比がそろっています。残る $1$ 本に入れて $x = 3\\cdot\\left(-\\dfrac{5}{2}\\right) = -\\dfrac{15}{2}$。\n\n$k$ が負なので、図のように $\\vec{c}$ は $\\vec{a}$ と反対の向きに、$\\dfrac{5}{2}$ 倍の長さでのびています。\n\n確かめ：$-\\dfrac{5}{2}(3,\\ 2,\\ -4) = \\left(-\\dfrac{15}{2},\\ -5,\\ 10\\right)$ です。\n\n**空間ならではの注意**：平面では成分が $2$ つなので、$k$ を消して $a_1c_2 - a_2c_1 = 0$ という $1$ 本の式にまとめられました。空間では条件が $3$ 本になり、$1$ 本にはまとまりません。だから $k$ を経由するのがいちばん確かです。\n\n中心の問いへの部分回答：**増えた $1$ 項は、条件も $1$ 本増やす**。垂直（内積が $0$）は $1$ 本のままなのに、平行は $2$ 本から $3$ 本になりました。「足すだけ」で済むものと済まないものの境目が、ここにも顔を出しています。",
+          figure: "<<HGH_math3_vec_space_coord_01_8>>",
         },
       ],
       formulaPreview: "c = ka：−5 = 2k・10 = −4k より k = −5/2、x = 3·(−5/2) = −15/2",
@@ -4580,10 +4824,13 @@ export const M3V_SPACE_COORD_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "step 5 とまったく同じ道で出ます。まず内積：$\\vec{p}\\cdot\\vec{q} = 4\\cdot4 + (-3)\\cdot(-3) + 12\\cdot0 = 16 + 9 = 25$。次に大きさ：$\\lvert\\vec{p}\\rvert^2 = 16 + 9 + 144 = 169$ で $\\lvert\\vec{p}\\rvert = 13$、$\\lvert\\vec{q}\\rvert^2 = 16 + 9 = 25$ で $\\lvert\\vec{q}\\rvert = 5$。よって $\\cos\\theta = \\dfrac{25}{13\\cdot5} = \\dfrac{5}{13}$。\n\n**ここで見えてくること**：内積 $25$ は、影の長さの $2$ 乗 $\\lvert\\vec{q}\\rvert^2$ とぴったり同じでした。だから $\\cos\\theta = \\dfrac{\\lvert\\vec{q}\\rvert^2}{\\lvert\\vec{p}\\rvert\\lvert\\vec{q}\\rvert} = \\dfrac{\\lvert\\vec{q}\\rvert}{\\lvert\\vec{p}\\rvert}$——**影の長さ $\\div$ もとの長さ**が、そのまま $\\cos$ になります。step 2 の直方体で言えば、底面の対角線と、空間の対角線の長さの比です。\n\nこの問題では大きさが両方とも整数になりましたが、それは $16 + 9 = 25$ と $25 + 144 = 169$ がどちらも平方数だったからで、たまたまではなく、そう作ってあります。\n\n中心の問いへの部分回答：**内積の「影で測る」という顔が、空間でははっきり目に見える**。$z$ 成分を $0$ にするという成分の操作が、光を当てて影を落とすという図形の操作そのものでした。",
+          text: "step 5 とまったく同じ道で出ます。まず内積：$\\vec{p}\\cdot\\vec{q} = 4\\cdot4 + (-3)\\cdot(-3) + 12\\cdot0 = 16 + 9 = 25$。次に大きさ：$\\lvert\\vec{p}\\rvert^2 = 16 + 9 + 144 = 169$ で $\\lvert\\vec{p}\\rvert = 13$、$\\lvert\\vec{q}\\rvert^2 = 16 + 9 = 25$ で $\\lvert\\vec{q}\\rvert = 5$。よって $\\cos\\theta = \\dfrac{25}{13\\cdot5} = \\dfrac{5}{13}$。\n\n**ここで見えてくること**：内積 $25$ は、影の長さの $2$ 乗 $\\lvert\\vec{q}\\rvert^2$ とぴったり同じでした。だから $\\cos\\theta = \\dfrac{\\lvert\\vec{q}\\rvert^2}{\\lvert\\vec{p}\\rvert\\lvert\\vec{q}\\rvert} = \\dfrac{\\lvert\\vec{q}\\rvert}{\\lvert\\vec{p}\\rvert}$——**影の長さ $\\div$ もとの長さ**が、そのまま $\\cos$ になります。図の右の直角三角形で言えば、赤い底辺 $5$ と、斜辺 $13$ の比です。step 2 の直方体で言えば、底面の対角線と、空間の対角線の長さの比にあたります。\n\nこの問題では大きさが両方とも整数になりましたが、それは $16 + 9 = 25$ と $25 + 144 = 169$ がどちらも平方数だったからで、たまたまではなく、そう作ってあります。\n\n中心の問いへの部分回答：**内積の「影で測る」という顔が、空間でははっきり目に見える**。$z$ 成分を $0$ にするという成分の操作が、光を当てて影を落とすという図形の操作そのものでした。",
+          figure: "<<HGH_math3_vec_space_coord_01_9>>",
         },
       ],
       formulaPreview: "cosθ = 25/(13·5) = 5/13　（＝影の長さ 5 ÷ もとの長さ 13）",
+      figureMarker: "<<HGS_math3_vec_space_coord_01_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -4607,11 +4854,14 @@ export const M3V_SPACE_COORD_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$3$ 点が同一直線上にあることは、そこから作った $2$ 本の矢印が平行であることと同じ——[共線条件] です。\n\nここで効くのが、**どの $2$ 点から始めるか**。D には分からない数がまぎれているので、座標がぜんぶ分かっている E と F を先に使います。$\\overrightarrow{EF} = (3 - (-3),\\ -2 - 2,\\ -3 - 5) = (6,\\ -4,\\ -8)$。\n\nD がこの直線の上にあるということは、$\\overrightarrow{ED} = k\\overrightarrow{EF}$ となる実数 $k$ があるということ。step 8 と同じで、$k$ が読める成分から決めます。$y$ 成分で $-3 - 2 = -4k$ より $k = \\dfrac{5}{4}$。$z$ 成分でも $-5 - 5 = -8k$ より $k = \\dfrac{5}{4}$——同じ $k$ を指しているので、D は確かに直線 EF 上にあります。\n\n最後がこの問題の落とし穴です。$\\overrightarrow{ED}$ の $x$ **成分**は $6k = 6\\cdot\\dfrac{5}{4} = \\dfrac{15}{2}$。けれど聞かれているのは D の $x$ **座標**ですから、始点 E の $x$ 座標を足し戻して $x = -3 + \\dfrac{15}{2} = \\dfrac{9}{2}$。\n\n確かめ：D$\\left(\\dfrac{9}{2},\\ -3,\\ -5\\right)$ として $\\overrightarrow{ED} = \\left(\\dfrac{15}{2},\\ -5,\\ -10\\right) = \\dfrac{5}{4}(6,\\ -4,\\ -8)$。$k = \\dfrac{5}{4}$ は $1$ より大きいので、D は線分 EF の外、F の向こう側にあります——**同一直線上は、$2$ 点のあいだとはかぎりません**。\n\n中心の問いへの答え：**空間でも、図形の条件はぜんぶ成分の等式に翻訳できた**。「同一直線上」という、空間では目で確かめようのない条件でさえ、$2$ 本の成分で $k$ を決め、$3$ 本目で確かめるという数の作業に変わります。座標が $1$ つ増えたぶん条件も $1$ 本増えましたが、増えた $1$ 本は答えを決めるためではなく、**答えが正しいことを保証するために**働いていました。",
+          text: "$3$ 点が同一直線上にあることは、そこから作った $2$ 本の矢印が平行であることと同じ——[共線条件] です。\n\nここで効くのが、**どの $2$ 点から始めるか**。D には分からない数がまぎれているので、座標がぜんぶ分かっている E と F を先に使います。$\\overrightarrow{EF} = (3 - (-3),\\ -2 - 2,\\ -3 - 5) = (6,\\ -4,\\ -8)$。\n\nD がこの直線の上にあるということは、図の赤い矢印のように、$\\overrightarrow{ED} = k\\overrightarrow{EF}$ となる実数 $k$ があるということ。step 8 と同じで、$k$ が読める成分から決めます。$y$ 成分で $-3 - 2 = -4k$ より $k = \\dfrac{5}{4}$。$z$ 成分でも $-5 - 5 = -8k$ より $k = \\dfrac{5}{4}$——同じ $k$ を指しているので、D は確かに直線 EF 上にあります。\n\n最後がこの問題の落とし穴です。$\\overrightarrow{ED}$ の $x$ **成分**は $6k = 6\\cdot\\dfrac{5}{4} = \\dfrac{15}{2}$。けれど聞かれているのは D の $x$ **座標**ですから、始点 E の $x$ 座標を足し戻して $x = -3 + \\dfrac{15}{2} = \\dfrac{9}{2}$。\n\n確かめ：D$\\left(\\dfrac{9}{2},\\ -3,\\ -5\\right)$ として $\\overrightarrow{ED} = \\left(\\dfrac{15}{2},\\ -5,\\ -10\\right) = \\dfrac{5}{4}(6,\\ -4,\\ -8)$。$k = \\dfrac{5}{4}$ は $1$ より大きいので、D は線分 EF の外、F の向こう側にあります——**同一直線上は、$2$ 点のあいだとはかぎりません**。\n\n中心の問いへの答え：**空間でも、図形の条件はぜんぶ成分の等式に翻訳できた**。「同一直線上」という、空間では目で確かめようのない条件でさえ、$2$ 本の成分で $k$ を決め、$3$ 本目で確かめるという数の作業に変わります。座標が $1$ つ増えたぶん条件も $1$ 本増えましたが、増えた $1$ 本は答えを決めるためではなく、**答えが正しいことを保証するために**働いていました。",
+          figure: "<<HGH_math3_vec_space_coord_01_10>>",
         },
       ],
       formulaPreview:
         "EF = (6, −4, −8)、ED = kEF：−5 = −4k より k = 5/4、x = −3 + 6·(5/4) = 9/2",
+      figureMarker: "<<HGS_math3_vec_space_coord_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 座標を $1$ つ足して $(a,\\ b,\\ c)$ にしただけで、大きさも内積も角も面積も、**平面の式に項を $1$ つ足すだけ**で出てしまう——なぜ「足すだけ」で済むのか？ 直方体の対角線に、三平方の定理は何回効いているのか？ そして、**足すだけでは済まない式**は、どこが違うのか？
@@ -4732,6 +4982,7 @@ $$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{\\lvert\\vec{a}\\rvert\\lvert\\v
  *  答えはすべて有理数（無理数を出さない）。大きさは 2 乗のまま提出する。 */
 export const M3V_SPACE_LINE_SERIES: LearnerSeries = {
   id: "math3_vec_space_line_01",
+  showComparedFigure: true,
   title: "空間の直線と平面（交点・垂線の足・体積）",
   subtitle:
     "数Ⅲ・C ベクトルより — 空間の直線は、正確な図には描けない。それでも $1$ つの文字で座標平面との交点をつかむ入口から、底面をとり替えて四面体の高さを逆算する山場まで $10$ 問。",
@@ -4764,11 +5015,12 @@ export const M3V_SPACE_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "ベクトルの実数倍は成分をそれぞれ何倍かすることなので、$\\overrightarrow{OP} = \\overrightarrow{OK} + t\\vec{d} = (-1 + 3t,\\ -3 + 2t,\\ 3 + 6t)$。\n\nP が $xy$ 平面上にあるのは $z$ 座標が $0$ のとき、つまり $3 + 6t = 0$ から $t = -\\dfrac{1}{2}$。このときの $x$ 座標は $-1 + 3\\cdot\\left(-\\dfrac{1}{2}\\right) = -\\dfrac{5}{2}$ です。\n\n図は「何となくこんな感じ」で十分でした——直線が平面を突き抜けるようすが分かればよく、正確に描く必要はありません。中心の問いへの最初の部分回答：**空間の直線は図に描けなくても、$t$ を $1$ つ含む $3$ つの式として、まるごと手のうちにある**。「$xy$ 平面と交わる」という図形の言葉が、「$z$ 成分 $= 0$」という式 $1$ 本に翻訳されました。",
+          text: "ベクトルの実数倍は成分をそれぞれ何倍かすることなので、$\\overrightarrow{OP} = \\overrightarrow{OK} + t\\vec{d} = (-1 + 3t,\\ -3 + 2t,\\ 3 + 6t)$。\n\nP が $xy$ 平面上にあるのは $z$ 座標が $0$ のとき、つまり $3 + 6t = 0$ から $t = -\\dfrac{1}{2}$。図の赤い矢印のように、K から $\\vec{d}$ と反対の向きに半分だけ進むと、高さが $3$ から $0$ になります。このときの $x$ 座標は $-1 + 3\\cdot\\left(-\\dfrac{1}{2}\\right) = -\\dfrac{5}{2}$ です。\n\n自分でかく図は「何となくこんな感じ」で十分です——直線が平面を突き抜けるようすが分かればよく、正確に描く必要はありません。中心の問いへの最初の部分回答：**空間の直線は図に描けなくても、$t$ を $1$ つ含む $3$ つの式として、まるごと手のうちにある**。「$xy$ 平面と交わる」という図形の言葉が、「$z$ 成分 $= 0$」という式 $1$ 本に翻訳されました。",
+          figure: "<<HGH_math3_vec_space_line_01_1>>",
         },
       ],
       formulaPreview: "OP = (−1+3t, −3+2t, 3+6t)、z 成分 3+6t = 0 より t = −1/2、x 座標は −5/2",
-      figureMarker: "<<M3V_LINE_PARAM_3D>>",
+      figureMarker: "<<HGS_math3_vec_space_line_01_1>>",
     },
     {
       id: "step2",
@@ -4792,10 +5044,13 @@ export const M3V_SPACE_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題と同じ形で $\\overrightarrow{OQ} = (-1 + 3t,\\ -3 + 2t,\\ 3 + 6t)$。Q が $yz$ 平面上にあるのは $x$ 座標が $0$ のとき、つまり $-1 + 3t = 0$ から $t = \\dfrac{1}{3}$。このときの $y$ 座標は $-3 + 2\\cdot\\dfrac{1}{3} = -\\dfrac{7}{3}$ です。\n\n前題と今題で、使った式はまったく同じ $1$ 本でした。中心の問いへの部分回答：**どの座標平面と交わるかは、$t$ を決める式にどの成分を選ぶか、という違いでしかない**。図の上では「別の面を突き抜ける」という別の出来事に見えるのに、式の上では選ぶ行が変わるだけです。",
+          text: "前題と同じ形で $\\overrightarrow{OQ} = (-1 + 3t,\\ -3 + 2t,\\ 3 + 6t)$。Q が $yz$ 平面上にあるのは $x$ 座標が $0$ のとき、つまり $-1 + 3t = 0$ から $t = \\dfrac{1}{3}$。図の赤い矢印のように、K から $\\vec{d}$ の $\\dfrac{1}{3}$ だけ進んだ所です。このときの $y$ 座標は $-3 + 2\\cdot\\dfrac{1}{3} = -\\dfrac{7}{3}$ です。\n\n前題と今題で、使った式はまったく同じ $1$ 本でした。中心の問いへの部分回答：**どの座標平面と交わるかは、$t$ を決める式にどの成分を選ぶか、という違いでしかない**。図の上では「別の面を突き抜ける」という別の出来事に見えるのに、式の上では選ぶ行が変わるだけです。",
+          figure: "<<HGH_math3_vec_space_line_01_2>>",
         },
       ],
       formulaPreview: "OQ = (−1+3t, −3+2t, 3+6t)、x 成分 −1+3t = 0 より t = 1/3、y 座標は −7/3",
+      figureMarker: "<<HGS_math3_vec_space_line_01_2>>",
+      figureFolded: true,
     },
     {
       id: "step3",
@@ -4818,10 +5073,13 @@ export const M3V_SPACE_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$m$ 上の点は $\\overrightarrow{OK} + t\\vec{e} = (-1 + 3t,\\ -3 + 2t,\\ 3 + pt)$ と書けます。これが R$(2,\\ -1,\\ -2)$ と一致すればよいので、まず $x$ 座標から $-1 + 3t = 2$、$t = 1$。$y$ 座標からも $-3 + 2t = -1$、$t = 1$——$2$ つが同じ $t$ を指したので、R はたしかにこの向きの直線に乗れます。あとは $z$ 座標で $3 + p\\cdot 1 = -2$、よって $p = -5$。\n\n前題までとまったく同じ $1$ 本の式を、こんどは下から読み上げただけでした。中心の問いへの部分回答：**式は、どこを未知にするかを取り替えても壊れない**。図では「直線を傾ける」という別の操作に見えるのに、式では文字の置き場所が動いただけです。",
+          text: "$m$ 上の点は $\\overrightarrow{OK} + t\\vec{e} = (-1 + 3t,\\ -3 + 2t,\\ 3 + pt)$ と書けます。これが R$(2,\\ -1,\\ -2)$ と一致すればよいので、K から R までの動きを、図のように $x$、$y$、$z$ の向きに分けて見ます。まず $x$ 座標から $-1 + 3t = 2$、$t = 1$。$y$ 座標からも $-3 + 2t = -1$、$t = 1$——$2$ つが同じ $t$ を指したので、R はたしかにこの向きの直線に乗れます。あとは図の赤い矢印、$z$ の向きです。$z$ 座標で $3 + p\\cdot 1 = -2$、よって $p = -5$。\n\n前題までとまったく同じ $1$ 本の式を、こんどは下から読み上げただけでした。中心の問いへの部分回答：**式は、どこを未知にするかを取り替えても壊れない**。図では「直線を傾ける」という別の操作に見えるのに、式では文字の置き場所が動いただけです。",
+          figure: "<<HGH_math3_vec_space_line_01_3>>",
         },
       ],
       formulaPreview: "(−1+3t, −3+2t, 3+pt) = (2, −1, −2)。x から t = 1、y からも t = 1、z から 3+p = −2、p = −5",
+      figureMarker: "<<HGS_math3_vec_space_line_01_3>>",
+      figureFolded: true,
     },
     {
       id: "step4",
@@ -4845,16 +5103,19 @@ export const M3V_SPACE_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\ell$ 上の点は $(-1 + 3t,\\ -3 + 2t,\\ 3 + 6t)$ なので、$\\overrightarrow{TM} = \\overrightarrow{OM} - \\overrightarrow{OT} = (-6 + 3t,\\ -6 + 2t,\\ -2 + 6t)$。垂線の足とは「$\\overrightarrow{TM}$ が $\\vec{d}$ と垂直になる点」のことなので、内積を $0$ とおきます：\n\n$3(-6 + 3t) + 2(-6 + 2t) + 6(-2 + 6t) = 49t - 42 = 0$\n\nよって $t = \\dfrac{6}{7}$。平面のときにやった垂線の足と、やっていることは同じです——成分が $1$ つ増えて、内積の項が $3$ つになっただけ。\n\n中心の問いへの部分回答：**「いちばん近い点」という図形の言葉も、$t$ についての $1$ 次方程式 $1$ 本に翻訳される**。空間の図では T と $\\ell$ の位置関係すら描きにくいのに、式のほうは何も困っていません。",
+          text: "$\\ell$ 上の点は $(-1 + 3t,\\ -3 + 2t,\\ 3 + 6t)$ なので、$\\overrightarrow{TM} = \\overrightarrow{OM} - \\overrightarrow{OT} = (-6 + 3t,\\ -6 + 2t,\\ -2 + 6t)$。垂線の足とは「$\\overrightarrow{TM}$ が $\\vec{d}$ と垂直になる点」（図の赤い直角の印の所）のことなので、内積を $0$ とおきます：\n\n$3(-6 + 3t) + 2(-6 + 2t) + 6(-2 + 6t) = 49t - 42 = 0$\n\nよって $t = \\dfrac{6}{7}$。K から M までは、$\\vec{d}$ の $\\dfrac{6}{7}$ 倍です。平面のときにやった垂線の足と、やっていることは同じです——成分が $1$ つ増えて、内積の項が $3$ つになっただけ。\n\n中心の問いへの部分回答：**「いちばん近い点」という図形の言葉も、$t$ についての $1$ 次方程式 $1$ 本に翻訳される**。空間の図では T と $\\ell$ の位置関係すら描きにくいのに、式のほうは何も困っていません。",
+          figure: "<<HGH_math3_vec_space_line_01_4>>",
         },
       ],
       formulaPreview: "TM = (−6+3t, −6+2t, −2+6t)、TM・d = 3(−6+3t) + 2(−6+2t) + 6(−2+6t) = 49t − 42 = 0 より t = 6/7",
+      figureMarker: "<<HGS_math3_vec_space_line_01_4>>",
+      figureFolded: true,
     },
     {
       id: "step5",
       position: 5,
       questionText:
-        "同じ垂線の足 M（点 T$(5,\\ 3,\\ 5)$ から直線 $\\ell$ に下ろした垂線の足）の **$z$ 座標**を求めましょう。答えは既約分数で答えましょう。",
+        "図のように、点 K$(-1,\\ -3,\\ 3)$ を通り $\\vec{d} = (3,\\ 2,\\ 6)$ に平行な直線 $\\ell$ があります。点 T$(5,\\ 3,\\ 5)$ から $\\ell$ に垂線を下ろし、その足を M とします。\n\nM の **$z$ 座標**を求めましょう。答えは既約分数で答えましょう。",
       answer: 57 / 7,
       answerDisplay: "57/7",
       unit: "",
@@ -4872,10 +5133,12 @@ export const M3V_SPACE_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で $t = \\dfrac{6}{7}$ でした。M は $\\ell$ 上の点なので $\\overrightarrow{OM} = (-1 + 3t,\\ -3 + 2t,\\ 3 + 6t)$。$z$ 座標は $3 + 6\\cdot\\dfrac{6}{7} = 3 + \\dfrac{36}{7} = \\dfrac{57}{7}$ です。\n\nついでに $x$ 座標は $\\dfrac{11}{7}$、$y$ 座標は $-\\dfrac{9}{7}$ なので M$\\left(\\dfrac{11}{7},\\ -\\dfrac{9}{7},\\ \\dfrac{57}{7}\\right)$。確かめ算をしておくと $\\overrightarrow{TM} = \\left(-\\dfrac{24}{7},\\ -\\dfrac{30}{7},\\ \\dfrac{22}{7}\\right)$ で、$\\vec{d}$ との内積は $\\dfrac{-72 - 60 + 132}{7} = 0$——たしかに垂直でした。\n\n中心の問いへの部分回答：**$t$ は直線の上での住所、座標はその住所を空間の言葉に直したもの**。空間の点をつかまえる仕事は、いつもこの $2$ 段になっています。",
+          text: "前題で $t = \\dfrac{6}{7}$ でした。M は $\\ell$ 上の点なので $\\overrightarrow{OM} = (-1 + 3t,\\ -3 + 2t,\\ 3 + 6t)$。$z$ 座標は、K の高さ $3$ に、$\\vec{d}$ の高さ $6$ の $\\dfrac{6}{7}$ 倍を足したもの（図の赤い縦の線）で、$3 + 6\\cdot\\dfrac{6}{7} = 3 + \\dfrac{36}{7} = \\dfrac{57}{7}$ です。\n\nついでに $x$ 座標は $\\dfrac{11}{7}$、$y$ 座標は $-\\dfrac{9}{7}$ なので M$\\left(\\dfrac{11}{7},\\ -\\dfrac{9}{7},\\ \\dfrac{57}{7}\\right)$。確かめ算をしておくと $\\overrightarrow{TM} = \\left(-\\dfrac{24}{7},\\ -\\dfrac{30}{7},\\ \\dfrac{22}{7}\\right)$ で、$\\vec{d}$ との内積は $\\dfrac{-72 - 60 + 132}{7} = 0$——たしかに垂直でした。\n\n中心の問いへの部分回答：**$t$ は直線の上での住所、座標はその住所を空間の言葉に直したもの**。空間の点をつかまえる仕事は、いつもこの $2$ 段になっています。",
+          figure: "<<HGH_math3_vec_space_line_01_5>>",
         },
       ],
       formulaPreview: "t = 6/7 を z 成分に入れて 3 + 6·(6/7) = 3 + 36/7 = 57/7",
+      figureMarker: "<<HGS_math3_vec_space_line_01_5>>",
     },
     {
       id: "step6",
@@ -4899,17 +5162,18 @@ export const M3V_SPACE_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\overrightarrow{AB} = (6,\\ 6,\\ 0)$、$\\overrightarrow{AC} = (7,\\ 5,\\ -4)$ なので\n\n$\\overrightarrow{OH} = (-5 + 6s + 7t,\\ -3 + 6s + 5t,\\ -4t)$。\n\n直線 OH が平面 ABC に垂直だというのは、**平面の上にある平行でない $2$ つの向きの、どちらとも垂直**だということです。だから条件は $2$ 本になります。\n\n$\\overrightarrow{OH}\\cdot\\overrightarrow{AB} = 72s + 72t - 48 = 0$、つまり $3s + 3t = 2$ …①\n$\\overrightarrow{OH}\\cdot\\overrightarrow{AC} = 72s + 90t - 50 = 0$、つまり $36s + 45t = 25$ …②\n\n①を $12$ 倍すると $36s + 36t = 24$。これを②から引いて $9t = 1$、$t = \\dfrac{1}{9}$。①に戻して $3s = 2 - \\dfrac{1}{3} = \\dfrac{5}{3}$、$s = \\dfrac{5}{9}$。（$s$ と $t$ は同じ連立から同時に出ます。$s$ を出した人は、もう $t$ も持っています。）\n\n**やってしまいがちな誤り**：正確な図を描こうとして止まってしまうこと。空間の図は「何となくこんな感じ」で十分で、図はあくまで式を作るための道具です。この H の座標も、どんなに丁寧に描いた図からも読み取れません。読み取れるのは式のほうです。\n\n中心の問いへの部分回答：**「平面に垂直」は、内積 $= 0$ を $2$ 本ならべた連立方程式に翻訳される**。図では見えないものが、式では $2$ 行で捕まりました。",
+          text: "$\\overrightarrow{AB} = (6,\\ 6,\\ 0)$、$\\overrightarrow{AC} = (7,\\ 5,\\ -4)$ なので、図の赤い道（A から AB の向きに $s$ 倍、AC の向きに $t$ 倍）をたどって\n\n$\\overrightarrow{OH} = (-5 + 6s + 7t,\\ -3 + 6s + 5t,\\ -4t)$。\n\n直線 OH が平面 ABC に垂直だというのは、**平面の上にある平行でない $2$ つの向きの、どちらとも垂直**だということです（図の H の所の、$2$ つの赤い直角の印）。だから条件は $2$ 本になります。\n\n$\\overrightarrow{OH}\\cdot\\overrightarrow{AB} = 72s + 72t - 48 = 0$、つまり $3s + 3t = 2$ …①\n$\\overrightarrow{OH}\\cdot\\overrightarrow{AC} = 72s + 90t - 50 = 0$、つまり $36s + 45t = 25$ …②\n\n①を $12$ 倍すると $36s + 36t = 24$。これを②から引いて $9t = 1$、$t = \\dfrac{1}{9}$。①に戻して $3s = 2 - \\dfrac{1}{3} = \\dfrac{5}{3}$、$s = \\dfrac{5}{9}$。（$s$ と $t$ は同じ連立から同時に出ます。$s$ を出した人は、もう $t$ も持っています。）\n\n**やってしまいがちな誤り**：正確な図を描こうとして止まってしまうこと。空間の図は「何となくこんな感じ」で十分で、図はあくまで式を作るための道具です。この H の座標も、どんなに丁寧に描いた図からも読み取れません。読み取れるのは式のほうです。\n\n中心の問いへの部分回答：**「平面に垂直」は、内積 $= 0$ を $2$ 本ならべた連立方程式に翻訳される**。図では見えないものが、式では $2$ 行で捕まりました。",
+          figure: "<<HGH_math3_vec_space_line_01_6>>",
         },
       ],
       formulaPreview: "OH = (−5+6s+7t, −3+6s+5t, −4t)。OH・AB = 72s+72t−48 = 0、OH・AC = 72s+90t−50 = 0 を解いて s = 5/9（t = 1/9）",
-      figureMarker: "<<M3V_PLANE_FOOT>>",
+      figureMarker: "<<HGS_math3_vec_space_line_01_6>>",
     },
     {
       id: "step7",
       position: 7,
       questionText:
-        "同じ垂線の足 H について、**$\\lvert\\overrightarrow{OH}\\rvert^2$** を求めましょう（原点 O から平面 ABC までのへだたりの $2$ 乗にあたる値です）。答えは既約分数で答えましょう。",
+        "図のように、$xyz$ 空間に $3$ 点 A$(-5,\\ -3,\\ 0)$、B$(1,\\ 3,\\ 0)$、C$(2,\\ 2,\\ -4)$ があり、原点 O から平面 ABC に下ろした垂線の足を H とします。\n\n**$\\lvert\\overrightarrow{OH}\\rvert^2$** を求めましょう（原点 O から平面 ABC までのへだたりの $2$ 乗にあたる値です）。答えは既約分数で答えましょう。",
       answer: 16 / 9,
       answerDisplay: "16/9",
       unit: "",
@@ -4927,10 +5191,12 @@ export const M3V_SPACE_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で $s = \\dfrac{5}{9}$、$t = \\dfrac{1}{9}$ でした。$\\overrightarrow{OH} = (-5 + 6s + 7t,\\ -3 + 6s + 5t,\\ -4t)$ に入れると\n\n$x$ 成分 $= -5 + \\dfrac{30}{9} + \\dfrac{7}{9} = -\\dfrac{8}{9}$、$y$ 成分 $= -3 + \\dfrac{30}{9} + \\dfrac{5}{9} = \\dfrac{8}{9}$、$z$ 成分 $= -\\dfrac{4}{9}$。\n\n空間でも大きさは $3$ つの成分の $2$ 乗の和なので\n\n$\\lvert\\overrightarrow{OH}\\rvert^2 = \\dfrac{8^2 + 8^2 + 4^2}{9^2} = \\dfrac{144}{81} = \\dfrac{16}{9}$（$\\lvert\\overrightarrow{OH}\\rvert = \\dfrac{4}{3}$）。\n\n**同じ答えに、もう $1$ つの道があります**。H は垂線の足なので、$\\overrightarrow{OH}$ は平面上のどの向きとも垂直、とくに $\\overrightarrow{AH}$ とも垂直です。$\\overrightarrow{OA} = \\overrightarrow{OH} - \\overrightarrow{AH}$ なので $\\overrightarrow{OH}\\cdot\\overrightarrow{OA} = \\lvert\\overrightarrow{OH}\\rvert^2 - \\overrightarrow{OH}\\cdot\\overrightarrow{AH} = \\lvert\\overrightarrow{OH}\\rvert^2$。実際に計算すると $\\left(-\\dfrac{8}{9}\\right)\\cdot(-5) + \\dfrac{8}{9}\\cdot(-3) + \\left(-\\dfrac{4}{9}\\right)\\cdot 0 = \\dfrac{40 - 24}{9} = \\dfrac{16}{9}$——同じ値に着きました。\n\n中心の問いへの部分回答：**成分にさえ戻せば、空間のへだたりは $3$ つの $2$ 乗を足すだけ**。平面のときの式に項が $1$ つ増えただけで、手つきは何も変わりません。",
+          text: "前題で $s = \\dfrac{5}{9}$、$t = \\dfrac{1}{9}$ でした。$\\overrightarrow{OH} = (-5 + 6s + 7t,\\ -3 + 6s + 5t,\\ -4t)$ に入れると\n\n$x$ 成分 $= -5 + \\dfrac{30}{9} + \\dfrac{7}{9} = -\\dfrac{8}{9}$、$y$ 成分 $= -3 + \\dfrac{30}{9} + \\dfrac{5}{9} = \\dfrac{8}{9}$、$z$ 成分 $= -\\dfrac{4}{9}$。\n\n図の右は、OH を $3$ つの向きに分けて大きくかいたものです。空間でも大きさの $2$ 乗は $3$ つの成分の $2$ 乗の和なので\n\n$\\lvert\\overrightarrow{OH}\\rvert^2 = \\dfrac{8^2 + 8^2 + 4^2}{9^2} = \\dfrac{144}{81} = \\dfrac{16}{9}$（$\\lvert\\overrightarrow{OH}\\rvert = \\dfrac{4}{3}$）。\n\n**同じ答えに、もう $1$ つの道があります**。H は垂線の足なので、$\\overrightarrow{OH}$ は平面上のどの向きとも垂直、とくに $\\overrightarrow{AH}$ とも垂直です。$\\overrightarrow{OA} = \\overrightarrow{OH} - \\overrightarrow{AH}$ なので $\\overrightarrow{OH}\\cdot\\overrightarrow{OA} = \\lvert\\overrightarrow{OH}\\rvert^2 - \\overrightarrow{OH}\\cdot\\overrightarrow{AH} = \\lvert\\overrightarrow{OH}\\rvert^2$。実際に計算すると $\\left(-\\dfrac{8}{9}\\right)\\cdot(-5) + \\dfrac{8}{9}\\cdot(-3) + \\left(-\\dfrac{4}{9}\\right)\\cdot 0 = \\dfrac{40 - 24}{9} = \\dfrac{16}{9}$——同じ値に着きました。\n\n中心の問いへの部分回答：**成分にさえ戻せば、空間のへだたりは $3$ つの $2$ 乗を足すだけ**。平面のときの式に項が $1$ つ増えただけで、手つきは何も変わりません。",
+          figure: "<<HGH_math3_vec_space_line_01_7>>",
         },
       ],
       formulaPreview: "OH = (−8/9, 8/9, −4/9)、|OH|^2 = (8^2 + 8^2 + 4^2)/9^2 = 144/81 = 16/9",
+      figureMarker: "<<HGS_math3_vec_space_line_01_7>>",
     },
     {
       id: "step8",
@@ -4953,10 +5219,13 @@ export const M3V_SPACE_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "$\\overrightarrow{AB} = (6,\\ 6,\\ 0)$、$\\overrightarrow{AC} = (7,\\ 5,\\ -4)$ から $3$ つの値を出します。\n\n$\\lvert\\overrightarrow{AB}\\rvert^2 = 36 + 36 + 0 = 72$、$\\lvert\\overrightarrow{AC}\\rvert^2 = 49 + 25 + 16 = 90$、$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 42 + 30 + 0 = 72$。\n\n$S = \\dfrac{1}{2}\\sqrt{\\lvert\\overrightarrow{AB}\\rvert^2\\lvert\\overrightarrow{AC}\\rvert^2 - (\\overrightarrow{AB}\\cdot\\overrightarrow{AC})^2} = \\dfrac{1}{2}\\sqrt{72\\cdot 90 - 72^2} = \\dfrac{1}{2}\\sqrt{6480 - 5184} = \\dfrac{1}{2}\\sqrt{1296} = 18$。\n\n**やってしまいがちな誤り**：平面で使えた $\\dfrac{1}{2}\\lvert a_1b_2 - a_2b_1\\rvert$ を、そのまま空間に持ち込むこと。この式は $x$ 成分と $y$ 成分しか見ていないので、いまの $2$ 本に当てると $\\dfrac{1}{2}\\lvert 6\\cdot 5 - 6\\cdot 7\\rvert = 6$ になります。これは三角形 ABC の面積ではなく、それを $xy$ 平面に落とした**影**の面積です。$2$ つの式のうち、空間へそのまま持ち込めるのは $3$ つの値の式のほうです。\n\n**もう $1$ つの道で検算**：$\\overrightarrow{BC} = (1,\\ -1,\\ -4)$ とすると $\\overrightarrow{AB}\\cdot\\overrightarrow{BC} = 6 - 6 + 0 = 0$。この三角形は B で直角なので、底辺 $\\lvert\\overrightarrow{AB}\\rvert = \\sqrt{72}$、高さ $\\lvert\\overrightarrow{BC}\\rvert = \\sqrt{18}$ で $S = \\dfrac{1}{2}\\sqrt{72\\cdot 18} = \\dfrac{1}{2}\\cdot 36 = 18$——同じ値に着きます。直角が見つからない三角形でも、$3$ つの値の式は同じ形で使えます。\n\n中心の問いへの部分回答：**平面と空間で変わったのは、成分の個数だけ**。$3$ つの値さえ出れば、面積の出方は何も変わりません。",
+          text: "$\\overrightarrow{AB} = (6,\\ 6,\\ 0)$、$\\overrightarrow{AC} = (7,\\ 5,\\ -4)$ から $3$ つの値を出します。\n\n$\\lvert\\overrightarrow{AB}\\rvert^2 = 36 + 36 + 0 = 72$、$\\lvert\\overrightarrow{AC}\\rvert^2 = 49 + 25 + 16 = 90$、$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 42 + 30 + 0 = 72$。\n\n$S = \\dfrac{1}{2}\\sqrt{\\lvert\\overrightarrow{AB}\\rvert^2\\lvert\\overrightarrow{AC}\\rvert^2 - (\\overrightarrow{AB}\\cdot\\overrightarrow{AC})^2} = \\dfrac{1}{2}\\sqrt{72\\cdot 90 - 72^2} = \\dfrac{1}{2}\\sqrt{6480 - 5184} = \\dfrac{1}{2}\\sqrt{1296} = 18$。\n\n**やってしまいがちな誤り**：平面で使えた $\\dfrac{1}{2}\\lvert a_1b_2 - a_2b_1\\rvert$ を、そのまま空間に持ち込むこと。この式は $x$ 成分と $y$ 成分しか見ていないので、いまの $2$ 本に当てると $\\dfrac{1}{2}\\lvert 6\\cdot 5 - 6\\cdot 7\\rvert = 6$ になります。これは三角形 ABC の面積ではなく、それを $xy$ 平面に落とした**影**の面積です。$2$ つの式のうち、空間へそのまま持ち込めるのは $3$ つの値の式のほうです。\n\n**もう $1$ つの道で検算**：$\\overrightarrow{BC} = (1,\\ -1,\\ -4)$ とすると $\\overrightarrow{AB}\\cdot\\overrightarrow{BC} = 6 - 6 + 0 = 0$。この三角形は B で直角（図は正面から見た形）なので、底辺 $\\lvert\\overrightarrow{AB}\\rvert = \\sqrt{72}$、高さ $\\lvert\\overrightarrow{BC}\\rvert = \\sqrt{18}$ で $S = \\dfrac{1}{2}\\sqrt{72\\cdot 18} = \\dfrac{1}{2}\\cdot 36 = 18$——同じ値に着きます。直角が見つからない三角形でも、$3$ つの値の式は同じ形で使えます。\n\n中心の問いへの部分回答：**平面と空間で変わったのは、成分の個数だけ**。$3$ つの値さえ出れば、面積の出方は何も変わりません。",
+          figure: "<<HGH_math3_vec_space_line_01_8>>",
         },
       ],
       formulaPreview: "|AB|^2 = 72、|AC|^2 = 90、AB・AC = 72。S = (1/2)√(72·90 − 72^2) = (1/2)√1296 = 18",
+      figureMarker: "<<HGS_math3_vec_space_line_01_8>>",
+      figureFolded: true,
     },
     {
       id: "step9",
@@ -4979,10 +5248,13 @@ export const M3V_SPACE_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "四面体 OABC を、三角形 ABC を底面とする角錐だと見ます。すると高さは、頂点 O から底面の平面に下ろした垂線の長さ——つまり $\\lvert\\overrightarrow{OH}\\rvert$ そのものです。step 7 で $\\lvert\\overrightarrow{OH}\\rvert^2 = \\dfrac{16}{9}$ だったので $\\lvert\\overrightarrow{OH}\\rvert = \\dfrac{4}{3}$、step 8 で底面積は $18$。\n\n小学校・中学校で使った「角錐の体積 $=$ $\\dfrac{1}{3}\\times$ 底面積 $\\times$ 高さ」に、この $2$ つを入れるだけです：\n\n$V = \\dfrac{1}{3}\\cdot 18\\cdot\\dfrac{4}{3} = 8$。\n\nこの $\\dfrac{1}{3}$ は、角柱と角錐の容器で水をうつして確かめた、あの $\\dfrac{1}{3}$ と同じものです。座標が付いても、立体の体積の意味は何も変わっていません。\n\n中心の問いへの部分回答：**式でつかまえた $2$ つの量（面積とへだたり）を、昔からの公式に入れるだけで体積が出る**。空間の図が描けないことは、ここまで一度も邪魔をしませんでした。",
+          text: "四面体 OABC を、三角形 ABC を底面とする角錐だと見ます（図の色の面が底面、赤い矢印が高さ）。すると高さは、頂点 O から底面の平面に下ろした垂線の長さ——つまり $\\lvert\\overrightarrow{OH}\\rvert$ そのものです。step 7 で $\\lvert\\overrightarrow{OH}\\rvert^2 = \\dfrac{16}{9}$ だったので $\\lvert\\overrightarrow{OH}\\rvert = \\dfrac{4}{3}$、step 8 で底面積は $18$。\n\n小学校・中学校で使った「角錐の体積 $=$ $\\dfrac{1}{3}\\times$ 底面積 $\\times$ 高さ」に、この $2$ つを入れるだけです：\n\n$V = \\dfrac{1}{3}\\cdot 18\\cdot\\dfrac{4}{3} = 8$。\n\nこの $\\dfrac{1}{3}$ は、角柱と角錐の容器で水をうつして確かめた、あの $\\dfrac{1}{3}$ と同じものです。座標が付いても、立体の体積の意味は何も変わっていません。\n\n中心の問いへの部分回答：**式でつかまえた $2$ つの量（面積とへだたり）を、昔からの公式に入れるだけで体積が出る**。空間の図が描けないことは、ここまで一度も邪魔をしませんでした。",
+          figure: "<<HGH_math3_vec_space_line_01_9>>",
         },
       ],
       formulaPreview: "底面 = 三角形 ABC の面積 18、高さ = |OH| = 4/3。V = (1/3)·18·(4/3) = 8",
+      figureMarker: "<<HGS_math3_vec_space_line_01_9>>",
+      figureFolded: true,
     },
     {
       id: "step10",
@@ -5005,10 +5277,13 @@ export const M3V_SPACE_LINE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題の道をそのままなぞろうとすると行き詰まります。D が動けば平面 ABD も傾くので、三角形 ABD の面積も、O からその平面までのへだたりも、両方作り直さなければなりません。しかも $z$ が分からないままでは、その $2$ つはどちらも $z$ の入った根号の式になってしまいます。\n\n**そこで、底面を取り替えます。** O$(0,\\ 0,\\ 0)$、A$(-5,\\ -3,\\ 0)$、B$(1,\\ 3,\\ 0)$ は $z$ 座標がどれも $0$——つまり $3$ 点とも $xy$ 平面の上にあります。だから三角形 OAB を底面にとれば、底面はまるごと $xy$ 平面の中にあり、高さは頂点 D から $xy$ 平面までのへだたり、すなわち $z$ そのもの（$z > 0$）になります。\n\n底面積は step 8 と同じ式で出ます。$\\overrightarrow{OA} = (-5,\\ -3,\\ 0)$、$\\overrightarrow{OB} = (1,\\ 3,\\ 0)$ から $\\lvert\\overrightarrow{OA}\\rvert^2 = 34$、$\\lvert\\overrightarrow{OB}\\rvert^2 = 10$、$\\overrightarrow{OA}\\cdot\\overrightarrow{OB} = -5 - 9 = -14$ なので\n\n$\\triangle OAB = \\dfrac{1}{2}\\sqrt{34\\cdot 10 - (-14)^2} = \\dfrac{1}{2}\\sqrt{144} = 6$。\n\nよって体積は $\\dfrac{1}{3}\\cdot 6\\cdot z = 2z$。これが $26$ になるので $z = 13$ です。\n\n**確かめ**：同じ見方を前題の四面体 OABC に当てると、C の $z$ 座標は $-4$ なので高さは $4$、体積は $\\dfrac{1}{3}\\cdot 6\\cdot 4 = 8$——三角形 ABC を底面にして出した step 9 の答えと、ぴたり一致します。底面のとり方を変えても、体積はもちろん同じものでした。\n\nもう $1$ つ見どころがあります。この計算に、D の $x$ 座標 $-3$ と $y$ 座標 $5$ は**一度も出てきません**。頂点を $xy$ 平面と平行に動かしても、底面も高さも変わらないので、体積は変わらないのです。\n\n中心の問いへの答え：**図が描けない空間で、式は「どの $1$ 文字で走る直線か」「どの $2$ 文字で広がる平面か」「どこが垂直か」「どこを底面と見るか」を代わりに見ている**。直線は $1$ 文字、平面は $2$ 文字、垂直は内積 $= 0$——この $3$ つの部品だけで、交点も、垂線の足も、面積も、体積も決まりました。",
+          text: "前題の道をそのままなぞろうとすると行き詰まります。D が動けば平面 ABD も傾くので、三角形 ABD の面積も、O からその平面までのへだたりも、両方作り直さなければなりません。しかも $z$ が分からないままでは、その $2$ つはどちらも $z$ の入った根号の式になってしまいます。\n\n**そこで、底面を取り替えます。** O$(0,\\ 0,\\ 0)$、A$(-5,\\ -3,\\ 0)$、B$(1,\\ 3,\\ 0)$ は $z$ 座標がどれも $0$——つまり $3$ 点とも $xy$ 平面の上にあります。だから図のように三角形 OAB を底面にとれば、底面はまるごと $xy$ 平面の中にあり、高さは頂点 D から $xy$ 平面までのへだたり（赤い線）、すなわち $z$ そのもの（$z > 0$）になります。\n\n底面積は step 8 と同じ式で出ます。$\\overrightarrow{OA} = (-5,\\ -3,\\ 0)$、$\\overrightarrow{OB} = (1,\\ 3,\\ 0)$ から $\\lvert\\overrightarrow{OA}\\rvert^2 = 34$、$\\lvert\\overrightarrow{OB}\\rvert^2 = 10$、$\\overrightarrow{OA}\\cdot\\overrightarrow{OB} = -5 - 9 = -14$ なので\n\n$\\triangle OAB = \\dfrac{1}{2}\\sqrt{34\\cdot 10 - (-14)^2} = \\dfrac{1}{2}\\sqrt{144} = 6$。\n\nよって体積は $\\dfrac{1}{3}\\cdot 6\\cdot z = 2z$。これが $26$ になるので $z = 13$ です。\n\n**確かめ**：同じ見方を前題の四面体 OABC に当てると、C の $z$ 座標は $-4$ なので高さは $4$、体積は $\\dfrac{1}{3}\\cdot 6\\cdot 4 = 8$——三角形 ABC を底面にして出した step 9 の答えと、ぴたり一致します。底面のとり方を変えても、体積はもちろん同じものでした。\n\nもう $1$ つ見どころがあります。この計算に、D の $x$ 座標 $-3$ と $y$ 座標 $5$ は**一度も出てきません**。頂点を $xy$ 平面と平行に動かしても、底面も高さも変わらないので、体積は変わらないのです。\n\n中心の問いへの答え：**図が描けない空間で、式は「どの $1$ 文字で走る直線か」「どの $2$ 文字で広がる平面か」「どこが垂直か」「どこを底面と見るか」を代わりに見ている**。直線は $1$ 文字、平面は $2$ 文字、垂直は内積 $= 0$——この $3$ つの部品だけで、交点も、垂線の足も、面積も、体積も決まりました。",
+          figure: "<<HGH_math3_vec_space_line_01_10>>",
         },
       ],
       formulaPreview: "底面を三角形 OAB に取り替える。面積 = (1/2)√(34·10 − 14^2) = 6、体積 = (1/3)·6·z = 2z = 26 より z = 13",
+      figureMarker: "<<HGS_math3_vec_space_line_01_10>>",
+      figureFolded: true,
     },
   ],
   derivation: `**中心の問い** ｜ 空間では、直線を**正確な図に描くことができない**。それでも「始点 ＋ $t$ × 方向」という $1$ 本の式と「内積 $=0$」だけで、直線と平面の交点も、垂線の足も、四面体の体積も**計算だけで**決まる——図が描けない世界で、式は何を代わりに見ているのだろうか？
