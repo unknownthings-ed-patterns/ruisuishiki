@@ -352,6 +352,10 @@ import {
   ELEMENTARY_5_RELATION_SERIES_LIST,
 } from "./seriesElementary5Relation";
 import {
+  E1_ORDER_SERIES,
+  ELEMENTARY_1_ORDER_SERIES_LIST,
+} from "./seriesElementary1Order";
+import {
   E6_SYMMETRY_SERIES,
   E6_SCALE_SERIES,
   E6_CIRCLE_AREA_SERIES,
@@ -718,6 +722,12 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     subject: "elem_number",
     subjectLabel: "小学校算数 数と計算",
     shortDescription: "1年 くりさがりの ある ひきざん",
+  },
+  {
+    series: E1_ORDER_SERIES,
+    subject: "elem_number",
+    subjectLabel: "小学校算数 数と計算",
+    shortDescription: "1年 なんばんめと けいさん",
   },
   /* 2年「数と計算」A1・A2（背骨 docs/elementary_e2_number_design.md・2026-12-18） */
   {
@@ -3887,6 +3897,7 @@ export function findStaticSeries(seriesId: string): LearnerSeries | null {
 
 export const ALL_STATIC_SERIES: LearnerSeries[] = [
   ...ELEMENTARY_1_NUMBER_SERIES_LIST,
+  ...ELEMENTARY_1_ORDER_SERIES_LIST,
   ...ELEMENTARY_2_NUMBER_SERIES_LIST,
   ...ELEMENTARY_2_MULT_SERIES_LIST,
   ...ELEMENTARY_3_MULT_SERIES_LIST,

@@ -4,7 +4,7 @@
 
 **状態**：§7 の5点は **2026-12-18 岩井「そのまま進めて」＝推奨どおり確定**。
 
-**実装状況（2026-12-23）**：A 数と計算は1年8・2年8・3年9・4年8・5年11・6年5系列と、3年の筆算(2)＝50系列（`elementary_e1_*`〜`elementary_e6_*_design.md`）。4年の並びは 億と兆 → わり算の筆算(1)(2) → がい数 → 計算のきまり → 小数のしくみ → 小数×÷整数 → 分数。5年は「数と計算」11系列（`elementary_e5_number_design.md`）。ほかの領域も10問にそろえた。A の鎖は6年まで通った。C2 も4〜6年の9系列が通った（`elementary_relation_design.md`）。B は1〜6年の23系列が通った（`elementary_geometry_design.md`）。C1 測定の8系列・D データの活用の7系列・3年の2けたをかける筆算も通った（`elementary_data_measure_design.md`）。小学校は合わせて97系列。§2の候補のうち残っているのは、1年の「たしざんと ひきざん」（e1_add_sub_words_01）だけ。
+**実装状況（2026-12-23）**：A 数と計算は1年9・2年8・3年9・4年8・5年11・6年5系列と、3年の筆算(2)＝51系列（`elementary_e1_*`〜`elementary_e6_*_design.md`）。4年の並びは 億と兆 → わり算の筆算(1)(2) → がい数 → 計算のきまり → 小数のしくみ → 小数×÷整数 → 分数。5年は「数と計算」11系列（`elementary_e5_number_design.md`）。ほかの領域も10問にそろえた。A の鎖は6年まで通った。C2 も4〜6年の9系列が通った（`elementary_relation_design.md`）。B は1〜6年の23系列が通った（`elementary_geometry_design.md`）。C1 測定の8系列・D データの活用の7系列・3年の2けたをかける筆算も通った（`elementary_data_measure_design.md`）。1年の e1_add_sub_words_01 は「なんばんめと けいさん」として `seriesElementary1Order.ts` に入れた。小学校は合わせて98系列で、§2の候補はすべて通った。残りは岩井の歩行検収。
 
 ---
 

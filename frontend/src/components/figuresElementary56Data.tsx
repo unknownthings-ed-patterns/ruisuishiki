@@ -126,13 +126,12 @@ type Part = { name: string; pct: number; fill: string };
 
 /** 帯グラフの帯1本。len が 100%。 */
 function Band({ x0, len, y, h, parts, showPct = false }: { x0: number; len: number; y: number; h: number; parts: Part[]; showPct?: boolean }) {
-  let at = 0;
   return (
     <g>
-      {parts.map((p) => {
+      {parts.map((p, i) => {
+        const at = parts.slice(0, i).reduce((sum, q) => sum + q.pct, 0);
         const x = x0 + (len * at) / 100;
         const w = (len * p.pct) / 100;
-        at += p.pct;
         return (
           <g key={p.name}>
             <rect x={x} y={y} width={w} height={h} fill={p.fill} stroke={INK} strokeWidth="1.4" />

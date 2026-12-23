@@ -59,6 +59,7 @@ import { E4M_FIGURES } from "./figuresElementary4Mult";
 import { E5D_FIGURES } from "./figuresElementary5Decimal";
 import { E5R_FIGURES } from "./figuresElementary5Division";
 import { E5F_FIGURES } from "./figuresElementary5Fraction";
+import { E1O_FIGURES } from "./figuresElementary1Order";
 import { E6D_FIGURES } from "./figuresElementary56Data";
 import { E3T_FIGURES } from "./figuresElementary34Data";
 import { E2T_FIGURES } from "./figuresElementary2Measure";
@@ -13832,6 +13833,15 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <E6DFigure />
+            </div>
+          );
+        }
+        // 小学校1年 なんばんめ（figuresElementary1Order.tsx・2026-12-23）
+        const E1OFigure = trimmed.startsWith("<<E1O_") ? E1O_FIGURES[trimmed] : undefined;
+        if (E1OFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <E1OFigure />
             </div>
           );
         }
