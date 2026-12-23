@@ -793,7 +793,7 @@ export function CircleTangentAtPoint() {
       />
       {/* O */}
       <circle cx={Ox} cy={Oy} r="2.5" fill={stroke} />
-      <text x={Ox - 8} y={Oy + 14} fontSize="12" fill={stroke} fontStyle="italic">O</text>
+      <text x={Ox - 14} y={Oy + 15} fontSize="12" fill={stroke} fontStyle="italic">O</text>
       {/* P(a, b) */}
       <circle cx={Px} cy={Py} r="4" fill={accent} />
       <text x={Px + 8} y={Py - 6} fontSize="12" fill={accent} fontWeight="600" fontStyle="italic">
@@ -802,7 +802,7 @@ export function CircleTangentAtPoint() {
       {/* 接線ラベル */}
       <text
         x={Tx2 + 6}
-        y={Ty2 + 6}
+        y={Ty2 - 6}
         fontSize="12"
         fill={accent}
         fontStyle="italic"
@@ -4572,7 +4572,7 @@ export function PerpendicularStep9() {
   const muted = "var(--muted)";
   // viewBox 280x200, 中心 (140, 100)
   // 直線 1：傾き 2、通る (140, 100) → (110, 160), (170, 40)
-  // 直線 2（垂直）：傾き -1/2、通る (140, 100) → (80, 130), (200, 70)
+  // 直線 2（垂直）：傾き -1/2、通る (140, 100) → (80, 70), (200, 130)
   return (
     <svg
       viewBox="0 0 280 220"
@@ -4587,10 +4587,10 @@ export function PerpendicularStep9() {
       <line x1="110" y1="160" x2="170" y2="40" stroke={stroke} strokeWidth="1.6" />
       <text x="174" y="44" fontSize="11" fill={stroke} fontStyle="italic">傾き 2</text>
       {/* 直線 2（傾き -1/2、垂直） */}
-      <line x1="80" y1="130" x2="200" y2="70" stroke={accent} strokeWidth="1.6" />
-      <text x="206" y="74" fontSize="11" fill={accent} fontStyle="italic" fontWeight="600">傾き ?</text>
+      <line x1="80" y1="70" x2="200" y2="130" stroke={accent} strokeWidth="1.6" />
+      <text x="206" y="136" fontSize="11" fill={accent} fontStyle="italic" fontWeight="600">傾き ?</text>
       {/* 直角マーカー at (140, 100) */}
-      <polyline points="148,97 153,99 151,104" fill="none" stroke={muted} strokeWidth="1" />
+      <polyline points="143.6,92.8 150.7,96.4 147.2,103.6" fill="none" stroke={muted} strokeWidth="1" />
       <text x="140" y="210" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
         傾き 2 の直線に垂直な直線の傾きは？
       </text>
@@ -4818,7 +4818,7 @@ export function UnitCircleStep1() {
   const py = 97.7;
   return (
     <svg
-      viewBox="0 0 280 280"
+      viewBox="0 0 280 290"
       className="w-full h-auto"
       style={{ maxWidth: 280 }}
       role="img"
@@ -4826,7 +4826,7 @@ export function UnitCircleStep1() {
     >
       {/* 軸 */}
       <line x1="18" y1={oy} x2="262" y2={oy} stroke={muted} strokeWidth="0.5" />
-      <line x1={ox} y1="20" x2={ox} y2="262" stroke={muted} strokeWidth="0.5" />
+      <line x1={ox} y1="20" x2={ox} y2="256" stroke={muted} strokeWidth="0.5" />
       <text x="258" y={oy + 13} fontSize="9" fill={muted}>x</text>
       <text x={ox - 4} y="22" fontSize="9" fill={muted} textAnchor="end">y</text>
 
@@ -4858,11 +4858,12 @@ export function UnitCircleStep1() {
 
       {/* 座標の意味（数値は書かない） */}
       <text x={(ox + px) / 2 - 6} y={oy + 15} fontSize="10.5" fill={accent} textAnchor="middle">cosθ</text>
-      <text x={px + 8} y={(oy + py) / 2 + 4} fontSize="10.5" fill={accent}>sinθ</text>
+      <text x={px - 5} y={(oy + py) / 2 + 6} fontSize="10.5" fill={accent} textAnchor="end">sinθ</text>
 
       {/* 凡例 */}
-      <text x="140" y="266" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
-        sinθ = P の y 座標 ／ cosθ = P の x 座標 ／ tanθ = OP の傾き
+      <text x="140" y="270" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
+        <tspan x="140">sinθ = P の y 座標 ／ cosθ = P の x 座標</tspan>
+        <tspan x="140" dy="14">tanθ = OP の傾き</tspan>
       </text>
     </svg>
   );
@@ -5353,7 +5354,7 @@ export function TrigSymmetryYAxis() {
   const qy = py;
   return (
     <svg
-      viewBox="0 0 280 270"
+      viewBox="0 0 280 284"
       className="w-full h-auto"
       style={{ maxWidth: 280 }}
       role="img"
@@ -5388,7 +5389,8 @@ export function TrigSymmetryYAxis() {
       <text x={ox + 5} y={oy + 14} fontSize="10" fill={muted}>O</text>
 
       <text x="140" y="264" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
-        y 軸で折り返すと重なる 2 点——高さは同じ、横の符号だけ反対
+        <tspan x="140">y 軸で折り返すと重なる 2 点——</tspan>
+        <tspan x="140" dy="14">高さは同じ、横の符号だけ反対</tspan>
       </text>
     </svg>
   );
@@ -5467,7 +5469,7 @@ export function TrigAngleSum() {
   const p2y = oy - r * Math.sin(ab);
   return (
     <svg
-      viewBox="0 0 280 270"
+      viewBox="0 0 280 292"
       className="w-full h-auto"
       style={{ maxWidth: 280 }}
       role="img"
@@ -5496,8 +5498,9 @@ export function TrigAngleSum() {
       <circle cx={ox} cy={oy} r="3" fill={stroke} />
       <text x={ox - 5} y={oy + 14} fontSize="10" fill={muted} textAnchor="end">O</text>
 
-      <text x="140" y="266" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
-        α まで回して、さらに β 回す——足した角の点の座標は、元の 2 つの角から作れる？
+      <text x="140" y="272" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
+        <tspan x="140">α まで回して、さらに β 回す——</tspan>
+        <tspan x="140" dy="14">足した角の点の座標は、元の 2 つの角から作れる？</tspan>
       </text>
     </svg>
   );
@@ -5575,7 +5578,7 @@ export function TrigDoubleAngle() {
   const p2y = oy - r * Math.sin(2 * a);
   return (
     <svg
-      viewBox="0 0 280 270"
+      viewBox="0 0 280 292"
       className="w-full h-auto"
       style={{ maxWidth: 280 }}
       role="img"
@@ -5602,8 +5605,9 @@ export function TrigDoubleAngle() {
       <circle cx={ox} cy={oy} r="3" fill={stroke} />
       <text x={ox - 5} y={oy + 14} fontSize="10" fill={muted} textAnchor="end">O</text>
 
-      <text x="140" y="266" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
-        同じ角を、わざともう一度重ねる——2θ の座標は θ の座標から作れる？
+      <text x="140" y="272" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
+        <tspan x="140">同じ角を、わざともう一度重ねる——</tspan>
+        <tspan x="140" dy="14">2θ の座標は θ の座標から作れる？</tspan>
       </text>
     </svg>
   );
@@ -5667,7 +5671,7 @@ function TrigCompositionPointBase({ quadrant2 }: { quadrant2: boolean }) {
       <text x="140" y="237" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
         {quadrant2
           ? "係数が負なら、P は第 1 象限を出る——α は鈍角や負の角になる"
-          : "OP の長さ r と、x 軸からの角 α——この 2 つが合成された波の正体"}
+          : "OP の長さ r と角 α——この 2 つが、合成された波の正体"}
       </text>
     </svg>
   );
@@ -5866,7 +5870,7 @@ export function LineSlope() {
   // P₁ = (1, 2) → SVG (75, 150), P₂ = (5, 6) → SVG (175, 50)
   return (
     <svg
-      viewBox="0 0 320 260"
+      viewBox="0 0 320 268"
       className="w-full h-auto"
       style={{ maxWidth: 340 }}
       role="img"
@@ -5896,8 +5900,8 @@ export function LineSlope() {
 
       {/* ラベル */}
       <text x="60" y="170" fontSize="11" fill={stroke}>P₁(x₁, y₁)</text>
-      <text x="180" y="48" fontSize="11" fill={stroke}>P₂(x₂, y₂)</text>
-      <text x="125" y="167" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
+      <text x="183" y="60" fontSize="11" fill={stroke}>P₂(x₂, y₂)</text>
+      <text x="143" y="165" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
         x₂ − x₁
       </text>
       <text x="183" y="105" fontSize="11" fill={muted} fontStyle="italic">
@@ -5913,7 +5917,8 @@ export function LineSlope() {
         textAnchor="middle"
         fontStyle="italic"
       >
-        傾き m = (y の差) ÷ (x の差) ——「x の変化に対する y の変化」
+        <tspan x="160">傾き m = (y の差) ÷ (x の差)</tspan>
+        <tspan x="160" dy="14">——「x の変化に対する y の変化」</tspan>
       </text>
     </svg>
   );
@@ -6137,7 +6142,7 @@ export function CircleAroundOrigin() {
   // P = (3, 4) → SVG (160+60, 200-80) = (220, 120)
   return (
     <svg
-      viewBox="0 0 320 290"
+      viewBox="0 0 320 330"
       className="w-full h-auto"
       style={{ maxWidth: 340 }}
       role="img"
@@ -6145,7 +6150,7 @@ export function CircleAroundOrigin() {
     >
       {/* 軸 */}
       <line x1="20" y1="200" x2="300" y2="200" stroke={muted} strokeWidth="0.5" />
-      <line x1="160" y1="20" x2="160" y2="280" stroke={muted} strokeWidth="0.5" />
+      <line x1="160" y1="20" x2="160" y2="305" stroke={muted} strokeWidth="0.5" />
       <text x="296" y="213" fontSize="10" fill={muted}>x</text>
       <text x="156" y="22" fontSize="10" fill={muted} textAnchor="end">y</text>
 
@@ -6174,7 +6179,7 @@ export function CircleAroundOrigin() {
       <text x="178" y="155" fontSize="13" fill={accent} fontStyle="italic" fontWeight="600">r</text>
 
       {/* キャプション */}
-      <text x="160" y="275" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
+      <text x="160" y="321" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
         x² + y² = r² —— ピタゴラスから自然に出てくる円の方程式
       </text>
     </svg>
@@ -7479,14 +7484,14 @@ export function TrigEquilateralHalf() {
       aria-label="正三角形を半分にした直角三角形。辺の比は？"
     >
       <polygon
-        points="60,200 280,200 170,40"
+        points="78,200 262,200 170,40.65"
         fill="none"
         stroke="var(--border)"
         strokeWidth="1.2"
         strokeDasharray="4,3"
       />
       <polygon
-        points="170,200 280,200 170,40"
+        points="170,200 262,200 170,40.65"
         fill={fill}
         stroke={stroke}
         strokeWidth="1.6"
@@ -7497,18 +7502,18 @@ export function TrigEquilateralHalf() {
         stroke={stroke}
         strokeWidth="1"
       />
-      <text x="210" y="198" fontSize="11" fill={muted} textAnchor="middle">
+      <text x="216" y="214" fontSize="11" fill={muted} textAnchor="middle">
         半分
       </text>
       <text x="155" y="120" fontSize="13" fill={accent} fontStyle="italic">
         ？
       </text>
-      <text x="250" y="130" fontSize="13" fill={accent} fontStyle="italic">
+      <text x="232" y="122" fontSize="13" fill={accent} fontStyle="italic">
         ？
       </text>
       <text
         x="170"
-        y="228"
+        y="234"
         fontSize="11"
         fill={muted}
         textAnchor="middle"
@@ -8005,7 +8010,7 @@ export function GeoCeva() {
   const fill = "color-mix(in oklch, var(--accent) 6%, transparent)";
   return (
     <svg
-      viewBox="0 0 320 250"
+      viewBox="0 0 320 262"
       className="w-full h-auto"
       style={{ maxWidth: 320 }}
       role="img"
@@ -8023,7 +8028,7 @@ export function GeoCeva() {
       <line x1="280" y1="205" x2="89.3" y2="146" stroke={accent} strokeWidth="1.5" />
       {/* 交点 O */}
       <circle cx="152.4" cy="165.5" r="3.2" fill={accent} />
-      <text x="158" y="178" fontSize="12" fill={accent}>O</text>
+      <text x="163" y="180" fontSize="12" fill={accent}>O</text>
       {/* 寄り道一周のガイド矢印（A→F→B→D→C→E→A）を薄く */}
       <path
         d="M 160 40 L 89.3 146 L 50 205 L 150 205 L 280 205 L 229.6 135.7 Z"
@@ -8052,7 +8057,8 @@ export function GeoCeva() {
         textAnchor="middle"
         fontStyle="italic"
       >
-        A から寄り道して一周すると、3 つの切られ方の積はどこへ戻る？
+        <tspan x="160">A から寄り道して一周すると、</tspan>
+        <tspan x="160" dy="14">3 つの切られ方の積はどこへ戻る？</tspan>
       </text>
     </svg>
   );
@@ -8182,7 +8188,7 @@ export function GeoCircumcenter() {
   const fill = "color-mix(in oklch, var(--accent) 6%, transparent)";
   return (
     <svg
-      viewBox="0 0 320 250"
+      viewBox="0 0 320 285"
       className="w-full h-auto"
       style={{ maxWidth: 320 }}
       role="img"
@@ -8202,12 +8208,12 @@ export function GeoCircumcenter() {
       <circle cx="204" cy="115" r="1.6" fill={muted} />
       {/* 外心 O */}
       <circle cx="156.5" cy="154.5" r="3" fill={accent} />
-      <text x="162" y="152" fontSize="12" fill={accent} fontWeight="600">O</text>
+      <text x="162" y="170" fontSize="12" fill={accent} fontWeight="600">O</text>
       {/* 頂点ラベル */}
       <text x="146" y="42" fontSize="13" fill={stroke} textAnchor="middle">A</text>
       <text x="46" y="203" fontSize="13" fill={stroke}>B</text>
       <text x="262" y="190" fontSize="13" fill={stroke}>C</text>
-      <text x="160" y="240" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
+      <text x="160" y="277" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
         3 頂点から等しい距離の点は、どこで出会う？
       </text>
     </svg>
@@ -8286,7 +8292,7 @@ export function GeoCentroid() {
       <circle cx="102.5" cy="125" r="2" fill={muted} />
       {/* 重心 G */}
       <circle cx="156.7" cy="146.7" r="3" fill={accent} />
-      <text x="162" y="145" fontSize="12" fill={accent} fontWeight="600">G</text>
+      <text x="167" y="156" fontSize="12" fill={accent} fontWeight="600">G</text>
       {/* 頂点ラベル */}
       <text x="150" y="42" fontSize="13" fill={stroke} textAnchor="middle">A</text>
       <text x="43" y="208" fontSize="13" fill={stroke}>B</text>
@@ -8310,7 +8316,7 @@ export function GeoInscribed() {
   // 円: 中心 O=(160,140), r=95。A,B は下側の弦、P は上側（優弧）。
   return (
     <svg
-      viewBox="0 0 320 270"
+      viewBox="0 0 320 284"
       className="w-full h-auto"
       style={{ maxWidth: 320 }}
       role="img"
@@ -8318,7 +8324,7 @@ export function GeoInscribed() {
     >
       <circle cx="160" cy="140" r="95" fill={fill} stroke="var(--border)" strokeWidth="1.4" />
       {/* 見込んでいる弧 AB（下側・P を含まない方）を強調 */}
-      <path d="M 71 172 Q 160 297 249 172" fill="none" stroke={accent} strokeWidth="3" />
+      <path d="M 70.6 172 A 95 95 0 0 0 249.4 172" fill="none" stroke={accent} strokeWidth="3" />
       {/* 半径 OA, OB（中心角） */}
       <line x1="160" y1="140" x2="71" y2="172" stroke={accent} strokeWidth="1.3" />
       <line x1="160" y1="140" x2="249" y2="172" stroke={accent} strokeWidth="1.3" />
@@ -8326,15 +8332,15 @@ export function GeoInscribed() {
       <line x1="160" y1="45" x2="71" y2="172" stroke={stroke} strokeWidth="1.6" />
       <line x1="160" y1="45" x2="249" y2="172" stroke={stroke} strokeWidth="1.6" />
       {/* 中心角のマーク（O のところ・下向き） */}
-      <path d="M 145 156 A 20 20 0 0 0 175 156" fill="none" stroke={accent} strokeWidth="1.3" />
+      <path d="M 141.2 146.8 A 20 20 0 0 0 178.8 146.8" fill="none" stroke={accent} strokeWidth="1.3" />
       {/* 円周角のマーク（P のところ） */}
-      <path d="M 148 63 A 20 20 0 0 0 172 63" fill="none" stroke={stroke} strokeWidth="1.3" />
+      <path d="M 147.4 63 A 22 22 0 0 0 172.6 63" fill="none" stroke={stroke} strokeWidth="1.3" />
       {/* 点と label */}
       <circle cx="160" cy="140" r="2.5" fill={accent} />
       <circle cx="160" cy="45" r="3" fill={stroke} />
       <circle cx="71" cy="172" r="2.5" fill={stroke} />
       <circle cx="249" cy="172" r="2.5" fill={stroke} />
-      <text x="167" y="150" fontSize="13" fill={accent} fontWeight="600">O</text>
+      <text x="160" y="132" fontSize="13" fill={accent} fontWeight="600" textAnchor="middle">O</text>
       <text x="156" y="38" fontSize="13" fill={stroke} textAnchor="middle">P</text>
       <text x="56" y="178" fontSize="13" fill={stroke}>A</text>
       <text x="254" y="178" fontSize="13" fill={stroke}>B</text>
@@ -8346,7 +8352,8 @@ export function GeoInscribed() {
         textAnchor="middle"
         fontStyle="italic"
       >
-        同じ弧 AB を、中心 O と円周の P から見込む——大きさはどんな関係？
+        <tspan x="160">同じ弧 AB を、中心 O と円周の P から見込む</tspan>
+        <tspan x="160" dy="14">——大きさはどんな関係？</tspan>
       </text>
     </svg>
   );
@@ -8530,7 +8537,7 @@ export function GeoTangentChord() {
   const Pp = { x: 70, y: 101 };
   return (
     <svg
-      viewBox="0 0 320 260"
+      viewBox="0 0 320 274"
       className="w-full h-auto"
       style={{ maxWidth: 320 }}
       role="img"
@@ -8546,9 +8553,9 @@ export function GeoTangentChord() {
       <line x1={Pp.x} y1={Pp.y} x2={A.x} y2={A.y} stroke={stroke} strokeWidth="1.3" />
       <line x1={Pp.x} y1={Pp.y} x2={B.x} y2={B.y} stroke={stroke} strokeWidth="1.3" />
       {/* 接線と弦のなす角の印（A） */}
-      <path d="M 173 215 A 23 23 0 0 0 166 200" fill="none" stroke={accent} strokeWidth="1.4" />
+      <path d="M 173 215 A 23 23 0 0 0 163.2 196.2" fill="none" stroke={accent} strokeWidth="1.4" />
       {/* 反対側の円周角の印（P）——同じ色で「等しい？」を示唆 */}
-      <path d="M 89 108 A 22 22 0 0 1 90 116" fill="none" stroke={accent} strokeWidth="1.4" />
+      <path d="M 93 101 A 23 23 0 0 1 83.2 119.8" fill="none" stroke={accent} strokeWidth="1.4" />
       {/* 点・ラベル */}
       <circle cx={A.x} cy={A.y} r="3" fill={accent} />
       <circle cx={B.x} cy={B.y} r="3" fill={stroke} />
@@ -8564,7 +8571,8 @@ export function GeoTangentChord() {
         textAnchor="middle"
         fontStyle="italic"
       >
-        接線と弦のなす角は、反対側の弧の円周角 ∠APB とどんな関係？
+        <tspan x="160">接線と弦のなす角は、</tspan>
+        <tspan x="160" dy="14">反対側の弧の円周角 ∠APB とどんな関係？</tspan>
       </text>
     </svg>
   );
@@ -8655,7 +8663,7 @@ export function GeoPowerIn() {
       <line x1="228" y1="77" x2="117" y2="188" stroke={stroke} strokeWidth="1.6" />
       {/* 交点 P */}
       <circle cx="175" cy="130" r="3.2" fill={accent} />
-      <text x="181" y="126" fontSize="13" fill={accent} fontWeight="600">P</text>
+      <text x="185" y="135" fontSize="13" fill={accent} fontWeight="600">P</text>
       {/* 端点 */}
       <circle cx="95" cy="75" r="2.6" fill={stroke} />
       <circle cx="226" cy="165" r="2.6" fill={stroke} />
@@ -8853,13 +8861,13 @@ export function PointLineDistance() {
 
       {/* 垂線の足 H に「直角マーク」 */}
       {(() => {
-        // 直線の方向ベクトル: (10, 0) - (0, 5) = (10, -5)、つまり (2, -1) 方向
+        // 直線の方向ベクトル: (10, 0) - (0, 5) = (10, -5)、つまり (2, -1) 方向（画面では y が下向きなので (2, 1)）
         // 垂線の方向: (1, 2) 方向
         const s = 6;
         const dx1 = 2 / Math.sqrt(5) * s; // 直線方向
-        const dy1 = -1 / Math.sqrt(5) * s;
+        const dy1 = 1 / Math.sqrt(5) * s;
         const dx2 = 1 / Math.sqrt(5) * s; // 垂線方向（H から A へ）
-        const dy2 = 2 / Math.sqrt(5) * s;
+        const dy2 = -2 / Math.sqrt(5) * s;
         return (
           <path
             d={`M ${hx + dx1} ${hy + dy1} L ${hx + dx1 + dx2} ${hy + dy1 + dy2} L ${hx + dx2} ${hy + dy2}`}
@@ -8922,7 +8930,7 @@ export function PointLineDeviation() {
       {/* 直線 ℓ */}
       <line x1={lineX0} y1={lineY0} x2={lineX1} y2={lineY1} stroke="var(--accent)" strokeWidth="1.8" />
       <text x={lineX1 + 4} y={lineY1 - 2} fontSize="10" fill="var(--accent)">
-        ℓ: x + 2y − 10 = 0
+        ℓ
       </text>
 
       {/* P1: 直線上の点 */}
@@ -8944,8 +8952,8 @@ export function PointLineDeviation() {
       </text>
 
       {/* 凡例 */}
-      <text x={140} y={163} fontSize="8" fill="var(--muted)">
-        式に代入した値 → ずれの大きさ
+      <text x={46} y={163} fontSize="8" fill="var(--muted)">
+        x + 2y − 10 に代入した値 → ずれの大きさ
       </text>
     </svg>
   );
@@ -35612,7 +35620,7 @@ export function M3cPlaneAdd() {
       {/* 軸 */}
       <path d={`M 24 ${Oy} L 340 ${Oy}`} fill="none" stroke={muted} strokeWidth="1" />
       <path d={`M 332 ${Oy - 5} L 340 ${Oy} L 332 ${Oy + 5}`} fill="none" stroke={muted} strokeWidth="1" />
-      <path d={`M ${Ox} 196 L ${Ox} 16`} fill="none" stroke={muted} strokeWidth="1" />
+      <path d={`M ${Ox} 186 L ${Ox} 16`} fill="none" stroke={muted} strokeWidth="1" />
       <path d={`M ${Ox - 5} 24 L ${Ox} 16 L ${Ox + 5} 24`} fill="none" stroke={muted} strokeWidth="1" />
       <text x="332" y={Oy + 18} fontSize="11" fill={muted} fontStyle="italic" textAnchor="end">
         実軸
@@ -35745,7 +35753,7 @@ export function M3cAbsDist() {
     >
       <path d={`M 24 ${Oy} L 340 ${Oy}`} fill="none" stroke={muted} strokeWidth="1" />
       <path d={`M 332 ${Oy - 5} L 340 ${Oy} L 332 ${Oy + 5}`} fill="none" stroke={muted} strokeWidth="1" />
-      <path d={`M ${Ox} 190 L ${Ox} 16`} fill="none" stroke={muted} strokeWidth="1" />
+      <path d={`M ${Ox} 174 L ${Ox} 16`} fill="none" stroke={muted} strokeWidth="1" />
       <path d={`M ${Ox - 5} 24 L ${Ox} 16 L ${Ox + 5} 24`} fill="none" stroke={muted} strokeWidth="1" />
       <text x="332" y={Oy + 18} fontSize="11" fill={muted} fontStyle="italic" textAnchor="end">
         実軸
@@ -35808,7 +35816,7 @@ export function M3cTwoPoints() {
     >
       <path d={`M 24 ${Oy} L 340 ${Oy}`} fill="none" stroke={muted} strokeWidth="1" />
       <path d={`M 332 ${Oy - 5} L 340 ${Oy} L 332 ${Oy + 5}`} fill="none" stroke={muted} strokeWidth="1" />
-      <path d={`M ${Ox} 190 L ${Ox} 16`} fill="none" stroke={muted} strokeWidth="1" />
+      <path d={`M ${Ox} 174 L ${Ox} 16`} fill="none" stroke={muted} strokeWidth="1" />
       <path d={`M ${Ox - 5} 24 L ${Ox} 16 L ${Ox + 5} 24`} fill="none" stroke={muted} strokeWidth="1" />
       <text x="332" y={Oy + 18} fontSize="11" fill={muted} fontStyle="italic" textAnchor="end">
         実軸
@@ -35867,7 +35875,7 @@ export function M3cConjMirror() {
     >
       <path d={`M 24 ${Oy} L 340 ${Oy}`} fill="none" stroke={muted} strokeWidth="1" />
       <path d={`M 332 ${Oy - 5} L 340 ${Oy} L 332 ${Oy + 5}`} fill="none" stroke={muted} strokeWidth="1" />
-      <path d={`M ${Ox} 186 L ${Ox} 16`} fill="none" stroke={muted} strokeWidth="1" />
+      <path d={`M ${Ox} 169 L ${Ox} 16`} fill="none" stroke={muted} strokeWidth="1" />
       <path d={`M ${Ox - 5} 24 L ${Ox} 16 L ${Ox + 5} 24`} fill="none" stroke={muted} strokeWidth="1" />
       <text x="332" y={Oy - 8} fontSize="11" fill={muted} fontStyle="italic" textAnchor="end">
         実軸
@@ -35924,8 +35932,9 @@ export function M3cRealImagRooms() {
 
       {/* 実軸に沿った帯 */}
       <rect x="40" y={Oy - 9} width="284" height="18" fill={accent} opacity="0.13" />
-      <text x="56" y={Oy - 16} fontSize="11" fill={accent}>
-        実数がいるのは、この帯の上だけ
+      <text x="56" y={Oy - 32} fontSize="11" fill={accent}>
+        <tspan x="56">実数がいるのは</tspan>
+        <tspan x="56" dy="15">この帯の上だけ</tspan>
       </text>
 
       {/* 虚軸に沿った帯 */}

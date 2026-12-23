@@ -1506,7 +1506,7 @@ export const M3C_MULT_SERIES: LearnerSeries = {
 
 では、そのかけ算は平面の上でどんな意味を持つのか。step 1 で $3$ つの点（$z_1$、$z_2$、その積）を置いてみましたが、**見た目には何の規則もありません**。
 
-<<M3C_PRODUCT_PUZZLE>>
+<<HGH_math3_cpx_mult_01_1>>
 
 **見る場所を変える：長さだけを見る**
 
