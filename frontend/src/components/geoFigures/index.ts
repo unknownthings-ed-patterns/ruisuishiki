@@ -85,6 +85,27 @@ import { FIGURES as H_VEC_SPACE } from "./high_vec_space";
 import { FIGURES as H_VEC_COPLANAR } from "./high_vec_coplanar";
 import { FIGURES as H_VEC_SPACE_COORD } from "./high_vec_space_coord";
 import { FIGURES as H_VEC_SPACE_LINE } from "./high_vec_space_line";
+import { FIGURES as H_CPX_PLANE } from "./high_cpx_plane";
+import { FIGURES as H_CPX_ABS } from "./high_cpx_abs";
+import { FIGURES as H_CPX_CONJ } from "./high_cpx_conj";
+import { FIGURES as H_CPX_MULT } from "./high_cpx_mult";
+import { FIGURES as H_CPX_POLAR } from "./high_cpx_polar";
+import { FIGURES as H_CPX_DEMOIVRE } from "./high_cpx_demoivre";
+import { FIGURES as H_CPX_NTHROOT } from "./high_cpx_nthroot";
+import { FIGURES as H_CPX_ROTATE } from "./high_cpx_rotate";
+import { FIGURES as H_CPX_ANGLE } from "./high_cpx_angle";
+import { FIGURES as H_CPX_SHAPE } from "./high_cpx_shape";
+import { FIGURES as H_CPX_LOCUS } from "./high_cpx_locus";
+import { FIGURES as H_CV_ELLIPSE } from "./high_cv_ellipse";
+import { FIGURES as H_CV_STRETCH } from "./high_cv_stretch";
+import { FIGURES as H_CV_HYPERBOLA } from "./high_cv_hyperbola";
+import { FIGURES as H_CV_PARABOLA } from "./high_cv_parabola";
+import { FIGURES as H_CV_TANGENT } from "./high_cv_tangent";
+import { FIGURES as H_CV_TANGENT_FROM } from "./high_cv_tangent_from";
+import { FIGURES as H_CV_CONIC } from "./high_cv_conic";
+import { FIGURES as H_CV_POLAR } from "./high_cv_polar";
+import { FIGURES as H_CV_POLAR_EQ } from "./high_cv_polar_eq";
+import { FIGURES as H_CV_POLAR_CURVE } from "./high_cv_polar_curve";
 
 export const GEO_FIGURES: Record<string, () => ReactElement> = {
   ...MG_STEP_FIGURES,
@@ -168,4 +189,25 @@ export const GEO_FIGURES: Record<string, () => ReactElement> = {
   ...H_VEC_COPLANAR,
   ...H_VEC_SPACE_COORD,
   ...H_VEC_SPACE_LINE,
+  ...H_CPX_PLANE,
+  ...H_CPX_ABS,
+  ...H_CPX_CONJ,
+  ...H_CPX_MULT,
+  ...H_CPX_POLAR,
+  ...H_CPX_DEMOIVRE,
+  ...H_CPX_NTHROOT,
+  ...H_CPX_ROTATE,
+  ...H_CPX_ANGLE,
+  ...H_CPX_SHAPE,
+  ...H_CPX_LOCUS,
+  ...H_CV_ELLIPSE,
+  ...H_CV_STRETCH,
+  ...H_CV_HYPERBOLA,
+  ...H_CV_PARABOLA,
+  ...H_CV_TANGENT,
+  ...H_CV_TANGENT_FROM,
+  ...H_CV_CONIC,
+  ...H_CV_POLAR,
+  ...H_CV_POLAR_EQ,
+  ...H_CV_POLAR_CURVE,
 };
