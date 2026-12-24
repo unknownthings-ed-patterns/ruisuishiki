@@ -15,7 +15,7 @@ function unit(o){U[o.id]=o;o.steps=o.P.map((p,i)=>({...o.D[i],q:R(o.D[i].q),h:o.
 function uDraw(){const g=G;if(!g||!g.u||!$('#stage'))return;$('#stage').innerHTML=`<div class="kf uf">${g.u.draw(g,g.st,...uSize())}${g.open?'':'<div class="lf"></div>'}</div>`;if(g.u.bind&&g.open&&!g.done)g.u.bind(g)}
 function uCtl(){const g=G,c=$('#ctl');if(!g||!c)return;const o=g.u,a=document.activeElement,k=a&&a.dataset?a.dataset.u:null;c.innerHTML='';if(g.done)return;
  if(!g.open){c.innerHTML=`<div class="send"><button class="btn sub" id="call">${o.call}</button></div>`;$('#call').onclick=()=>{g.open=true;g.log.called=true;tone(600);tone(800,.1);uDraw();uCtl();say(R(o.start0(g.st)))};return}
- const L=o.ctl(g,g.st),run=async f=>{if(g.busy||g.done)return;g.busy=true;const m=await f();if(g!==G)return;g.busy=false;uDraw();uCtl();if(typeof m==='string')say(R(m))};
+ const L=o.ctl(g,g.st),run=async f=>{if(g.busy||g.done)return;g.busy=true;const m=await f();if(g!==G)return;g.busy=false;uDraw();uCtl();if(typeof m==='string')say(R(m));uKeep()};
  c.innerHTML=`<div class="send wrap">${L.map((b,i)=>b.st?`<div class="n sm">${b.st} <button class="rd" data-u="${i}m" aria-label="${b.st}をへらす">−</button><b>${b.v}</b><button class="rd" data-u="${i}p" aria-label="${b.st}をふやす">＋</button></div>`:`<button class="${b[2]||'btn sub'}" data-u="${i}">${R(b[0])}</button>`).join('')}</div>`;
  c.querySelectorAll('[data-u]').forEach(e=>{const u=e.dataset.u,b=L[parseInt(u)];e.onclick=()=>run(()=>b.st?b.f(u.endsWith('m')?-1:1):b[1]());if(u===k)e.focus({preventScroll:true})})}
 const uUndo=()=>['もどす',()=>{Object.assign(G,G.u.init(G.st));tone(330);return G.u.start0(G.st)},'pill'];
