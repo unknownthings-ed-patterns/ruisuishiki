@@ -248,3 +248,6 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 @media(max-width:1000px){.tnd{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.tns{min-height:88px}.tnn{width:88px}.tnn>span{width:46px;height:46px;padding:5px;border-width:2.500px}.tnn b{font-size:11px;padding:0 5px}.tnl{font-size:14.5px;padding:8px 10px}.tn2{grid-template-columns:1fr 34px 1fr}.tnl{margin-right:-18px}.tnl.r{margin-left:-18px}.tnh small{font-size:11px}.tnd{gap:8px}.tnd span{width:44px}.tnd .card{font-size:12.500px;padding:7px 3px}#tnb .btn{font-size:16px;padding:8px 14px}}
 @media(prefers-reduced-motion:reduce){.tnn>span,.tnw,.tnbr.go path{animation:none!important}}
+
+@media(min-width:1001px){.home .trips{grid-template-columns:repeat(6,1fr);gap:12px}.home .trip>b{font-size:19px}.home .trip small{font-size:13.5px;line-height:1.35}.home .trip .tp{font-size:13px}}
+@media(min-width:761px) and (max-width:1000px){.home .trips{grid-template-columns:repeat(3,1fr);gap:11px}.home .trip>b{font-size:20px}.home .trip small{font-size:14px}}
