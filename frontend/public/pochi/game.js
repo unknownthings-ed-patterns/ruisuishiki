@@ -15,7 +15,7 @@ function tone(f,t=0,d=.18,v=.13,type='triangle'){if(!S.snd)return;try{AC=AC||new
 const sFill=n=>tone(SC[Math.min(n,10)-1]||262);
 const sEvo=()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.08,.5,.12));
 const sNo=()=>{tone(220,0,.2,.09,'sine');tone(196,.13,.26,.09,'sine')};
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/＋/g,' たす ').replace(/＝/g,' は ').replace(/□/g,' しかく '));u.lang='ja-JP';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(yomi(t));u.lang='ja-JP';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 
 /* ---- そら：1問ごとに 朝から 夜へ ---- */
 const SKY=[['#8fd3f4','#fff4d6'],['#7fcaf3','#e9f8ff'],['#74c4f2','#e6f7ff'],['#74c4f2','#eef9ff'],['#7dc3ea','#fdf3d9'],['#8fbfe0','#ffe6bd'],['#a7a9d8','#ffd0a1'],['#7d7fc4','#ffb48f'],['#3f4a92','#c98bb0'],['#1f2a5e','#5d6bb0']];
