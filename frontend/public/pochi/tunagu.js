@@ -1,0 +1,66 @@
+'use strict';
+/* つながりの 地図：前の 単元の 考え方が、べつの 単元で もう一度 出てくる 所を、指で 線にする。
+   1本＝[前の単元, 何問目(0から), 後の単元, 何問目, 名前, 前では, 後では, 同じところ]。両方の 問題を とくと、結べる */
+const TNL=[
+['+',0,'b',0,'10の まとまり','10ぴき そろうと、トオに まとまる。','トオを ほどくと、10ぴきに もどる。','10を 1つの まとまりに 見て いる。まとめると くりあがり、ほどくと くりさがり。'],
+['+',9,'z',2,'むすぶと消える','あかと しろを むすぶ。むすんだ ぶんを のけると、あかが 3こ のこる。','＋1と−1を組にする。組は0になって、＋5がのこる。','組にした分は消えて、ちがいだけがのこる。'],
+['b',0,'z',5,'たりないときは','ばらは 5ひき。9ひき とれないから、トオを ほどいて 10ぴきと 5ひきに する。','＋3から＋8は取れないから、0の組を5つ入れて、＋8と−5にする。','大きさはそのままで、見え方だけをかえると、取れるようになる。'],
+['b',4,'eq',5,'うしろからもどる','8ひき のって、6ひき のこった。のった 8ひきを もどすと、はじめの 14ひき。','xに8をかけて、5をたすと−15。5をひいて、8でわると、xにもどる。','したことを、うしろからもどしていくと、はじめの数がわかる。'],
+['k',0,'sen',1,'1ふえるごとに','5×3から 5×4へ。かける 数が 1 ふえると、答えは 5 ふえる。','y＝4x−7。xが1増えると、yは4増える。','1増えるごとに、いつも同じだけ増えていく。'],
+['k',7,'r',0,'いくつ分かな','8×□＝40。8の いくつ分で、40に なる？','17こを 5こずつ。5の いくつ分まで 取れる？','どちらも「いくつ分か」を さがして いる。だから、わり算に 九九が 使える。'],
+['k',6,'eda',1,'同じ数ずつ','7が 4つ分だから、7×4。','4人のだれが1番目でも、そのあとは3人ずつ。だから、4×3×2×1。','同じ数ずつあるから、1つずつ数えなくても、かけ算でわかる。'],
+['r',0,'haya',6,'中にいくつ分','17この中に、5こが いくつ分？ 3つ分と、あまり 2。','1400mの中に、70mがいくつ分？ 20こ分だから、20分。','こ数でも長さでも、「中にいくつ分あるか」は、わり算でわかる。'],
+['kaku',6,'haya',5,'時計と自動車','長いはりは、1分で6°回る。25分で、6×25＝150。','自動車は、1時間で45km進む。3時間で、45×3＝135。','同じ時間に、同じだけ回る・進む。だから、時間の数をかければいい。'],
+['f',1,'iro',2,'両方に同じ数','{2/5} の分母と分子に2をかけると {4/10}。大きさは同じ。','3:4 の両方に3をかけると 9:12。色は同じ。','両方に同じ数をかけても、変わらないものがある。'],
+['f',3,'iro',5,'1つ分をそろえる','{3/4} は {1/12} が9こ、{1/6} は {1/12} が2こ。だから、たせる。','{3/4} は {1/12} が9こ、{2/3} は {1/12} が8こ。だから、9:8。','1つ分の大きさをそろえると、分数も「何こ分」でたしたり、くらべたりできる。'],
+['iro',2,'waru',0,'いっしょに3ばい','青3ばいと白4はい。両方を3ばいして、青9はいと白12はい。','{1/3} mで {2/7} kg。両方を3ばいして、1 mで {6/7} kg。','いっしょに変わる2つの量は、両方を同じ数倍しても、関係がくずれない。'],
+['n',0,'maru',2,'切ってならべる','平行四辺形を切って動かすと、長方形になる。','円を細かく切ってならべると、長方形に近づく。','切ってならべかえても、広さは同じ。知っている形に直せば、面積がわかる。'],
+['mean',6,'haya',7,'まん中ではない','平均12さつの20人と、平均17さつの30人。まん中の14.5さつではなく、15さつ。','行きは時速60km、帰りは時速40km。まん中の50kmではなく、時速48km。','平均どうしのまん中は、使えないことがある。合計にもどしてから、分ける。'],
+['haya',1,'waru',9,'1時間分にする','3時間で240km。3でわると、1時間分は80km。','{3/4} 時間で {9/2} km。{3/4} でわると、1時間分は6km。','時間が整数でも分数でも、1時間分を求めるのは、わり算。'],
+['haya',5,'sen',4,'ひととびと傾き','1時間進むごとに、道のりは45km増える。','右へ1進むごとに、グラフは3上がる。','「1つ進むごとに、どれだけ変わるか」を見ている。速さは、道のりのグラフの傾きになる。'],
+['waru',2,'eq',8,'逆数で1にする','{4/7} に {7/4} をかけると1。わる数が1になる。','−{2/5} に −{5/2} をかけると1。xが1つ分だけになる。','逆数をかけると、1になる。1つ分がわかれば、答えがわかる。'],
+['z',3,'eq',2,'0より小さくても','(＋6)＋(−15)＝−9。6より大きい数を引いても、答えがある。','x＋11＝6。両方から11をひくと、x＝6−11＝−5。','0より小さい数を知っているから、小さい数から大きい数もひける。']];
+const tnK=l=>`${l[0]}${l[1]}-${l[2]}${l[3]}`,tnS=()=>S.tn||(S.tn={f:{},me:[]}),tnOk=(id,k)=>!!S[id]&&dOn(U[id],k),tnCan=l=>tnOk(l[0],l[1])&&tnOk(l[2],l[3]),tnHas=l=>!!tnS().f[tnK(l)];
+/* 場所：[id, ひろい画面のx,y, せまい画面のx,y] */
+const TNN=[['+',.05,.12,.13,.07],['b',.15,.4,.43,.12],['k',.06,.7,.13,.27],['r',.25,.66,.42,.34],['kaku',.29,.93,.12,.79],['f',.4,.13,.87,.72],['n',.56,.93,.62,.93],['mean',.42,.9,.12,.61],['haya',.5,.62,.4,.58],['iro',.58,.12,.64,.73],['eda',.15,.93,.12,.44],['waru',.68,.54,.65,.5],['maru',.74,.93,.88,.93],['z',.79,.12,.8,.07],['eq',.93,.34,.88,.3],['sen',.92,.78,.38,.88]];
+/* まげる 向き（ひろい・せまい） */
+const TNB={'+9-z2':[-34,-16],'b0-z5':[14,14],'b4-eq5':[6,-10],'k0-sen1':[8,-62],'f1-iro2':[-16,-14],'f3-iro5':[16,14]};
+let TNG=null;
+function tnMap(on){document.body.classList.remove('tani');FT++;G=null;sky(3);const n=TNL.filter(tnHas).length,can=TNL.filter(l=>tnCan(l)&&!tnHas(l));
+ app.innerHTML=`<i id="bgmk" data-t="sora" data-q="1" hidden></i><div class="bar"><button class="pill" id="hm">もどる</button><div class="trail"><b>つながりの 地図</b></div><button class="pill" id="sn">${sndT()}</button></div><div class="tnm" id="tnm"><svg id="tnv" aria-hidden="true"></svg>${TNN.map(([id])=>{const s=S[id]&&S[id].step,g=can.some(l=>l[0]===id||l[2]===id);return `<button class="tnn ${s?'':'off'} ${g?'glow':''}" data-n="${id}"><span>${id==='mean'||id==='r'?U[id].art(0,1):U[id].face()}</span><b>${U[id].name}</b></button>`}).join('')}</div>
+ <div class="say tns"><div class="g">${pochi('b')}</div><p id="say" aria-live="polite">${can.length?'にている考え方がある。光っている場所どうしを、ゆびで線にしてみよう。':n===TNL.length?'ぜんぶの線がつながった！ 自分だけのつながりも、さがしてみよう。':n?'線にさわると、くらべて見られるよ。もっと解くと、また光るよ。':'いろいろな場所の問題を解くと、にている考え方が光りだすよ。'}</p></div><div class="row" id="tnb"></div>`;
+ TNG={sel:null,drag:null,nw:null};$('#hm').onclick=title;$('#sn').onclick=e=>{e.target.textContent=sndN()};tnBtns();tnLay();new ResizeObserver(()=>{if($('#tnm'))tnLay()}).observe($('#tnm'));tnBind();scrollTo(0,0);if(on)tnSel(on)}
+function tnBtns(go){const n=TNL.filter(tnHas).length;$('#tnb').innerHTML=`${go?`<button class="btn" id="tgo">そこへ行く</button>`:''}<button class="btn sub" id="tdx">ずかん ${n}／${TNL.length}</button><button class="pill" id="thi">ヒント</button>`;if(go)$('#tgo').onclick=()=>U[go].start();$('#tdx').onclick=tnDex;$('#thi').onclick=tnHint}
+const tnP=id=>{const e=$('#tnm'),m=TNN.find(v=>v[0]===id),W=e.clientWidth,H=e.clientHeight,s=innerWidth<innerHeight;return[m[s?3:1]*W,m[s?4:2]*(H-18)+2]};
+function tnPath(a,b,k){const s=innerWidth<innerHeight,B=(TNB[k]||[12,8])[s?1:0],[x,y]=tnP(a),[X,Y]=tnP(b),d=Math.hypot(X-x,Y-y)||1;return `M${x} ${y}Q${(x+X)/2-(Y-y)/d*B*2} ${(y+Y)/2+(X-x)/d*B*2} ${X} ${Y}`}
+function tnLay(){const e=$('#tnm');if(!e)return;const T=TNG,W=e.clientWidth,H=e.clientHeight,v=$('#tnv');v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.setAttribute('width',W);v.setAttribute('height',H);
+ e.querySelectorAll('.tnn').forEach(b=>{const[x,y]=tnP(b.dataset.n);b.style.left=x+'px';b.style.top=y+'px';b.classList.toggle('sel',T.sel===b.dataset.n)});
+ let o='';TNL.forEach((l,i)=>{const k=tnK(l),p=tnPath(l[0],l[2],k);if(tnHas(l))o+=`<path d="${p}" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".9"/><path class="${T.nw===k?'tnw':''}" pathLength="100" d="${p}" fill="none" stroke="${['#e4572e','#2f7d8c','#a0509a','#c98a12','#3f7fd0','#4a9a5b'][i%6]}" stroke-width="6" stroke-linecap="round"/><path class="hit" data-l="${i}" d="${p}" fill="none" stroke="transparent" stroke-width="30"/>`;else if(tnOk(l[0],l[1])&&!tnOk(l[2],l[3]))o+=`<path d="${p}" pathLength="100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1.500 3.500 1.500 3.500 1.500 3.500 1.500 200" opacity=".9"/>`});
+ tnS().me.forEach(([a,b])=>{o+=`<path d="${tnPath(a,b,'')}" fill="none" stroke="#6a3fd0" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>`});
+ if(T.drag){const[x,y]=tnP(T.drag.a);o+=`<path d="M${x} ${y}L${T.drag.x} ${T.drag.y}" stroke="#ffb52e" stroke-width="8" stroke-linecap="round"/><circle cx="${T.drag.x}" cy="${T.drag.y}" r="9" fill="#ffb52e"/>`}v.innerHTML=o}
+addEventListener('resize',()=>{if($('#tnm'))tnLay()});
+function tnBind(){const e=$('#tnm'),at=v=>{const r=e.getBoundingClientRect();return[v.clientX-r.left,v.clientY-r.top]},near=(x,y,R)=>{let b=null,D=R;TNN.forEach(([id])=>{const p=tnP(id),d=Math.hypot(p[0]-x,p[1]-y);if(d<D){D=d;b=id}});return b};let pid=null,mv=false,s0=null;
+ e.addEventListener('touchstart',v=>v.preventDefault(),{passive:false});
+ e.onpointerdown=v=>{const p=at(v),a=near(...p,48);if(!a){const h=document.elementsFromPoint(v.clientX,v.clientY).find(q=>q.dataset&&q.dataset.l);if(h)tnCard(+h.dataset.l);return}v.preventDefault();pid=v.pointerId;mv=false;s0=p;TNG.drag={a,x:p[0],y:p[1]};try{e.setPointerCapture(pid)}catch(_){}tone(440,0,.06)};
+ e.onpointermove=v=>{if(v.pointerId!==pid||!TNG.drag)return;const p=at(v);if(!mv&&Math.hypot(p[0]-s0[0],p[1]-s0[1])<10)return;mv=true;TNG.drag.x=p[0];TNG.drag.y=p[1];const n=near(...p,46);e.querySelectorAll('.tnn').forEach(b=>b.classList.toggle('hot',b.dataset.n===n&&n!==TNG.drag.a));tnLay()};
+ e.onpointerup=v=>{if(v.pointerId!==pid||!TNG.drag)return;pid=null;const a=TNG.drag.a,b=near(...at(v),56);TNG.drag=null;e.querySelectorAll('.hot').forEach(q=>q.classList.remove('hot'));if(!mv)return tnTap(a);tnLay();if(b&&b!==a)tnTry(a,b);else say('線は、もう1つの場所まで引いてね。')};
+ e.onpointercancel=()=>{pid=null;TNG.drag=null;tnLay()};e.onclick=v=>{const b=v.target.closest('.tnn');if(b&&v.detail===0)tnTap(b.dataset.n)}}
+const tnTap=id=>{if(TNG.sel&&TNG.sel!==id){const a=TNG.sel;TNG.sel=null;tnLay();tnBtns();return tnTry(a,id)}if(TNG.sel===id){TNG.sel=null;tnLay();tnBtns();return say('場所をえらびなおしてね。')}tnSel(id)};
+function tnSel(id){TNG.sel=id;tnLay();tnBtns(id);const m=TNL.filter(l=>(l[0]===id||l[2]===id)&&!tnHas(l)),c=m.filter(tnCan).length;say(`${U[id].name}。${c?`ここから、あと${c}本、線が引けるよ。つなぐ場所にさわろう。`:m.length?'まだねむっている線があるよ。もっと解くと、引けるようになる。':'つなぎたい場所にさわると、線が引けるよ。'}`)}
+function tnTry(a,b){const L=TNL.filter(l=>l[0]===a&&l[2]===b||l[0]===b&&l[2]===a),nw=L.find(l=>tnCan(l)&&!tnHas(l)),old=L.find(tnHas);tnBtns();if(nw)return tnCard(TNL.indexOf(nw));
+ const w=L.find(l=>!tnCan(l));if(w){const x=tnOk(w[0],w[1])?[w[2],w[3]]:[w[0],w[1]];sSnap();say(`するどい！ ここは、つながりそう。まず「${U[x[0]].name}」の${x[1]+1}問目を解いてみよう。`);return tnBtns(x[0])}
+ if(old)return tnCard(TNL.indexOf(old));
+ const me=tnS().me,i=me.findIndex(m=>m.includes(a)&&m.includes(b));tone(520,0,.12);if(i>=0){say('自分で引いた線だね。どこがにているか、だれかに話せるかな？');$('#tnb').insertAdjacentHTML('afterbegin','<button class="btn lt" id="tme">線をけす</button>');$('#tme').onclick=()=>{me.splice(i,1);save();tnLay();tnBtns();say('線をけしたよ。')};return}
+ say(`「${U[a].name}」と「${U[b].name}」。図鑑にはない線だよ。どこがにていると思った？`);$('#tnb').insertAdjacentHTML('afterbegin','<button class="btn" id="tme">この線をのこす</button>');$('#tme').onclick=()=>{me.push([a,b]);save();sSnap();tnLay();tnBtns();say('自分の線をのこしたよ。どこがにているか、だれかに話してみよう。')}}
+function tnHint(){const c=TNL.find(l=>tnCan(l)&&!tnHas(l));$('#tnm').querySelectorAll('.tnn').forEach(b=>b.classList.remove('call'));if(c){[c[0],c[2]].forEach(id=>$(`#tnm [data-n="${id}"]`).classList.add('call'));say(`「${U[c[0]].name}」と「${U[c[2]].name}」。どこがにているかな？ 線を引いてみよう。`);return}
+ const need=l=>[[l[0],l[1]],[l[2],l[3]]].filter(x=>!tnOk(...x)),r=TNL.filter(l=>!tnHas(l)).map(l=>({l,n:need(l)})).sort((p,q)=>p.n.length-q.n.length||p.n.reduce((s,x)=>s+Math.max(1,x[1]+1-(S[x[0]]?S[x[0]].step:0)),0)-q.n.reduce((s,x)=>s+Math.max(1,x[1]+1-(S[x[0]]?S[x[0]].step:0)),0))[0];if(!r){say('図鑑の線は、ぜんぶ見つけたね。自分の線をさがしてみよう。');return}const x=r.n[0];say(`「${U[x[0]].name}」の${x[1]+1}問目を解くと、${r.n.length>1?'つながりに近づくよ。':'線が1本、引けるようになるよ。'}`);tnBtns(x[0])}
+/* くらべる カード：先に 自分で 考えてから、同じところを 見る */
+const tnT=s=>R(s.replace(/([＋−])(?=[\d(])/g,'$1\u2060'));
+function tnCard(i,back){const l=TNL[i],had=tnHas(l),e=document.createElement('div'),me=(id,k)=>`<div class="tnh"><div class="tna">${U[id].art(k,1)}</div><b>${U[id].dex[k].n}</b><small>${U[id].name}・${k+1}問目</small></div>`;e.className='evs dx';e.setAttribute('role','dialog');e.setAttribute('aria-label',l[4]);
+ e.innerHTML=`<div class="card dxc tnc"><p class="nm">${had?l[4]:'どこが同じ？'}</p><div class="tn2">${me(l[0],l[1])}<svg class="tnbr ${had?'on':''}" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 34Q40 -14 76 34" fill="none" stroke="#ffb52e" stroke-width="8" stroke-linecap="round" pathLength="100"/></svg>${me(l[2],l[3])}<p class="tnl">${tnT(l[5])}</p><p class="tnl r">${tnT(l[6])}</p></div><div class="tnq">${had?'':'<p>2ひきが出会った。考え方のどこが同じか、声に出して言ってみよう。</p>'}</div><div class="row" id="tcb"></div></div>`;document.body.append(e);sVoice(l[1]);setTimeout(()=>sVoice(l[3]),260);
+ const cl=()=>{e.remove();removeEventListener('keydown',ky);if(back)back()},ky=v=>{if(v.key==='Escape')cl()};addEventListener('keydown',ky);
+ const show=()=>{$('.nm',e).textContent=l[4];$('.tnq',e).innerHTML=`<p class="tnm2"><small>同じところ</small>${R(l[7])}</p>`;$('#tcb',e).innerHTML=`<button class="btn sub" data-r="0">左をとく</button><button class="btn sub" data-r="2">右をとく</button><button class="btn lt" id="tcl">とじる</button>`;e.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const q=+b.dataset.r;back=null;cl();U[l[q]].play(l[q+1])});$('#tcl',e).onclick=cl;$('#tcl',e).focus({preventScroll:true})};
+ if(had)return show();$('#tcb',e).innerHTML='<button class="btn" id="tse">言えたら、見る</button><button class="btn lt" id="tcl">あとで</button>';$('#tcl',e).onclick=cl;$('#tse',e).focus({preventScroll:true});
+ $('#tse',e).onclick=()=>{tnS().f[tnK(l)]=1;save();$('.tnbr',e).classList.add('on','go');const h=e.querySelectorAll('.tna');if(!CALM)h.forEach((q,j)=>q.animate([{translate:'0 0'},{translate:`${j?-16:16}px -14px`,offset:.4},{translate:'0 0'}],{duration:620,easing:'ease-in-out'}));sEvo();leaves(innerWidth/2,innerHeight*.3,18);show();back=()=>{const k=tnK(l);tnMap();TNG.nw=k;tnLay();const n=TNL.filter(tnHas).length;say(`<b>${l[4]}</b>　線が1本つながった。${n===TNL.length?'これで、ぜんぶ！':''}`)}}}
+function tnDex(){FT++;G=null;sky(3);const n=TNL.filter(tnHas).length;app.innerHTML=`<div class="bar"><button class="pill" id="hm">地図へ もどる</button><div class="trail"><b>つながり ずかん　${n}／${TNL.length}</b></div></div><div class="tnd">${TNL.map((l,i)=>{const h=tnHas(l),f=(id,k)=>`<span>${h||tnOk(id,k)?U[id].art(k,1):U[id].art(k,0)}</span>`;return `<button class="card ${h?'':'no'}" data-i="${i}"><i>${f(l[0],l[1])}${f(l[2],l[3])}</i><b>${h?l[4]:'？'}</b></button>`}).join('')}</div>`;$('#hm').onclick=()=>tnMap();scrollTo(0,0);
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const l=TNL[+b.dataset.i];if(tnHas(l))return tnCard(+b.dataset.i,()=>b.focus({preventScroll:true}));tnMap();if(tnCan(l))say('この線は、もう引けるよ。光っている場所をさがそう。');else{const x=tnOk(l[0],l[1])?[l[2],l[3]]:[l[0],l[1]];say(`「${U[x[0]].name}」の${x[1]+1}問目の考え方が、ヒントになるよ。`);tnBtns(x[0])}})}
