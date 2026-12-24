@@ -264,9 +264,10 @@ export function Hissan({
               <span
                 key={i}
                 style={{
+                  display: "flex",
+                  justifyContent: "center",
                   width: "2.6em",
                   margin: "0 0.12em",
-                  textAlign: "center",
                   fontSize: "0.5em",
                   lineHeight: 1.6,
                   borderBottom: "1px solid currentColor",
@@ -274,7 +275,9 @@ export function Hissan({
                   opacity: 0.75,
                 }}
               >
-                {p}
+                {/* 字を縮めて間を空ける（「じゅう」「いち」が「じゅういち」に見えないように）。
+                    font-size だとブラウザーの最小の文字サイズに当たるので transform を使う */}
+                <span style={{ flex: "none", transform: "scale(0.8)" }}>{p}</span>
               </span>
             ))}
         </span>
