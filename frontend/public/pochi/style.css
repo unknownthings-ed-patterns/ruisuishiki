@@ -273,3 +273,6 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 @media(max-width:760px){.home .few:has(.trip:nth-child(7)) .evo{height:58px}.home .few:has(.trip:nth-child(7)) .evo .big{width:54px;height:54px}.home .few:has(.trip:nth-child(7)) .trip{padding:7px 6px}}
 /* 地図の 札：とうめいな 四すみは、下の 線に ゆずる */
 .tnm .tnn{pointer-events:none}.tnm .tnn>span,.tnm .tnn b{pointer-events:auto}
+/* 指で動かす図の わく：図が 小さい ときは、わくも ちぢむ */
+.stage.tch{min-height:150px}
+.tnm{overflow-x:clip;overflow-y:visible}
