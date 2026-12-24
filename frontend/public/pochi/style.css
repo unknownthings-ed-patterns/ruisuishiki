@@ -251,3 +251,6 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 
 @media(min-width:1001px){.home .trips{grid-template-columns:repeat(6,1fr);gap:12px}.home .trip>b{font-size:19px}.home .trip small{font-size:13.5px;line-height:1.35}.home .trip .tp{font-size:13px}}
 @media(min-width:761px) and (max-width:1000px){.home .trips{grid-template-columns:repeat(3,1fr);gap:11px}.home .trip>b{font-size:20px}.home .trip small{font-size:14px}}
+@media(max-width:760px){.q.wp{flex-direction:column;align-items:stretch;gap:6px}.q.wp .prev{display:flex;gap:8px;align-items:center;justify-content:center;padding:3px 9px}.q.wp p.big{font-size:23px}}
+.home>h1{order:-2}.home>.row{order:-1}
+.home .dayc{order:-1}
