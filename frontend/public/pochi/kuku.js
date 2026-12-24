@@ -1,6 +1,6 @@
 'use strict';
 /* もんだいの がめんの 外がわ（九九・あまりで 共通） */
-function shell(o){const{st,i,n,cx,shows,home,face,read}=o;document.body.classList.remove('tani');FT++;sky(cx?cx.sky:i);try{speechSynthesis.cancel()}catch(e){}
+function shell(o){const{st,i,n,cx,shows,home,face,read}=o;document.body.classList.remove('tani');FT++;sky(cx?cx.sky:i);koeStop();
  G={i,st,cx,busy:false,done:false,val:'',hint:0,lay(){},log:{tries:0,hint:0,called:false,first:null,wrong:[]},...o.g};
  app.innerHTML=`<div class="bar"><button class="pill" id="home">${cx?'もり':o.name}</button>${cx?`<div class="trail"><b>${cx.label}</b></div>`:`<div class="trail" role="img" aria-label="${i+1}もんめ。ぜんぶで ${n}もん">${Array.from({length:n},(_,k)=>`<i class="${k<i?'on':k===i?'now':''}"></i>`).join('')}</div>`}<button class="pill" id="rd">よむ</button><button class="pill" id="sn">${S.snd?'おと あり':'おと なし'}</button></div>
  <div class="card q ${st.q.length>45?'long':''} ${st.q.length>105?'xl':''} ${['k','b','+','toki'].includes(st.t)?'':'jp'} ${i>0&&String(shows[st.cmq!=null?st.cmq:i-1]).replace(/<[^>]+>/g,'').length>8?'wp':''}">${i>0?`<div class="prev">${st.cmq!=null?`${st.cmq+1}問目`:'まえは'}<b>${shows[st.cmq!=null?st.cmq:i-1]}</b></div>`:''}<p class="${st.q.length<26?'big':''}">${st.q}</p></div><div id="hb"></div><div class="stage fst2" id="stage"></div>
