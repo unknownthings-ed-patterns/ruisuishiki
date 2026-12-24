@@ -205,3 +205,4 @@ h1{font-size:clamp(46px,9vw,92px);line-height:1.1;color:#fff;-webkit-text-stroke
 .send.wrap+.row{margin-top:10px}
 
 .fnd span .nw,.fnd span .fq,.fnd span .fq span{background:none;box-shadow:none;border-radius:0;padding:0;margin:0}.fnd span .fq span+span{border-top:2px solid}
+.q.xl p{font-size:clamp(16px,1.9vw,21px);line-height:1.5}@media(max-width:760px){.q.long.xl p{font-size:15.5px;line-height:1.42}}

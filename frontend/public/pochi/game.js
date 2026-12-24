@@ -39,14 +39,15 @@ const WORLDS=[['あつまる もり','1年 くりあがり','10ぴきで、ト�
  ['いろの いずみ','6年 比','量がちがうのに、同じ色？',()=>S.iro?S.iro.step:0,()=>U.iro.start(),()=>`<div class="big sm">${sizu(cm('b','b',1,1))}</div><div class="big sm">${sizu('#fff')}</div><span class="ar">→</span><div class="big">${U.iro.face()}</div>`],
  ['えだの ジャングル','6年 並べ方と組み合わせ方','1つ決めると、えだが分かれる。',()=>S.eda?S.eda.step:0,()=>U.eda.start(),()=>`<div class="big">${U.eda.icon(0,false)}</div><span class="ar">→</span><div class="big">${U.eda.icon(1,true)}</div>`],
  ['なぞ缶の みなと','中1 方程式','つり合いで、中身がわかる。',()=>S.eq?S.eq.step:0,()=>U.eq.start(),()=>`<div class="big">${U.eq.icon(0,false)}</div><span class="ar">→</span><div class="big">${U.eq.icon(0,true)}</div>`],
- ['りゅうの たき','6年 分数のわり算','「1」にすると、りゅうになる。',()=>S.waru?S.waru.step:0,()=>U.waru.start(),()=>`<div class="big"><svg viewBox="0 0 100 100" class="sv">${koi(54,54,44)}</svg></div><span class="ar">→</span><div class="big">${U.waru.icon(1,true)}</div>`]];
+ ['りゅうの たき','6年 分数のわり算','「1」にすると、りゅうになる。',()=>S.waru?S.waru.step:0,()=>U.waru.start(),()=>`<div class="big"><svg viewBox="0 0 100 100" class="sv">${koi(54,54,44)}</svg></div><span class="ar">→</span><div class="big">${U.waru.icon(1,true)}</div>`],
+ ['かえるの 一本道','5年 速さ','ひととびの長さが、速さになる。',()=>S.haya?S.haya.step:0,()=>U.haya.start(),()=>`<div class="big">${ySvg(otama(64,78,44))}</div><span class="ar">→</span><div class="big">${U.haya.face()}</div>`]];
 /* はじめの がめんに ならべる 順（学年順） */
-const WO=[0,1,2,3,7,4,5,8,9,10,12,6,11];
+const WO=[0,1,2,3,7,4,5,8,13,9,10,12,6,11];
 function title(){document.body.classList.remove('tani');FT++;G=null;sky(3);const tr=S.d?S.d.trees:0;
  app.innerHTML=`<div class="center home"><h1>ぽちの もり</h1><div class="trips">${WO.map(i=>{const w=WORLDS[i],n=w[3]();return `<button class="card trip" data-w="${i}"><span class="evo">${w[5]()}</span><b>${w[0]}</b><small>${w[1]}</small><span class="tp">${w[2]}</span><span class="pr" aria-label="${n}もん できた">${Array.from({length:10},(_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</span></button>`}).join('')}<button class="card trip dayc" id="dy"><span class="evo"><svg viewBox="-60 -160 120 165" class="big">${tr>9?bigTree():tree(0)}</svg></span><b>きょうの ひとつ</b><small>1日 3もん</small><span class="tp">${tr?`そだった 木は ${tr}本ぶん`:'といた 日に、木が そだつ。'}</span></button></div><div class="row"><button class="btn sub" id="mk">もんだいを つくる</button><button class="btn lt" id="fr">じゆうに あそぶ</button>${WORLDS.some(w=>w[3]())?'<button class="pill" id="re">さいしょから</button>':''}</div></div>`;
  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>WORLDS[b.dataset.w][4]());$('#dy').onclick=()=>dHome();$('#mk').onclick=()=>mHome();$('#fr').onclick=()=>free();if($('#re'))$('#re').onclick=reset;scrollTo(0,0)}
 function reset(){app.innerHTML=`<div class="bar"><button class="pill" id="hm">もどる</button></div><div class="center"><p class="card"><b>どこを さいしょから はじめる？</b><br>その ばしょの きろくだけ、なくなるよ。</p><div class="row" style="max-width:760px">${WO.map(i=>WORLDS[i][3]()?`<button class="btn lt" data-w="${i}">${WORLDS[i][0]}</button>`:'').join('')}</div></div>`;$('#hm').onclick=title;
- app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const i=+b.dataset.w;if(!confirm(`${WORLDS[i][0]}を、さいしょから はじめる？`))return;if(i)delete S[['','b','k','r','f','n','z','kaku','mean','iro','eda','eq','waru'][i]];else Object.assign(S,{step:0,h:[],t:[],o:[],dex:{},log:{},trial:null});save();title()})}
+ app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const i=+b.dataset.w;if(!confirm(`${WORLDS[i][0]}を、さいしょから はじめる？`))return;if(i)delete S[['','b','k','r','f','n','z','kaku','mean','iro','eda','eq','waru','haya'][i]];else Object.assign(S,{step:0,h:[],t:[],o:[],dex:{},log:{},trial:null});save();title()})}
 
 /* ================= もんだい ================= */
 let G=null;
@@ -54,7 +55,7 @@ function play(i,fr,cx){const st=cx?cx.st:fr||STEPS[i];speechSynthesis&&speechSyn
  G={i,st,cx,m0:st.mode,skip:cx?()=>cx.next(null,true):null,fr:!!fr,ps:[],evo:[null,null],busy:false,done:false,val:'',n:1,hint:0,moves:0,log:{tries:0,hint:0,called:false,first:null,evoBefore:false,wrong:[]}};
  const pv=!fr&&i>0?STEPS[i-1]:null, cov=['num','tie'].includes(st.mode), two=st.mode!=='pick';
  app.innerHTML=`<div class="bar"><button class="pill" id="home">もり</button>${fr||cx?`<div class="trail"><b>${fr?'じゆうに あそぶ':cx.label}</b></div>`:`<div class="trail" role="img" aria-label="${i+1}もんめ。ぜんぶで 10もん">${STEPS.map((_,k)=>`<i class="${k<i?'on':k===i?'now':''}"></i>`).join('')}</div>`}<button class="pill" id="rd">よむ</button><button class="pill" id="sn">${S.snd?'おと あり':'おと なし'}</button></div>
- <div class="card q ${st.q.length>45?'long':''}">${pv?`<div class="prev">まえは<b>${pv.show}</b></div>`:''}<p class="${st.q.length<26?'big':''}">${st.q}</p></div>
+ <div class="card q ${st.q.length>45?'long':''} ${st.q.length>105?'xl':''}">${pv?`<div class="prev">まえは<b>${pv.show}</b></div>`:''}<p class="${st.q.length<26?'big':''}">${st.q}</p></div>
  <div id="hb"></div>
  <div class="stage" id="stage">${two?[0,1].map(k=>{const c=k===0?(cov?(st.story?'？':st.a):null):(cov?(st.story?'？':st.b):st.mode==='hide'?'□':null);return `<div class="fr" data-f="${k}">${'<span></span>'.repeat(10)}${c!==null?`<div class="cov"><b>${c}</b></div>`:''}</div>`}).join(''):`<div class="picks">${st.cards.map((c,k)=>`<button class="pk" aria-pressed="false" data-k="${k}">${c[0]}＋${c[1]}<div class="mini"></div></button>`).join('')}</div>`}${st.mode==='tie'?'<div class="white" id="white" hidden></div>':''}</div>
  <div class="say"><div class="g">${pochi('a')}</div><p id="say" aria-live="polite"></p></div>
