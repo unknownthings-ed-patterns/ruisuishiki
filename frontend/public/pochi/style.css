@@ -206,3 +206,5 @@ h1{font-size:clamp(46px,9vw,92px);line-height:1.1;color:#fff;-webkit-text-stroke
 
 .fnd span .nw,.fnd span .fq,.fnd span .fq span{background:none;box-shadow:none;border-radius:0;padding:0;margin:0}.fnd span .fq span+span{border-top:2px solid}
 .q.xl p{font-size:clamp(16px,1.9vw,21px);line-height:1.5}@media(max-width:760px){.q.long.xl p{font-size:15.5px;line-height:1.42}}
+@media(min-width:1001px){.home .trips{grid-template-columns:repeat(6,minmax(0,1fr));max-width:1140px}.home .trip>b{font-size:19px}.home .trip small{font-size:13px}.home .trip .tp{font-size:14px}}
+@media(min-width:1001px){.home .evo .mf{zoom:.68!important}.home .eki.s3{--z:12.5px!important}}
