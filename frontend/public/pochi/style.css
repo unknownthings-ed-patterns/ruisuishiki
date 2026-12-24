@@ -235,3 +235,4 @@ h1{font-size:clamp(46px,9vw,92px);line-height:1.1;color:#fff;-webkit-text-stroke
 #ft:has(>.pad:not(.sgd)){display:flex;align-items:center;gap:8px}#ft>.pad:not(.sgd){flex:1;min-width:0}#ft>.pad:not(.sgd)+.row{flex-wrap:nowrap;margin:0;gap:6px;flex:none}#ft>.pad:not(.sgd)+.row .pill{padding:8px 13px;font-size:16px}}
 .ani b{white-space:nowrap}@media(max-width:760px){.sato .ani:last-child:nth-child(3n+1){grid-column:2}.ani b{font-size:12.5px;padding:0 8px}}
 .eki{overflow-x:clip}
+html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-callout:none}

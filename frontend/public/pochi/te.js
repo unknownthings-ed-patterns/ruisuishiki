@@ -20,11 +20,15 @@ setInterval(()=>{const m=$('#bgmk');if(!m||!S.snd||S.nob||document.hidden||!AC||
 addEventListener('pointerdown',()=>{if(S.snd)aCtx()},{passive:true});
 const sndT=()=>!S.snd?'おと なし':S.nob?'曲 なし':'おと あり',sndN=()=>{if(!S.snd){S.snd=true;S.nob=false}else if(!S.nob)S.nob=true;else S.snd=false;save();return sndT()};
 /* ---- 指で うごかす。#stage で うけて、いまの 図の 中の 位置に 直す ---- */
-function uTouch(){const g0=G,e=$('#stage');if(!g0.u.hold)return;e.style.cursor='grab';let h=null,rf=0,id;const at=v=>{const f=$('#stage .fd');if(!f)return[0,0];const r=f.getBoundingClientRect(),b=f.viewBox.baseVal;return[(v.clientX-r.left)*b.width/r.width,(v.clientY-r.top)*b.height/r.height]};
+function uTouch(){const g0=G,e=$('#stage');if(!g0.u.hold)return;e.classList.add('tch');e.style.cursor='grab';let h=null,rf=0,id;const at=v=>{const f=$('#stage .fd');if(!f)return[0,0];const r=f.getBoundingClientRect(),b=f.viewBox.baseVal;return[(v.clientX-r.left)*b.width/r.width,(v.clientY-r.top)*b.height/r.height]};
  const pt=()=>{if(!rf)rf=requestAnimationFrame(()=>{rf=0;if(G===g0)uDraw()})};
  e.onpointerdown=v=>{const g=G;if(g!==g0||g.busy||g.done||!g.open||h)return;h=g.u.hold(g,g.st,...at(v));if(!h)return;v.preventDefault();id=v.pointerId;try{e.setPointerCapture(id)}catch(_){}e.style.cursor='grabbing';g.hld=true;pt()};
  e.onpointermove=v=>{if(!h||v.pointerId!==id)return;h.m(...at(v));pt()};
+ /* iPad：図は うごかすたびに かき直すので、さわった図形が 消える。消えると ページの スクロールが はじまるため、さわった時に 止める */
+ e.addEventListener('touchstart',v=>{if(h)v.preventDefault();v.target.addEventListener('touchmove',m=>{if(h&&m.cancelable)m.preventDefault()},{passive:false})},{passive:false});
  const end=async v=>{if(!h||v.pointerId!==id)return;const q=h,g=g0;h=null;e.style.cursor='grab';g.hld=false;if(G!==g||g.done)return;g.busy=true;const m=await q.e(...at(v));if(G!==g)return;g.busy=false;uDraw();uCtl();if(typeof m==='string')say(R(m))};e.onpointerup=end;e.onpointercancel=end}
+/* 1画面に おさまっている 問題の 画面では、どこを なぞっても ページを うごかさない（2本指の 拡大は できる） */
+document.addEventListener('touchmove',v=>{if(!G||!$('#stage')||v.touches.length>1||!v.cancelable||(window.visualViewport&&visualViewport.scale>1.01)||v.target.closest&&v.target.closest('.zm,.rep,.evs'))return;if(document.documentElement.scrollHeight-innerHeight<5)v.preventDefault()},{passive:false});
 /* なめらかに うごかす */
 async function uMove(ms,f){const g=G,n=FAST||CALM?1:Math.max(3,Math.round(ms/22));for(let i=1;i<=n;i++){const t=i/n;f(t<.5?2*t*t:1-(2-2*t)**2/2);uDraw();if(n>1){await wait(22);if(G!==g)return false}}return true}
 /* さいしょの 1回だけ 出る「ここを こう」の 指 */
