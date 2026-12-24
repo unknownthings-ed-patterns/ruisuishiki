@@ -14,7 +14,7 @@ const pickr=(r,a)=>a[Math.floor(r()*a.length)];
 
 /* ---- 数から もんだいを 組み立てる（ヒントも 三段） ---- */
 const QS={d:['どんぐり','ひろいました'],o:['おはじき','もらいました'],k:['クッキー','やきました']};
-function qAdd(a,b,mode,sc){const x=Math.max(a,b),y=Math.min(a,b),n=10-x,s=a+b,w=QS[sc];return{t:'+',a,b,ans:s,mode,story:!!w,show:`${a}＋${b}`,q:w?`${w[0]}を ${a}こ ${w[1]}。あとから ${b}こ ${w[1]}。ぜんぶで なんこ？`:`${a}＋${b} は いくつ？`,
+function qAdd(a,b,mode,sc){const x=Math.max(a,b),y=Math.min(a,b),n=10-x,s=a+b,w=QS[sc];return{t:'+',m:'move',cov:mode==='num'?1:0,eq:`${a}＋${b}＝${s}`,a,b,ans:s,mode,story:!!w,show:`${a}＋${b}`,q:w?`${w[0]}を ${a}こ ${w[1]}。あとから ${b}こ ${w[1]}。ぜんぶで なんこ？`:`${a}＋${b} は いくつ？`,
  h:s<10?['たすと、10を こえる？','わくの あきは いくつ？',`10を こえないので、そのまま たして ${s}。`]:['10に ちかいのは どちら？',`${x}は あと いくつで 10？`,`${x}は あと ${n}で 10。${y>n?`${y}を ${n}と ${y-n}に わけて、10と ${y-n}で ${s}。`:`${y}を たして、ちょうど 10。`}`]}}
 function qSub(a,b,mode,sc){const o=a-10,w=QS[sc],need=b>o;return{t:'b',m:'go',cov:mode==='num'?1:0,eq:`${a}−${b}＝${a-b}`,a,b,ans:a-b,story:!!w,show:`${a}−${b}`,q:w?`${w[0]}が ${a}こ ありました。${b}こ ともだちに あげました。のこりは なんこ？`:`${a}−${b} は いくつ？`,
  h:[`ばらの ${o}から ${b}は とれる？`,need?`とれない ときは、トオから。10から ${b}を ひくと？`:'ばらから そのまま ひけるね。',need?`10から ${b}を ひいて ${10-b}。${10-b}と ${o}で ${a-b}。`:`ばらの ${o}から ${b}を ひいて ${o-b}。${o-b?`10と ${o-b}で ${a-b}。`:'のこりは ちょうど 10。'}`]}}
@@ -23,7 +23,7 @@ function qFrac(A,B,op,hide,sc){const N=lcm(A[1],B[1]),x=A[0]*N/A[1],y=B[0]*N/B[1
  return{t:'f',m:'plan',cov:hide?1:0,op,A,B,D:N,T:N,ans:s,get:red([s,N]),max:s>N?2:1,chips,show:`${Fr(A)}${o}${Fr(B)}`,q:w?(op==='+'?`${w[0]}が、${Fr(A)} ${w[1]}と ${Fr(B)} ${w[1]}あります。合わせると {□/${N}} ${w[1]}です。□に入る数はいくつ？`:`${w[0]}が ${Fr(A)} ${w[1]}ありました。${Fr(B)} ${w[1]}使いました。残りは {□/${N}} ${w[1]}です。□に入る数はいくつ？`):`${Fr(A)}${o}${Fr(B)}＝{□/${N}} です。□に入る数はいくつ？`,
  eq:`{${x}/${N}}${o}{${y}/${N}}＝{${s}/${N}}${gcd(s,N)>1||s>N?`＝${mixed([s,N])}`:''}`,
  h:[A[1]===B[1]?'1つ分の大きさは、もうそろっている？':'2つの分数は、1つ分の大きさが同じ？',`${A[1]} でも ${B[1]} でもわり切れる数は？`,`1つ分を {1/${N}} にそろえる。${Fr(A)}＝{${x}/${N}}、${Fr(B)}＝{${y}/${N}}。{${x}/${N}}${o}{${y}/${N}}＝{${s}/${N}}。答えは ${s}。`]}}
-const go=(cx)=>{document.body.classList.remove('tani');U[cx.st.t]?U[cx.st.t].play(-1,cx):play(-1,null,cx)};
+const go=(cx)=>{document.body.classList.remove('tani');U[cx.st.t].play(-1,cx)};
 
 /* ---- きょうの 3もん：日づけで 決まる（みんな 同じ） ---- */
 function dSet(key,c){const r=rng(key+'/'+c),int=(a,b)=>a+Math.floor(r()*(b-a+1));if(c===1){let a,b,p,q,x,y;do{a=int(2,9);b=int(2,9)}while(a+b<11||a===b);do{p=int(11,17);q=int(2,9)}while(q<=p-10);const add=r()<.5,sc=pickr(r,['','d','o','k']);
