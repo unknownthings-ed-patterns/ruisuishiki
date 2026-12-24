@@ -276,3 +276,4 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 /* 指で動かす図の わく：図が 小さい ときは、わくも ちぢむ */
 .stage.tch{min-height:150px}
 .tnm{overflow-x:clip;overflow-y:visible}
+@media(min-width:1001px){.home .trips.all{grid-template-columns:repeat(8,minmax(0,1fr))}.home .all .trip>b{font-size:14.5px}.home .all .trip small{font-size:11.5px;line-height:1.3}}
