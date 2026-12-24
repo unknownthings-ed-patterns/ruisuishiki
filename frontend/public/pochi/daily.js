@@ -23,7 +23,7 @@ function qFrac(A,B,op,hide,sc){const N=lcm(A[1],B[1]),x=A[0]*N/A[1],y=B[0]*N/B[1
  return{t:'f',mode:'plan',hide:hide?1:0,op,A,B,D:N,T:N,ans:s,get:red([s,N]),max:s>N?2:1,chips,show:`${Fr(A)}${o}${Fr(B)}`,q:w?(op==='+'?`${w[0]}が、${Fr(A)} ${w[1]}と ${Fr(B)} ${w[1]}あります。合わせると {□/${N}} ${w[1]}です。□に入る数はいくつ？`:`${w[0]}が ${Fr(A)} ${w[1]}ありました。${Fr(B)} ${w[1]}使いました。残りは {□/${N}} ${w[1]}です。□に入る数はいくつ？`):`${Fr(A)}${o}${Fr(B)}＝{□/${N}} です。□に入る数はいくつ？`,
  eq:`{${x}/${N}}${o}{${y}/${N}}＝{${s}/${N}}${gcd(s,N)>1||s>N?`＝${mixed([s,N])}`:''}`,
  h:[A[1]===B[1]?'1つ分の大きさは、もうそろっている？':'2つの分数は、1つ分の大きさが同じ？',`${A[1]} でも ${B[1]} でもわり切れる数は？`,`1つ分を {1/${N}} にそろえる。${Fr(A)}＝{${x}/${N}}、${Fr(B)}＝{${y}/${N}}。{${x}/${N}}${o}{${y}/${N}}＝{${s}/${N}}。答えは ${s}。`]}}
-const go=(cx)=>{document.body.classList.remove('tani');U[cx.st.t]?U[cx.st.t].play(-1,cx):cx.st.t==='x'?kPlay(-1,cx):cx.st.t==='n'?nPlay(-1,cx):cx.st.t==='/'?rPlay(-1,cx):cx.st.t==='f'?fPlay(-1,cx):cx.st.t==='+'?play(-1,null,cx):bPlay(-1,cx)};
+const go=(cx)=>{document.body.classList.remove('tani');U[cx.st.t]?U[cx.st.t].play(-1,cx):cx.st.t==='x'?kPlay(-1,cx):cx.st.t==='/'?rPlay(-1,cx):cx.st.t==='f'?fPlay(-1,cx):cx.st.t==='+'?play(-1,null,cx):bPlay(-1,cx)};
 
 /* ---- きょうの 3もん：日づけで 決まる（みんな 同じ） ---- */
 function dSet(key,c){const r=rng(key+'/'+c),int=(a,b)=>a+Math.floor(r()*(b-a+1));if(c===1){let a,b,p,q,x,y;do{a=int(2,9);b=int(2,9)}while(a+b<11||a===b);do{p=int(11,17);q=int(2,9)}while(q<=p-10);const add=r()<.5,sc=pickr(r,['','d','o','k']);
