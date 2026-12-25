@@ -1,9 +1,10 @@
 'use strict';
 /* もんだいの がめんの 外がわ（九九・あまりで 共通） */
+const qn=st=>['ook'].includes(st.t)?st.q.replace(/<[^>]+>/g,'').length:st.q.length;
 function shell(o){const{st,i,n,cx,shows,home,face,read}=o;ygSet(U[st.t]);document.body.classList.remove('tani');FT++;sky(cx?cx.sky:i);koeStop();
  G={i,st,cx,busy:false,done:false,val:'',hint:0,lay(){},log:{tries:0,hint:0,called:false,first:null,wrong:[]},...o.g};
  app.innerHTML=`<div class="bar"><button class="pill" id="home">${cx?'もり':yg(o.name)}</button>${cx?`<div class="trail"><b>${cx.label}</b></div>`:`<div class="trail" role="img" aria-label="${i+1}もんめ。ぜんぶで ${n}もん">${Array.from({length:n},(_,k)=>`<i class="${k<i?'on':k===i?'now':''}"></i>`).join('')}</div>`}<button class="pill" id="rd">よむ</button><button class="pill" id="sn">${S.snd?'おと あり':'おと なし'}</button></div>
- <div class="card q ${st.q.length>45?'long':''} ${st.q.length>105?'xl':''} ${['k','b','+','toki'].includes(st.t)?'':'jp'} ${i>0&&String(shows[st.cmq!=null?st.cmq:i-1]).replace(/<[^>]+>/g,'').length>8?'wp':''}">${i>0?`<div class="prev">${st.cmq!=null?`${st.cmq+1}問目`:'まえは'}<b>${yg(shows[st.cmq!=null?st.cmq:i-1])}</b></div>`:''}<p class="${st.q.length<26?'big':''}">${st.q}</p></div><div id="hb"></div><div class="stage fst2" id="stage"></div>
+ <div class="card q ${qn(st)>45?'long':''} ${qn(st)>105?'xl':''} ${['k','b','+','toki','kat','hiy','kin','ari','but','uma','kab'].includes(st.t)&&st.q.length<170?'':'jp'} ${i>0&&String(shows[st.cmq!=null?st.cmq:i-1]).replace(/<[^>]+>/g,'').length>8?'wp':''}">${i>0?`<div class="prev">${st.cmq!=null?`${st.cmq+1}問目`:'まえは'}<b>${yg(shows[st.cmq!=null?st.cmq:i-1])}</b></div>`:''}<p class="${qn(st)<26?'big':''}">${['uma','kab'].includes(st.t)?st.q.replace(/\d+[−＋]\d+、?|計算しましょう。/g,m=>`<span class="nw">${m}</span><wbr>`):st.q}</p></div><div id="hb"></div><div class="stage fst2" id="stage"></div>
  <div class="say"><div class="g">${face}</div><p id="say" aria-live="polite"></p></div><div id="ctl"></div><div id="ft"></div>`;
  $('#home').onclick=()=>cx?cx.home():home();$('#rd').onclick=()=>speak(st.q);$('#sn').onclick=e=>{S.snd=!S.snd;save();e.target.textContent=S.snd?'おと あり':'おと なし'};
  foot();RO.disconnect();RO.observe($('#stage'));scrollTo(0,0)}

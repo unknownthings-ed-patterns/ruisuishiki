@@ -345,7 +345,7 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 @media(max-width:1000px) and (min-width:761px){.tnt:has(+.seg.hg){display:none}.bar>.seg.hg{flex:1}.bar>.seg.hg button{flex:1;padding:2px 4px}}
 @media(max-width:760px){.bar:has(>.seg.hg){flex-wrap:wrap}.bar>.seg.hg{order:5;flex:1 0 100%}.bar>.seg.hg button{padding:6px 2px;font-size:13.5px;min-height:38px}}
 /* 「ぜんぶ」の 地図は 場所が 多いので、札を 少し 小さく する（学年べつは もとの 大きさ） */
-@media(min-width:761px){.tnm:not(.gv) .tnn>span{width:46px;height:46px;padding:4px}.tnm:not(.gv) .tnn b{font-size:12px;padding:0 6px;margin-top:-6px}}
+@media(min-width:761px){.tnm:not(.gv) .tnn{width:90px}.tnm:not(.gv) .tnn>span{width:42px;height:42px;padding:4px;border-width:2.500px}.tnm:not(.gv) .tnn b{font-size:11px;padding:0 4px;margin-top:-6px;line-height:1.15;text-align:center}.tnm:not(.gv) .tnn b br,.gv .tnn:not(.nb) b br{display:inline}.gv .tnn:not(.nb) b{line-height:1.2;text-align:center}}
 @media(max-width:760px){.say p.jp{word-break:normal;line-break:strict;text-wrap:pretty}}
 #cs .send .rd{flex:none;padding:0;white-space:nowrap}
 .fst2 svg.fd[style*="border-radius"]{overflow:hidden}
@@ -355,3 +355,6 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 .trips.few .trip .pr{display:flex;justify-content:center;max-width:100%;padding:0 4px;box-sizing:border-box}.trips.few .trip .pr i{flex:0 1 auto;min-width:0;aspect-ratio:1;height:auto}
 /* つながりの 地図：さわった 場所の 単元 */
 .tnu{display:inline-block;background:#fff0c2;color:#6a4a10;font-weight:700;font-size:.86em;border-radius:9px;padding:1px 9px;margin-right:7px}
+/* 単元が 13こを こえる 学年でも、3だんが 1画面に おさまる（横長）。文の さいごの 1字だけを 次の 行に おとさない */
+.home .few .tp i{font-style:normal;white-space:nowrap}
+@media(min-width:1001px){.home .few:has(.trip:nth-child(13)) .trip{padding:5px 8px 6px;gap:1px;min-height:0;justify-content:flex-start}.home .few:has(.trip:nth-child(13)){gap:7px}.home .few:has(.trip:nth-child(13)) .evo{height:48px;margin:0}.home .few:has(.trip:nth-child(13)) .evo .big{width:46px;height:46px}.home .few:has(.trip:nth-child(13)) .trip b{line-height:1.2}.home .few:has(.trip:nth-child(13)) .trip small{font-size:13px;line-height:1.2}.home .few:has(.trip:nth-child(13)) .trip .tp{font-size:12px;line-height:1.25;min-height:0}.home .few:has(.trip:nth-child(13)) .trip .pr{margin-top:auto}}
