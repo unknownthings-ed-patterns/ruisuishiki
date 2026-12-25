@@ -337,3 +337,5 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 .bar>.seg.hg{flex-wrap:nowrap;padding:3px}.bar>.seg.hg button{min-height:40px;padding:2px 11px;font-size:15px;white-space:nowrap}
 @media(max-width:1000px) and (min-width:761px){.tnt:has(+.seg.hg){display:none}.bar>.seg.hg{flex:1}.bar>.seg.hg button{flex:1;padding:2px 4px}}
 @media(max-width:760px){.bar:has(>.seg.hg){flex-wrap:wrap}.bar>.seg.hg{order:5;flex:1 0 100%}.bar>.seg.hg button{padding:6px 2px;font-size:13.5px;min-height:38px}}
+/* 「ぜんぶ」の 地図は 場所が 多いので、札を 少し 小さく する（学年べつは もとの 大きさ） */
+@media(min-width:761px){.tnm:not(.gv) .tnn>span{width:46px;height:46px;padding:4px}.tnm:not(.gv) .tnn b{font-size:12px;padding:0 6px;margin-top:-6px}}
