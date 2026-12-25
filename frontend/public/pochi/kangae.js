@@ -1,5 +1,5 @@
 'use strict';
-/* 考え方の ずかん：つながりの 9つの 棚の 考え方を、1つずつ 大きな 図で 見る。
+/* 考え方の ずかん：つながりの 10この 棚の 考え方を、1つずつ 大きな 図で 見る。
    1つの つまみで、場面の ちがう 3つの 図が いっしょに 動く。＝同じ 考え方が、べつの 場面にも ある ことが 見える */
 const KGC=['#f7937f','#8cc5ee','#9fd08c','#ffd24a','#c7a5e8'],kgS=`stroke="${INK}" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"`,
  kgR=(x,y,w,h,c,r=3,o='')=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0,w).toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" rx="${r}" fill="${c}" ${kgS} ${o}/>`,
@@ -46,11 +46,18 @@ const KG=[
 {n:20,s:6,q:'少しずつ 動かそう。かわるのは、どこ？',w:'身長で きまる 乗り物、開店の 時こく。「ここから かわる」と いう 所を さがそう。',f(v){const n=100+5*v,X=30+v*12,b=Math.ceil(v/6),a=30+6*v,up=n>=150;return[
  [kgR(30,84,120,12,KGC[1],0)+kgR(150,84,120,12,KGC[0],0)+kgT(34,132,'100',22)+kgT(150,132,'150',22)+kgT(264,132,'200',22)+kgO(X,90,10,KGC[3])+kgT(X,62,n,24)+`<circle cx="${up?270:30}" cy="90" r="17" fill="none" stroke="#e4572e" stroke-width="5"/>`,`${n}は、約${up?200:100}`],
  [kgN(4,g=>{const x=g%2?156:14,y=g>1?94:20,on=g<b;return kgP(`M${x} ${y+8}h130l-14 48h-102Z`,on?KGC[1]:'#fffdf6',on?'':'opacity=".35"')+kgN(6,i=>g*6+i<v?kgO(x+23+i*17,y+18,8,KGC[3]):'')}),v?`6人のり。${v}人なら ${b}そう`:'だれも いないと 0そう'],
- [kgP(kgA(150,146,60,0,a),a<90?KGC[2]:a>90?KGC[0]:KGC[3])+kgP('M150 146V20','none','stroke-dasharray="7 7" opacity=".5"')+kgP(`M280 146H150L${(150+125*Math.cos(a*Math.PI/180)).toFixed(1)} ${(146-125*Math.sin(a*Math.PI/180)).toFixed(1)}`,'none','style="stroke-width:5"'),`${a}°は、${a<90?'直角より 小さい':a>90?'直角より 大きい':'ちょうど 直角'}`]]}}
+ [kgP(kgA(150,146,60,0,a),a<90?KGC[2]:a>90?KGC[0]:KGC[3])+kgP('M150 146V20','none','stroke-dasharray="7 7" opacity=".5"')+kgP(`M280 146H150L${(150+125*Math.cos(a*Math.PI/180)).toFixed(1)} ${(146-125*Math.sin(a*Math.PI/180)).toFixed(1)}`,'none','style="stroke-width:5"'),`${a}°は、${a<90?'直角より 小さい':a>90?'直角より 大きい':'ちょうど 直角'}`]]}},
+{n:11,s:0,q:'分ける 数を かえて みよう。両方 ぴったりに なるのは、いくつの とき？',w:'mと cm、ねだんと こ数、分母の ちがう 分数。「何に そろえたら、くらべられる？」と 聞いて みよう。',f(v){const k=v+1,a=k%2===0,b=k%3===0,ab=a&&b,no=(x,y)=>kgP(`M${x-7} ${y-7}l14 14M${x+7} ${y-7}l-14 14`,'none','style="stroke:#d3261a;stroke-width:4"'),
+  bar=(y,w,c,ok,s)=>kgR(32,y,240,38,'#fffdf6',2)+kgR(32,y,w,38,ok?KGC[3]:c,0)+kgN(k-1,i=>kgP(`M${32+(i+1)*240/k} ${y}v38`,'none','style="stroke-width:1.500"'))+kgT(15,y+27,s,24)+(ok?'':no(286,y+19)),
+  hop=(d,y,c)=>kgP(`M26 ${y}`+kgN(Math.floor(k/d),()=>`q${d*10.25} -44 ${d*20.5} 0`),'none',`style="stroke:${c};stroke-width:4"`),
+  shop=(y,d,c,ok,p,s)=>{const m=Math.floor(k/d);return kgT(15,y+21,s,20)+kgN(k,i=>kgR(32+i*20,y,17,26,i<m*d?c:'#fffdf6',2,i<m*d?'':'stroke-dasharray="3 4"'))+kgN(m,i=>kgP(`M${33+i*d*20} ${y+33}h${d*20-6}`,'none','style="stroke-width:4"'))+(ok?kgT(32,y+59,`${p*k/d}円`,20,INK,'start'):no(286,y+13))};return[
+ [bar(30,120,KGC[1],a,'½')+bar(98,80,KGC[0],b,'⅓'),ab?`${k}こに 分けると、${k/2}つ分と ${k/3}つ分。たせる！`:k===1?'2分の1と 3分の1。このままでは たせない':`${k}こに 分けると、${a?'3分の1が':b?'2分の1が':'どちらも'} はんぱ`],
+ [kgP('M20 85H284')+kgN(13,i=>kgP(`M${26+i*20.5} 80v10`))+hop(2,78,'#2f7d8c')+`<g transform="translate(0 170) scale(1 -1)">${hop(3,78,'#e4572e')}</g>`+kgO(26+k*20.5,85,8,ab?KGC[3]:'#fffdf6')+kgT(26+k*20.5,146,k,24),ab?`2ずつと 3ずつ。${k}で いっしょに なる！`:a?`${k}に とまるのは、2ずつだけ`:b?`${k}に とまるのは、3ずつだけ`:`${k}には、どちらも とまらない`],
+ [shop(14,2,KGC[1],a,60,'ア')+shop(94,3,KGC[0],b,75,'イ'),ab?`${k}こに そろえると、イの ほうが 安い`:k===1?'2こ60円の アと、3こ75円の イ。安いのは？':`${k}こ ちょうどは、${a?'イでは':b?'アでは':'どちらでも'} 買えない`]]}}
 ];
 const kgI=(j,c='')=>`<svg class="${c}" viewBox="-17 -16 34 32" aria-hidden="true"><g stroke="${INK}" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round">${TNF[j][2]}</g></svg>`,kgSn=()=>S.kg||(S.kg=[]);
 function kgMap(){document.body.classList.remove('tani');FT++;G=null;sky(3);
- app.innerHTML=`<div class="bar"><button class="pill" id="hm">もどる</button><div class="trail"><b>考え方の ずかん</b></div><button class="pill" id="sn">${sndT()}</button></div><p class="tnw">ちがう 単元なのに、考え方は 同じ。9つの 考え方を、図で 動かして みよう。</p><div class="kgg">${TNF.map((f,j)=>`<button class="card ${kgSn().includes(j)?'on':''}" data-k="${j}">${kgI(j)}<b>${f[0]}</b><small>${f[1]}</small></button>`).join('')}</div>`;
+ app.innerHTML=`<div class="bar"><button class="pill" id="hm">もどる</button><div class="trail"><b>考え方の ずかん</b></div><button class="pill" id="sn">${sndT()}</button></div><p class="tnw">ちがう 単元なのに、考え方は 同じ。${KG.length}この 考え方を、図で 動かして みよう。</p><div class="kgg">${TNF.map((f,j)=>`<button class="card ${kgSn().includes(j)?'on':''}" data-k="${j}">${kgI(j)}<b>${f[0]}</b><small>${f[1]}</small></button>`).join('')}</div>`;
  $('#hm').onclick=title;$('#sn').onclick=e=>{e.target.textContent=sndN()};app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{tone(440+b.dataset.k*40,0,.07);kgOpen(+b.dataset.k)});scrollTo(0,0)}
 /* その 考え方が 出てくる 単元：といた 問題が あれば その 問題の 姿を 色つきで */
 const kgU=j=>{const m=new Map();TNF[j][3].forEach(i=>{const l=TNL[i];[[l[0],l[1]],[l[2],l[3]]].forEach(([id,k])=>{const o=m.get(id);if(!o||!tnOk(id,o[0])&&tnOk(id,k))m.set(id,[k])})});return WO.map(i=>Object.keys(U).find(id=>U[id].name===WORLDS[i][0])).filter(id=>m.has(id)).map(id=>[id,m.get(id)[0]])};
