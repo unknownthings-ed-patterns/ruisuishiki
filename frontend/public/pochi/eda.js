@@ -10,7 +10,7 @@ const tray=(s,d)=>s.road?Array.from({length:s.road[d<2?d:3-d]},(_,i)=>i):s.it.ma
 const tkids=(s,p)=>p.length>=s.d?[]:s.road?tray(s,p.length).filter(i=>p.length<2||i!==p[3-p.length]):s.f?Array.from({length:s.f[p.length]},(_,i)=>i):s.free?s.it.map((_,i)=>i):s.it.map((_,i)=>i).filter(i=>!p.includes(i)&&!(s.zero&&!p.length&&i===0));
 const tall=(s,d)=>{let L=[[]];for(let k=0;k<d;k++)L=L.flatMap(p=>tkids(s,p).map(i=>[...p,i]));return L};
 /* 木を かく。下が 根。dep＝のびた だん数 */
-function ttree(s,dep,W,H,o2={}){const D=s.d,L=o2.fr||(H-46)/D,y=d=>H-20-(d+.35)*L,end=tall(s,dep),n=end.length;let o='',pos={};const pad=o2.dead?26:8,X=i=>pad+(i+.5)*(W-pad-8)/n;end.forEach((p,i)=>pos[p.join()]=X(i));
+function ttree(s,dep,W,H,o2={}){const D=s.d,L=o2.fr||(H-36)/(D+.35),y=d=>H-20-(d+.35)*L,end=tall(s,dep),n=end.length;let o='',pos={};const pad=o2.dead?26:8,X=i=>pad+(i+.5)*(W-pad-8)/n;end.forEach((p,i)=>pos[p.join()]=X(i));
  for(let d=dep-1;d>=0;d--)tall(s,d).forEach(p=>{const k=tkids(s,p).map(i=>pos[[...p,i].join()]);pos[p.join()]=(k[0]+k[k.length-1])/2});
  const rx=pos['']??W/2;if(!dep)pos['']=W/2;o+=`<path d="M${rx} ${H-4}V${y(0)}" stroke="#8a5a34" stroke-width="${Math.min(16,W*.03)}" stroke-linecap="round"/>`;
  for(let d=0;d<dep;d++)tall(s,d).forEach(p=>{const a=pos[p.join()],q=d===dep-1&&o2.gr!==undefined?o2.gr:1;tkids(s,p).forEach(i=>{const b=a+(pos[[...p,i].join()]-a)*q,w=Math.max(1.2,[9,5.5,3.5,2][d]);o+=`<path d="M${a} ${y(d)}C${a} ${y(d+.5)} ${b} ${y(d+.4*q)} ${b} ${y(d+q)}" stroke="${d%2?'#a87444':'#8a5a34'}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`})});
@@ -58,6 +58,8 @@ unit({id:'eda',deep:1,tune:'jan',art:eArt,dex:[['ならびん','1番目で3本�
   if(s.m==='net'){const c='ABCDEF'[g.k];return g.k<s.N?[[`${c}から 線をひく`,()=>{uF('順に線をひいた');let n=0;g.ho={};for(let j=0;j<s.N;j++)if(j!==g.k&&!g.e[eK(g.k,j)]){g.e[eK(g.k,j)]=g.ho[eK(g.k,j)]=1;n++}g.k++;tone(400+g.k*70);return n?`${c}から、新しい線は${n}本。${g.k>1&&!s.n0?'前にひいた線は、もうあるね。':''}`:`${c}からの線は、全部もうひいてあった。`}],uUndo()]:[uUndo()]}
   if(s.m==='grow')return[['1チーム ふやす',()=>eNew(g,s)],uUndo()];
   return s.it.map((t,i)=>[t+'を残す',()=>eOut(g,s,i),'chip'])},
+ /* 1問目の ヒント2「図では、1番目の人だけが決まっている」に、図を 合わせる */
+ hn(g,n){const s=g.st;if(n===2&&g.i===0&&!g.cx&&s.m==='tree'&&!g.dep&&g.gr===1){g.kd=[];g.cr=null;g.dep=1}},
  async solve(g,s,live){g.cr=g.ln=null;g.kd=[];g.gr=1;if(s.m==='tree')await uLoop(live,()=>g.dep<s.d?void g.dep++:false,420);else if(s.m==='net')await uLoop(live,()=>{const i=[...Array(s.N).keys()].find(i=>[...Array(s.N).keys()].some(j=>j!==i&&!g.e[eK(i,j)]));if(i===undefined)return false;g.ho={};for(let j=0;j<s.N;j++)if(j!==i&&!g.e[eK(i,j)])g.e[eK(i,j)]=g.ho[eK(i,j)]=1});else if(s.m==='grow'){g.N=Math.min(g.N,8);await uLoop(live,()=>g.N<8?void g.N++:false)}else await uLoop(live,()=>{const i=[0,1,2,3,4,5].find(i=>!g.fd[i]);if(i===undefined)return false;g.out=i;g.fd[i]=1},200)},
  /* 指で：えだにするもの・試合の線・新しいチーム・残すびん */
  hold(g,s,x,y){const q=g.geo;if(!q)return null;

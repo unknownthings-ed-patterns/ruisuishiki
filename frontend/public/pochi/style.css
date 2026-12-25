@@ -56,7 +56,11 @@ button:focus-visible,.p:focus-visible{outline:4px solid #6a3fd0;outline-offset:3
 /* ヒント：広い 画面では ボタンを 右に、スマホでは 見出しの 行に 上げて 文を はばいっぱいに。ヒント3の あいだは、図を 近づける ために ボタンと セリフを しまう */
 .hint{display:grid;grid-template-columns:1fr auto auto;gap:0 14px;align-items:center;border:4px solid #ffb52e}
 .hint .lv{font-weight:700;color:#9a5b00;font-size:16px;grid-area:1/1}.hint p{grid-area:2/1}.hint #mo{grid-area:1/2/3/3}.hint #cl{grid-area:1/3/3/4}.hint.long p{font-size:17px;line-height:1.55}
+/* 分けた ヒントは 同じ 場所に 重ねて おく（めくっても 高さが 変わらず、図が 動かない） */
+.hs{display:grid;grid-area:2/1/3/4}.hint .hs p{grid-area:1/1;visibility:hidden}.hint .hs p.on{visibility:visible}.hn{grid-area:3/1/4/4;display:flex;justify-content:center;align-items:center;gap:14px;font-weight:700}.hn .pill{min-height:40px;padding:6px 18px}.hn .pill:disabled{opacity:.35}
 #hb.h3~.say,#hb.h3~#ctl{display:none}
+/* スマホ：ヒント1・2を ひらいた 直後は セリフを しまう。動かして 返事が 来たら また 出る */
+@media(max-width:760px),(max-height:820px){#hb.h1~.say{display:none}}
 @media(max-width:760px){.hint{padding:8px 12px;gap:4px 8px}.hint p{grid-area:2/1/3/4;font-size:16px;line-height:1.5}.hint.long p{font-size:15.500px;line-height:1.5}.hint #mo{grid-area:1/2;font-size:15px;padding:7px 14px;min-height:40px}.hint #cl{grid-area:1/3}}
 .pulse{animation:pu 1s 4}@keyframes pu{50%{scale:1.09}}
 .picks{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:100%}
