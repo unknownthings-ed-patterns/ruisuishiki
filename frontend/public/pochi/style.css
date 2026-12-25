@@ -327,7 +327,7 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 .g0{background:#fff1ec}.g1{background:#fff7df}.g2{background:#eef7e4}.g3{background:#e6f5f5}.g4{background:#e9effb}.g5{background:#f3ecf9}
 .home .dw{flex-direction:row;gap:12px;padding:5px 18px 5px 10px;align-items:center}.home .dw .evo{height:46px}.home .dw .evo .big{width:46px;height:46px}.home .dw>b{font-size:18px}
 @media(min-width:761px) and (max-width:1000px){.gps{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gp{padding:12px}.home .gi .evo .big{width:58px;height:58px}.gi b{font-size:12px}.gh b{font-size:24px}}
-@media(max-width:760px){.gps{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.gp{padding:3px 5px 6px}.gh{padding:2px 4px;gap:6px;min-height:34px}.gh b{font-size:17px}.gh small{font-size:11px}.gl{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 1px}.gi b{display:none}.home .gi .evo .big{width:38px;height:38px}.gb{height:4px}.home .dw{padding:3px 12px 3px 8px;gap:8px}.home .dw .evo,.home .dw .evo .big{height:36px;width:36px}.home .dw>b{font-size:16px}.tuz{padding:3px 12px 3px 6px;gap:8px}.tuz b{font-size:16px}.tuz small{font-size:11px}.home .tuz .evo .big{width:36px;height:36px}.tuz .pr i{width:7px;height:7px}
+@media(max-width:760px){.gps{grid-template-columns:minmax(0,1fr);gap:7px}.gp{padding:3px 5px 6px}.gh{padding:2px 4px;gap:6px;min-height:34px}.gh b{font-size:17px}.gh small{font-size:11px}.gl{gap:5px 1px}.gi b{font-size:10.5px}.home .gi .evo .big{width:38px;height:38px}.gb{height:4px}.home .dw{padding:3px 12px 3px 8px;gap:8px}.home .dw .evo,.home .dw .evo .big{height:36px;width:36px}.home .dw>b{font-size:16px}.tuz{padding:3px 12px 3px 6px;gap:8px}.tuz b{font-size:16px}.tuz small{font-size:11px}.home .tuz .evo .big{width:36px;height:36px}.tuz .pr i{width:7px;height:7px}
 .home .trips.few:has(.trip:nth-child(9)){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.home .few:has(.trip:nth-child(9)) .trip>b{font-size:14px;line-height:1.25}.home .few:has(.trip:nth-child(9)) .trip small{font-size:11.5px;line-height:1.25}.home .few:has(.trip:nth-child(9)) .evo{height:46px}.home .few:has(.trip:nth-child(9)) .evo>*:not(:last-child){display:none}.home .few:has(.trip:nth-child(9)) .evo .big{width:46px;height:46px}.home .few:has(.trip:nth-child(9)) .trip{padding:5px 3px 7px;justify-content:space-between}.home .few:has(.trip:nth-child(9)) .pr{gap:2px}.home .few:has(.trip:nth-child(9)) .pr i{width:7px;height:7px}}
 @media(min-width:1001px){.home .trips.few:has(.trip:nth-child(11)){grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.home .few:has(.trip:nth-child(11)) .trip>b{font-size:16px}.home .few:has(.trip:nth-child(11)) .trip{justify-content:space-between}}
 @media(max-width:760px) and (max-height:800px){.home .trips.few{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.home .few .trip>b{font-size:14px;line-height:1.25}.home .few .trip small{font-size:11.5px;line-height:1.25}.home .few .evo{height:46px}.home .few .evo>*:not(:last-child){display:none}.home .few .evo .big{width:46px;height:46px}.home .few .trip{padding:5px 3px 7px;justify-content:space-between}.home .few .pr{gap:2px}.home .few .pr i{width:7px;height:7px}}
@@ -337,7 +337,7 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 @media(max-width:760px){.home .gp .evo .ten{grid-template-columns:repeat(5,6px);height:38px}.home .gp .evo .ten>div{height:7px}.tz{gap:6px;width:100%;flex-wrap:nowrap}.tuz{flex:1 1 60%;min-width:0;flex-wrap:wrap;row-gap:0}.tuz>span:nth-child(2){flex:1;min-width:0}.tuz b{font-size:14px;display:block;line-height:1.2}.tuz .pr{display:none}.home .dw>b{font-size:14px;white-space:nowrap}.tz:has(.tuz) .dw small{display:none}}
 .home .gi .evo>*{overflow:hidden}
 @media(min-width:761px) and (max-width:1000px){.gps{gap:10px}.gp{padding:8px 10px}.home .gi .evo .big{width:50px;height:50px}.home .gp .evo .ten{height:50px}.tz{flex-wrap:nowrap}.tz:has(.tuz) .dw .tp{display:none}.home .few:has(.trip:nth-child(11)) .evo .ten{grid-template-columns:repeat(5,11px)}.home .few:has(.trip:nth-child(11)) .evo .ten>div{height:12px}.home .few:has(.trip:nth-child(11)) .trip>b{font-size:16px}}
-@media(min-width:1001px) and (max-width:1120px){.gi b{font-size:9.8px;letter-spacing:-.07em}}
+@media(min-width:1001px) and (max-width:1120px){.gi b{font-size:10.6px;letter-spacing:-.06em}}
 
 /* つながりの 地図を 学年で しぼる */
 .tnn.hid{display:none}.gv .tnn.nb{width:88px}.gv .tnn.nb>span{width:40px;height:40px;padding:4px;border-width:2.500px}.gv .tnn.nb b{font-size:10.5px;padding:0 4px;line-height:1.3;margin-top:-5px}.gv .tnn.nb b br{display:inline}.gv .tnn.nb b{text-align:center;line-height:1.2}.gv .tnn.nb::before{white-space:nowrap;content:attr(data-g);position:absolute;left:calc(50% + 12px);top:-5px;z-index:2;font-size:10px;font-weight:700;background:#2f7d8c;color:#fff;border-radius:8px;padding:0 5px;line-height:1.5}
@@ -346,3 +346,12 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 @media(max-width:760px){.bar:has(>.seg.hg){flex-wrap:wrap}.bar>.seg.hg{order:5;flex:1 0 100%}.bar>.seg.hg button{padding:6px 2px;font-size:13.5px;min-height:38px}}
 /* 「ぜんぶ」の 地図は 場所が 多いので、札を 少し 小さく する（学年べつは もとの 大きさ） */
 @media(min-width:761px){.tnm:not(.gv) .tnn>span{width:46px;height:46px;padding:4px}.tnm:not(.gv) .tnn b{font-size:12px;padding:0 6px;margin-top:-6px}}
+@media(max-width:760px){.say p.jp{word-break:normal;line-break:strict;text-wrap:pretty}}
+#cs .send .rd{flex:none;padding:0;white-space:nowrap}
+.fst2 svg.fd[style*="border-radius"]{overflow:hidden}
+.pne .pkk{color:#d3261a;font-size:1.25em;line-height:1}
+/* 3年は 11こ。6こずつ 2だんに ならべる */
+.gp.g1 .gl{grid-template-columns:repeat(6,minmax(0,1fr))}@media(min-width:1001px){.gps{grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,5fr)}}
+.trips.few .trip .pr{display:flex;justify-content:center;max-width:100%;padding:0 4px;box-sizing:border-box}.trips.few .trip .pr i{flex:0 1 auto;min-width:0;aspect-ratio:1;height:auto}
+/* つながりの 地図：さわった 場所の 単元 */
+.tnu{display:inline-block;background:#fff0c2;color:#6a4a10;font-weight:700;font-size:.86em;border-radius:9px;padding:1px 9px;margin-right:7px}
