@@ -67,8 +67,8 @@ unit({id:'kit',deep:1,tune:'kit',art:kitArt,dex:[['ヒョウギツネ','両方�
   return[...(s.k?[mu(0),mu(1)]:[]),['ひく',()=>{uF(f);return u.mr(g,s,'−')}],['たす',()=>{uF(f);return u.mr(g,s,'＋')}]]},
  async solve(g,s){if(s.m==='tab'){for(let i=0;i<8;i++)g.sn[i]=1;g.x=5}},
  hold(g,s,x,y){const o=g.o5,u=this,f=u.fs(s);if(!o)return null;
-  if(s.m==='abc'&&!u.el(g,s)){const nz=(x,y)=>{let b=-1,D=75;o.P.forEach((p,i)=>{const d=Math.hypot((x-p[0])*.8,y-p[1]);if(d<D){D=d;b=i}});return b},a=nz(x,y);if(a<0)return null;g.fr=a;g.dx=x;g.dy=y;return{m(X,Y){g.dx=X;g.dy=Y},e(X,Y){g.fr=null;const b=nz(X,Y);if(b<0||b===a)return '線は、もう1枚の札まで引いてね。';uF(f);return u.link(g,s,a,b)}}}
-  if(s.m==='tidy'&&!u.el(g,s)){const i=o.Y.findIndex(v=>Math.abs(v-y)<o.h*.6);if(i<0)return null;return{m(){},e(){uF(f);return u.tidy(g,s,i)}}}
+  if(s.m==='abc'&&!u.el(g,s)){if(!o.P)return null;const nz=(x,y)=>{let b=-1,D=75;o.P.forEach((p,i)=>{const d=Math.hypot((x-p[0])*.8,y-p[1]);if(d<D){D=d;b=i}});return b},a=nz(x,y);if(a<0)return null;g.fr=a;g.dx=x;g.dy=y;return{m(X,Y){g.dx=X;g.dy=Y},e(X,Y){g.fr=null;const b=nz(X,Y);if(b<0||b===a)return '線は、もう1枚の札まで引いてね。';uF(f);return u.link(g,s,a,b)}}}
+  if(s.m==='tidy'&&!u.el(g,s)){if(!o.Y)return null;const i=o.Y.findIndex(v=>Math.abs(v-y)<o.h*.6);if(i<0)return null;return{m(){},e(){uF(f);return u.tidy(g,s,i)}}}
   if(g.hx===undefined||Math.hypot(x-g.hx,y-g.hy)>85)return null;const nx=x-g.hx,ny=y-g.hy;
   if(s.m==='tab')return{m(X){u.tb(g,(X-nx-o.lw)/o.c-.5)},e(){uF(f);return u.say(g,s)}};
   if(s.m==='mv'&&g.z===1){g.dy=0;return{m(X,Y){g.dy=Y-ny},e(X,Y){if(Y-y<34)return 'もっと下へ引くと、両辺を2でわるよ。';g.z=2;sSnap();return u.say(g,s)}}}
