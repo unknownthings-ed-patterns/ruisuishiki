@@ -369,3 +369,9 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 /* 答えの 箱の 右に つく「π」 */
 #bx[data-u]{display:flex;align-items:center;justify-content:center;white-space:nowrap}#bx[data-u]::after{content:attr(data-u);margin-left:.1em;opacity:.75}
 @media(min-width:761px) and (max-width:1100px) and (orientation:landscape){.tnm:not(.gv) .tnn b{font-size:9.5px;letter-spacing:-.03em;padding:0 1px}}
+
+/* スマホで ヒントが はみ出す とき だけ：図の 題と「まえは」を しまう。答えたら もどる */
+@media(max-width:760px){html.ht1 #hb:has(.hint)~#stage .kb{display:none}}html.ht2 .q:has(~#hb .hint) .prev{display:none}@media(max-width:760px){html.ht3 .q:has(~#hb .hint) p{font-size:14.5px!important;line-height:1.36!important}html.ht3 #hb .hint p{font-size:15px;line-height:1.42}html.ht3 #hb .hint{padding:4px 12px}html.ht3 #hb:has(.hint)~#stage{padding:2px 0}#hb:has(.hint):not(.h1):not(.h3)~.say{min-height:0;position:relative;z-index:2}#hb:has(.hint):not(.h1):not(.h3)~.say .g{display:none}#hb:has(.hint):not(.h1):not(.h3)~.say p{font-size:15px;padding:5px 12px;line-height:1.35}}
+@media(min-width:761px){html.ht3 .q:has(~#hb .hint) p{font-size:18px!important;line-height:1.45!important}html.ht3 #hb .hint p{font-size:16px;line-height:1.45}html.ht3 .q:has(~#hb .hint){padding-top:8px;padding-bottom:8px}}
+/* スマホ：図の 題と、図の いちばん 上の 字の あいだを あける */
+@media(max-width:760px){.kf>.kb{margin-bottom:5px}}

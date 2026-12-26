@@ -11,7 +11,7 @@
 const zaM=v=>v.replace(/([\d際何])m(?![a-z²])/g,'$1\u200cm')/* 数の あとの mは 長さ（ななめに しない） */,zaC=(K,v)=>zaM(String(v).replace('？',K.done?K.an:'？')),zaH=v=>String(v).includes('？'),
  /* 図の下の ことば：式の 中の「？」だけを 答えに する（文の おわりの「？」は そのまま） */
  zaQ=(K,v)=>K.done?v.replace(/([×は])？|^？(?=×)|。？(?=×)/,(m,a)=>a?a+(a==='×'&&/^[-−]/.test(K.an)?`(${K.an})`:K.an):m.replace('？',K.an)):v;
-const zaG=(K,G,e,y0,y1)=>{const{nr,w,mid,mix,c1,T,ln,bx}=K,[xa,xb]=G.x,[ya,yb]=G.y,eu=G.no?Math.min((w-24)/(xb-xa),(y1-y0)/(yb-ya)):0,ww=eu?eu*(xb-xa):Math.min(w-(nr?16:60),G.w||(nr?400:460)),hh=eu?eu*(yb-ya):y1-y0,X=x=>mid-ww/2+(x-xa)/(xb-xa)*ww,Y=y=>y1-(y-ya)/(yb-ya)*hh,z=nr?14:18,HR='#d3261a',BL='#2f6fb3',cX=x=>Math.max(xa,Math.min(xb,x)),
+const zaG=(K,G,e,y0,y1)=>{const{nr,w,mid,mix,c1,T,ln,bx}=K,[xa,xb]=G.x,[ya,yb]=G.y,eu=G.no&&!G.fw?Math.min((w-24)/(xb-xa),(y1-y0)/(yb-ya)):0,ww=eu?eu*(xb-xa):Math.min(w-(nr?16:60),G.fw||G.w||(nr?400:460)),hh=eu?eu*(yb-ya):y1-y0,X=x=>mid-ww/2+(x-xa)/(xb-xa)*ww,Y=y=>y1-(y-ya)/(yb-ya)*hh,z=nr?14:18,HR='#d3261a',BL='#2f6fb3',cX=x=>Math.max(xa,Math.min(xb,x)),
   lb=(x,y,v,c=INK,a='middle',zz=z)=>{if(!v&&v!==0)return'';const s=zaC(K,v),E=oraE(s,zz);return E[1](a==='start'?x+E[0]/2:a==='end'?x-E[0]/2:x,y,zaH(v)?HR:c)},
   dot=(x,y,c=HR,r=nr?4.5:6)=>`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2"/>`,op=(q,s)=>q>=1?s:`<g opacity="${q.toFixed(2)}">${s}</g>`,
   ar=(a,b,c,d,col)=>{const g=Math.atan2(d-b,c-a),k=nr?6:8;return ln(a,b,c,d,col,3)+`<path d="M${c} ${d}L${(c-k*Math.cos(g-.5)).toFixed(1)} ${(d-k*Math.sin(g-.5)).toFixed(1)}L${(c-k*Math.cos(g+.5)).toFixed(1)} ${(d-k*Math.sin(g+.5)).toFixed(1)}Z" fill="${col}"/>`};

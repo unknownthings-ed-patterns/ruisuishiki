@@ -10,7 +10,9 @@ const svgx=(w,h,b,l='',c='')=>`<svg class="fd ${c}" width="${w}" height="${h}" v
 /* m は、2m・m＋n の ように 文字として 使う 文の ときだけ 斜体（長さの m と 分ける） */
 /* 文字式の 文字（x・a など 1字だけの もの）を 斜体に する。×と xを 見分ける ため。単元に it:1 で つかう */
 const uIt=(v,M=/(?<!\d)2m|m[＋、]n|＋m/.test(v)&&!/何m(?!²)|\.\dm/.test(v))=>v.replace(/(<[^>]*>|&[a-z]+;)|([A-Za-z]+)/g,(m,t,c)=>t||!/^([a-z]|[abcnxyz]{2,3})$/.test(c)||c==='g'||c==='m'&&!M?m:`<i class="vx">${c}</i>`);
-function unit(o){const I=o.it?v=>uIt(R(v)):R;if(o.it)o.P.forEach(p=>['show','eq','af'].forEach(k=>{if(p[k])p[k]=I(p[k])}));U[o.id]=o;o.steps=o.P.map((p,i)=>({...o.D[i],q:I(o.D[i].q),h:o.D[i].h.map(I),...p,t:o.id,mode:o.id}));
+/* 元の 文の「△ ABC」「∠ B」は、記号の あとの すきまを つめて 出す */
+const uSg=v=>v.replace(/([△∠⊿▱]) (?=[A-Za-zℓ])/g,'$1');
+function unit(o){const I=o.it?v=>uIt(R(uSg(v))):v=>R(uSg(v));if(o.it)o.P.forEach(p=>['show','eq','af'].forEach(k=>{if(p[k])p[k]=I(p[k])}));U[o.id]=o;o.steps=o.P.map((p,i)=>({...o.D[i],q:I(o.D[i].q),h:o.D[i].h.map(I),...p,t:o.id,mode:o.id}));
  const B=()=>S[o.id];
  o.start=()=>{if(!B()){S[o.id]={step:0,log:{},lab:{},goal:0};save();return o.map()}B().step>9?o.map():o.play(B().step)};
  o.play=(i,cx)=>{const st=cx?cx.st:o.steps[i],dot=!!(o.dot&&st.ans%1);shell({st,i,n:10,cx,shows:o.P.map(p=>R(p.show)),home:o.map,name:o.back,face:o.face(),g:{u:o,mx:dot||st.dt||st.bn?st.dm||o.dm||5:Math.max(o.mx||3,Number.isInteger(st.ans)?String(Math.abs(st.ans)).length:0),dot:dot||!!st.dt||!!st.bn||!!st.rt,rt:!!st.rt,bn:!!st.bn,sg:!!st.sg,neg:false,open:!st.cov,...o.init(st),lay:()=>uDraw(),ok:uAnswer,skip(){if(cx)return cx.next(null,true);if(!B().log[i])B().log[i]={...G.log,skip:true};B().step=Math.max(B().step,i+1);save();i<9?o.play(i+1):o.map()}}});uDraw();uCtl();say(R(st.cov?o.cov:o.start0(st)));uFit();if(o.deep){uTouch();app.insertAdjacentHTML('afterbegin',`<i id="bgmk" data-t="${o.tune||'sato'}" data-q="1" hidden></i>`);$('#sn').textContent=sndT();$('#sn').onclick=e=>{e.target.textContent=sndN()}}};
