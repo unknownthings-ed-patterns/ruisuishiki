@@ -21,7 +21,7 @@ function unit(o){const I=o.it?v=>uIt(R(uSg(v))):v=>R(uSg(v));if(o.it)o.P.forEach
   $('#hm').onclick=title;if(nxt)$('#nx').onclick=()=>o.play(b.step);else{$('#lb').onclick=()=>{FT++;G=null;o.lab()};$('#ad').onclick=()=>uAdult(o)}scrollTo(0,0)};return o}
 /* ヒント3の あいだだけ、図を 正解の 形まで 動かして 見せる。とじると、子どもが 動かしていた 形に もどす。はじめの一手の 記録は 変えない */
 const UH3=new Set(['+','b','k','f','r','z','eq','mean','iro','waru','haya','sen','n','kaku','sym','maru','men','tai','eda']),uH3on=g=>UH3.has(g.u.id)||g.u.id==='pita'&&g.st.L&&g.st.L[2]==='x×x';
-async function uH3(g){if(!g.u||!uH3on(g)||g.done||g.busy||g.sv)return;const s=g.st,K=Object.keys(g.u.init(s)),sv=g.sv={},fi=g.log.first;K.forEach(k=>sv[k]=structuredClone(g[k]));g.busy=true;await uTry(()=>g.u.solve(g,s,()=>G===g&&!g.done));g.log.first=fi;if(G!==g)return;g.busy=false;if(g.svx)uH3x(g);else uDraw();if(g.okq){g.okq=0;g.ok()}}
+async function uH3(g){if(!g.u||!uH3on(g)||g.done||g.busy||g.sv)return;const s=g.st,K=Object.keys(g.u.init(s)),sv=g.sv={},fi=g.log.first;K.forEach(k=>sv[k]=structuredClone(g[k]));g.busy=true;await uTry(()=>g.u.solve(g,s,()=>G===g&&!g.done));g.log.first=fi;if(G!==g)return;g.busy=false;if(g.svx)uH3x(g);else{uDraw();uH3f()}if(g.okq){g.okq=0;g.ok()}}
 function uH3x(g){if(!g.sv)return;if(g.busy){g.svx=1;return}Object.assign(g,g.sv);g.sv=null;g.svx=0;uDraw();uCtl()}
 /* 正解の あと、図の「□」「？」「x」を、もとめた 数に かえて 赤くする */
 const UAN={fuk:s=>s.m==='kad'?0:[[/□/,s.ans]],pan:s=>s.m==='row'?[[/□/,s.ans]]:s.m==='four'?[[/いくつ？/,'9つ分']]:0,ris:s=>[[/^？$/,s.ans+'°']],pita:s=>[[/^x cm$/,(s.at||s.ans)+'cm'],[/^x×x$/,`${s.at||s.ans}×${s.at||s.ans}`],[/^\?$/,s.ans+'cm²']]};
