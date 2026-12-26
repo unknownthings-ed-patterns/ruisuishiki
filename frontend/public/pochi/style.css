@@ -360,5 +360,12 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 @media(min-width:1001px){.home .few:has(.trip:nth-child(13)) .trip{padding:5px 8px 6px;gap:1px;min-height:0;justify-content:flex-start}.home .few:has(.trip:nth-child(13)){gap:7px}.home .few:has(.trip:nth-child(13)) .evo{height:48px;margin:0}.home .few:has(.trip:nth-child(13)) .evo .big{width:46px;height:46px}.home .few:has(.trip:nth-child(13)) .trip b{line-height:1.2}.home .few:has(.trip:nth-child(13)) .trip small{font-size:13px;line-height:1.2}.home .few:has(.trip:nth-child(13)) .trip .tp{font-size:12px;line-height:1.25;min-height:0}.home .few:has(.trip:nth-child(13)) .trip .pr{margin-top:auto}}
 
 /* つながりの 地図「ぜんぶ」：単元が ふえた 分だけ 下へ のびる（1だん 72px、12れつ） */
-@media(min-width:761px){.tnm:not(.gv){min-height:calc(var(--n)*6.8px + 14px)}}
-@media(min-width:761px) and (max-width:1100px){.tnm:not(.gv) .tnn b{font-size:10px;padding:0 2px}}
+@media(min-width:761px){.tnm:not(.gv){min-height:calc(var(--n)*7.3px + 14px)}}
+@media(min-width:761px) and (orientation:portrait){.tnm:not(.gv){min-height:calc(var(--n)*8.3px + 14px)}}
+@media(min-width:761px){.tnm:not(.gv) .tnn b{font-size:10px;padding:0 2px}}
+.vx{font-family:'Times New Roman',Georgia,serif;font-style:italic;font-size:1.12em;line-height:1}
+.trail i.vx{flex:none;display:inline;width:auto;height:auto;background:none;border-radius:0;box-shadow:none;margin:0;padding:0}
+
+/* 答えの 箱の 右に つく「π」 */
+#bx[data-u]{display:flex;align-items:center;justify-content:center;white-space:nowrap}#bx[data-u]::after{content:attr(data-u);margin-left:.1em;opacity:.75}
+@media(min-width:761px) and (max-width:1100px) and (orientation:landscape){.tnm:not(.gv) .tnn b{font-size:9.5px;letter-spacing:-.03em;padding:0 1px}}
