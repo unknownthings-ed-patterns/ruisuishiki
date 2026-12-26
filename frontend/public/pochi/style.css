@@ -381,3 +381,18 @@ html,body{overscroll-behavior:none}.tch,.tch *{touch-action:none;-webkit-touch-c
 .kgg ruby rt,.tnk ruby rt,.kgh ruby rt{font-size:.5em;font-weight:700}
 .kgg small{word-break:normal;line-break:strict;text-wrap:pretty}
 @media(max-width:760px){.kgn{gap:6px;font-size:15px}.kgn .pill{padding:4px 12px;font-size:15px}}
+
+/* ---- 縦が 短い スマホ（760px まで）：数字を 1段に、せりふを 小さく、ヒントの めくる ボタンを 見出しの 行へ ---- */
+@media(max-width:760px) and (max-height:760px){#app{padding:5px 8px;gap:5px}.bar .pill,.bar .trail{min-height:38px;padding-top:3px;padding-bottom:3px}
+#ft:has(>.pad){grid-template-columns:repeat(10,minmax(0,1fr));gap:6px 4px}#ft>.pad .key,#ft>.pad+.row .pill{height:42px;min-height:42px;min-width:0;font-size:22px;border-radius:12px}#ft>.pad .key[data-n]{grid-row:2}
+#ft>.pad .key[data-n="6"]{grid-column:6}#ft>.pad .key[data-n="7"]{grid-column:7}#ft>.pad .key[data-n="8"]{grid-column:8}#ft>.pad .key[data-n="9"]{grid-column:9}#ft>.pad .key[data-n="0"]{grid-column:10}
+#ft>.pad .box{grid-column:1/4;height:42px;font-size:24px;border-width:3px}#ft>.pad #del{grid-column:4;grid-row:1;height:42px;font-size:12px;padding:0}#ft>.pad .go{grid-column:5/7;height:42px;min-height:42px;font-size:15px;border-radius:12px}#ft>.pad+.row #hi,#ft>.pad+.row #sk{grid-row:1;font-size:14px;white-space:nowrap}#ft>.pad+.row #hi{grid-column:7/9}#ft>.pad+.row #sk{grid-column:9/11}
+#ft:has(>.pad.sgp){grid-template-columns:repeat(11,minmax(0,1fr))}#ft>.pad.sgp .box{grid-column:1/5}#ft>.pad.sgp #sgk{grid-column:5;height:42px;font-size:15px}#ft>.pad.sgp #del{grid-column:11;grid-row:2}#ft>.pad.sgp .go{grid-column:6/8;font-size:14px}#ft>.pad.sgp+.row #hi{grid-column:8/10}#ft>.pad.sgp+.row #sk{grid-column:10/12}
+#ft>.pad.sgd .box{grid-column:1/4;font-size:22px}#ft>.pad.sgd #sgk{grid-column:4;font-size:12px}#ft>.pad.sgd #dtk{grid-column:5;height:42px}
+.q{padding:6px 12px}.q p,.q.wp p{font-size:17px;line-height:1.4}.q.long p{font-size:15.5px;line-height:1.38}.q.long.xl p{font-size:14px;line-height:1.34}.q.long,.q.wp{gap:3px}.q .prev{padding-top:1px!important;padding-bottom:1px!important}
+.say{min-height:32px;gap:6px}.say .g{width:32px;height:32px}.say p{font-size:14.5px;line-height:1.35;padding:4px 11px;border-radius:13px}#ctl .btn{min-height:40px;padding-top:4px;padding-bottom:4px;font-size:15px}.stage{padding:3px 0}
+.hint{padding:3px 11px;gap:1px 8px;border-width:3px}.hint p,.hint.long p{font-size:15px;line-height:1.4}.hint #mo,.hint #cl,.hn .pill{min-height:34px;padding-top:2px;padding-bottom:2px;font-size:14px}.hn{gap:6px;font-size:14px}#hb.h3 .hn{grid-area:1/2}}
+@media(max-width:760px) and (max-height:760px){.hint .lv{white-space:nowrap;font-size:14.5px}#app>#stage{min-height:0!important}#hb:has(.hint)~#stage{padding:0}}
+@media(max-width:760px) and (max-height:600px){#app{gap:3px;padding-top:3px;padding-bottom:3px}.bar .pill,.bar .trail{min-height:34px}#ft>.pad .key,#ft>.pad+.row .pill,#ft>.pad .box,#ft>.pad #del,#ft>.pad .go,#ft>.pad.sgp #sgk,#ft>.pad.sgd #dtk{height:39px;min-height:39px}#ft:has(>.pad){row-gap:5px}
+html.ht3 .q:has(~#hb .hint) p{font-size:13.5px!important;line-height:1.3!important}html.ht3 .q:has(~#hb .hint){padding:3px 11px}html.ht3 #hb .hint p{font-size:14px;line-height:1.34}html.ht3 #hb .hint{padding:1px 10px}html.ht3 #ctl .btn{min-height:36px}}
+@media(max-width:760px) and (max-height:760px){.hn,.hn .pill,.hint #cl,.hint #mo{white-space:nowrap}#hb.h3 .hn{gap:2px}#hb.h3 .hn .pill{padding-left:9px;padding-right:9px}.hint #cl{padding-left:8px;padding-right:8px}.hint #mo{min-height:30px;height:30px;padding:0 13px;margin-bottom:5px}}
