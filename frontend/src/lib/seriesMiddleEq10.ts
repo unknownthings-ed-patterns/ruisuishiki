@@ -46,7 +46,7 @@ export const MA_EQ_LINEAR_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "変わったのは $-9$ の居場所と符号だけ。$4x$ と $23$ はそのまま。下の式から、あと何をすれば $x$ だけが残る？",
+          text: "$4x$ と $23$ は、はじめの式でも下の式でも同じ姿のまま。変わったのは何？ 下の式から、あと何をすれば $x$ だけが残る？",
         },
         {
           layer: 3,
@@ -282,7 +282,7 @@ export const MA_EQ_LINEAR_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "前題までと変わったのは、等号の両側が比 $\\bigcirc:\\square$ になったこと。比 $a:b$ の値は $\\dfrac{a}{b}$。両側の比の値が等しい、と書くと？",
+          text: "前題までと変わったのは、等号の両側が比 $\\bigcirc:\\square$ になったこと。小学校で、$2$ つの比が等しいかどうかは、何を求めて確かめた？",
         },
         {
           layer: 3,

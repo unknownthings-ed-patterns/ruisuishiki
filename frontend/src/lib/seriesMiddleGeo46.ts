@@ -150,7 +150,7 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 1 と変わったのは、図形が三角形でなく円になったことだけ。半径は、円周のどこに向けてひいても同じ長さ。",
+          text: "Step 1 と変わったのは、図形が円になったことと、垂線の長さのほうがわかっていて、垂線がおりた先の AB の長さを聞いていること。半径は、円周のどこに向けてひいても同じ長さ。",
         },
         {
           layer: 3,
@@ -238,7 +238,7 @@ export const MG_PYTHAGORAS_PLANE_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 1 と変わったのは、辺の長さが $6$ cm でなく、斜辺が $10$ cm になったことだけ。",
+          text: "Step 1 と変わったのは、正三角形がどこにもかかれておらず、角の大きさと斜辺の長さだけがわかっている直角三角形になったこと。",
         },
         {
           layer: 3,

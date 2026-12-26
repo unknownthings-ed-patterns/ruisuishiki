@@ -239,7 +239,7 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 1 と変わったのは、「間の角」が等しいことを、数ではなく角のたし算で言わなければならないこと。$\\angle BCE$ と $\\angle ACD$ は、どちらも $\\angle ACE$ に何をたした角？",
+          text: "Step 1 と変わったのは、「間の角」が等しいことが問題文に書かれていないこと。書かれているのは、$2$ つの三角形が正三角形だということだけ。そこから、間の角について何か言える？",
         },
         {
           layer: 3,
@@ -320,15 +320,15 @@ export const MG_CONGRUENCE_SERIES: LearnerSeries = {
       hints: [
         {
           layer: 1,
-          text: "前題と比べてみよう。前題で合同と言えた $2$ つの三角形から、長さのほかに、何が等しいとわかる？",
+          text: "Step 7 と比べてみよう。Step 7 で合同と言えた $2$ つの三角形から、長さのほかに、何が等しいとわかる？",
         },
         {
           layer: 2,
-          text: "前題と変わったのは、知りたいものが、合同な $2$ つの三角形の外にある角 $\\angle BPD$ になったこと。$\\triangle PBD$ の残り $2$ つの角は、合同な三角形のどの角と同じ？",
+          text: "Step 7 と変わったのは、知りたいものが長さではなく角になり、その角 $\\angle BPD$ が、合同な $2$ つの三角形のどちらの角でもないこと。Step 7 の合同でわかる等しい角は、$\\angle BPD$ とどこかでつながらないだろうか？",
         },
         {
           layer: 3,
-          text: "前題で $\\triangle BCE\\equiv\\triangle ACD$ なので、対応する角 $\\angle CBE=\\angle CAD$（図の B と A の赤い弧）。赤い $\\triangle PBD$ で、$\\angle PBD=\\angle CBE=\\angle CAD$、$\\angle PDB=\\angle ADC$。$\\triangle ACD$ の角の和から $\\angle CAD+\\angle ADC=180°-\\angle ACD$。$\\angle ACD=\\angle ACE+60°$ で、一直線の $180°$ を $60°$・$\\angle ACE$・$60°$ で分けているので $\\angle ACE=60°$、$\\angle ACD=120°$。よって $\\angle PBD+\\angle PDB=60°$、$\\angle BPD=180°-60°=120°$。答えは $120$。正三角形が $2$ つで「$60°$」と答えたくなるが、それは $\\angle BPD$ の外側（となり）の角。BC・CD の長さによらず $120°$——合同で決まった角が、長さを変えても動かない角を作った。",
+          text: "Step 7 で $\\triangle BCE\\equiv\\triangle ACD$ なので、対応する角 $\\angle CBE=\\angle CAD$（図の B と A の赤い弧）。赤い $\\triangle PBD$ で、$\\angle PBD=\\angle CBE=\\angle CAD$、$\\angle PDB=\\angle ADC$。$\\triangle ACD$ の角の和から $\\angle CAD+\\angle ADC=180°-\\angle ACD$。$\\angle ACD=\\angle ACE+60°$ で、一直線の $180°$ を $60°$・$\\angle ACE$・$60°$ で分けているので $\\angle ACE=60°$、$\\angle ACD=120°$。よって $\\angle PBD+\\angle PDB=60°$、$\\angle BPD=180°-60°=120°$。答えは $120$。正三角形が $2$ つで「$60°$」と答えたくなるが、それは $\\angle BPD$ の外側（となり）の角。BC・CD の長さによらず $120°$——合同で決まった角が、長さを変えても動かない角を作った。",
           figure: "<<MGH_35_10>>",
         },
       ],

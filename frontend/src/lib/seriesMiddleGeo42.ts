@@ -289,7 +289,7 @@ export const MG_SIMILAR_APPLY_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 7 と変わったのは、面積ではなく体積になったこと。縦・横に加えて、高さも $50$ 倍になる。",
+          text: "Step 7 と変わったのは、面積ではなく体積になったこと。Step 7 では、のびる向きが縦と横の $2$ つだった。体積ではどうなる？",
         },
         {
           layer: 3,

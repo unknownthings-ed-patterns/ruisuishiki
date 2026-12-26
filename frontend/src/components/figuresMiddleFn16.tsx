@@ -151,7 +151,7 @@ export function Ms16Range() {
           <text x={x < 0 ? ox + 8 : ox - 8} y={Y(f(x)) + 5} fontSize="14" fill={accent} textAnchor={x < 0 ? "start" : "end"} fontWeight="700">?</text>
         </g>
       ))}
-      <text x={160} y={248} fontSize="11" fill={muted} textAnchor="middle">定義域 −1 ≦ x ≦ 2 で、y はどこからどこまで？</text>
+      <text x={160} y={248} fontSize="11" fill={muted} textAnchor="middle">x の変域 −1 ≦ x ≦ 2 で、y はどこからどこまで？</text>
       <text x={160} y={264} fontSize="11" fill={muted} textAnchor="middle">小さいほうの端は、どちらの端から出てくる？</text>
     </svg>
   );

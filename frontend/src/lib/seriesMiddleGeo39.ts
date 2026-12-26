@@ -175,7 +175,7 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "前題に加わったのは、角ではなく**辺の比**から相似を見つけること。",
+          text: "前題と変わったのは、直角がなく、書かれているのが辺の長さばかりなこと。$\\triangle ADE$ と $\\triangle ABC$ で、等しいとわかる角はいくつある？",
         },
         {
           layer: 3,
@@ -263,7 +263,7 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "前題と変わったのは、向きが逆になったこと。$AD$ と $AC$ の側がわかっていて、$AB$ を聞いている。",
+          text: "前題と変わったのは、$AB$ のほうを聞いていることと、辺 AC の長さが $AD$ と $DC$ の $2$ つに分けて書かれていること。",
         },
         {
           layer: 3,
@@ -320,7 +320,7 @@ export const MG_SIMILAR_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 4 と変わったのは、求める CH が、大きい三角形 ABC の辺ではないこと。",
+          text: "Step 4 と変わったのは、わかっているのが大きい三角形の辺の長さではなく、垂線が斜辺を分けた $2$ つの部分 AH と HB の長さになったこと。その $2$ つを、それぞれ辺にもつ三角形はどれ？",
         },
         {
           layer: 3,

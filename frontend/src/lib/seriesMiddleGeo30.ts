@@ -226,7 +226,7 @@ export const MG_CONSTRUCTION_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 5 と変わったのは、二等分を、角を「読む」ためではなく、新しい角を「作る」ために使うことだけ。",
+          text: "Step 5 と変わったのは、二等分を、角を「読む」ためではなく、新しい角を「作る」ために使うこと。どの角を二等分するかは、まだ決まっていない。",
         },
         {
           layer: 3,
@@ -284,7 +284,7 @@ export const MG_CONSTRUCTION_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 1 と変わったのは、等しい $2$ つの長さ PA と PB が、数ではなく「同じ円の半径」として与えられていること。",
+          text: "Step 1 と変わったのは向き。Step 1 では「P は垂直二等分線の上にある」とわかっていて、PB の長さを聞いていた。今わかっているのは、P を中心とする $1$ つの円の上に A と B があること。",
         },
         {
           layer: 3,

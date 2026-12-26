@@ -144,7 +144,7 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 2 と変わったのは、「平行」がどこにも書かれていないこと。わかっているのは対辺の長さだけ。",
+          text: "Step 2 と変わったのは、「平行」がどこにも書かれておらず、聞かれているのが角になったこと。わかっているのは、$2$ 組の対辺がそれぞれ等しいことと、$\\angle A$ の大きさ。",
         },
         {
           layer: 3,
@@ -172,7 +172,7 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "前題と変わったのは、等しいとわかっている $1$ 組の対辺（AB と DC）が、平行とわかっている $1$ 組（AD と BC）とは**別の組**であること。この条件を満たす四角形を、何通りかかいてみよう。",
+          text: "前題では、$2$ 組の対辺がどちらも等しかった。前題と変わったのは、等しいとわかっているのが AB と DC の $1$ 組だけになり、もう $1$ 組の AD と BC は、長さではなく平行だとわかっていること。この条件を満たす四角形は、$1$ 種類だけ？",
         },
         {
           layer: 3,
@@ -200,7 +200,7 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 1 と変わったのは、二等分線が平行な辺 BC にぶつかって、三角形 ABE ができたこと。その三角形の $\\angle BAE$ と $\\angle BEA$ は、どんな関係？",
+          text: "Step 1 と変わったのは、角の二等分線が平行な辺 BC にぶつかって、三角形 ABE ができたこと。三角形 ABE は、どんな三角形？",
         },
         {
           layer: 3,
@@ -316,7 +316,7 @@ export const MG_PARALLELOGRAM_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 6 と変わったのは、二等分線が $1$ 本ではなく $4$ 本になり、角の大きさが書かれていないこと。",
+          text: "Step 6 と変わったのは、二等分線が $1$ 本ではなく $4$ 本になり、聞かれているのが辺の一部ではなく、二等分線で囲まれた長方形の対角線になったこと。角の大きさが書かれていないのは、Step 6 と同じ。",
         },
         {
           layer: 3,

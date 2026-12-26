@@ -257,7 +257,7 @@ export const MG_EQUAL_AREA_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 3 と変わったのは、面積から求めるものが高さではなく、底辺の上の点 D の位置になったこと。",
+          text: "Step 3 と変わったのは、面積の値がどこにも書かれておらず、「$2$ 等分」とだけわかっていることと、底辺の上の点 D の位置を聞いていること。",
         },
         {
           layer: 3,

@@ -67,7 +67,7 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "$OP$ も $OB$ も半径。だから △$OPB$ は $2$ 辺が等しい三角形で、$\\angle OBP$ は $\\angle OPB$ と同じ大きさ。$\\angle BOA$ は、辺 $PO$ を $O$ の先へ延ばしたところにできる角。",
+          text: "問題文に書かれている角は $\\angle OPB$ の $1$ つだけ。$OP$ と $OB$ の長さのことから、△$OPB$ のほかの角について何か言える？",
         },
         {
           layer: 3,
@@ -175,11 +175,11 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
       hints: [
         {
           layer: 1,
-          text: "前題で「中心角は円周角の $2$ 倍」がいつも成り立つとわかった。今度は、弦 $AB$ が中心を通っている。$\\angle ACB$ が見込む弧に対する中心角は、何度だろう？",
+          text: "前題と比べてみよう。前題では $PA$ も $PB$ も直径ではなかった。今の図では、中心 $O$ はどこにある？",
         },
         {
           layer: 2,
-          text: "前題に加わったのは「弧が半円」という特別な場合。半円の中心角は一直線の角——その半分が $\\angle ACB$。それがわかれば、△$ABC$ の残りの角が出る。",
+          text: "前題と変わったのは、弦 $AB$ が円の直径になったこと。角の値は $1$ つしか書かれていないけれど、$AB$ が直径だということから決まる角は、ほかにない？",
         },
         {
           layer: 3,
@@ -208,7 +208,7 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 4 と変わったのは、円周上の点が $2$ つになったことだけ。$\\angle ACB$ と $\\angle ADB$ は、同じ弧 $AB$ を見込んでいる。",
+          text: "Step 4 と変わったのは、円周上から弧を見る点が $P$ の $1$ つから $C$ と $D$ の $2$ つになり、中心 $O$ が図にかかれていないこと。$C$ と $D$ は場所が違う。それでも $2$ つの角に共通しているものは何？",
         },
         {
           layer: 3,
@@ -262,11 +262,11 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
       hints: [
         {
           layer: 1,
-          text: "Step 3 と比べてみよう。あのときと同じく、円周角から中心角へ向かう。ただ、円周角が $90^\\circ$ をこえている。$P$ が見込んでいるのは、どちらの弧？",
+          text: "Step 3 と比べてみよう。Step 3 では何がわかっていて、何を求めた？ 今はどちら向き？ そして、$P$ が見込んでいるのは、どちらの弧？",
         },
         {
           layer: 2,
-          text: "Step 3 と変わったのは、$P$ が見込む弧が半円より大きいことだけ。",
+          text: "Step 3 と変わったのは、わかっているのが円周角のほうになったことと、その円周角が $90^\\circ$ をこえていること。このとき、$P$ が見込む弧は半円とくらべてどうなっている？",
         },
         {
           layer: 3,
@@ -323,7 +323,7 @@ export const MG_INSCRIBED_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 3 と変わったのは、中心角が書かれていない（わかっているのは円周角 $\\angle BAC$）ことだけ。",
+          text: "Step 3 と変わったのは、中心角が書かれておらず、わかっているのが円周角 $\\angle BAC$ であることと、直径がひかれていないこと。$\\angle OBC$ をもつ二等辺三角形から見て、中心角はどこにある？ Step 3 と同じ場所？",
         },
         {
           layer: 3,

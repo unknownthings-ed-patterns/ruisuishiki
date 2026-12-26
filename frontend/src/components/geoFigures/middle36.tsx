@@ -284,15 +284,15 @@ function H6() {
 
 /* ---------- step7・8：M を通る直線 ℓ と垂線 AP・BQ ---------- */
 
-function seven() {
+function seven(m = 3) {
   const k = 15;
   const M: Pt = [180, 122];
   return {
     M,
-    A: [M[0] - 3 * k, M[1] - 6 * k] as Pt,
-    B: [M[0] + 3 * k, M[1] + 6 * k] as Pt,
-    P: [M[0] - 3 * k, M[1]] as Pt,
-    Q2: [M[0] + 3 * k, M[1]] as Pt,
+    A: [M[0] - m * k, M[1] - 6 * k] as Pt,
+    B: [M[0] + m * k, M[1] + 6 * k] as Pt,
+    P: [M[0] - m * k, M[1]] as Pt,
+    Q2: [M[0] + m * k, M[1]] as Pt,
   };
 }
 function Seven({ k }: { k: ReturnType<typeof seven> }) {
@@ -341,13 +341,13 @@ function H7() {
 }
 
 function S8() {
-  const k = seven();
+  const k = seven(4);
   const { A, M, P, Q2 } = k;
   return (
-    <Fig h={244} label="線分 AB の中点 M を通る直線 エル に、A から垂線 AP、B から垂線 BQ が引いてある。AP は 6 センチメートル、MP は 3 センチメートル。PQ は はてな" caption="M は AB の中点。P から Q までは何 cm？">
+    <Fig h={244} label="線分 AB の中点 M を通る直線 エル に、A から垂線 AP、B から垂線 BQ が引いてある。AP は 6 センチメートル、MP は 4 センチメートル。PQ は はてな" caption="M は AB の中点。P から Q までは何 cm？">
       <Seven k={k} />
       <T p={[A[0] - 9, (A[1] + P[1]) / 2 + 5]} s="6 cm" size={13} anchor="end" />
-      <T p={[(P[0] + M[0]) / 2, M[1] + 17]} s="3 cm" size={12} />
+      <T p={[(P[0] + M[0]) / 2, M[1] + 17]} s="4 cm" size={12} />
       <T p={[M[0] + 9, M[1] - 6]} s="M" />
       <L a={[P[0], M[1] + 24]} b={[P[0], M[1] + 58]} c={MUTED} w={1} dash="2 3" />
       <Dim a={[P[0], M[1] + 52]} b={[Q2[0], M[1] + 52]} />
@@ -357,10 +357,10 @@ function S8() {
 }
 
 function H8() {
-  const k = seven();
+  const k = seven(4);
   const { A, B, M, P, Q2 } = k;
   return (
-    <Fig h={244} label="合同な三角形 AMP と BMQ で、MP に対応する辺は MQ。どちらも 3 センチメートルなので、PQ は 6 センチメートル" caption="MP に対応する辺は MQ。3 ＋ 3 ＝ 6">
+    <Fig h={244} label="合同な三角形 AMP と BMQ で、MP に対応する辺は MQ。どちらも 4 センチメートルなので、PQ は 8 センチメートル" caption="MP に対応する辺は MQ。4 ＋ 4 ＝ 8">
       <polygon points={poly(A, M, P)} fill={FILL} />
       <polygon points={poly(B, M, Q2)} fill={HOTFILL} />
       <Seven k={k} />
@@ -368,12 +368,12 @@ function H8() {
       <Ticks a={P} b={M} c={HOT} />
       <Ticks a={M} b={Q2} c={HOT} />
       <T p={[A[0] - 9, (A[1] + P[1]) / 2 + 5]} s="6 cm" size={13} anchor="end" />
-      <T p={[(P[0] + M[0]) / 2, M[1] + 19]} s="3 cm" size={13} />
-      <T p={[(Q2[0] + M[0]) / 2 + 9, M[1] - 21]} s="3 cm" size={13} c={HOT} bold />
+      <T p={[(P[0] + M[0]) / 2, M[1] + 19]} s="4 cm" size={13} />
+      <T p={[(Q2[0] + M[0]) / 2 + 9, M[1] - 21]} s="4 cm" size={13} c={HOT} bold />
       <T p={[M[0] + 8, M[1] - 6]} s="M" />
       <L a={[P[0], M[1] + 24]} b={[P[0], M[1] + 58]} c={MUTED} w={1} dash="2 3" />
       <Dim a={[P[0], M[1] + 52]} b={[Q2[0], M[1] + 52]} />
-      <T p={[154, M[1] + 74]} s="PQ ＝ 6 cm" size={16} c={HOT} bold />
+      <T p={[154, M[1] + 74]} s="PQ ＝ 8 cm" size={16} c={HOT} bold />
     </Fig>
   );
 }

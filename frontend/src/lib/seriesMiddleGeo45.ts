@@ -182,7 +182,7 @@ export const MG_PYTHAGORAS_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 2 と変わったのは、$2$ 辺の $2$ 乗の和が、ある整数の $2$ 乗にならないこと。$2$ 乗すると $29$ になる正の数を、どう書くと約束した？",
+          text: "Step 2 と変わったのは、$2$ 辺の $2$ 乗の和が、ある整数の $2$ 乗にならないこと。そういう数の「$2$ 乗する前の正の数」を、どう書くと約束した？",
         },
         {
           layer: 3,
@@ -241,7 +241,7 @@ export const MG_PYTHAGORAS_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "前の問題と変わったのは、どの辺が斜辺かが書かれていないことだけ。",
+          text: "Step 5 と変わったのは、どの辺が斜辺かが書かれていないこと。斜辺になれるのは、$6$ cm、$7$ cm、$x$ cm のうちどの辺？",
         },
         {
           layer: 3,
@@ -272,7 +272,7 @@ export const MG_PYTHAGORAS_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 5 と変わったのは、直角をはさむ $2$ 辺が等しいことだけ。$2$ 乗の和が出たら、根号の中を簡単にできないか見てみよう。",
+          text: "Step 5 と変わったのは、直角をはさむ $2$ 辺が等しいことと、「できるだけ簡単な形で」と書かれていること。Step 5 の $\\sqrt{29}$ は、それ以上簡単にできた？",
         },
         {
           layer: 3,
@@ -297,7 +297,7 @@ export const MG_PYTHAGORAS_SERIES: LearnerSeries = {
       hints: [
         {
           layer: 1,
-          text: "Step 4 と比べてみよう。Step 4 では、わからない長さを $x$ とおいて式を立てた。今は何をおけばいい？",
+          text: "Step 4 と比べてみよう。Step 4 では、$3$ 辺のうちどれがわかっていて、どれを求めた？ 今は何がわかっている？",
         },
         {
           layer: 2,

@@ -12,7 +12,7 @@ import { Ms8Center, Ms8Digits, Ms8Path } from "./figuresMiddleExpr8";
 import { Ms9Balance, Ms9BothPans } from "./figuresMiddleEq9";
 import { Ms10MoveTerm, Ms10ClearDenom, Ms10ExprVsEq, Ms10RatioCross } from "./figuresMiddleEq10";
 import { Ms11Shares, Ms11Chase, Ms11Salt } from "./figuresMiddleEq11";
-import { Ms12Tables, Ms12Elim, Ms12Pairs, Ms12Subst } from "./figuresMiddleEq12";
+import { Ms12Tables, Ms12Elim, Ms12ElimQ, Ms12Pairs, Ms12Subst } from "./figuresMiddleEq12";
 import { Ms13Slope, Ms13Mix, Ms13Years } from "./figuresMiddleEq13";
 import { Ms14Tank, Ms14Bike, Ms14Plane, Ms14Lines } from "./figuresMiddleFn14";
 import { Ms15Rect, Ms15Neg, Ms15Rate } from "./figuresMiddleFn15";
@@ -3037,7 +3037,7 @@ export function Ms4Magic() {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
   const cells: string[][] = [
-    ["−4", "", "−8"],
+    ["−4", "", "−7"],
     ["ア", "−2", ""],
     ["", "", "0"],
   ];
@@ -3045,7 +3045,7 @@ export function Ms4Magic() {
   const ox = 30;
   const oy = 14;
   return (
-    <svg viewBox="0 0 228 200" className="w-full h-auto" style={{ maxWidth: 228 }} role="img" aria-label="3 行 3 列の魔方陣。1 行目は −4、空き、−8。2 行目は ア、−2、空き。3 行目は空き、空き、0">
+    <svg viewBox="0 0 228 200" className="w-full h-auto" style={{ maxWidth: 228 }} role="img" aria-label="3 行 3 列の魔方陣。1 行目は −4、空き、−7。2 行目は ア、−2、空き。3 行目は空き、空き、0">
       {cells.map((row, r) =>
         row.map((c, k) => (
           <g key={`${r}-${k}`}>
@@ -13004,6 +13004,13 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <Ms12Elim />
+            </div>
+          );
+        }
+        if (trimmed === "<<MS12_ELIM_Q>>") {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <Ms12ElimQ />
             </div>
           );
         }

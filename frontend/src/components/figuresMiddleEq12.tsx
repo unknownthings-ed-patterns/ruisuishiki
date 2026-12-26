@@ -180,3 +180,31 @@ export function Ms12Subst() {
     </svg>
   );
 }
+
+/** 系列12 step3 の問い用：2 つの式を項ごとに縦にそろえ、同じ項に枠をつけるだけ。計算も結果も描かない（<<MS12_ELIM>> は解説・辞書用）。 */
+export function Ms12ElimQ() {
+  const stroke = "var(--foreground)";
+  const accent = "var(--accent)";
+  const muted = "var(--muted)";
+  const rows: [string, string, string, number][] = [["①", "5", "19", 50], ["②", "2", "4", 92]];
+  return (
+    <svg
+      viewBox="0 0 380 118"
+      className="w-full h-auto"
+      style={{ maxWidth: 380 }}
+      role="img"
+      aria-label="5x ひく 2y イコール 19 の下に、2x ひく 2y イコール 4 を、x の項、y の項、右辺がそろうように縦に並べた図。2 つの y の項が枠で囲んである"
+    >
+      {rows.map(([n, a, c, y]) => (
+        <g key={n} fontSize="22" fontFamily="serif">
+          <text x={40} y={y} fontSize="13" fill={muted}>{n}</text>
+          <text x={130} y={y} fill={stroke} textAnchor="end">{a}<tspan fontStyle="italic">x</tspan></text>
+          <text x={210} y={y} fill={stroke} textAnchor="end">− 2<tspan fontStyle="italic">y</tspan></text>
+          <text x={250} y={y} fill={stroke} textAnchor="middle">=</text>
+          <text x={300} y={y} fill={stroke} textAnchor="end">{c}</text>
+        </g>
+      ))}
+      <rect x={148} y={26} width={70} height={76} rx={8} fill="none" stroke={accent} strokeWidth="1.8" />
+    </svg>
+  );
+}

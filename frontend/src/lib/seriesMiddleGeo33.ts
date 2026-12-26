@@ -132,7 +132,7 @@ export const MG_SOLID_MEASURE_SERIES: LearnerSeries = {
       id: "step4",
       position: 4,
       questionText:
-        "体積が $84\\pi\\,\\mathrm{cm}^3$ の円錐があります。底面の半径は $6$ cm です。この円錐の高さは何 cm でしょう？",
+        "体積が $189\\pi\\,\\mathrm{cm}^3$ の円錐があります。底面の半径は $9$ cm です。この円錐の高さは何 cm でしょう？",
       answer: 7,
       unit: "cm",
       unknownLabel: "円錐の高さ",
@@ -149,11 +149,11 @@ export const MG_SOLID_MEASURE_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "高さを $h$ cm とする。底面積は $\\pi\\times 6^2=36\\pi$。前題と同じ式で $\\dfrac13\\times 36\\pi\\times h=84\\pi$、つまり $12\\pi h=84\\pi$ なので $h=7$。答えは $7$ cm。確かめ：$\\dfrac13\\times 36\\pi\\times 7=84\\pi$。図のように、円柱に直して考えてもよい——同じ底面・同じ高さの円柱は $3$ つ分の $84\\pi\\times 3=252\\pi$ で、$252\\pi\\div 36\\pi=7$。錐が柱の $\\dfrac13$ という関係は、逆向きにも使える。",
+          text: "高さを $h$ cm とする。底面積は $\\pi\\times 9^2=81\\pi$。前題と同じ式で $\\dfrac13\\times 81\\pi\\times h=189\\pi$、つまり $27\\pi h=189\\pi$ なので $h=7$。答えは $7$ cm。確かめ：$\\dfrac13\\times 81\\pi\\times 7=189\\pi$。図のように、円柱に直して考えてもよい——同じ底面・同じ高さの円柱は $3$ つ分の $189\\pi\\times 3=567\\pi$ で、$567\\pi\\div 81\\pi=7$。錐が柱の $\\dfrac13$ という関係は、逆向きにも使える。",
           figure: "<<MGH_33_4>>",
         },
       ],
-      formulaPreview: "1/3 × 36π × h = 84π → 12πh = 84π → h = 7",
+      formulaPreview: "1/3 × 81π × h = 189π → 27πh = 189π → h = 7",
       figureMarker: "<<MGS_33_4>>",
       figureFolded: true,
     },
@@ -173,11 +173,11 @@ export const MG_SOLID_MEASURE_SERIES: LearnerSeries = {
       hints: [
         {
           layer: 1,
-          text: "Step 3 と比べてみよう。同じ円錐でも、今度は何を測っている？",
+          text: "Step 3 と比べてみよう。どちらも円錐だけれど、今度は何を測っている？ わかっている長さは同じ？",
         },
         {
           layer: 2,
-          text: "Step 3 に加わったのは、立体の中身ではなく外側の面を開いて測ることだけ。",
+          text: "Step 3 と変わったのは、測るのが立体の中身ではなく外側の面になったことと、わかっているのが高さではなく母線の長さになったこと。母線は、展開図のどこに現れる？",
         },
         {
           layer: 3,

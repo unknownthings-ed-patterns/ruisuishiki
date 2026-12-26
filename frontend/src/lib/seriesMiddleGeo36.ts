@@ -244,8 +244,8 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
       id: "step8",
       position: 8,
       questionText:
-        "図のように、線分 AB の中点 M を通る直線 ℓ に、A と B から垂線 AP、BQ をひきます（P、Q は ℓ の上）。AP $=6$ cm、MP $=3$ cm です。P と Q の間の長さ PQ は何 cm でしょう？",
-      answer: 6,
+        "図のように、線分 AB の中点 M を通る直線 ℓ に、A と B から垂線 AP、BQ をひきます（P、Q は ℓ の上）。AP $=6$ cm、MP $=4$ cm です。P と Q の間の長さ PQ は何 cm でしょう？",
+      answer: 8,
       unit: "cm",
       unknownLabel: "PQ の長さ",
       variationFromPrevious: "same",
@@ -261,11 +261,11 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 3,
-          text: "前題で △AMP $\\equiv$ △BMQ。対応する辺 MP と MQ（図の赤い線の左半分と右半分）も等しいので MQ $=$ MP $=3$ cm。P と Q は M をはさんで反対側にあるので、PQ $=$ PM $+$ MQ $=3+3=6$ (cm)。答えは $6$ cm。M は PQ の中点でもある。$1$ つの合同から、対応する辺も角も、ぜんぶ等しいと言える。",
+          text: "前題で △AMP $\\equiv$ △BMQ。対応する辺 MP と MQ（図の赤い線の左半分と右半分）も等しいので MQ $=$ MP $=4$ cm。P と Q は M をはさんで反対側にあるので、PQ $=$ PM $+$ MQ $=4+4=8$ (cm)。答えは $8$ cm。M は PQ の中点でもある。$1$ つの合同から、対応する辺も角も、ぜんぶ等しいと言える。",
           figure: "<<MGH_36_8>>",
         },
       ],
-      formulaPreview: "MQ = MP = 3 → PQ = 3 + 3 = 6",
+      formulaPreview: "MQ = MP = 4 → PQ = 4 + 4 = 8",
       figureMarker: "<<MGS_36_8>>",
     },
     {
@@ -314,7 +314,7 @@ export const MG_ISOSCELES_SERIES: LearnerSeries = {
         },
         {
           layer: 2,
-          text: "Step 6 と変わったのは、出発点の角の値がどこにもないこと。$\\angle$A を $x^\\circ$ とおくと、ほかの角も $x$ で言える？",
+          text: "Step 6 と変わったのは、出発点の角の値がどこにもないこと。Step 6 では正三角形から角の大きさがわかった。今は大きさがわからなくても、角と角のあいだの関係なら言える？",
         },
         {
           layer: 3,
