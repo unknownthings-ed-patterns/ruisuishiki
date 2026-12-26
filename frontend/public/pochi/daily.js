@@ -27,7 +27,7 @@ const go=(cx)=>{document.body.classList.remove('tani');const s=cx.st;cx.st={...s
 
 /* ---- きょうの 3もん：日づけで 決まる（みんな 同じ） ---- */
 /* 1日 3問。2問しか 作らない 単元は、同じ 単元の 数の ちがう 問題を 足す（足さないと 3問目で 止まる） */
-function dSet(key,c){const L=dSet0(key,c);for(let i=1;L.length<3;i++){const M=dSet0(key+'+'+i,c),v=M.filter(q=>!L.some(p=>p.q===q.q));if(v.length)L.push(v[i%v.length]);else if(i>30)L.push(M[0])}return L}
+function dSet(key,c){const L=dSet0(key,c).filter((q,i,a)=>a.findIndex(p=>p.q===q.q&&p.show===q.show&&p.ans===q.ans)===i);for(let i=1;L.length<3;i++){const M=dSet0(key+'+'+i,c),v=M.filter(q=>!L.some(p=>p.q===q.q));if(v.length)L.push(v[i%v.length]);else if(i>30)L.push(M[0])}return L}
 function dSet0(key,c){const r=rng(key+'/'+c),int=(a,b)=>a+Math.floor(r()*(b-a+1));if(c===1){let a,b,p,q,x,y;do{a=int(2,9);b=int(2,9)}while(a+b<11||a===b);do{p=int(11,17);q=int(2,9)}while(q<=p-10);const add=r()<.5,sc=pickr(r,['','d','o','k']);
   do{if(add){x=int(3,9);y=int(3,9)}else{x=int(11,17);y=int(3,9)}}while(add?x+y<11||(x===a&&y===b)||(x===b&&y===a):y<=x-10||(x===p&&y===q));return[qAdd(a,b,'move'),qSub(p,q,'ride'),add?qAdd(x,y,'num',sc):qSub(x,y,'num',sc)]}
  if(c===4){const a=int(4,16)*10+(r()<.5?5:0),A=int(9,17)*20-10,p=pickr(r,[[45,60],[30,45],[90,30],[90,45],[60,90]]),o=pickr(r,[[45,30],[60,45],[90,60],[90,45],[60,30],[90,30]]);return[r()<.5?qAng('line',a):qAng('turn',A),qAng('clock',int(2,11)*5),r()<.5?qAng('join',...p,1):qAng('over',...o,1)]}
@@ -86,7 +86,7 @@ function dSet0(key,c){const r=rng(key+'/'+c),int=(a,b)=>a+Math.floor(r()*(b-a+1)
  if(c===106){let a=int(35,80);const b=int(35,75),c=int(5,12),d=int(5,12);let e=int(5,12);if(e===c+d)e--;if(a+b===90)a+=2;return[qKbt('a',a,b===180-a-b?b+1:b),qKbt('b',c,d,Math.max(e,Math.abs(c-d)+1))]}
  if(c===107){const a=int(5,12);let b=int(7,16);if(b===a)b++;return[qAmb('a',a,b),qAmb('b',int(16,42))]}
  if(c===108){const a=int(3,9);return[qKss('a',int(10,65)*2),qKss('b',a,int(a+1,14))]}
- if(c===109){return[qKmn('a',int(3,9),int(1,5)),qKmn('b',int(20,60))]}
+ if(c===109){const p=int(3,9);return[qKmn('a',p,Math.min(int(1,5),p-1)),qKmn('b',int(20,60))]}
  if(c===110){let a=int(50,130);if(a===90)a=95;const p=int(4,9);let q=int(p+2,p+9);if(q===2*p)q++;return[qMbo('a',a),qMbo('b',p,q)]}
  if(c===111){const p=int(2,7);let q=int(2,7);if(q===p)q++;return[qSor('a',p,q,int(2,3)),qSor('b',int(3,9),int(3,9))]}
  if(c===112){const p=int(2,4),q=[3,5,5][p-2]+(p===3?int(0,1)*2:0),n=int(2,3);return[qZrg('a',p,q,int(2,5)),qZrg('b',n,n-1,int(2,4))]}
