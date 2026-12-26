@@ -13,13 +13,15 @@ const Lb = ({ g, x, y, dx = 0, dy = 0, ...r }: Lab) => <T p={[at(g, x, y)[0] + d
 const Sg = ({ g, a, b, ...r }: Omit<ComponentProps<typeof L>, "a" | "b"> & { g: Plane; a: Pt; b: Pt }) => <L a={at(g, ...a)} b={at(g, ...b)} {...r} />;
 const P = ({ g, x, y, c }: { g: Plane; x: number; y: number; c?: string }) => <Dot p={at(g, x, y)} c={c} />;
 
-/** 頂点が (t + 3, −t² − 9) の放物線（step6・7）。y だけ縮める。 */
-const G6: Plane = { o: [96, 42], s: 23, sy: 9, x: [-3.4, 10.6], y: [-20.5, 2.2] };
+/** 頂点が (t + 3, −t² − 4t − 9) の放物線（step6・7）。y だけ縮める。 */
+const G6: Plane = { o: [92, 34], s: 21, sy: 6.4, x: [-3.6, 11.8], y: [-31, 2.2] };
 function Para({ t, c = MUTED, w = 1.2 }: { t: number; c?: string; w?: number }) {
-  const p = t + 3, q = -t * t - 9, r = Math.sqrt(0.6 - q);
+  const p = t + 3, q = vy6(t), r = Math.sqrt(0.6 - q);
   return <Curve g={G6} f={(x) => (x - p) ** 2 + q} from={p - r} to={p + r} col={c} w={w} />;
 }
-const locus6 = (x: number) => -((x - 3) ** 2) - 9;
+/** 頂点の高さと、頂点の通り道 y ＝ −(x − 1)² − 5。 */
+const vy6 = (t: number) => -t * t - 4 * t - 9;
+const locus6 = (x: number) => -((x - 1) ** 2) - 5;
 
 /** 直線 y = 5x − 2 の上の Q と原点 A の中点 M（step8）。y だけ縮める。 */
 const G8: Plane = { o: [130, 158], s: 104, sy: 22, x: [-1, 2], y: [-2.9, 6] };
@@ -73,8 +75,8 @@ function S7() {
       {[1, 2, 3].map((t) => (
         <g key={t}>
           <Para t={t} c={INK} />
-          <P g={G6} x={t + 3} y={-t * t - 9} c={ACC} />
-          <Lb g={G6} x={t + 3} y={-t * t - 9} dy={-9} s={`t ＝ ${t}`} size={12} />
+          <P g={G6} x={t + 3} y={vy6(t)} c={ACC} />
+          <Lb g={G6} x={t + 3} y={vy6(t)} dy={-9} s={`t ＝ ${t}`} size={12} />
         </g>
       ))}
     </Fig>
@@ -102,15 +104,15 @@ function S9() {
 
 /* ---------- ヒント3の図 ---------- */
 
-/** t が 1 ふえるときの動き：a から右へ 1、縦に k の階段（赤）。 */
-function Step1({ g, a, k, s }: { g: Plane; a: Pt; k: number; s: string }) {
-  const c: Pt = [a[0] + 1, a[1]], b: Pt = [a[0] + 1, a[1] + k];
+/** t が 1 ふえるときの動き：a から右へ w（ふつうは 1）、縦に k の階段（赤）。 */
+function Step1({ g, a, w = 1, k, s }: { g: Plane; a: Pt; w?: number; k: number; s: string }) {
+  const c: Pt = [a[0] + w, a[1]], b: Pt = [a[0] + w, a[1] + k];
   return (
     <g>
       <Sg g={g} a={a} b={c} c={HOT} w={2.6} />
       <Sg g={g} a={c} b={b} c={HOT} w={2.6} />
       <Head from={at(g, ...c)} to={at(g, ...b)} c={HOT} s={9} />
-      <Lb g={g} x={a[0] + 0.5} y={a[1]} dy={k > 0 ? 16 : -7} s="1" c={HOT} size={15} bold />
+      <Lb g={g} x={a[0] + w / 2} y={a[1]} dy={k > 0 ? 16 : -7} s={`${w}`} c={HOT} size={15} bold />
       <Lb g={g} x={c[0]} y={a[1] + k / 2} dx={8} dy={5} s={s} c={HOT} size={15} bold anchor="start" />
       <P g={g} x={a[0]} y={a[1]} />
       <P g={g} x={b[0]} y={b[1]} />
@@ -131,24 +133,24 @@ function H1() {
   );
 }
 function H2() {
-  const g: Plane = { o: [214, 204], s: 21, x: [-7, 5.4], y: [-0.9, 8.9] };
+  const g: Plane = { o: [206, 210], s: 26, sy: 15, x: [-5.6, 5], y: [-2, 12.4] };
   return (
-    <Fig h={248} label="t が −1 から 0 にふえると、点は (−2, 3) から (−1, 5) へ、右に 1、上に 2 動く。傾きは 2" caption="t が 1 ふえると、右へ 1、上へ 2">
+    <Fig h={266} label="t が −1 から 0 にふえると、点は (−3, −1) から (−1, 5) へ、右に 2、上に 6 動く。t が 1 のときは (1, 11)。傾きは 2 分の 6 で 3" caption="t が 1 ふえると、右へ 2、上へ 6">
       <Axes g={g} />
-      <Sg g={g} a={[-3.9, -0.8]} b={[0.4, 7.8]} w={1.6} />
-      <Step1 g={g} a={[-2, 3]} k={2} s="2" />
-      <P g={g} x={0} y={7} />
-      <Lb g={g} x={-2} y={3} dx={-9} dy={0} s="t ＝ −1 で (−2, 3)" size={12} anchor="end" />
-      <Lb g={g} x={-1} y={5} dx={-9} dy={0} s="t ＝ 0 で (−1, 5)" size={12} anchor="end" />
-      <Lb g={g} x={0} y={7} dx={9} dy={8} s="t ＝ 1 で (0, 7)" size={12} anchor="start" />
-      <Lb g={g} x={1} y={3.6} s="y ＝ 2x ＋ 7" size={14} anchor="start" />
+      <LineEq g={g} a={3} b={-1} c={8} />
+      <Step1 g={g} a={[-3, -1]} w={2} k={6} s="6" />
+      <P g={g} x={1} y={11} />
+      <Lb g={g} x={-3} y={-1} dx={-9} dy={5} s="t ＝ −1 で (−3, −1)" size={12} anchor="end" />
+      <Lb g={g} x={-1} y={5} dx={-9} dy={-1} s="t ＝ 0 で (−1, 5)" size={12} anchor="end" />
+      <Lb g={g} x={1} y={11} dx={9} dy={8} s="t ＝ 1 で (1, 11)" size={12} anchor="start" />
+      <Lb g={g} x={1} y={5} s="y ＝ 3x ＋ 8" size={14} anchor="start" />
     </Fig>
   );
 }
 function H3() {
-  const g: Plane = { o: [84, 188], s: 30, x: [-1.8, 8.4], y: [-0.9, 5.6] };
+  const g: Plane = { o: [84, 206], s: 30, x: [-1.8, 8.4], y: [-0.9, 6.3] };
   return (
-    <Fig h={240} label="t が −2 から −1 にふえると、点は (2, 3) から (3, 2) へ、右に 1、下に 1 動く。傾きは −1" caption="t が 1 ふえると、右へ 1、下へ 1">
+    <Fig h={258} label="t が −2 から −1 にふえると、点は (2, 3) から (3, 2) へ、右に 1、下に 1 動く。傾きは −1。t が 0 の点は (4, 1)。y 軸の上の赤い点は、t が −4 のときの (0, 5)" caption="t が 1 ふえると、右へ 1、下へ 1">
       <Axes g={g} />
       <LineEq g={g} a={1} b={1} c={-5} />
       <Step1 g={g} a={[2, 3]} k={-1} s="−1" />
@@ -157,6 +159,8 @@ function H3() {
       <Lb g={g} x={3} y={2} dx={-6} dy={14} s="t ＝ −1" size={12} anchor="end" />
       <Lb g={g} x={4} y={1} dx={9} dy={-3} s="t ＝ 0 で (4, 1)" size={12} anchor="start" />
       <Lb g={g} x={4.3} y={3.4} s="y ＝ −x ＋ 5" size={14} anchor="start" />
+      <P g={g} x={0} y={5} c={HOT} />
+      <Lb g={g} x={0} y={5} dx={12} dy={2} s="t ＝ −4 で (0, 5)" c={HOT} size={13} bold anchor="start" />
     </Fig>
   );
 }
@@ -205,37 +209,35 @@ function H5() {
   );
 }
 function H6() {
-  const g = G6;
+  const g = G6, ts = [0, 1, 2];
   return (
-    <Fig h={256} label="t ＝ −2、0、2 のときの放物線と、その頂点が動く赤い放物線。赤い放物線の頂点は (3, −9)" caption="頂点の通り道（赤）も放物線。てっぺんは x ＝ 3">
+    <Fig h={256} label="t ＝ 0、1、2 のときの放物線と、その頂点が動く赤い放物線。赤い放物線の頂点は (1, −5)" caption="頂点の通り道（赤）も放物線。てっぺんは x ＝ 1">
       <Axes g={g} />
-      {[-2, 0, 2].map((t) => <Para key={t} t={t} />)}
-      <Curve g={g} f={locus6} from={-0.35} to={6.35} col={HOT} w={2.8} />
-      {[-2, 0, 2].map((t) => <P key={t} g={g} x={t + 3} y={-t * t - 9} />)}
-      <P g={g} x={3} y={-9} c={HOT} />
-      <Lb g={g} x={0} y={-13} dx={-5} dy={4} s="t ＝ −2" size={12} anchor="end" />
-      <Lb g={g} x={5} y={-13} dx={17} dy={16} s="t ＝ 2" size={12} anchor="start" />
-      <Lb g={g} x={3} y={-9} dy={46} s="(3, −9)" c={HOT} size={15} bold />
+      {ts.map((t) => <Para key={t} t={t} />)}
+      <Curve g={g} f={locus6} from={-3.6} to={6} col={HOT} w={2.8} />
+      {ts.map((t) => <P key={t} g={g} x={t + 3} y={vy6(t)} />)}
+      <P g={g} x={1} y={-5} c={HOT} />
+      {ts.map((t) => <Lb key={t} g={g} x={t + 3 + Math.sqrt(0.6 - vy6(t))} y={0.6} dy={-5} s={`t＝${t}`} size={11} />)}
+      <Lb g={g} x={0} y={-5} dx={-6} dy={2} s="(1, −5)" c={HOT} size={15} bold anchor="end" />
     </Fig>
   );
 }
 function H7() {
   const g = G6;
   return (
-    <Fig h={256} label="t が 1 以上のとき、頂点は (4, −10) から右の部分だけを動く。x は 4 以上" caption="t ＝ 1 の頂点が出発点。そこから右だけ">
+    <Fig h={256} label="t が 1 以上のとき、頂点は (4, −14) から右の部分だけを動く。x は 4 以上" caption="t ＝ 1 の頂点が出発点。そこから右だけ">
       <Axes g={g} />
       <Para t={1} />
-      <Para t={2} />
-      <Curve g={g} f={locus6} from={-0.35} to={4} col={MUTED} w={1.6} dash="5 4" />
-      <Sg g={g} a={[4, 0]} b={[4, -10]} c={HOT} w={1.4} dash="4 3" />
-      <Curve g={g} f={locus6} from={4} to={6.3} col={HOT} w={3} />
-      <Head from={at(g, 6.1, locus6(6.1))} to={at(g, 6.38, locus6(6.38))} c={HOT} s={10} />
-      <P g={g} x={5} y={-13} />
-      <P g={g} x={4} y={-10} c={HOT} />
+      <Curve g={g} f={locus6} from={-3.6} to={4} col={MUTED} w={1.6} dash="5 4" />
+      <Sg g={g} a={[4, 0]} b={[4, -14]} c={HOT} w={1.4} dash="4 3" />
+      <Curve g={g} f={locus6} from={4} to={5.95} col={HOT} w={3} />
+      <Head from={at(g, 5.9, locus6(5.9))} to={at(g, 6.08, locus6(6.08))} c={HOT} s={10} />
+      <P g={g} x={5} y={-21} />
+      <P g={g} x={4} y={-14} c={HOT} />
       <Lb g={g} x={4} y={0} dy={-7} s="4" c={HOT} size={16} bold />
-      <Lb g={g} x={4} y={-10} dx={-7} dy={26} s="t ＝ 1" c={HOT} size={13} anchor="end" />
-      <Lb g={g} x={5} y={-13} dx={17} dy={16} s="t ＝ 2" size={12} anchor="start" />
-      <Lb g={g} x={6.7} y={-18} s="x ≧ 4" c={HOT} size={16} bold anchor="start" />
+      <Lb g={g} x={4} y={-14} dx={14} dy={14} s="t ＝ 1 で (4, −14)" c={HOT} size={13} anchor="start" />
+      <Lb g={g} x={5} y={-21} dx={-9} dy={10} s="t ＝ 2" size={12} anchor="end" />
+      <Lb g={g} x={7} y={-24} s="x ≧ 4" c={HOT} size={16} bold anchor="start" />
     </Fig>
   );
 }

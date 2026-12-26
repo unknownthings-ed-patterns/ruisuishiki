@@ -136,17 +136,37 @@ function Side({ g, v, y0, right }: { g: Plane; v: number; y0: number; right: boo
     </g>
   );
 }
-function H4() {
+/** 番号を付けた点（問題の ①②…）。hit＝領域に入る点は赤。 */
+function Num({ g, x, y, s, hit = false, dx = 8, dy = 5, end = false }: { g: Plane; x: number; y: number; s: string; hit?: boolean; dx?: number; dy?: number; end?: boolean }) {
   return (
-    <Fig h={246} label="縦の直線 x ＝ 3 の右側の領域。高さ 7 の横線は、x ＝ 3 をこえると領域に入る" caption="境界は縦の線。こえると右側に入る">
-      <Side g={{ o: [76, 194], s: 20, x: [-2.6, 13.4], y: [-1.3, 8.7] }} v={3} y0={7} right />
+    <g>
+      <P g={g} x={x} y={y} c={hit ? HOT : undefined} />
+      <Lb g={g} x={x} y={y} dx={dx} dy={dy} s={s} c={hit ? HOT : undefined} size={14} bold={hit} anchor={end ? "end" : "start"} />
+    </g>
+  );
+}
+function H4() {
+  const g: Plane = { o: [76, 178], s: 20, x: [-2.6, 13.4], y: [-2.4, 8.7] };
+  return (
+    <Fig h={256} label="縦の直線 x ＝ 3 の右側の領域と、4 つの点。右側にあるのは ② (4, −1) と ④ (5, 0)。① (2, 7) は左側、③ (3, 5) は境界の上。高さ 7 の横線は、x ＝ 3 をこえると領域に入る" caption="境界は縦の線。こえると右側に入る">
+      <Side g={g} v={3} y0={7} right />
+      <Num g={g} x={2} y={7} s="①" dx={4} dy={18} end />
+      <Num g={g} x={4} y={-1} s="②" hit />
+      <Num g={g} x={3} y={5} s="③" dx={-7} end />
+      <Num g={g} x={5} y={0} s="④" hit dy={-7} dx={2} />
     </Fig>
   );
 }
 function H5() {
+  const g: Plane = { o: [258, 128], s: 22, x: [-9.8, 3.6], y: [-6.2, 5.2] };
   return (
-    <Fig h={230} label="縦の直線 x ＝ −2 の左側の領域。高さ 4 の横線は、x ＝ −2 より左で領域に入る" caption="境界は縦の線。今度は左側">
-      <Side g={{ o: [258, 172], s: 26, x: [-9.2, 3.3], y: [-1.2, 5.8] }} v={-2} y0={4} right={false} />
+    <Fig h={294} label="縦の直線 x ＝ −2 の左側の領域と、5 つの点。左側にあるのは ① (−3, 4) と ④ (−6, 1)。② (−2, 0) は境界の上、③ (−1, −5) と ⑤ (0, −3) は右側。高さ 4 の横線は、x ＝ −2 より左で領域に入る" caption="境界は縦の線。今度は左側">
+      <Side g={g} v={-2} y0={4} right={false} />
+      <Num g={g} x={-3} y={4} s="①" hit dx={-6} dy={20} />
+      <Num g={g} x={-2} y={0} s="②" dx={6} dy={-7} />
+      <Num g={g} x={-1} y={-5} s="③" />
+      <Num g={g} x={-6} y={1} s="④" hit />
+      <Num g={g} x={0} y={-3} s="⑤" />
     </Fig>
   );
 }
@@ -173,9 +193,9 @@ function H6() {
 function H7() {
   const g: Plane = { o: [120, 176], s: 21, x: [-4, 8.6], y: [-1.9, 7.3] };
   return (
-    <Fig h={246} label="直線 y ＝ −2x ＋ 6 の下側の領域。境界の直線は、右へ 1 進むと下へ 2 さがるので傾き −2" caption="境界の傾き −2 が、そのまま a">
+    <Fig h={246} label="直線 y ＝ −2x ＋ 6 の下側の領域。境界は 2 点 (0, 6) と (3, 0) を通る直線で、右へ 1 進むと下へ 2 さがるので傾き −2" caption="境界の傾き −2 が、そのまま a">
       <Area g={g} ps={cut(box(g), [-2, -1, 6])} />
-      <Axes g={g} ty={[6]} />
+      <Axes g={g} />
       <LineEq g={g} a={2} b={1} c={-6} dash="5 4" />
       <Sg g={g} a={[1, 4]} b={[2, 4]} c={HOT} w={2.8} />
       <Sg g={g} a={[2, 4]} b={[2, 2]} c={HOT} w={2.8} />
@@ -184,6 +204,10 @@ function H7() {
       <Lb g={g} x={2} y={3} dx={7} dy={5} s="−2" c={HOT} size={16} bold anchor="start" />
       <Lb g={g} x={3.3} y={5.4} s="y ＝ −2x ＋ 6" size={13} anchor="start" />
       <Lb g={g} x={-2} y={1.8} s="下側" size={13} />
+      <P g={g} x={0} y={6} />
+      <P g={g} x={3} y={0} />
+      <Lb g={g} x={0} y={6} dx={-8} dy={5} s="(0, 6)" size={12} anchor="end" />
+      <Lb g={g} x={3} y={0} dx={7} dy={-7} s="(3, 0)" size={12} anchor="start" />
     </Fig>
   );
 }

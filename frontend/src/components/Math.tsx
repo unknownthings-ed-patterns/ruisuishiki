@@ -49,6 +49,39 @@ import { Ms20Square, Ms20Tilt, Ms20Meno, Ms20Squeeze, Ms20PlusMinus, Ms20RootSid
 import { Ms21Area, Ms21Tile, Ms21Rationalize, Ms21RationalizeGloss } from "./figuresMiddleSqrt21";
 import { Ms22Squares, Ms22Rods, Ms22Area, Ms22Parts } from "./figuresMiddleSqrt22";
 import { GEO_FIGURES } from "./geoFigures";
+import {
+  HS_FIGURES,
+  ParabolaOpeningBundle,
+  StandardFormVertex,
+  DomainWindowMin,
+  DomainWindowMax,
+  FNotationHole,
+  InscribedRect,
+  DiscriminantThreeCases,
+  QuadIneqSign,
+  AlwaysAbove,
+  IneqNumlineAnd,
+  SetDeMorgan,
+  LogicArrowOneway,
+  SetNecSufBreak,
+  CountTreeProduct,
+  CountTreeSum,
+  CountTreeUneven,
+  CountPairBundle,
+  CountTripleBundle,
+  CountPermBundle,
+  CountTreeConst,
+  CountSlotBound,
+  CountRoomChoice,
+  CountTwoTrees,
+  CountPolygonPick,
+  CountRotateBundle,
+  CountFlipPair,
+  CountBlock,
+  CountStarsBars,
+} from "./figuresHighSchool";
+import { HS_FIGURES_2 } from "./figuresHighSchool2";
+import { HS_FIGURES_3 } from "./figuresHighSchool3";
 import { E1_FIGURES } from "./figuresElementary1";
 import { splitHissan } from "./Hissan";
 import { E2_FIGURES } from "./figuresElementary2";
@@ -1276,177 +1309,6 @@ export function BundleStep10() {
 }
 
 /**
- * 新しい数を作る Step 1：複素平面（実軸 + 虚軸）に i と -i を強調。
- * $x^2 = -1$ の解が虚軸上にある $2$ 点であることを視覚化。答え（-1）は描かない。
- */
-export function ComplexStep1() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const Ox = 160;
-  const Oy = 140;
-  const scale = 50;
-  return (
-    <svg
-      viewBox="0 0 320 280"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="複素平面：i と -i は虚軸上の 2 点（x² = -1 の解）"
-    >
-      <defs>
-        <marker id="cx1-arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
-        </marker>
-        <marker id="cx1-arr-u" viewBox="0 0 10 10" refX="5" refY="1" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0,10 L5,0 L10,10 z" fill="var(--muted)" />
-        </marker>
-      </defs>
-
-      <line x1="20" y1={Oy} x2="300" y2={Oy} stroke={muted} strokeWidth="1" markerEnd="url(#cx1-arr-r)" />
-      <line x1={Ox} y1="260" x2={Ox} y2="20" stroke={muted} strokeWidth="1" markerEnd="url(#cx1-arr-u)" />
-
-      <text x="286" y={Oy + 14} fontSize="11" fill={muted} fontStyle="italic">実軸</text>
-      <text x={Ox + 6} y="30" fontSize="11" fill={muted} fontStyle="italic">虚軸</text>
-
-      {/* 0, 1, -1 on real axis */}
-      <circle cx={Ox - scale} cy={Oy} r="2.5" fill={stroke} />
-      <text x={Ox - scale} y={Oy + 16} fontSize="11" fill={stroke} textAnchor="middle">−1</text>
-      <circle cx={Ox + scale} cy={Oy} r="2.5" fill={stroke} />
-      <text x={Ox + scale} y={Oy + 16} fontSize="11" fill={stroke} textAnchor="middle">1</text>
-      <circle cx={Ox} cy={Oy} r="2" fill={muted} />
-      <text x={Ox - 6} y={Oy + 16} fontSize="11" fill={muted} textAnchor="end">0</text>
-
-      {/* i (highlighted) */}
-      <circle cx={Ox} cy={Oy - scale} r="5" fill={accent} />
-      <text x={Ox + 10} y={Oy - scale + 5} fontSize="14" fill={accent} fontWeight="700" fontStyle="italic">
-        i
-      </text>
-
-      {/* -i (highlighted) */}
-      <circle cx={Ox} cy={Oy + scale} r="5" fill={accent} />
-      <text x={Ox + 10} y={Oy + scale + 5} fontSize="14" fill={accent} fontWeight="700" fontStyle="italic">
-        −i
-      </text>
-
-      <text x="20" y="22" fontSize="10" fill={muted} fontStyle="italic">
-        x² = −1 の解は虚軸上の 2 点（i と −i）
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 新しい数を作る Step 4：複素平面で 1+i と 1-i を共役対として強調。
- * 実軸に関して対称な 2 点。答え（積 = 2）は描かない。
- */
-export function ComplexStep4() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const Ox = 140;
-  const Oy = 140;
-  const scale = 55;
-  const Px = Ox + scale;
-  const Py1 = Oy - scale;
-  const Py2 = Oy + scale;
-  return (
-    <svg
-      viewBox="0 0 320 280"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="複素平面：1+i と 1-i は実軸に関して対称な共役対"
-    >
-      <line x1="20" y1={Oy} x2="300" y2={Oy} stroke={muted} strokeWidth="1" />
-      <line x1={Ox} y1="260" x2={Ox} y2="20" stroke={muted} strokeWidth="1" />
-      <text x="286" y={Oy + 14} fontSize="11" fill={muted} fontStyle="italic">実軸</text>
-      <text x={Ox + 6} y="30" fontSize="11" fill={muted} fontStyle="italic">虚軸</text>
-
-      <circle cx={Ox} cy={Oy} r="2" fill={muted} />
-      <text x={Ox - 6} y={Oy + 16} fontSize="11" fill={muted} textAnchor="end">0</text>
-      <circle cx={Ox + scale} cy={Oy} r="2.5" fill={muted} />
-      <text x={Ox + scale} y={Oy + 16} fontSize="10" fill={muted} textAnchor="middle">1</text>
-
-      {/* 1 + i */}
-      <circle cx={Px} cy={Py1} r="5" fill={accent} />
-      <text x={Px + 10} y={Py1 + 5} fontSize="13" fill={accent} fontWeight="700" fontStyle="italic">
-        1 + i
-      </text>
-
-      {/* 1 - i */}
-      <circle cx={Px} cy={Py2} r="5" fill={accent} />
-      <text x={Px + 10} y={Py2 + 5} fontSize="13" fill={accent} fontWeight="700" fontStyle="italic">
-        1 − i
-      </text>
-
-      {/* vertical dashed line showing symmetry */}
-      <line x1={Px} y1={Py1} x2={Px} y2={Py2} stroke={accent} strokeWidth="1" strokeDasharray="3,3" opacity="0.5" />
-
-      <text x="20" y="22" fontSize="10" fill={muted} fontStyle="italic">
-        1+i と 1−i は実軸に関して対称（共役対）
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 新しい数を作る Step 6：分母の実数化の手順を schematic で示す。
- * 「分母の共役を分母・分子に掛ける」というレシピ。
- * 答え（虚部 = 1）は描かない。
- */
-export function ComplexStep6() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg
-      viewBox="0 0 320 230"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="分母の実数化：分母の共役を分母・分子に掛ける"
-    >
-      <defs>
-        <marker id="cx6-arr-d" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0,0 L5,10 L10,0 z" fill="var(--muted)" />
-        </marker>
-      </defs>
-
-      {/* before */}
-      <text x="58" y="36" fontSize="11" fill={stroke}>分子</text>
-      <text x="58" y="80" fontSize="11" fill={stroke}>分母</text>
-      <line x1="100" y1="50" x2="240" y2="50" stroke={stroke} strokeWidth="1.5" />
-      <text x="170" y="36" fontSize="14" fill={stroke} textAnchor="middle" fontStyle="italic">
-        a + bi
-      </text>
-      <text x="170" y="74" fontSize="14" fill={stroke} textAnchor="middle" fontStyle="italic">
-        c + di
-      </text>
-
-      {/* arrow down */}
-      <line x1="170" y1="100" x2="170" y2="135" stroke={muted} strokeWidth="1" markerEnd="url(#cx6-arr-d)" />
-      <text x="180" y="122" fontSize="10" fill={muted} fontStyle="italic">
-        分母の共役 c − di を上下に掛ける
-      </text>
-
-      {/* after */}
-      <line x1="60" y1="175" x2="280" y2="175" stroke={accent} strokeWidth="1.5" />
-      <text x="170" y="163" fontSize="13" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">
-        (a + bi)(c − di)
-      </text>
-      <text x="170" y="198" fontSize="13" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">
-        c² + d²
-      </text>
-
-      <text x="14" y="222" fontSize="10" fill={muted} fontStyle="italic">
-        分母が実数 c² + d² になる → 複素数の標準形に戻せる
-      </text>
-    </svg>
-  );
-}
-
-/**
  * 2 次方程式の実数解 Step 1（D > 0）：放物線 y = x² - 5x + 6 が x 軸と 2 点で交わる。
  * 答え（大きい方の解 = 3）は数値ラベルとしては描かない。dot は描くが目盛りは付けない。
  */
@@ -1489,53 +1351,6 @@ export function QuadraticStep1() {
       </text>
       <text x="14" y="38" fontSize="10" fill={muted}>
         x 軸と 2 点で交わる → 異なる 2 実数解
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 2 次方程式の実数解 Step 4（D = 0）：放物線 y = x² - 12x + 36 = (x-6)² が
- * x 軸に「接する」。重解 1 点を accent ドット。答え（重解の値 = 6）は数値で描かない。
- */
-export function QuadraticStep4() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const Ox = 50;
-  const Oy = 230;
-  const xScale = 25;
-  const yScale = 13;
-  const samples: string[] = [];
-  for (let xi = 2; xi <= 10; xi += 0.1) {
-    const yi = (xi - 6) * (xi - 6);
-    const sx = Ox + xi * xScale;
-    const sy = Oy - yi * yScale;
-    samples.push(`${sx.toFixed(1)},${sy.toFixed(1)}`);
-  }
-  return (
-    <svg
-      viewBox="0 0 320 240"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="放物線 y = (x − 6)² が x 軸に接する（D = 0、重解）"
-    >
-      <line x1="0" y1={Oy} x2="320" y2={Oy} stroke={muted} strokeWidth="0.5" />
-      <line x1={Ox} y1="0" x2={Ox} y2="240" stroke={muted} strokeWidth="0.5" />
-      <text x="312" y={Oy + 12} fontSize="10" fill={muted}>x</text>
-      <text x={Ox + 4} y="12" fontSize="10" fill={muted}>y</text>
-
-      <polyline points={samples.join(" ")} fill="none" stroke={stroke} strokeWidth="1.5" />
-
-      {/* 接点（accent ドット、重解の場所、数値ラベルなし） */}
-      <circle cx={Ox + 6 * xScale} cy={Oy} r="4.5" fill={accent} />
-
-      <text x="14" y="22" fontSize="11" fill={muted} fontStyle="italic">
-        y = (x − 6)²（D = 0）
-      </text>
-      <text x="14" y="38" fontSize="10" fill={muted}>
-        x 軸に接する → 重解（1 つの値が 2 重）
       </text>
     </svg>
   );
@@ -1643,55 +1458,6 @@ export function FactorStep1() {
 }
 
 /**
- * 解と因数分解 Step 4：非モニック（a ≠ 1）の因数分解で
- * 先頭の a が前に出ることを強調。値（α β = -1）は描かない。
- */
-export function FactorStep4() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg
-      viewBox="0 0 320 200"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="非モニックの 2 次式の因数分解：先頭の a が前に出る"
-    >
-      {/* general form with a highlighted */}
-      <text x="14" y="44" fontSize="14" fill={muted} fontStyle="italic">
-        モニック（a = 1）:
-      </text>
-      <text x="170" y="44" fontSize="14" fill={stroke} fontStyle="italic">
-        x² + bx + c = (x − α)(x − β)
-      </text>
-
-      <line x1="14" y1="62" x2="306" y2="62" stroke={muted} strokeWidth="0.4" strokeDasharray="2,3" />
-
-      <text x="14" y="92" fontSize="14" fill={muted} fontStyle="italic">
-        一般（a ≠ 1）:
-      </text>
-      <text x="170" y="92" fontSize="14" fill={stroke} fontStyle="italic">
-        ax² + bx + c =
-      </text>
-      <text x="170" y="116" fontSize="15" fill={accent} fontStyle="italic" fontWeight="700">
-        a
-      </text>
-      <text x="184" y="116" fontSize="14" fill={stroke} fontStyle="italic">
-        (x − α)(x − β)
-      </text>
-
-      <text x="14" y="155" fontSize="11" fill={muted} fontStyle="italic">
-        x² の係数を合わせるため、先頭に a が必要
-      </text>
-      <text x="14" y="175" fontSize="10" fill={muted}>
-        例：2x² + 3x − 2 = 2(x − α)(x − β)
-      </text>
-    </svg>
-  );
-}
-
-/**
  * 解と因数分解 Step 5：複素数解（共役対）でも因数分解できる。
  * 複素平面で 2 つの共役解を accent ドットで表示。値（α β = 8）は描かない。
  */
@@ -1741,503 +1507,6 @@ export function FactorStep5() {
       </text>
       <text x="14" y="252" fontSize="10" fill={muted}>
         α, β は実軸に関して対称な共役ペア
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 解と係数の関係 Step 1：因数分解 → 展開 → 係数比較 の流れ図。
- * 答え（α + β = 7、αβ = 12）は描かない。「? = 7」「? = 12」とせず、
- * 比較で結びつく構造だけを示す。
- */
-export function VietaStep1() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg
-      viewBox="0 0 320 260"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="2 次方程式 → 因数分解 → 展開 → 係数比較 の流れ図"
-    >
-      <defs>
-        <marker id="vieta1-arr" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0,0 L5,10 L10,0 z" fill="var(--muted)" />
-        </marker>
-      </defs>
-
-      {/* 元の式 */}
-      <text x="160" y="26" fontSize="15" fill={stroke} textAnchor="middle" fontStyle="italic">
-        x² − 7x + 12 = 0
-      </text>
-
-      {/* 矢印 + 因数分解 */}
-      <line x1="160" y1="40" x2="160" y2="70" stroke={muted} strokeWidth="1" markerEnd="url(#vieta1-arr)" />
-      <text x="170" y="59" fontSize="11" fill={muted} fontStyle="italic">因数分解</text>
-
-      {/* 因数分解形 */}
-      <text x="160" y="96" fontSize="15" fill={stroke} textAnchor="middle" fontStyle="italic">
-        (x − α)(x − β) = 0
-      </text>
-
-      {/* 矢印 + 展開 */}
-      <line x1="160" y1="110" x2="160" y2="140" stroke={muted} strokeWidth="1" markerEnd="url(#vieta1-arr)" />
-      <text x="170" y="129" fontSize="11" fill={muted} fontStyle="italic">展開</text>
-
-      {/* 展開形 */}
-      <text x="160" y="166" fontSize="15" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">
-        x² − (α + β) x + α β = 0
-      </text>
-
-      {/* 係数比較の点線 */}
-      <line x1="40" y1="186" x2="280" y2="186" stroke={muted} strokeWidth="0.4" strokeDasharray="2,3" />
-      <text x="160" y="200" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
-        ↑ 係数を比較すると ↑
-      </text>
-
-      {/* 比較結果（値は未知のまま） */}
-      <text x="160" y="226" fontSize="13" fill={stroke} textAnchor="middle" fontStyle="italic">
-        α + β = −(−7),   α β = 12
-      </text>
-      <text x="160" y="248" fontSize="10" fill={muted} textAnchor="middle">
-        x の係数を符号反転、定数項そのまま（a = 1 のとき）
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 解と係数の関係 Step 4：a = 1 と a ≠ 1 の対比表。
- * 「a で割る」一手間が加わることを強調。具体値（α + β = 4）は描かない。
- */
-export function VietaStep4() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg
-      viewBox="0 0 320 220"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="モニック（a = 1）と非モニック（a ≠ 1）の対比：解と係数の関係に a で割る一手間が加わる"
-    >
-      {/* モニック側 */}
-      <text x="14" y="32" fontSize="12" fill={muted} fontStyle="italic">
-        モニック（a = 1）:
-      </text>
-      <text x="14" y="56" fontSize="14" fill={stroke} fontStyle="italic">
-        x² + bx + c = 0
-      </text>
-      <text x="14" y="80" fontSize="13" fill={stroke} fontStyle="italic">
-        α + β = −b,   α β = c
-      </text>
-
-      <line x1="14" y1="100" x2="306" y2="100" stroke={muted} strokeWidth="0.4" strokeDasharray="2,3" />
-
-      {/* 非モニック側 */}
-      <text x="14" y="124" fontSize="12" fill={muted} fontStyle="italic">
-        一般（a ≠ 1）:
-      </text>
-      <text x="14" y="148" fontSize="14" fill={stroke} fontStyle="italic">
-        ax² + bx + c = 0
-      </text>
-      <text x="14" y="174" fontSize="13" fill={accent} fontStyle="italic" fontWeight="700">
-        α + β = −b/a,   α β = c/a
-      </text>
-
-      <text x="14" y="200" fontSize="10" fill={muted} fontStyle="italic">
-        x² の係数 a で割る一手間が加わる
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 解と係数の関係 Step 5：α² + β² = (α+β)² − 2αβ の幾何的視覚化。
- * 大きな正方形 (α+β)² の中に α², β² と 2 つの αβ 長方形が並ぶ
- * 「正方形分解」図。具体的な値（21）は描かない。
- */
-export function VietaStep5() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillAB = "color-mix(in oklch, var(--accent) 14%, transparent)";
-  const fillAA = "color-mix(in oklch, var(--foreground) 8%, transparent)";
-  // 正方形 (α+β)² を 4 つに分割
-  // 簡略化のため α : β = 3 : 2 で図示
-  const Ox = 60;
-  const Oy = 40;
-  const aSize = 90;
-  const bSize = 60;
-  const total = aSize + bSize;
-  return (
-    <svg
-      viewBox="0 0 320 260"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="(α+β)² を α², αβ, αβ, β² の 4 つに分割した正方形図。2 つの αβ を引くと α² + β² が残る"
-    >
-      {/* 大正方形の輪郭 */}
-      <rect x={Ox} y={Oy} width={total} height={total} fill="none" stroke={stroke} strokeWidth="1" />
-
-      {/* α² の正方形（左上） */}
-      <rect x={Ox} y={Oy} width={aSize} height={aSize} fill={fillAA} stroke={stroke} strokeWidth="0.6" />
-      <text x={Ox + aSize / 2} y={Oy + aSize / 2 + 5} fontSize="14" fill={stroke} textAnchor="middle" fontStyle="italic">
-        α²
-      </text>
-
-      {/* αβ の長方形（右上） */}
-      <rect x={Ox + aSize} y={Oy} width={bSize} height={aSize} fill={fillAB} stroke={stroke} strokeWidth="0.6" />
-      <text x={Ox + aSize + bSize / 2} y={Oy + aSize / 2 + 5} fontSize="13" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">
-        α β
-      </text>
-
-      {/* αβ の長方形（左下） */}
-      <rect x={Ox} y={Oy + aSize} width={aSize} height={bSize} fill={fillAB} stroke={stroke} strokeWidth="0.6" />
-      <text x={Ox + aSize / 2} y={Oy + aSize + bSize / 2 + 5} fontSize="13" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">
-        α β
-      </text>
-
-      {/* β² の正方形（右下） */}
-      <rect x={Ox + aSize} y={Oy + aSize} width={bSize} height={bSize} fill={fillAA} stroke={stroke} strokeWidth="0.6" />
-      <text x={Ox + aSize + bSize / 2} y={Oy + aSize + bSize / 2 + 5} fontSize="14" fill={stroke} textAnchor="middle" fontStyle="italic">
-        β²
-      </text>
-
-      {/* 外側ラベル：α と β */}
-      <text x={Ox + aSize / 2} y={Oy - 8} fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">α</text>
-      <text x={Ox + aSize + bSize / 2} y={Oy - 8} fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">β</text>
-      <text x={Ox - 12} y={Oy + aSize / 2 + 4} fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">α</text>
-      <text x={Ox - 12} y={Oy + aSize + bSize / 2 + 4} fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">β</text>
-
-      {/* 上側の総辺ラベル */}
-      <text x={Ox + total / 2} y={Oy + total + 18} fontSize="12" fill={stroke} textAnchor="middle" fontStyle="italic">
-        辺の長さ：α + β
-      </text>
-
-      {/* 注記 */}
-      <text x="14" y="246" fontSize="11" fill={muted} fontStyle="italic">
-        (α + β)² の正方形から αβ 2 つを引くと α² + β² が残る
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 解と係数の関係 Step 8：解 → 方程式の逆向き図。
- * 「解 3, 5」→ α + β, αβ → 方程式 x² + bx + c = 0 の流れ。
- * 答え（c = 15）は描かない。「c = ?」のまま。
- */
-export function VietaStep8() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg
-      viewBox="0 0 320 220"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="2 解 3, 5 から x² + bx + c = 0 を逆向きに作る流れ図"
-    >
-      <defs>
-        <marker id="vieta8-arr" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0,0 L5,10 L10,0 z" fill="var(--muted)" />
-        </marker>
-      </defs>
-
-      {/* 数直線（解の可視化） */}
-      <line x1="40" y1="40" x2="280" y2="40" stroke={muted} strokeWidth="1" />
-      {/* 目盛り 0, 3, 5 */}
-      {[0, 3, 5].map((v) => {
-        const x = 40 + v * 36;
-        return (
-          <g key={v}>
-            <line x1={x} y1="36" x2={x} y2="44" stroke={muted} strokeWidth="0.6" />
-            <text x={x} y="58" fontSize="10" fill={muted} textAnchor="middle">{v}</text>
-          </g>
-        );
-      })}
-      {/* 解 3, 5 の accent ドット */}
-      <circle cx={40 + 3 * 36} cy="40" r="4.5" fill={accent} />
-      <circle cx={40 + 5 * 36} cy="40" r="4.5" fill={accent} />
-      <text x={40 + 3 * 36} y="28" fontSize="11" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">α</text>
-      <text x={40 + 5 * 36} y="28" fontSize="11" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">β</text>
-
-      {/* 矢印 ↓ */}
-      <line x1="160" y1="78" x2="160" y2="106" stroke={muted} strokeWidth="1" markerEnd="url(#vieta8-arr)" />
-      <text x="170" y="96" fontSize="10" fill={muted} fontStyle="italic">和と積を計算</text>
-
-      {/* 和と積 */}
-      <text x="160" y="128" fontSize="13" fill={stroke} textAnchor="middle" fontStyle="italic">
-        α + β = 3 + 5,   α β = 3 · 5
-      </text>
-
-      {/* 矢印 ↓ */}
-      <line x1="160" y1="142" x2="160" y2="166" stroke={muted} strokeWidth="1" markerEnd="url(#vieta8-arr)" />
-      <text x="170" y="158" fontSize="10" fill={muted} fontStyle="italic">−(α+β), αβ を係数に</text>
-
-      {/* 方程式（c は未知のまま） */}
-      <text x="160" y="190" fontSize="15" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">
-        x² + b x + c = 0
-      </text>
-      <text x="160" y="210" fontSize="10" fill={muted} textAnchor="middle">
-        b と c をそれぞれ係数として読む
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 剰余の定理 Step 1：割り算 → 代入の翻訳を縦に並べた流れ図。
- * 「$x = 1$ を代入すると $(x - 1) Q$ が消える」ことを示す。
- * 具体的な答え（R = 4）は描かない。$R$ のまま。
- */
-export function RemainderStep1() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg
-      viewBox="0 0 320 280"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="P(x) = (x − 1) Q(x) + R に x = 1 を代入すると (x − 1) Q の部分が消えて R だけが残る流れ図"
-    >
-      <defs>
-        <marker id="rem1-arr" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0,0 L5,10 L10,0 z" fill="var(--muted)" />
-        </marker>
-      </defs>
-
-      {/* 上段：もとの式 */}
-      <text x="160" y="28" fontSize="14" fill={stroke} textAnchor="middle" fontStyle="italic">
-        P(x) = (x − 1) Q(x) + R
-      </text>
-
-      {/* 矢印 + ラベル */}
-      <line x1="160" y1="42" x2="160" y2="78" stroke={muted} strokeWidth="1" markerEnd="url(#rem1-arr)" />
-      <text x="170" y="64" fontSize="11" fill={muted} fontStyle="italic">x = 1 を代入</text>
-
-      {/* 中段：代入結果 */}
-      <text x="160" y="102" fontSize="13" fill={stroke} textAnchor="middle" fontStyle="italic">
-        P(1) = (1 − 1) Q(1) + R
-      </text>
-
-      {/* ハイライト：(1 − 1) = 0 */}
-      <text x="160" y="128" fontSize="13" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="600">
-        = 0 · Q(1) + R
-      </text>
-      <text x="160" y="148" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
-        Q の部分が消える
-      </text>
-
-      {/* 矢印 + ラベル */}
-      <line x1="160" y1="160" x2="160" y2="194" stroke={muted} strokeWidth="1" markerEnd="url(#rem1-arr)" />
-
-      {/* 下段：結論 */}
-      <text x="160" y="220" fontSize="16" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="700">
-        R = P(1)
-      </text>
-
-      {/* 一番下の注記 */}
-      <line x1="40" y1="240" x2="280" y2="240" stroke={muted} strokeWidth="0.4" strokeDasharray="2,3" />
-      <text x="160" y="260" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
-        割り算 → 1 点での代入に翻訳
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 剰余の定理 Step 4：因数定理「3 通りの言い方」の三角形図。
- * P(a) = 0、x − a が因数、x = a が解 — 3 つが等価。
- * 具体的な数値は使わず、a のまま。
- */
-export function RemainderStep4() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  // 三角形の頂点座標
-  const top = { x: 160, y: 50 };
-  const bl = { x: 50, y: 180 };
-  const br = { x: 270, y: 180 };
-  return (
-    <svg
-      viewBox="0 0 320 260"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="P(a) = 0、x − a が因数、x = a が解 — 3 通りの言い方が等価であることを示す三角形図"
-    >
-      {/* 三角形の 3 辺（双方向の同値関係） */}
-      <line x1={top.x} y1={top.y + 8} x2={bl.x + 10} y2={bl.y - 12} stroke={muted} strokeWidth="1" />
-      <line x1={top.x} y1={top.y + 8} x2={br.x - 10} y2={bl.y - 12} stroke={muted} strokeWidth="1" />
-      <line x1={bl.x + 20} y1={bl.y} x2={br.x - 20} y2={bl.y} stroke={muted} strokeWidth="1" />
-
-      {/* ⟺ 記号を辺の中央に */}
-      <text x={(top.x + bl.x) / 2 - 6} y={(top.y + bl.y) / 2 + 4} fontSize="16" fill={accent} fontWeight="700" textAnchor="middle">⟺</text>
-      <text x={(top.x + br.x) / 2 + 6} y={(top.y + bl.y) / 2 + 4} fontSize="16" fill={accent} fontWeight="700" textAnchor="middle">⟺</text>
-      <text x={(bl.x + br.x) / 2} y={bl.y - 4} fontSize="16" fill={accent} fontWeight="700" textAnchor="middle">⟺</text>
-
-      {/* 頂点：上 — P(a) = 0 */}
-      <text x={top.x} y={top.y} fontSize="14" fill={stroke} textAnchor="middle" fontStyle="italic" fontWeight="600">
-        P(a) = 0
-      </text>
-      <text x={top.x} y={top.y - 14} fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">1 点での値</text>
-
-      {/* 頂点：左下 — x − a が因数 */}
-      <text x={bl.x} y={bl.y + 4} fontSize="13" fill={stroke} textAnchor="middle" fontStyle="italic" fontWeight="600">
-        x − a が因数
-      </text>
-      <text x={bl.x} y={bl.y + 20} fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">割り切れる</text>
-
-      {/* 頂点：右下 — x = a が解 */}
-      <text x={br.x} y={bl.y + 4} fontSize="13" fill={stroke} textAnchor="middle" fontStyle="italic" fontWeight="600">
-        x = a が解
-      </text>
-      <text x={br.x} y={bl.y + 20} fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">方程式の根</text>
-
-      {/* 中央のラベル */}
-      <text x="160" y="130" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
-        同じ事柄の
-      </text>
-      <text x="160" y="144" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
-        3 通りの言い方
-      </text>
-
-      {/* 一番下の注記 */}
-      <text x="160" y="240" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
-        1 点の値が、整式の大域構造（因数・解）を見抜く
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 剰余の定理 Step 6：1 次式 ax + b のゼロ点を代入する図。
- * 直線 y = ax + b が x 軸を切る点を強調。具体的な答え（R = 1）は描かない。
- */
-export function RemainderStep6() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  // 座標系：原点 (160, 150)、x 軸は y = 150、ゼロ点を x = 200 あたりに
-  const Ox = 160;
-  const Oy = 150;
-  const zeroX = 200; // ゼロ点の x 座標（具体値は隠す）
-  return (
-    <svg
-      viewBox="0 0 320 260"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="直線 y = ax + b が x 軸を切るゼロ点 x = −b/a を強調。この点を代入すると (ax + b) Q が消える"
-    >
-      {/* 上部の式 */}
-      <text x="160" y="26" fontSize="13" fill={stroke} textAnchor="middle" fontStyle="italic">
-        P(x) = (ax + b) Q(x) + R
-      </text>
-
-      {/* 座標軸 */}
-      <line x1="40" y1={Oy} x2="300" y2={Oy} stroke={muted} strokeWidth="0.6" />
-      <line x1={Ox} y1="60" x2={Ox} y2="220" stroke={muted} strokeWidth="0.6" />
-      <text x="296" y={Oy + 12} fontSize="10" fill={muted}>x</text>
-      <text x={Ox + 4} y="64" fontSize="10" fill={muted}>y</text>
-      <text x={Ox - 4} y={Oy + 12} fontSize="10" fill={muted} textAnchor="end">O</text>
-
-      {/* 直線 y = ax + b（斜め） */}
-      <line x1="60" y1={Oy + 75} x2="290" y2={Oy - 70} stroke={stroke} strokeWidth="1.4" />
-      <text x="60" y={Oy + 92} fontSize="12" fill={stroke} fontStyle="italic">y = ax + b</text>
-
-      {/* ゼロ点の強調 */}
-      <circle cx={zeroX} cy={Oy} r="5" fill={accent} />
-      <text x={zeroX} y={Oy + 24} fontSize="12" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="700">
-        x = −b/a
-      </text>
-      <line x1={zeroX} y1={Oy - 30} x2={zeroX} y2={Oy} stroke={accent} strokeWidth="0.6" strokeDasharray="2,2" />
-
-      {/* 注記 */}
-      <text x="160" y={Oy + 50} fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
-        この点を代入すると (ax + b) Q(x) = 0
-      </text>
-
-      {/* 結論 */}
-      <line x1="40" y1="224" x2="280" y2="224" stroke={muted} strokeWidth="0.4" strokeDasharray="2,3" />
-      <text x="160" y="246" fontSize="14" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="700">
-        R = P(−b/a)
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 剰余の定理 Step 9：除数が 2 次のときの「2 点で代入」図。
- * 数直線上の x = a, x = b を強調。具体的な値は描かない（a, b のまま）。
- */
-export function RemainderStep9() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg
-      viewBox="0 0 320 280"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="除数 (x − a)(x − b) のゼロ点 x = a, x = b を数直線上に示し、両方を代入することで余り px + q の p, q を決める流れ図"
-    >
-      <defs>
-        <marker id="rem9-arr" viewBox="0 0 10 10" refX="5" refY="1" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0,10 L5,0 L10,10 z" fill="var(--muted)" />
-        </marker>
-      </defs>
-
-      {/* 上段：式 */}
-      <text x="160" y="26" fontSize="13" fill={stroke} textAnchor="middle" fontStyle="italic">
-        P(x) = (x − a)(x − b) Q(x) + (px + q)
-      </text>
-
-      {/* 数直線 */}
-      <line x1="40" y1="100" x2="280" y2="100" stroke={muted} strokeWidth="1" />
-      <text x="296" y="104" fontSize="10" fill={muted}>x</text>
-
-      {/* 数直線上の 2 点（accent ドット） */}
-      <circle cx="100" cy="100" r="5" fill={accent} />
-      <circle cx="220" cy="100" r="5" fill={accent} />
-      <text x="100" y="120" fontSize="13" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="700">x = a</text>
-      <text x="220" y="120" fontSize="13" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="700">x = b</text>
-
-      {/* 矢印 ↑（2 点それぞれから上の式へ） */}
-      <line x1="100" y1="92" x2="100" y2="56" stroke={muted} strokeWidth="0.8" markerEnd="url(#rem9-arr)" />
-      <line x1="220" y1="92" x2="220" y2="56" stroke={muted} strokeWidth="0.8" markerEnd="url(#rem9-arr)" />
-
-      {/* 注記 */}
-      <text x="160" y="150" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
-        代入すると (x − a)(x − b) Q = 0 になり、
-      </text>
-      <text x="160" y="166" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
-        余りの式に値を入れた結果が残る
-      </text>
-
-      {/* 結論行 */}
-      <line x1="40" y1="184" x2="280" y2="184" stroke={muted} strokeWidth="0.4" strokeDasharray="2,3" />
-      <text x="160" y="208" fontSize="14" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="700">
-        P(a) = pa + q
-      </text>
-      <text x="160" y="230" fontSize="14" fill={accent} textAnchor="middle" fontStyle="italic" fontWeight="700">
-        P(b) = pb + q
-      </text>
-
-      {/* 一番下の注記 */}
-      <text x="160" y="262" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
-        除数の次数が上がると、代入する点の数も増える
       </text>
     </svg>
   );
@@ -2613,105 +1882,6 @@ export function ParametricStep4() {
 }
 
 /**
- * 媒介変数表示 Step 6：動く放物線と頂点の軌跡。
- * 異なる t 値で放物線を 3 本描き、各頂点を accent ドット、頂点の軌跡を破線で。
- * 答え（軌跡の頂点 x = 3）は具体的には描かない。
- */
-export function ParametricStep6() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const Ox = 160;
-  const Oy = 130;
-  const xScale = 14;
-  const yScale = 4;
-  // 放物線 y = x² - 2(t+3)x + 6t の頂点 (t+3, -t² - 9)
-  // t = -2, 0, 2 で 3 本描く
-  const ts = [-2, 0, 2];
-  return (
-    <svg
-      viewBox="0 0 320 240"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="t を変えると放物線が動く。頂点の軌跡も放物線になる"
-    >
-      <line x1="20" y1={Oy} x2="300" y2={Oy} stroke={muted} strokeWidth="0.5" />
-      <line x1={Ox} y1="20" x2={Ox} y2="230" stroke={muted} strokeWidth="0.5" />
-
-      {/* 3 本の放物線 */}
-      {ts.map((t, idx) => {
-        const samples: string[] = [];
-        const vx = t + 3;
-        const vy = -t * t - 9;
-        for (let xi = vx - 6; xi <= vx + 6; xi += 0.3) {
-          const yi = (xi - vx) * (xi - vx) + vy;
-          const sx = Ox + xi * xScale;
-          const sy = Oy - yi * yScale;
-          samples.push(`${sx.toFixed(1)},${sy.toFixed(1)}`);
-        }
-        return (
-          <polyline
-            key={idx}
-            points={samples.join(" ")}
-            fill="none"
-            stroke={muted}
-            strokeWidth="1"
-            opacity="0.6"
-          />
-        );
-      })}
-
-      {/* 頂点の軌跡（破線、accent） y = -(x-3)² - 9 を x = -1..7 */}
-      {(() => {
-        const locusSamples: string[] = [];
-        for (let xi = -1; xi <= 7; xi += 0.2) {
-          const yi = -(xi - 3) * (xi - 3) - 9;
-          const sx = Ox + xi * xScale;
-          const sy = Oy - yi * yScale;
-          locusSamples.push(`${sx.toFixed(1)},${sy.toFixed(1)}`);
-        }
-        return (
-          <polyline
-            points={locusSamples.join(" ")}
-            fill="none"
-            stroke={accent}
-            strokeWidth="1.8"
-            strokeDasharray="4,3"
-          />
-        );
-      })()}
-
-      {/* 各頂点を accent ドット */}
-      {ts.map((t, idx) => {
-        const vx = t + 3;
-        const vy = -t * t - 9;
-        const sx = Ox + vx * xScale;
-        const sy = Oy - vy * yScale;
-        return (
-          <g key={`v${idx}`}>
-            <circle cx={sx} cy={sy} r="3.5" fill={accent} />
-            <text
-              x={sx + 6}
-              y={sy + 4}
-              fontSize="9"
-              fill={accent}
-              fontStyle="italic"
-            >
-              t = {t}
-            </text>
-          </g>
-        );
-      })}
-
-      <text x="14" y="20" fontSize="11" fill={muted} fontStyle="italic">
-        t を変えると放物線が動き、頂点も軌跡を描く（破線）
-      </text>
-    </svg>
-  );
-}
-
-/**
  * 媒介変数表示 Step 10：放物線 y = x² 上の動点 P と定点 A の中点 M の軌跡。
  * 元の放物線、A、いくつかの P、対応する M、M の軌跡（別の放物線、破線）を示す。
  * 答え（軌跡の頂点 y = 1）は具体的に書かない。
@@ -2876,76 +2046,6 @@ export function RegionStep1() {
 
       <text x="14" y="20" fontSize="11" fill={muted} fontStyle="italic">
         直線が境界、不等号 &gt; は上側の広がりを選ぶ
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 領域 Step 4：縦の直線 x = 3 の右側の領域（x > 3）。
- * 「上下」が「左右」に変わる質的変化を可視化。
- */
-export function RegionStep4() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 10%, transparent)";
-  const Ox = 60;
-  const Oy = 130;
-  const xScale = 28;
-  const yScale = 14;
-  const Px = (xi: number) => Ox + xi * xScale;
-  const Py = (yi: number) => Oy - yi * yScale;
-  // 領域多角形（右側）
-  const polyPts = [
-    `${Px(3)},${Py(-7)}`,
-    `${Px(3)},${Py(7)}`,
-    `${Px(8.5)},${Py(7)}`,
-    `${Px(8.5)},${Py(-7)}`,
-  ].join(" ");
-  return (
-    <svg
-      viewBox="0 0 320 240"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="縦の直線 x = 3 の右側の領域。上下ではなく左右の領域として現れる"
-    >
-      <line x1="20" y1={Oy} x2="300" y2={Oy} stroke={muted} strokeWidth="0.5" />
-      <line x1={Ox} y1="20" x2={Ox} y2="230" stroke={muted} strokeWidth="0.5" />
-      <text x="296" y={Oy + 12} fontSize="10" fill={muted}>x</text>
-      <text x={Ox + 4} y="22" fontSize="10" fill={muted}>y</text>
-
-      {/* 領域 */}
-      <polygon points={polyPts} fill={fillColor} />
-
-      {/* 境界の縦線（破線） */}
-      <line
-        x1={Px(3)}
-        y1={Py(7)}
-        x2={Px(3)}
-        y2={Py(-7)}
-        stroke={stroke}
-        strokeWidth="1.5"
-        strokeDasharray="5,3"
-      />
-
-      {/* x = 3 ラベル */}
-      <text x={Px(3) - 36} y={Py(6)} fontSize="11" fill={muted} fontStyle="italic">
-        x = 3
-      </text>
-
-      {/* 「右側」表示 */}
-      <text x={Px(5.5)} y={Py(0) + 4} fontSize="12" fill={accent} fontStyle="italic" fontWeight="600">
-        x &gt; 3
-      </text>
-
-      {/* 左右の矢印 */}
-      <text x={Px(1)} y={Py(-5)} fontSize="10" fill={muted}>← 左側</text>
-      <text x={Px(5)} y={Py(-5)} fontSize="10" fill={muted}>右側 →</text>
-
-      <text x="14" y="20" fontSize="11" fill={muted} fontStyle="italic">
-        縦線 x = 3 の境界——上下はあいまい、左右で区別する
       </text>
     </svg>
   );
@@ -3461,56 +2561,6 @@ export function LPStep10() {
 
       <text x="14" y="20" fontSize="11" fill={muted} fontStyle="italic">
         利益等高線 3x + 2y = k——2 制約が同時に効く頂点で最大化
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 新しい数を作る Step 8：ルートの計算規則の落とし穴。
- * 答え（-6）は描かない。
- */
-export function ComplexStep8() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const danger = "color-mix(in oklch, var(--accent) 75%, transparent)";
-  return (
-    <svg
-      viewBox="0 0 320 230"
-      className="w-full h-auto"
-      style={{ maxWidth: 320 }}
-      role="img"
-      aria-label="ルートの計算規則：負の数が混ざると壊れる"
-    >
-      <text x="20" y="36" fontSize="13" fill={stroke}>
-        √a · √b = √(ab)
-      </text>
-      <text x="200" y="36" fontSize="11" fill={muted} fontStyle="italic">
-        a, b ≧ 0 のとき ✓
-      </text>
-
-      <line x1="14" y1="60" x2="306" y2="60" stroke={muted} strokeWidth="0.4" strokeDasharray="2,3" />
-
-      <text x="20" y="98" fontSize="13" fill={danger} fontWeight="600">
-        √(−a) · √(−b) ≠ √(ab)
-      </text>
-      <text x="200" y="98" fontSize="11" fill={danger} fontStyle="italic">
-        ⚠ 落とし穴
-      </text>
-
-      <text x="20" y="138" fontSize="13" fill={accent}>
-        √(−a) · √(−b)
-      </text>
-      <text x="20" y="162" fontSize="13" fill={accent}>
-        = √a · i · √b · i
-      </text>
-      <text x="20" y="186" fontSize="13" fill={accent} fontWeight="600">
-        = i² · √(ab) = −√(ab)
-      </text>
-
-      <text x="14" y="218" fontSize="10" fill={muted} fontStyle="italic">
-        負のルートはまず √(−a) = √a·i で i を取り出してから計算する
       </text>
     </svg>
   );
@@ -4529,41 +3579,6 @@ export function TwoPointsLineStep1() {
 }
 
 /**
- * 直線の方程式 Step 7 の足場図：2 点と中点。
- */
-export function MidpointStep7() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  // 原点 SVG (40, 180)、1 unit = 22 px
-  // (1, 5) → (62, 70)、(7, 3) → (194, 114)、中点 (4, 4) → (128, 92)
-  return (
-    <svg
-      viewBox="0 0 280 220"
-      className="w-full h-auto"
-      style={{ maxWidth: 280 }}
-      role="img"
-      aria-label="2 点 (1, 5) と (7, 3) の中点 M"
-    >
-      <line x1="20" y1="180" x2="260" y2="180" stroke={muted} strokeWidth="0.5" />
-      <line x1="40" y1="10" x2="40" y2="200" stroke={muted} strokeWidth="0.5" />
-      <text x="256" y="193" fontSize="9" fill={muted}>x</text>
-      <text x="36" y="12" fontSize="9" fill={muted} textAnchor="end">y</text>
-      <line x1="62" y1="70" x2="194" y2="114" stroke={stroke} strokeWidth="1.6" />
-      <circle cx="62" cy="70" r="4" fill={stroke} />
-      <text x="50" y="66" fontSize="11" fill={stroke} textAnchor="end" fontStyle="italic">(1, 5)</text>
-      <circle cx="194" cy="114" r="4" fill={stroke} />
-      <text x="200" y="116" fontSize="11" fill={stroke} fontStyle="italic">(7, 3)</text>
-      <circle cx="128" cy="92" r="4.5" fill={accent} />
-      <text x="134" y="88" fontSize="11" fill={accent} fontStyle="italic" fontWeight="700">M = ?</text>
-      <text x="140" y="210" fontSize="11" fill={muted} textAnchor="middle" fontStyle="italic">
-        中点 M の x 座標は？
-      </text>
-    </svg>
-  );
-}
-
-/**
  * 直線の方程式 Step 9 の足場図：傾き 2 の直線と、垂直な直線。
  */
 export function PerpendicularStep9() {
@@ -4870,179 +3885,6 @@ export function UnitCircleStep1() {
 }
 
 /**
- * 一般角・三角関数 系列1 Step 4（質的変化）の足場図。
- * 第 2 象限（左上）の点 P：x 座標が負・y 座標が正になる「符号が出る」場面。
- * 答えの数値は描かず、符号（x < 0, y > 0）と配置だけを示す。
- */
-export function UnitCircleQ2() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  // 原点 O = (140, 150)、半径 1 = 96 px、P は θ ≒ 123°：
-  // (140 + 96cos123, 150 - 96sin123) ≒ (87.7, 69.5)
-  const ox = 140;
-  const oy = 150;
-  const px = 87.7;
-  const py = 69.5;
-  return (
-    <svg
-      viewBox="0 0 280 280"
-      className="w-full h-auto"
-      style={{ maxWidth: 280 }}
-      role="img"
-      aria-label="単位円の左半分にある点 P。符号は書かない"
-    >
-      {/* 軸 */}
-      <line x1="18" y1={oy} x2="262" y2={oy} stroke={muted} strokeWidth="0.5" />
-      <line x1={ox} y1="20" x2={ox} y2="262" stroke={muted} strokeWidth="0.5" />
-      <text x="258" y={oy + 13} fontSize="9" fill={muted}>x</text>
-      <text x={ox - 4} y="22" fontSize="9" fill={muted} textAnchor="end">y</text>
-
-      {/* 第 2 象限の淡い網（左上） */}
-      <rect x={ox - 96} y={oy - 96} width="96" height="96" fill="color-mix(in oklch, var(--accent) 4%, transparent)" />
-
-      {/* 単位円 */}
-      <circle cx={ox} cy={oy} r="96" fill={fillColor} stroke={stroke} strokeWidth="1.5" />
-
-      {/* x 座標（O の真上の足 → P、負側、accent 破線） */}
-      <line x1={ox} y1={oy} x2={px} y2={oy} stroke={accent} strokeWidth="1.6" />
-      {/* y 座標（P → x 軸、破線） */}
-      <line x1={px} y1={oy} x2={px} y2={py} stroke={accent} strokeWidth="1.6" strokeDasharray="3,2" />
-      {/* 半径 OP */}
-      <line x1={ox} y1={oy} x2={px} y2={py} stroke={stroke} strokeWidth="1.6" />
-
-      {/* 直角マーカー at (px, oy) */}
-      <polyline points={`${px + 6},${oy} ${px + 6},${oy - 6} ${px},${oy - 6}`} fill="none" stroke={muted} strokeWidth="0.8" />
-
-      {/* O と P */}
-      <circle cx={ox} cy={oy} r="3" fill={stroke} />
-      <circle cx={px} cy={py} r="3.5" fill={accent} />
-      <text x={ox + 5} y={oy + 14} fontSize="10" fill={muted}>O</text>
-      <text x={px - 6} y={py - 4} fontSize="11" fill={accent} fontStyle="italic" fontWeight="600" textAnchor="end">P</text>
-
-      {/* 凡例（符号は問うだけ） */}
-      <text x="140" y="266" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
-        左半分の x は、正か負か
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 三角方程式 系列3 Step 4（質的変化）の足場図。
- * tanθ を「原点を通る直線の傾き」として見ると、同じ直線が単位円の
- * 反対側でも交わることを示す。具体角・傾きの値・答えは描かない。
- */
-export function UnitCircleTanLine() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 5%, transparent)";
-  const ox = 140;
-  const oy = 150;
-  const px = 221;
-  const py = 99;
-  const qx = 59;
-  const qy = 201;
-  return (
-    <svg
-      viewBox="0 0 280 280"
-      className="w-full h-auto"
-      style={{ maxWidth: 280 }}
-      role="img"
-      aria-label="原点を通る同じ傾きの直線が、単位円の手前側と反対側の2点で交わる図"
-    >
-      <line x1="18" y1={oy} x2="262" y2={oy} stroke={muted} strokeWidth="0.5" />
-      <line x1={ox} y1="20" x2={ox} y2="262" stroke={muted} strokeWidth="0.5" />
-      <text x="258" y={oy + 13} fontSize="9" fill={muted}>x</text>
-      <text x={ox - 4} y="22" fontSize="9" fill={muted} textAnchor="end">y</text>
-
-      <circle cx={ox} cy={oy} r="96" fill={fillColor} stroke={stroke} strokeWidth="1.5" />
-
-      {/* 原点を突き抜ける1本の直線 */}
-      <line x1="30" y1="219" x2="250" y2="81" stroke={accent} strokeWidth="1.8" />
-      <circle cx={qx} cy={qy} r="4" fill={accent} />
-      <circle cx={px} cy={py} r="4" fill={accent} />
-      <circle cx={ox} cy={oy} r="3" fill={stroke} />
-      <text x={ox - 7} y={oy + 15} fontSize="10" fill={muted} textAnchor="end">O</text>
-      <text x={px + 7} y={py - 4} fontSize="11" fill={accent} fontStyle="italic" fontWeight="600">P</text>
-      <text x={qx - 7} y={qy + 15} fontSize="11" fill={accent} fontStyle="italic" fontWeight="600" textAnchor="end">P′</text>
-
-      <text x="140" y="266" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
-        同じ傾きの直線は、原点の反対側でも円と交わる
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 三角方程式 系列3 Step 8（質的変化）の足場図。
- * 方程式の「2点」が、不等式では境界になり、その間の弧へ広がることを示す。
- * 境界の角度・高さの値・答えは描かない。
- */
-export function UnitCircleArc() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 4%, transparent)";
-  const arcFill = "color-mix(in oklch, var(--accent) 13%, transparent)";
-  const ox = 140;
-  const oy = 150;
-  const leftX = 66.7;
-  const rightX = 213.3;
-  const boundaryY = 88;
-  return (
-    <svg
-      viewBox="0 0 280 280"
-      className="w-full h-auto"
-      style={{ maxWidth: 280 }}
-      role="img"
-      aria-label="単位円上の2つの境界点と、その間に広がる上側の弧を示す図"
-    >
-      <line x1="18" y1={oy} x2="262" y2={oy} stroke={muted} strokeWidth="0.5" />
-      <line x1={ox} y1="20" x2={ox} y2="262" stroke={muted} strokeWidth="0.5" />
-      <text x="258" y={oy + 13} fontSize="9" fill={muted}>x</text>
-      <text x={ox - 4} y="22" fontSize="9" fill={muted} textAnchor="end">y</text>
-
-      <circle cx={ox} cy={oy} r="96" fill={fillColor} stroke={stroke} strokeWidth="1.5" />
-
-      {/* 境界線と、その上側の領域 */}
-      <path
-        d={`M ${leftX} ${boundaryY} A 96 96 0 0 1 ${rightX} ${boundaryY} L ${leftX} ${boundaryY} Z`}
-        fill={arcFill}
-        stroke="none"
-      />
-      <line
-        x1="40"
-        y1={boundaryY}
-        x2="240"
-        y2={boundaryY}
-        stroke={muted}
-        strokeWidth="0.9"
-        strokeDasharray="4,3"
-      />
-      <path
-        d={`M ${leftX} ${boundaryY} A 96 96 0 0 1 ${rightX} ${boundaryY}`}
-        fill="none"
-        stroke={accent}
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-      <circle cx={leftX} cy={boundaryY} r="4" fill={accent} />
-      <circle cx={rightX} cy={boundaryY} r="4" fill={accent} />
-      <circle cx={ox} cy={oy} r="3" fill={stroke} />
-      <text x={leftX - 7} y={boundaryY + 17} fontSize="10" fill={accent} textAnchor="end">境界</text>
-      <text x={rightX + 7} y={boundaryY + 17} fontSize="10" fill={accent}>境界</text>
-
-      <text x="140" y="266" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
-        ちょうどの2点が境界になり、その間の弧へ広がる
-      </text>
-    </svg>
-  );
-}
-
-/**
  * 相互関係 系列 Step 1 の足場図（T1）：単位円上の点 P と、x 軸への垂線が作る
  * 直角三角形。辺は 1（斜辺）・sinθ（縦）・cosθ（横）のラベルだけを示し、
  * 恒等式そのものは書かない（Socratic に気づかせる。答えの数値も見せない）。
@@ -5184,158 +4026,6 @@ export function TrigCircleToWave() {
 }
 
 /**
- * グラフ系列 Step 5 の足場図（W2）：元の波（破線）と、右へずれた波（実線）。
- * ずれの量の数値は書かない（それが問い）。
- */
-export function TrigWavePhase() {
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const x0 = 20;
-  const x1 = 300;
-  const midY = 70;
-  const amp = 42;
-  const shift = 0.11; // 周期単位の右ずれ（見た目用）
-  const arrowY = midY - amp - 8;
-  return (
-    <svg
-      viewBox="0 0 320 150"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="元の波と、横に平行移動した波。波の形は同じで、位置だけが右へずれている"
-    >
-      <line x1={x0 - 6} y1={midY} x2={x1 + 10} y2={midY} stroke={muted} strokeWidth="0.5" />
-      <text x={x1 + 12} y={midY + 3} fontSize="9" fill={muted}>θ</text>
-      {/* 元の波（破線・muted） */}
-      <path d={sinePath(x0, x1, midY, amp, 1.5)} fill="none" stroke={muted} strokeWidth="1.3" strokeDasharray="5,4" />
-      {/* ずれた波（実線・accent） */}
-      <path d={sinePath(x0, x1, midY, amp, 1.5, shift)} fill="none" stroke={accent} strokeWidth="1.8" />
-      {/* ずれを示す矢印（山→山） */}
-      <line x1={x0 + (x1 - x0) * (0.25 / 1.5)} y1={arrowY} x2={x0 + (x1 - x0) * (0.25 / 1.5 + shift / 1.5)} y2={arrowY} stroke={accent} strokeWidth="1.2" markerEnd="url(#arrowW2)" />
-      <defs>
-        <marker id="arrowW2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-          <path d="M0,0 L6,3 L0,6 Z" fill="var(--accent)" />
-        </marker>
-      </defs>
-      <text x="160" y="140" fontSize="9.5" fill={muted} textAnchor="middle" fontStyle="italic">
-        形は同じ、位置だけが横へずれる——山も谷もゼロ点も、そっくり同じだけ動く
-      </text>
-    </svg>
-  );
-}
-
-/**
- * グラフ系列 Step 7 の足場図（W3）：読み取り用の波形。横軸の目盛り（π/2, π,
- * 3π/2, 2π）だけが与えられ、式のラベルは書かない（式を読むことが問い）。
- * 波は 0〜2π に 2 周期（周期 π）。
- */
-export function TrigWaveReading() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const x0 = 30;
-  const x1 = 290;
-  const midY = 66;
-  const amp = 40;
-  const tick = (k: number) => x0 + ((x1 - x0) * k) / 4; // k/4 × 2π の位置
-  return (
-    <svg
-      viewBox="0 0 320 150"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="横軸に π/2 ごとの目盛りが入った波形。0 から 2π までに 2 回くり返している"
-    >
-      <line x1={x0 - 8} y1={midY} x2={x1 + 12} y2={midY} stroke={muted} strokeWidth="0.5" />
-      <text x={x1 + 14} y={midY + 3} fontSize="9" fill={muted}>θ</text>
-      <line x1={x0} y1={midY - amp - 6} x2={x0} y2={midY + amp + 6} stroke={muted} strokeWidth="0.5" />
-      {/* y = ±1 の目盛り */}
-      <line x1={x0 - 3} y1={midY - amp} x2={x0 + 3} y2={midY - amp} stroke={stroke} strokeWidth="0.8" />
-      <text x={x0 - 6} y={midY - amp + 3} fontSize="8.5" fill={muted} textAnchor="end">1</text>
-      <line x1={x0 - 3} y1={midY + amp} x2={x0 + 3} y2={midY + amp} stroke={stroke} strokeWidth="0.8" />
-      <text x={x0 - 6} y={midY + amp + 3} fontSize="8.5" fill={muted} textAnchor="end">−1</text>
-      {/* 横軸目盛り */}
-      {[1, 2, 3, 4].map((k) => (
-        <g key={k}>
-          <line x1={tick(k)} y1={midY - 3} x2={tick(k)} y2={midY + 3} stroke={stroke} strokeWidth="0.8" />
-        </g>
-      ))}
-      <text x={tick(1)} y={midY + 16} fontSize="9" fill={muted} textAnchor="middle">π/2</text>
-      <text x={tick(2)} y={midY + 16} fontSize="9" fill={muted} textAnchor="middle">π</text>
-      <text x={tick(3)} y={midY + 16} fontSize="9" fill={muted} textAnchor="middle">3π/2</text>
-      <text x={tick(4)} y={midY + 16} fontSize="9" fill={muted} textAnchor="middle">2π</text>
-      <text x={x0} y={midY + 16} fontSize="9" fill={muted} textAnchor="middle">0</text>
-      {/* 0〜2π に 2 周期の波（式ラベルなし） */}
-      <path d={sinePath(x0, x1, midY, amp, 2)} fill="none" stroke={accent} strokeWidth="1.8" />
-      <text x="160" y="140" fontSize="9.5" fill={muted} textAnchor="middle" fontStyle="italic">
-        目盛りから、波が 1 回くり返す長さを読み取ろう
-      </text>
-    </svg>
-  );
-}
-
-/**
- * グラフ系列 Step 8 の足場図（W4）：y = tanθ のグラフと漸近線（破線）。
- * 周期の値は書かない（それが問い）。漸近線の位置 −π/2・π/2・3π/2 は目盛りとして与える。
- */
-export function TrigTanGraph() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const x0 = 24;
-  const x1 = 296;
-  const midY = 72;
-  const scale = 16; // y=1 の px
-  // −3π/4 〜 7π/4 を横幅に対応させる（2.5π ぶん）
-  const thetaMin = -0.75 * Math.PI;
-  const thetaMax = 1.75 * Math.PI;
-  const toX = (t: number) => x0 + ((t - thetaMin) / (thetaMax - thetaMin)) * (x1 - x0);
-  const branch = (center: number) => {
-    const pts: string[] = [];
-    const n = 60;
-    for (let i = 0; i <= n; i++) {
-      const t = center - 0.42 * Math.PI + (0.84 * Math.PI * i) / n;
-      const y = midY - scale * Math.tan(t - center);
-      pts.push(`${i === 0 ? "M" : "L"} ${toX(t).toFixed(1)} ${y.toFixed(1)}`);
-    }
-    return pts.join(" ");
-  };
-  const asymptotes = [-Math.PI / 2, Math.PI / 2, (3 * Math.PI) / 2];
-  const asymLabels = ["−π/2", "π/2", "3π/2"];
-  return (
-    <svg
-      viewBox="0 0 320 150"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="y = tanθ のグラフ。π/2 の奇数倍の縦の漸近線に沿って、同じ形の枝がくり返し並ぶ"
-    >
-      <line x1={x0 - 6} y1={midY} x2={x1 + 10} y2={midY} stroke={muted} strokeWidth="0.5" />
-      <text x={x1 + 12} y={midY + 3} fontSize="9" fill={muted}>θ</text>
-      {/* 漸近線 */}
-      {asymptotes.map((a, i) => (
-        <g key={i}>
-          <line x1={toX(a)} y1="12" x2={toX(a)} y2="126" stroke={muted} strokeWidth="0.9" strokeDasharray="4,3" />
-          <text x={toX(a)} y="138" fontSize="9" fill={muted} textAnchor="middle">{asymLabels[i]}</text>
-        </g>
-      ))}
-      {/* O の目盛り */}
-      <line x1={toX(0)} y1={midY - 3} x2={toX(0)} y2={midY + 3} stroke={stroke} strokeWidth="0.8" />
-      <text x={toX(0) + 2} y={midY + 14} fontSize="9" fill={muted}>O</text>
-      <text x={toX(Math.PI)} y={midY + 14} fontSize="9" fill={muted} textAnchor="middle">π</text>
-      <line x1={toX(Math.PI)} y1={midY - 3} x2={toX(Math.PI)} y2={midY + 3} stroke={stroke} strokeWidth="0.8" />
-      {/* tan の枝（3 本） */}
-      <path d={branch(0)} fill="none" stroke={accent} strokeWidth="1.7" />
-      <path d={branch(Math.PI)} fill="none" stroke={accent} strokeWidth="1.7" />
-      <path d={branch(-Math.PI)} fill="none" stroke={accent} strokeWidth="1.7" />
-      <text x="160" y="149" fontSize="9.5" fill={muted} textAnchor="middle" fontStyle="italic">
-        同じ形の枝が、縦の壁（漸近線）ごとにくり返す
-      </text>
-    </svg>
-  );
-}
-
-/**
  * 性質系列 Step 4 の足場図（S1）：単位円上の θ の点と π−θ の点が
  * y 軸対称に向かい合う。座標の値は書かない（符号と配置だけ）。
  */
@@ -5397,59 +4087,6 @@ export function TrigSymmetryYAxis() {
 }
 
 /**
- * 性質系列 Step 7 の足場図（S2）：直線 y = x での折り返しで、点 (a, b) が
- * (b, a) に移る——座標の入れ替わり。値は文字のまま（答えを書かない）。
- */
-export function TrigSymmetryDiagonal() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const ox = 130;
-  const oy = 150;
-  const r = 92;
-  const th = (28 * Math.PI) / 180;
-  const px = ox + r * Math.cos(th);
-  const py = oy - r * Math.sin(th);
-  const qx = ox + r * Math.sin(th);
-  const qy = oy - r * Math.cos(th);
-  return (
-    <svg
-      viewBox="0 0 280 280"
-      className="w-full h-auto"
-      style={{ maxWidth: 280 }}
-      role="img"
-      aria-label="単位円上の点 (a, b) を直線 y = x で折り返すと (b, a) に移る——座標が入れ替わる"
-    >
-      <line x1="18" y1={oy} x2="262" y2={oy} stroke={muted} strokeWidth="0.5" />
-      <line x1={ox} y1="20" x2={ox} y2="262" stroke={muted} strokeWidth="0.5" />
-      <text x="258" y={oy + 13} fontSize="9" fill={muted}>x</text>
-      <text x={ox - 4} y="22" fontSize="9" fill={muted} textAnchor="end">y</text>
-      <circle cx={ox} cy={oy} r={r} fill={fillColor} stroke={stroke} strokeWidth="1.5" />
-
-      {/* 直線 y = x（45°） */}
-      <line x1={ox - 105} y1={oy + 105} x2={ox + 118} y2={oy - 118} stroke={muted} strokeWidth="1" strokeDasharray="6,4" />
-      <text x={ox + 108} y={oy - 120} fontSize="9.5" fill={muted} fontStyle="italic">y = x</text>
-
-      {/* 2 点と半径 */}
-      <line x1={ox} y1={oy} x2={px} y2={py} stroke={stroke} strokeWidth="1.4" />
-      <line x1={ox} y1={oy} x2={qx} y2={qy} stroke={stroke} strokeWidth="1.4" />
-      <line x1={px} y1={py} x2={qx} y2={qy} stroke={accent} strokeWidth="1" strokeDasharray="4,3" />
-      <circle cx={px} cy={py} r="3.5" fill={accent} />
-      <circle cx={qx} cy={qy} r="3.5" fill={accent} />
-      <circle cx={ox} cy={oy} r="3" fill={stroke} />
-      <text x={px + 7} y={py + 3} fontSize="10.5" fill={accent} fontStyle="italic">(a, b)</text>
-      <text x={qx + 7} y={qy - 4} fontSize="10.5" fill={accent} fontStyle="italic">(b, a)</text>
-      <text x={ox - 5} y={oy + 14} fontSize="10" fill={muted} textAnchor="end">O</text>
-
-      <text x="140" y="274" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
-        y = x で折り返すと、x 座標と y 座標が入れ替わる
-      </text>
-    </svg>
-  );
-}
-
-/**
  * 加法定理系列 Step 1 の足場図（A1）：単位円上に角 α と、その上に重ねた β。
  * 「角を足す＝回転を重ねる」の配置だけを示す。値は書かない。
  */
@@ -5501,59 +4138,6 @@ export function TrigAngleSum() {
       <text x="140" y="272" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
         <tspan x="140">α まで回して、さらに β 回す——</tspan>
         <tspan x="140" dy="14">足した角の点の座標は、元の 2 つの角から作れる？</tspan>
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 加法定理系列 Step 9 の足場図（A2）：原点を通る 2 直線と、そのなす角 θ。
- * 傾きの値・角の値は書かない（それが問い）。
- */
-export function TrigLinesAngle() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const ox = 140;
-  const oy = 150;
-  // 直線1（急な正の傾き）・直線2（ゆるい負の傾き）
-  const a1 = Math.atan(2.2);
-  const a2 = Math.atan(-0.45);
-  const L = 118;
-  const line = (ang: number) => ({
-    x1: ox - L * Math.cos(ang),
-    y1: oy + L * Math.sin(ang),
-    x2: ox + L * Math.cos(ang),
-    y2: oy - L * Math.sin(ang),
-  });
-  const l1 = line(a1);
-  const l2 = line(a2);
-  return (
-    <svg
-      viewBox="0 0 280 260"
-      className="w-full h-auto"
-      style={{ maxWidth: 280 }}
-      role="img"
-      aria-label="原点で交わる 2 本の直線と、その間のなす角 θ"
-    >
-      <line x1="16" y1={oy} x2="264" y2={oy} stroke={muted} strokeWidth="0.5" />
-      <line x1={ox} y1="16" x2={ox} y2="244" stroke={muted} strokeWidth="0.5" />
-      <text x="260" y={oy + 13} fontSize="9" fill={muted}>x</text>
-
-      <line {...l1} stroke={stroke} strokeWidth="1.6" />
-      <line {...l2} stroke={stroke} strokeWidth="1.6" />
-      <text x={l1.x2 + 4} y={l1.y2 + 8} fontSize="10" fill={muted} fontStyle="italic">ℓ₁</text>
-      <text x={l2.x2 + 4} y={l2.y2 + 3} fontSize="10" fill={muted} fontStyle="italic">ℓ₂</text>
-
-      {/* なす角 θ の弧（2 直線の間・鋭角側） */}
-      <path d={`M ${ox + 44 * Math.cos(a2)} ${oy - 44 * Math.sin(a2)} A 44 44 0 0 0 ${ox + 44 * Math.cos(a1)} ${oy - 44 * Math.sin(a1)}`} fill="none" stroke={accent} strokeWidth="1.6" />
-      <text x={ox + 56 * Math.cos((a1 + a2) / 2)} y={oy - 56 * Math.sin((a1 + a2) / 2) + 4} fontSize="12" fill={accent} fontStyle="italic">θ</text>
-
-      <circle cx={ox} cy={oy} r="3" fill={stroke} />
-      <text x={ox - 5} y={oy + 14} fontSize="10" fill={muted} textAnchor="end">O</text>
-
-      <text x="140" y="256" fontSize="10" fill={muted} textAnchor="middle" fontStyle="italic">
-        2 本の直線のなす角——それぞれの傾き（tan）から作れる？
       </text>
     </svg>
   );
@@ -5680,11 +4264,6 @@ function TrigCompositionPointBase({ quadrant2 }: { quadrant2: boolean }) {
 /** 合成系列 Step 1 の足場図（C1）：第 1 象限の点 P(a, b)。 */
 export function TrigCompositionPoint() {
   return <TrigCompositionPointBase quadrant2={false} />;
-}
-
-/** 合成系列 Step 6 の足場図（C2）：係数が負で P が第 2 象限にある版。 */
-export function TrigCompositionPointQ2() {
-  return <TrigCompositionPointBase quadrant2={true} />;
 }
 
 /**
@@ -11256,7 +9835,7 @@ export function IneqNumlineFlip() {
       <path d="M 44 102 L 32 110 L 44 118" fill="none" stroke={accent} strokeWidth="2.4" strokeLinejoin="round" />
 
       <text x="180" y="150" fontSize="11" fill={muted} textAnchor="middle">
-        境界（値は伏せる）
+        境界
       </text>
       <text x="100" y="150" fontSize="11" fill={accent} textAnchor="middle">
         この側
@@ -11264,57 +9843,6 @@ export function IneqNumlineFlip() {
 
       <text x="180" y="196" fontSize="11" fill={muted} textAnchor="middle">
         塗る側は、どちらだろう？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 数と式 系列5 Step 8：2本の数直線と共通部分。
- * 境界値は書かず、重なりの塗りだけを示す。
- */
-export function IneqNumlineAnd() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  return (
-    <svg
-      viewBox="0 0 360 260"
-      className="w-full h-auto"
-      style={{ maxWidth: 360 }}
-      role="img"
-      aria-label="2本の数直線と共通部分の図。境界の値は書かない"
-    >
-      <text x="40" y="40" fontSize="12" fill={muted}>
-        条件 A
-      </text>
-      <line x1="30" y1="60" x2="330" y2="60" stroke={muted} strokeWidth="1.1" />
-      <rect x="80" y="48" width="180" height="24" fill={fillColor} />
-      <line x1="80" y1="60" x2="260" y2="60" stroke={stroke} strokeWidth="2.4" />
-      <circle cx="80" cy="60" r="5" fill="none" stroke={stroke} strokeWidth="1.4" />
-      <circle cx="260" cy="60" r="5" fill={stroke} />
-
-      <text x="40" y="110" fontSize="12" fill={muted}>
-        条件 B
-      </text>
-      <line x1="30" y1="130" x2="330" y2="130" stroke={muted} strokeWidth="1.1" />
-      <rect x="140" y="118" width="160" height="24" fill={fillColor} />
-      <line x1="140" y1="130" x2="300" y2="130" stroke={stroke} strokeWidth="2.4" />
-      <circle cx="140" cy="130" r="5" fill={stroke} />
-      <circle cx="300" cy="130" r="5" fill="none" stroke={stroke} strokeWidth="1.4" />
-
-      <text x="40" y="180" fontSize="12" fill={accent}>
-        共通部分
-      </text>
-      <line x1="30" y1="200" x2="330" y2="200" stroke={muted} strokeWidth="1.1" />
-      <rect x="140" y="188" width="120" height="24" fill={fillColor} />
-      <line x1="140" y1="200" x2="260" y2="200" stroke={accent} strokeWidth="3" />
-      <circle cx="140" cy="200" r="5" fill={accent} />
-      <circle cx="260" cy="200" r="5" fill={accent} />
-
-      <text x="180" y="246" fontSize="11" fill={muted} textAnchor="middle">
-        重なっている区間に入る整数は、いくつある？
       </text>
     </svg>
   );
@@ -11597,77 +10125,9 @@ export function DiscriminantExtract() {
 }
 
 /**
- * 数と式 系列8 Step 5：放物線と x 軸の交わり方3通り。
- * 3分岐の D ラベルと交点個数は伏せ、問いで終える（答えの先出しを避ける）。
- */
-export function DiscriminantThreeCases() {
-  const stroke = "var(--foreground)";
-  const muted = "var(--muted)";
-  const axisY = 95;
-  const panels = [
-    {
-      x: 20,
-      // 下に開く放物線が x 軸を2点で切る（個数は書かない・印も打たない）
-      path: `M 28 55 Q 70 145 112 55`,
-    },
-    {
-      x: 130,
-      // 頂点で x 軸に接する（個数は書かない・印も打たない）
-      path: `M 138 55 Q 180 ${axisY + 2} 222 55`,
-    },
-    {
-      x: 240,
-      // x 軸の上側だけで交わらない（個数は書かない）
-      path: "M 248 50 Q 290 78 332 50",
-    },
-  ];
-  return (
-    <svg
-      viewBox="0 0 360 200"
-      className="w-full h-auto"
-      style={{ maxWidth: 360 }}
-      role="img"
-      aria-label="放物線とx軸の交わり方を並べた3枚。分岐の名前も交点の個数も書かない"
-    >
-      {panels.map((p, idx) => (
-        <g key={idx}>
-          <line x1={p.x + 8} y1={axisY} x2={p.x + 92} y2={axisY} stroke={muted} strokeWidth="1" />
-          <path d={p.path} fill="none" stroke={stroke} strokeWidth="1.5" />
-        </g>
-      ))}
-
-      <text x="180" y="158" fontSize="12" fill={muted} textAnchor="middle">
-        交わり方は、何が違う？
-      </text>
-      <text x="180" y="182" fontSize="11" fill={muted} textAnchor="middle">
-        交点は、それぞれ何個？
-      </text>
-    </svg>
-  );
-}
-
-/**
  * 関数とグラフ 系列1 Step 1：入力→関数箱→出力の対応図。
  * 出力の具体値は書かず、「ただ1つ？」の問いで終える。
  */
-
-/** 系列2 step1：開きの向き（符号ラベルなし・目盛り値なし）。 */
-export function ParabolaOpeningBundle() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg viewBox="0 0 360 200" className="w-full h-auto" style={{ maxWidth: 360 }} role="img" aria-label="下に凸と上に凸の放物線。符号も結論も書かない">
-      <line x1="30" y1="150" x2="150" y2="150" stroke={muted} strokeWidth="1" />
-      <line x1="90" y1="170" x2="90" y2="40" stroke={muted} strokeWidth="1" />
-      <path d="M 40 60 Q 90 170 140 60" fill="none" stroke={accent} strokeWidth="2" />
-      <line x1="210" y1="80" x2="330" y2="80" stroke={muted} strokeWidth="1" />
-      <line x1="270" y1="170" x2="270" y2="40" stroke={muted} strokeWidth="1" />
-      <path d="M 220 150 Q 270 40 320 150" fill="none" stroke={stroke} strokeWidth="2" />
-      <text x="180" y="192" fontSize="11" fill={muted} textAnchor="middle">口は上？ 下？</text>
-    </svg>
-  );
-}
 
 /** 系列2 step5：平行移動の箱と矢印。向きと「遅延」は書かず、問いで終える。 */
 export function TranslateDelay() {
@@ -11689,31 +10149,13 @@ export function TranslateDelay() {
   );
 }
 
-/** 系列2/3：標準形の頂点（座標値なし）。 */
-export function StandardFormVertex() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg viewBox="0 0 300 200" className="w-full h-auto" style={{ maxWidth: 300 }} role="img" aria-label="上に凸の放物線と頂点。座標値は書かない">
-      <line x1="40" y1="120" x2="260" y2="120" stroke={muted} strokeWidth="1" />
-      <line x1="150" y1="180" x2="150" y2="30" stroke={muted} strokeWidth="1" />
-      <path d="M 60 160 Q 150 40 240 160" fill="none" stroke={accent} strokeWidth="2.2" />
-      <circle cx="150" cy="55" r="4.5" fill={accent} />
-      <text x="168" y="52" fontSize="12" fill={stroke}>頂点</text>
-      <line x1="150" y1="55" x2="150" y2="160" stroke={stroke} strokeWidth="1" strokeDasharray="3,3" />
-      <text x="150" y="190" fontSize="11" fill={muted} textAnchor="middle">y = a(x − p)² + q —— 頂点はどこ？</text>
-    </svg>
-  );
-}
-
 /** 系列3 step1：一般形→標準形の矢印（係数は文字）。 */
 export function GeneralToStandard() {
   const stroke = "var(--foreground)";
   const accent = "var(--accent)";
   const muted = "var(--muted)";
   return (
-    <svg viewBox="0 0 360 140" className="w-full h-auto" style={{ maxWidth: 360 }} role="img" aria-label="一般形から標準形への矢印。係数は文字のまま">
+    <svg viewBox="0 0 360 140" className="w-full h-auto" style={{ maxWidth: 360 }} role="img" aria-label="一般形から標準形への矢印。係数は文字のまま。形を変えると何が読めるようになるかを問う">
       <rect x="20" y="35" width="130" height="60" rx="8" fill="none" stroke={stroke} strokeWidth="1.3" />
       <text x="85" y="60" fontSize="12" fill={stroke} textAnchor="middle">一般形</text>
       <text x="85" y="80" fontSize="11" fill={muted} textAnchor="middle">ax²+bx+c</text>
@@ -11723,61 +10165,7 @@ export function GeneralToStandard() {
       <rect x="220" y="35" width="120" height="60" rx="8" fill="color-mix(in oklch, var(--accent) 6%, transparent)" stroke={accent} strokeWidth="1.3" />
       <text x="280" y="60" fontSize="12" fill={stroke} textAnchor="middle">標準形</text>
       <text x="280" y="80" fontSize="11" fill={muted} textAnchor="middle">a(x−p)²+q</text>
-      <text x="180" y="122" fontSize="11" fill={muted} textAnchor="middle">代数の帰着は、幾何の読み取りになる</text>
-    </svg>
-  );
-}
-
-/** 系列4：変域で切った放物線（最小）。底が窓の中かは読ませない。 */
-export function DomainWindowMin() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg viewBox="0 0 300 200" className="w-full h-auto" style={{ maxWidth: 300 }} role="img" aria-label="変域で切り取った下に凸の放物線。底の位置は問うだけ">
-      <line x1="40" y1="150" x2="260" y2="150" stroke={muted} strokeWidth="1" />
-      <line x1="80" y1="180" x2="80" y2="30" stroke={muted} strokeWidth="1" />
-      <path d="M 50 40 Q 150 170 250 40" fill="none" stroke={stroke} strokeWidth="1.4" strokeDasharray="4,3" />
-      {/* 実線は右坂だけ（底は含めない）。窓の外に軸がある読みも、片側の坂の読みもできる */}
-      <path d="M 165 102 Q 195 88 225 65" fill="none" stroke={accent} strokeWidth="2.4" />
-      <circle cx="165" cy="102" r="3.5" fill={accent} />
-      <circle cx="225" cy="65" r="3.5" fill={accent} />
-      <line x1="165" y1="30" x2="165" y2="160" stroke={muted} strokeWidth="1" strokeDasharray="2,2" />
-      <line x1="225" y1="30" x2="225" y2="160" stroke={muted} strokeWidth="1" strokeDasharray="2,2" />
-      <text x="150" y="190" fontSize="11" fill={muted} textAnchor="middle">窓の中——最小はどこ？</text>
-    </svg>
-  );
-}
-
-export function DomainWindowMax() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg viewBox="0 0 300 200" className="w-full h-auto" style={{ maxWidth: 300 }} role="img" aria-label="変域で切り取った上に凸の放物線。最大の位置は問いかけるのみ">
-      <line x1="40" y1="150" x2="260" y2="150" stroke={muted} strokeWidth="1" />
-      <line x1="80" y1="180" x2="80" y2="30" stroke={muted} strokeWidth="1" />
-      <path d="M 50 170 Q 150 30 250 170" fill="none" stroke={stroke} strokeWidth="1.4" strokeDasharray="4,3" />
-      <path d="M 110 120 Q 150 55 190 120" fill="none" stroke={accent} strokeWidth="2.4" />
-      <circle cx="110" cy="120" r="3.5" fill={accent} />
-      <circle cx="190" cy="120" r="3.5" fill={accent} />
-      <text x="150" y="190" fontSize="11" fill={muted} textAnchor="middle">上に凸の窓——最大はどこ？</text>
-    </svg>
-  );
-}
-
-/** 系列5 step1：f(□) の穴あき表記。 */
-export function FNotationHole() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg viewBox="0 0 300 140" className="w-full h-auto" style={{ maxWidth: 300 }} role="img" aria-label="f のかっこに穴。代入結果は書かない">
-      <text x="150" y="55" fontSize="28" fill={stroke} textAnchor="middle" fontFamily="serif">f (</text>
-      <rect x="168" y="32" width="36" height="36" rx="6" fill="none" stroke={accent} strokeWidth="1.8" strokeDasharray="4,3" />
-      <text x="210" y="55" fontSize="28" fill={stroke} textAnchor="middle" fontFamily="serif">) = ?</text>
-      <text x="150" y="100" fontSize="12" fill={muted} textAnchor="middle">かっこ内の数を、式の x の場所へ</text>
-      <text x="150" y="122" fontSize="11" fill={muted} textAnchor="middle">出てくる値は書かない——名前をつけただけ</text>
+      <text x="180" y="122" fontSize="11" fill={muted} textAnchor="middle">形を変えると、何が読めるようになる？</text>
     </svg>
   );
 }
@@ -11794,24 +10182,6 @@ export function RectConstraint() {
       <text x="150" y="30" fontSize="12" fill={accent} textAnchor="middle">x</text>
       <text x="248" y="90" fontSize="12" fill={accent}>□</text>
       <text x="150" y="155" fontSize="11" fill={muted} textAnchor="middle">辺の長さは正？——それが変域</text>
-    </svg>
-  );
-}
-
-/** 系列5 step9：放物線と内接長方形。横は空欄、t は軸上の印だけ。 */
-export function InscribedRect() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg viewBox="0 0 300 200" className="w-full h-auto" style={{ maxWidth: 300 }} role="img" aria-label="放物線と内接長方形。横の長さは空欄、独立変数は軸上の印だけ">
-      <line x1="40" y1="160" x2="260" y2="160" stroke={muted} strokeWidth="1" />
-      <line x1="150" y1="180" x2="150" y2="30" stroke={muted} strokeWidth="1" />
-      <path d="M 60 160 Q 150 40 240 160" fill="none" stroke={stroke} strokeWidth="1.8" />
-      <rect x="110" y="100" width="80" height="60" fill="color-mix(in oklch, var(--accent) 8%, transparent)" stroke={accent} strokeWidth="1.6" />
-      <text x="150" y="176" fontSize="11" fill={accent} textAnchor="middle">t</text>
-      <circle cx="150" cy="160" r="3" fill={accent} />
-      <text x="150" y="192" fontSize="11" fill={muted} textAnchor="middle">横の長さは？　軸の印は何を指す？</text>
     </svg>
   );
 }
@@ -11836,53 +10206,6 @@ export function ThreeFormsChart() {
         </g>
       ))}
       <text x="180" y="130" fontSize="11" fill={muted} textAnchor="middle">同じ放物線の顔——それぞれ何が読める？</text>
-    </svg>
-  );
-}
-
-/** 系列7 step1：符号チャート（境界は N）。 */
-export function QuadIneqSign() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const axisY = 100;
-  const vertexX = 180;
-  const vertexY = 125; // x 軸より下（SVG y 増加＝画面下）
-  const coeff = (axisY - vertexY) / (50 * 50); // N₁ (130)・N₂ (230) で y = axisY
-  const yAt = (x: number) => coeff * (x - vertexX) ** 2 + vertexY;
-  const pathD = Array.from({ length: 45 }, (_, i) => {
-    const x = 70 + i * 5;
-    const y = yAt(x);
-    return `${i === 0 ? "M" : "L"} ${x} ${y.toFixed(1)}`;
-  }).join(" ");
-  return (
-    <svg viewBox="0 0 360 160" className="w-full h-auto" style={{ maxWidth: 360 }} role="img" aria-label="放物線と x 軸。境界は N。答えの範囲は書かない">
-      <line x1="40" y1={axisY} x2="320" y2={axisY} stroke={muted} strokeWidth="1" />
-      <line x1="60" y1="140" x2="60" y2="30" stroke={muted} strokeWidth="1" />
-      <path d={pathD} fill="none" stroke={accent} strokeWidth="2" />
-      <circle cx="130" cy={axisY} r="4" fill={stroke} />
-      <circle cx="230" cy={axisY} r="4" fill={stroke} />
-      <text x="130" y="120" fontSize="12" fill={stroke} textAnchor="middle">N₁</text>
-      <text x="230" y="120" fontSize="12" fill={stroke} textAnchor="middle">N₂</text>
-      <text x="90" y="55" fontSize="11" fill={muted} textAnchor="middle">上？</text>
-      <text x="180" y="145" fontSize="11" fill={muted} textAnchor="middle">下？</text>
-      <text x="270" y="55" fontSize="11" fill={muted} textAnchor="middle">上？</text>
-      <text x="180" y="20" fontSize="11" fill={muted} textAnchor="middle">答えは点ではなく範囲</text>
-    </svg>
-  );
-}
-
-/** 系列7 step7：交わらない上側。 */
-export function AlwaysAbove() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  return (
-    <svg viewBox="0 0 300 180" className="w-full h-auto" style={{ maxWidth: 300 }} role="img" aria-label="x 軸より上で交わらない放物線。頂点座標なし">
-      <line x1="40" y1="140" x2="260" y2="140" stroke={muted} strokeWidth="1" />
-      <line x1="80" y1="160" x2="80" y2="30" stroke={muted} strokeWidth="1" />
-      <path d="M 60 50 Q 150 120 240 50" fill="none" stroke={accent} strokeWidth="2.2" />
-      <text x="150" y="170" fontSize="11" fill={muted} textAnchor="middle">交わらない。全体は軸のどちら側？</text>
     </svg>
   );
 }
@@ -13555,7 +11878,7 @@ export function LinearSlopeDomain() {
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
-      aria-label="上り坂と下り坂の直線。変域の両端に点だけ置き、符号の結論は書かない"
+      aria-label="上り坂と下り坂の直線。変域の中だけを実線にし、両端に点を置いた。どちらの端が高いかを問い、符号の結論は書かない"
     >
       {/* 左：上り坂（符号ラベルは出さない） */}
       <text x="90" y="28" fontSize="12" fill={muted} textAnchor="middle">
@@ -13576,7 +11899,7 @@ export function LinearSlopeDomain() {
       <circle cx="70" cy="124" r="4" fill={accent} />
       <circle cx="120" cy="86" r="4" fill={accent} />
       <text x="90" y="190" fontSize="11" fill={muted} textAnchor="middle">
-        変域の端だけ実線
+        変域の中だけ実線
       </text>
 
       {/* 右：下り坂（符号の結論は書かない） */}
@@ -13655,6 +11978,15 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <GeoFigure />
+            </div>
+          );
+        }
+        // 高校数学の図（figuresHighSchool.tsx・2・3 の表で引く・2026-12-27）
+        const HsFigure = trimmed.startsWith("<<") ? (HS_FIGURES[trimmed] ?? HS_FIGURES_2[trimmed] ?? HS_FIGURES_3[trimmed]) : undefined;
+        if (HsFigure) {
+          return (
+            <div key={i} className="my-6 flex justify-center">
+              <HsFigure />
             </div>
           );
         }
@@ -14266,27 +12598,6 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<UNIT_CIRCLE_Q2>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <UnitCircleQ2 />
-            </div>
-          );
-        }
-        if (trimmed === "<<UNIT_CIRCLE_TAN_LINE>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <UnitCircleTanLine />
-            </div>
-          );
-        }
-        if (trimmed === "<<UNIT_CIRCLE_ARC>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <UnitCircleArc />
-            </div>
-          );
-        }
         if (trimmed === "<<UNIT_CIRCLE_IDENTITY>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
@@ -14301,27 +12612,6 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<TRIG_WAVE_PHASE>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <TrigWavePhase />
-            </div>
-          );
-        }
-        if (trimmed === "<<TRIG_WAVE_READING>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <TrigWaveReading />
-            </div>
-          );
-        }
-        if (trimmed === "<<TRIG_TAN_GRAPH>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <TrigTanGraph />
-            </div>
-          );
-        }
         if (trimmed === "<<TRIG_SYMMETRY_Y_AXIS>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
@@ -14329,24 +12619,10 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<TRIG_SYMMETRY_DIAGONAL>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <TrigSymmetryDiagonal />
-            </div>
-          );
-        }
         if (trimmed === "<<TRIG_ANGLE_SUM>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
               <TrigAngleSum />
-            </div>
-          );
-        }
-        if (trimmed === "<<TRIG_LINES_ANGLE>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <TrigLinesAngle />
             </div>
           );
         }
@@ -14361,13 +12637,6 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <TrigCompositionPoint />
-            </div>
-          );
-        }
-        if (trimmed === "<<TRIG_COMPOSITION_POINT_Q2>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <TrigCompositionPointQ2 />
             </div>
           );
         }
@@ -14417,13 +12686,6 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <TwoPointsLineStep1 />
-            </div>
-          );
-        }
-        if (trimmed === "<<MIDPOINT_STEP7>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <MidpointStep7 />
             </div>
           );
         }
@@ -16159,34 +14421,6 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<COMPLEX_STEP1>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <ComplexStep1 />
-            </div>
-          );
-        }
-        if (trimmed === "<<COMPLEX_STEP4>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <ComplexStep4 />
-            </div>
-          );
-        }
-        if (trimmed === "<<COMPLEX_STEP6>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <ComplexStep6 />
-            </div>
-          );
-        }
-        if (trimmed === "<<COMPLEX_STEP8>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <ComplexStep8 />
-            </div>
-          );
-        }
         if (trimmed === "<<M3C_PLANE_ADD>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
@@ -16348,13 +14582,6 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<QUADRATIC_STEP4>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <QuadraticStep4 />
-            </div>
-          );
-        }
         if (trimmed === "<<QUADRATIC_STEP5>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
@@ -16369,73 +14596,10 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<FACTOR_STEP4>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <FactorStep4 />
-            </div>
-          );
-        }
         if (trimmed === "<<FACTOR_STEP5>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
               <FactorStep5 />
-            </div>
-          );
-        }
-        if (trimmed === "<<VIETA_STEP1>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <VietaStep1 />
-            </div>
-          );
-        }
-        if (trimmed === "<<VIETA_STEP4>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <VietaStep4 />
-            </div>
-          );
-        }
-        if (trimmed === "<<VIETA_STEP5>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <VietaStep5 />
-            </div>
-          );
-        }
-        if (trimmed === "<<VIETA_STEP8>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <VietaStep8 />
-            </div>
-          );
-        }
-        if (trimmed === "<<REMAINDER_STEP1>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <RemainderStep1 />
-            </div>
-          );
-        }
-        if (trimmed === "<<REMAINDER_STEP4>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <RemainderStep4 />
-            </div>
-          );
-        }
-        if (trimmed === "<<REMAINDER_STEP6>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <RemainderStep6 />
-            </div>
-          );
-        }
-        if (trimmed === "<<REMAINDER_STEP9>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <RemainderStep9 />
             </div>
           );
         }
@@ -16481,13 +14645,6 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<PARAMETRIC_STEP6>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <ParametricStep6 />
-            </div>
-          );
-        }
         if (trimmed === "<<PARAMETRIC_STEP10>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
@@ -16499,13 +14656,6 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <RegionStep1 />
-            </div>
-          );
-        }
-        if (trimmed === "<<REGION_STEP4>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <RegionStep4 />
             </div>
           );
         }
@@ -18483,31 +16633,10 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<PROB_GRAIN>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <ProbGrain />
-            </div>
-          );
-        }
         if (trimmed === "<<PROB_COIN_SPLIT>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
               <ProbCoinSplit />
-            </div>
-          );
-        }
-        if (trimmed === "<<PROB_DICE_GRID>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <ProbDiceGrid />
-            </div>
-          );
-        }
-        if (trimmed === "<<PROB_DISJOINT>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <ProbDisjoint />
             </div>
           );
         }
@@ -18518,38 +16647,10 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<PROB_TREE_WEIGHTED>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <ProbTreeWeighted />
-            </div>
-          );
-        }
         if (trimmed === "<<PROB_PATHS>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
               <ProbPaths />
-            </div>
-          );
-        }
-        if (trimmed === "<<PROB_PATHS_LAST>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <ProbPathsLast />
-            </div>
-          );
-        }
-        if (trimmed === "<<PROB_SHRINK>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <ProbShrink />
-            </div>
-          );
-        }
-        if (trimmed === "<<PROB_POSTERIOR>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <ProbPosterior />
             </div>
           );
         }
@@ -18669,13 +16770,6 @@ export function MathBody({ text }: { text: string }) {
           return (
             <div key={i} className="my-6 flex justify-center">
               <CountTripleBundle />
-            </div>
-          );
-        }
-        if (trimmed === "<<COUNT_TREE_SHRINK>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <CountTreeShrink />
             </div>
           );
         }
@@ -18959,34 +17053,6 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<POLY_DEGREE_RULER>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <PolyDegreeRuler />
-            </div>
-          );
-        }
-        if (trimmed === "<<POLY_DIVISION_STAIRS>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <PolyDivisionStairs />
-            </div>
-          );
-        }
-        if (trimmed === "<<POLY_REMAINDER_DEGREE>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <PolyRemainderDegree />
-            </div>
-          );
-        }
-        if (trimmed === "<<POLY_BOX_PICK>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <PolyBoxPick />
-            </div>
-          );
-        }
         if (trimmed === "<<POLY_EXPONENT_BALANCE>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
@@ -19050,38 +17116,10 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<INEQ_SQUARE_FLOOR>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IneqSquareFloor />
-            </div>
-          );
-        }
         if (trimmed === "<<INEQ_SQUARE_BOTH>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
               <IneqSquareBoth />
-            </div>
-          );
-        }
-        if (trimmed === "<<AMGM_BALANCE>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <AmgmBalance />
-            </div>
-          );
-        }
-        if (trimmed === "<<AMGM_PAIRING>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <AmgmPairing />
-            </div>
-          );
-        }
-        if (trimmed === "<<AMGM_EQUALITY_FAIL>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <AmgmEqualityFail />
             </div>
           );
         }
@@ -19113,13 +17151,6 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<INT_BASE_DIVSTAIRS>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntBaseDivstairs />
-            </div>
-          );
-        }
         if (trimmed === "<<INT_BASE_REGROUP>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
@@ -19127,59 +17158,10 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<INT_FACTOR_TREE_STOP>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntFactorTreeStop />
-            </div>
-          );
-        }
-        if (trimmed === "<<INT_SQRT_FOLD>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntSqrtFold />
-            </div>
-          );
-        }
-        if (trimmed === "<<INT_PRIME_SHELF>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntPrimeShelf />
-            </div>
-          );
-        }
-        if (trimmed === "<<INT_DIVISOR_GRID>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntDivisorGrid />
-            </div>
-          );
-        }
-        if (trimmed === "<<INT_GCD_SHELF>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntGcdShelf />
-            </div>
-          );
-        }
         if (trimmed === "<<INT_MINMAX_SUM>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
               <IntMinmaxSum />
-            </div>
-          );
-        }
-        if (trimmed === "<<INT_REMAINDER_RULER>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntRemainderRuler />
-            </div>
-          );
-        }
-        if (trimmed === "<<INT_REMAINDER_NEG>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntRemainderNeg />
             </div>
           );
         }
@@ -19204,45 +17186,10 @@ export function MathBody({ text }: { text: string }) {
             </div>
           );
         }
-        if (trimmed === "<<INT_LATTICE_LINE>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntLatticeLine />
-            </div>
-          );
-        }
-        if (trimmed === "<<INT_EUCLID_BACK>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntEuclidBack />
-            </div>
-          );
-        }
-        if (trimmed === "<<INT_PERIOD_OVERLAP>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntPeriodOverlap />
-            </div>
-          );
-        }
         if (trimmed === "<<INT_PERIOD_TRANSLATE>>") {
           return (
             <div key={i} className="my-6 flex justify-center">
               <IntPeriodTranslate />
-            </div>
-          );
-        }
-        if (trimmed === "<<INT_DIVISOR_PAIRS>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntDivisorPairs />
-            </div>
-          );
-        }
-        if (trimmed === "<<INT_NARROW_CANDIDATES>>") {
-          return (
-            <div key={i} className="my-6 flex justify-center">
-              <IntNarrowCandidates />
             </div>
           );
         }
@@ -20075,228 +18022,6 @@ export function CountTreeNoReturn() {
   );
 }
 
-/** 系2 step1: 省略樹形図。どの枝からも同じ本数の枝が伸びる（積の法則）。総数は描かない。 */
-export function CountTreeProduct() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  /** 1段目 3 本、そのどれからも 2段目が同じ本数（ここでは 3 本）伸びる略式図。 */
-  const firsts = [58, 116, 174];
-  const dot = (x: number, y: number, key: string) => (
-    <circle
-      key={key}
-      cx={x}
-      cy={y}
-      r="9"
-      fill={fillColor}
-      stroke={stroke}
-      strokeWidth="1.2"
-    />
-  );
-  return (
-    <svg
-      viewBox="0 0 340 232"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="省略樹形図。1段目のどの枝からも、同じ本数の2段目の枝が伸びる。総数は書かない"
-    >
-      <text x="60" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        1段目
-      </text>
-      <text x="210" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        2段目（どこも同じ本数）
-      </text>
-      {firsts.map((fy, i) => (
-        <g key={`f${i}`}>
-          <path
-            d={`M 40 116 L 60 ${fy}`}
-            fill="none"
-            stroke={muted}
-            strokeWidth="1.2"
-          />
-          {dot(60, fy, `n${i}`)}
-          {[-24, 0, 24].map((dy, j) => {
-            const cy = fy + dy;
-            return (
-              <g key={`c${i}${j}`}>
-                <path
-                  d={`M 69 ${fy} L 200 ${cy}`}
-                  fill="none"
-                  stroke={muted}
-                  strokeWidth="1"
-                  strokeDasharray="3 3"
-                />
-                {dot(200, cy, `cn${i}${j}`)}
-              </g>
-            );
-          })}
-        </g>
-      ))}
-      {dot(40, 116, "root")}
-      <path
-        d="M 250 40 L 250 200"
-        fill="none"
-        stroke={accent}
-        strokeWidth="1.4"
-        strokeDasharray="4 4"
-      />
-      <text x="262" y="112" fontSize="12" fill={accent}>
-        ぜんぶ描かずに
-      </text>
-      <text x="262" y="130" fontSize="12" fill={accent}>
-        数えられる？
-      </text>
-    </svg>
-  );
-}
-
-/** 系2 step5: 分かれて並ぶ2本の木（和の法則・場合分け）。総数は描かない。 */
-export function CountTreeSum() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const dot = (x: number, y: number, key: string) => (
-    <circle
-      key={key}
-      cx={x}
-      cy={y}
-      r="9"
-      fill={fillColor}
-      stroke={stroke}
-      strokeWidth="1.2"
-    />
-  );
-  /** 左の木＝ある場合／右の木＝別の場合。同時には起こらない。枝は例示だけで本数は読ませない。 */
-  const tree = (
-    ox: number,
-    label: string,
-    ys: number[],
-    keyp: string,
-  ) => (
-    <g key={keyp}>
-      <text x={ox + 70} y="34" fontSize="11" fill={muted} textAnchor="middle">
-        {label}
-      </text>
-      <path
-        d={`M ${ox} 128 L ${ox + 22} 128`}
-        fill="none"
-        stroke={muted}
-        strokeWidth="1.2"
-      />
-      {dot(ox, 128, `${keyp}root`)}
-      {ys.map((cy, j) => (
-        <g key={`${keyp}c${j}`}>
-          <path
-            d={`M ${ox + 9} 128 L ${ox + 118} ${cy}`}
-            fill="none"
-            stroke={muted}
-            strokeWidth="1"
-            strokeDasharray="3 3"
-          />
-          {dot(ox + 118, cy, `${keyp}n${j}`)}
-        </g>
-      ))}
-    </g>
-  );
-  return (
-    <svg
-      viewBox="0 0 340 232"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="分かれて並ぶ2本の木。左の場合と右の場合は同時には起こらない。枝の本数は読ませない"
-    >
-      {tree(20, "運動部を選ぶ", [108, 148], "L")}
-      {tree(190, "文化部を選ぶ", [108, 148], "R")}
-      <path
-        d="M 170 44 L 170 196"
-        fill="none"
-        stroke={accent}
-        strokeWidth="1.2"
-        strokeDasharray="2 5"
-      />
-      <text x="170" y="214" fontSize="11" fill={accent} textAnchor="middle">
-        同時には起こらない——数えたら？
-      </text>
-    </svg>
-  );
-}
-
-/** 系2 step9: 枝数が場所で変わる樹形図（積の一発が壊れる）。総数は描かない。 */
-export function CountTreeUneven() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const dot = (x: number, y: number, key: string, faded = false) => (
-    <circle
-      key={key}
-      cx={x}
-      cy={y}
-      r="9"
-      fill={faded ? "none" : fillColor}
-      stroke={faded ? muted : stroke}
-      strokeWidth="1.2"
-      strokeDasharray={faded ? "3 3" : undefined}
-    />
-  );
-  /** 1段目の枝の先ごとに、2段目の枝の本数が変わる（ある枝は 2 本・別の枝は 3 本）。 */
-  const firsts = [
-    { y: 62, children: [46, 78] }, // しばりの強い枝＝本数が少ない
-    { y: 122, children: [104, 130, 156] },
-    { y: 182, children: [166, 196] },
-  ];
-  return (
-    <svg
-      viewBox="0 0 340 232"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="枝の数が場所で変わる樹形図。ある枝からは2本、別の枝からは3本が伸びる。どこも同じ本数ではない。総数は書かない"
-    >
-      <text x="60" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        1段目
-      </text>
-      <text x="205" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        2段目（本数がそろわない）
-      </text>
-      {firsts.map((f, i) => (
-        <g key={`f${i}`}>
-          <path
-            d={`M 40 122 L 60 ${f.y}`}
-            fill="none"
-            stroke={muted}
-            strokeWidth="1.2"
-          />
-          {dot(60, f.y, `n${i}`)}
-          {f.children.map((cy, j) => (
-            <g key={`c${i}${j}`}>
-              <path
-                d={`M 69 ${f.y} L 200 ${cy}`}
-                fill="none"
-                stroke={muted}
-                strokeWidth="1"
-                strokeDasharray="3 3"
-              />
-              {dot(200, cy, `cn${i}${j}`)}
-            </g>
-          ))}
-        </g>
-      ))}
-      {dot(40, 122, "root")}
-      <text x="252" y="106" fontSize="12" fill={accent}>
-        同じ数の
-      </text>
-      <text x="252" y="124" fontSize="12" fill={accent}>
-        かけ算でよい？
-      </text>
-    </svg>
-  );
-}
-
 /** 系3 step1: 背番号の列と「すき間」。連続する数と、その間のすき間。個数は描かない。 */
 export function CountSeqGap() {
   const stroke = "var(--foreground)";
@@ -20426,66 +18151,6 @@ export function CountComplement() {
   );
 }
 
-/** 確率 系1 step1: 事象を均等な粒にたたき割る。確率値は書かない。 */
-export function ProbGrain() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const blobFill = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const grainFill = "color-mix(in oklch, var(--accent) 20%, transparent)";
-  const cells: { x: number; y: number; hit: boolean }[] = [];
-  const hits = [1, 4, 6, 9, 10];
-  for (let r = 0; r < 3; r++) {
-    for (let c = 0; c < 4; c++) {
-      const i = r * 4 + c;
-      cells.push({ x: 196 + c * 34, y: 52 + r * 34, hit: hits.includes(i) });
-    }
-  }
-  return (
-    <svg
-      viewBox="0 0 360 210"
-      className="w-full h-auto"
-      style={{ maxWidth: 360 }}
-      role="img"
-      aria-label="左のいびつなかたまり（事象）を、右の同じ大きさの粒に割り直す。色つきの粒があてはまる場合。確率の値は書かない"
-    >
-      <path
-        d="M 30 90 Q 22 56 56 46 Q 84 34 110 54 Q 140 44 148 76 Q 160 104 132 122 Q 118 148 84 140 Q 46 148 36 118 Q 22 110 30 90 Z"
-        fill={blobFill}
-        stroke={stroke}
-        strokeWidth="1.4"
-      />
-      <text x="88" y="92" fontSize="12" fill={stroke} textAnchor="middle">
-        起こりやすさを
-      </text>
-      <text x="88" y="108" fontSize="12" fill={stroke} textAnchor="middle">
-        測りたい事象
-      </text>
-      <path d="M 158 96 L 186 96" stroke={accent} strokeWidth="1.6" />
-      <path d="M 186 96 l -7 -4 l 0 8 Z" fill={accent} />
-      {cells.map((cell, i) => (
-        <rect
-          key={i}
-          x={cell.x}
-          y={cell.y}
-          width="30"
-          height="30"
-          rx="4"
-          fill={cell.hit ? grainFill : "transparent"}
-          stroke={cell.hit ? accent : muted}
-          strokeWidth="1.2"
-        />
-      ))}
-      <text x="262" y="42" fontSize="12" fill={muted} textAnchor="middle">
-        同じ重さの粒に割る
-      </text>
-      <text x="180" y="196" fontSize="12" fill={accent} textAnchor="middle">
-        同じ重さの粒に割れたら、あとは何を数えればいい？
-      </text>
-    </svg>
-  );
-}
-
 /** 確率 系1 step4: コイン2枚の分け方の対比。左の3分割は同じ重さか。確率値は書かない。 */
 export function ProbCoinSplit() {
   const stroke = "var(--foreground)";
@@ -20568,145 +18233,6 @@ export function ProbCoinSplit() {
       ))}
       <text x="180" y="208" fontSize="12" fill={accent} textAnchor="middle">
         左の 3 つの箱は、どれも同じ重さと言える？
-      </text>
-    </svg>
-  );
-}
-
-/** 確率 系1 step9: サイコロ2個の6×6のマス。和のまとまり方を問う。マスの個数・確率は書かない。 */
-export function ProbDiceGrid() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const cellFill = "color-mix(in oklch, var(--accent) 5%, transparent)";
-  const cells: { x: number; y: number }[] = [];
-  for (let r = 0; r < 6; r++) {
-    for (let c = 0; c < 6; c++) {
-      cells.push({ x: 96 + c * 28, y: 40 + r * 24 });
-    }
-  }
-  return (
-    <svg
-      viewBox="0 0 360 240"
-      className="w-full h-auto"
-      style={{ maxWidth: 360 }}
-      role="img"
-      aria-label="サイコロA・Bの目を縦横に並べた6×6の36マスの表。どのマスも同じ大きさ。和が同じマスの並び方を問う。個数や確率は書かない"
-    >
-      <text x="90" y="26" fontSize="12" fill={muted}>
-        B の目 →
-      </text>
-      <text x="30" y="52" fontSize="12" fill={muted}>
-        A の目
-      </text>
-      <text x="42" y="68" fontSize="12" fill={muted}>
-        ↓
-      </text>
-      {[1, 2, 3, 4, 5, 6].map((n, i) => (
-        <text
-          key={`b${n}`}
-          x={110 + i * 28}
-          y={36}
-          fontSize="11"
-          fill={stroke}
-          textAnchor="middle"
-        >
-          {n}
-        </text>
-      ))}
-      {[1, 2, 3, 4, 5, 6].map((n, i) => (
-        <text
-          key={`a${n}`}
-          x={84}
-          y={56 + i * 24}
-          fontSize="11"
-          fill={stroke}
-          textAnchor="end"
-        >
-          {n}
-        </text>
-      ))}
-      {cells.map((cell, i) => (
-        <rect
-          key={i}
-          x={cell.x}
-          y={cell.y}
-          width="26"
-          height="22"
-          rx="3"
-          fill={cellFill}
-          stroke={muted}
-          strokeWidth="1"
-        />
-      ))}
-      <text x="180" y="216" fontSize="12" fill={accent} textAnchor="middle">
-        36 のマスはみんな同じ重さ——和が同じマスは、どの向きに並ぶ？
-      </text>
-    </svg>
-  );
-}
-
-/** 確率 系3 step1: 排反な2事象（重ならない2領域）と全体1。各確率値・答えは書かない。 */
-export function ProbDisjoint() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const wholeFill = "color-mix(in oklch, var(--accent) 4%, transparent)";
-  const fillA = "color-mix(in oklch, var(--accent) 16%, transparent)";
-  const fillB = "color-mix(in oklch, var(--accent) 28%, transparent)";
-  return (
-    <svg
-      viewBox="0 0 360 210"
-      className="w-full h-auto"
-      style={{ maxWidth: 360 }}
-      role="img"
-      aria-label="全体の面積を1とする大きな角丸長方形の中に、重ならない2つの領域Aと領域Bが並んでいる。2つは同時には起こらない（排反）。それぞれの確率値・答えは書かない"
-    >
-      <rect
-        x="24"
-        y="34"
-        width="312"
-        height="128"
-        rx="12"
-        fill={wholeFill}
-        stroke={stroke}
-        strokeWidth="1.4"
-      />
-      <text x="40" y="54" fontSize="12" fill={muted}>
-        全体の面積 ＝ 1
-      </text>
-      {/* 重ならない 2 領域 */}
-      <rect
-        x="44"
-        y="72"
-        width="104"
-        height="74"
-        rx="8"
-        fill={fillA}
-        stroke={accent}
-        strokeWidth="1.3"
-      />
-      <text x="96" y="114" fontSize="14" fill={stroke} textAnchor="middle">
-        A
-      </text>
-      <rect
-        x="176"
-        y="72"
-        width="80"
-        height="74"
-        rx="8"
-        fill={fillB}
-        stroke={accent}
-        strokeWidth="1.3"
-      />
-      <text x="216" y="114" fontSize="14" fill={stroke} textAnchor="middle">
-        B
-      </text>
-      <text x="298" y="114" fontSize="11" fill={muted} textAnchor="middle">
-        すきま
-      </text>
-      <text x="180" y="184" fontSize="12" fill={accent} textAnchor="middle">
-        2 つが同時に起こらないとき、「A か B が起こる」の面積はどう作れる？
       </text>
     </svg>
   );
@@ -20827,76 +18353,6 @@ export function ProbArea() {
   );
 }
 
-/** 確率 系4 step5・系6 step5: 確率つき樹形図。枝に p と 1−p（起こる／起こらない）。道の終端の確率値は書かない。 */
-export function ProbTreeWeighted() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const rootX = 44;
-  const rootY = 120;
-  const x1 = 150; // 1段目のノード
-  const x2 = 300; // 2段目（終端）
-  const y1a = 66; // 1段目 上（起こる）
-  const y1b = 174; // 1段目 下（起こらない）
-  const ends = [
-    { y: 40, top: true, top2: true },
-    { y: 92, top: true, top2: false },
-    { y: 148, top: false, top2: true },
-    { y: 200, top: false, top2: false },
-  ];
-  return (
-    <svg
-      viewBox="0 0 360 232"
-      className="w-full h-auto"
-      style={{ maxWidth: 360 }}
-      role="img"
-      aria-label="2段の樹形図。1段目は試行1が起こる（確率p）・起こらない（確率1−p）に分かれ、それぞれが2段目で試行2の起こる（q）・起こらない（1−q）に分かれる。各枝に確率の記号がつく。道の終端の確率の値は書かない"
-    >
-      {/* 根 */}
-      <circle cx={rootX} cy={rootY} r="4" fill={accent} />
-      <text x={rootX} y={rootY + 20} fontSize="10.5" fill={muted} textAnchor="middle">
-        スタート
-      </text>
-      {/* 1段目の枝 */}
-      <path d={`M ${rootX} ${rootY} L ${x1} ${y1a}`} stroke={stroke} strokeWidth="1.3" />
-      <path d={`M ${rootX} ${rootY} L ${x1} ${y1b}`} stroke={stroke} strokeWidth="1.3" />
-      <text x={(rootX + x1) / 2 - 6} y={(rootY + y1a) / 2 - 4} fontSize="11" fill={accent}>
-        p（起こる）
-      </text>
-      <text x={(rootX + x1) / 2 - 6} y={(rootY + y1b) / 2 + 14} fontSize="11" fill={accent}>
-        1−p（起こらない）
-      </text>
-      <circle cx={x1} cy={y1a} r="4" fill={accent} />
-      <circle cx={x1} cy={y1b} r="4" fill={accent} />
-      {/* 2段目の枝 */}
-      {ends.map((e, i) => {
-        const from = e.top ? y1a : y1b;
-        return (
-          <g key={i}>
-            <path
-              d={`M ${x1} ${from} L ${x2} ${e.y}`}
-              stroke={stroke}
-              strokeWidth="1.2"
-            />
-            <text
-              x={(x1 + x2) / 2}
-              y={(from + e.y) / 2 + (e.top2 ? -4 : 12)}
-              fontSize="10.5"
-              fill={muted}
-            >
-              {e.top2 ? "q" : "1−q"}
-            </text>
-            <circle cx={x2} cy={e.y} r="3.4" fill="none" stroke={accent} strokeWidth="1.2" />
-          </g>
-        );
-      })}
-      <text x="180" y="226" fontSize="12" fill={accent} textAnchor="middle">
-        枝の確率をかけながら道をたどると、その道の起こりやすさになる——どの道をたどる？
-      </text>
-    </svg>
-  );
-}
-
 /** 確率 系5 step1・辞書: ◯×の道を数本並べる（反復試行）。どの道もかける数の顔ぶれは同じか。道の本数・確率は書かない。 */
 export function ProbPaths() {
   const accent = "var(--accent)";
@@ -20962,283 +18418,6 @@ export function ProbPaths() {
       ))}
       <text x="180" y="192" fontSize="12" fill={accent} textAnchor="middle">
         もう何本あるか
-      </text>
-    </svg>
-  );
-}
-
-/** 確率 系5 step9: 最後の1マスが◯で固定された道。手前だけが自由。確率は書かない。 */
-export function ProbPathsLast() {
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const freeFill = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const lockFill = "color-mix(in oklch, var(--accent) 24%, transparent)";
-  const cell = 44;
-  const gap = 10;
-  const n = 5;
-  const x0 = 40;
-  const y = 78;
-  const freeCount = n - 1;
-  const lastX = x0 + freeCount * (cell + gap);
-  return (
-    <svg
-      viewBox="0 0 360 200"
-      className="w-full h-auto"
-      style={{ maxWidth: 360 }}
-      role="img"
-      aria-label="5マスの道。最後の1マスだけが◯で決まっていて、その手前の4マスは自由に並べ替えられる。手前の4マスにはてなマークがつき、最後のマスには決まっている印がつく。確率の値は書かない"
-    >
-      {Array.from({ length: n }).map((_, c) => {
-        const cx = x0 + c * (cell + gap);
-        const isLast = c === n - 1;
-        return (
-          <g key={c}>
-            <rect
-              x={cx}
-              y={y}
-              width={cell}
-              height={cell}
-              rx="7"
-              fill={isLast ? lockFill : freeFill}
-              stroke={isLast ? accent : muted}
-              strokeWidth={isLast ? 1.7 : 1.2}
-              strokeDasharray={isLast ? undefined : "4 3"}
-            />
-            <text
-              x={cx + cell / 2}
-              y={y + cell / 2 + 6}
-              fontSize="18"
-              fill={isLast ? accent : muted}
-              textAnchor="middle"
-            >
-              {isLast ? "◯" : "？"}
-            </text>
-            <text
-              x={cx + cell / 2}
-              y={y + cell + 16}
-              fontSize="10"
-              fill={muted}
-              textAnchor="middle"
-            >
-              {c + 1}回め
-            </text>
-          </g>
-        );
-      })}
-      {/* 手前は自由のブラケット */}
-      <path
-        d={`M ${x0} ${y - 12} L ${x0 + freeCount * cell + (freeCount - 1) * gap} ${y - 12}`}
-        stroke={muted}
-        strokeWidth="1.2"
-      />
-      <text
-        x={x0 + (freeCount * cell + (freeCount - 1) * gap) / 2}
-        y={y - 18}
-        fontSize="11"
-        fill={muted}
-        textAnchor="middle"
-      >
-        ここは自由に並べ替えられる
-      </text>
-      <text x={lastX + cell / 2} y={y - 18} fontSize="11" fill={accent} textAnchor="middle">
-        決まっている
-      </text>
-      <text x="180" y="192" fontSize="12" fill={accent} textAnchor="middle">
-        最後のマスが決まっているとき、自由に並べられるのはどこまで？
-      </text>
-    </svg>
-  );
-}
-
-/** 確率 系6 step1・辞書: 条件つき確率。左に面積1の全体と事象Aの帯、右に「Aが起こったと知ったあとの世界」＝Aの帯が新しい全体に拡大され、その中にBの領域。確率値は書かない。 */
-export function ProbShrink() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const wholeFill = "color-mix(in oklch, var(--accent) 4%, transparent)";
-  const aFill = "color-mix(in oklch, var(--accent) 16%, transparent)";
-  const bFill = "color-mix(in oklch, var(--accent) 34%, transparent)";
-  // 左：もとの全体（面積1）。x 24..168, y 46..170
-  const lx = 24;
-  const ly = 46;
-  const lw = 144;
-  const lh = 124;
-  const aH = 46; // A の帯の高さ（上から）
-  // 右：A が起こったと知ったあとの新しい全体（A の帯が拡大）。x 216..336
-  const rx = 216;
-  const rw = 120;
-  const bH = 78; // 新しい全体の中の B の領域（上から）
-  return (
-    <svg
-      viewBox="0 0 360 210"
-      className="w-full h-auto"
-      style={{ maxWidth: 360 }}
-      role="img"
-      aria-label="左は面積1のもとの全体で、その中に事象Aの帯がある。右は、Aが起こったと知ったあとの新しい世界——Aの帯だけが拡大されて新しい全体になり、その中に事象Bの領域がある。左と右で、割合を測る全体そのものが取り替わっている。確率や割合の値は書かない"
-    >
-      {/* 左：もとの全体 */}
-      <rect
-        x={lx}
-        y={ly}
-        width={lw}
-        height={lh}
-        rx="8"
-        fill={wholeFill}
-        stroke={stroke}
-        strokeWidth="1.4"
-      />
-      <rect x={lx} y={ly} width={lw} height={aH} fill={aFill} stroke={accent} strokeWidth="1.2" />
-      <text x={lx + lw / 2} y={ly + aH / 2 + 5} fontSize="13" fill={stroke} textAnchor="middle">
-        A
-      </text>
-      <text x={lx + lw / 2} y={ly + lh - 10} fontSize="11" fill={muted} textAnchor="middle">
-        もとの全体 ＝ 1
-      </text>
-      <text x={lx + lw / 2} y={ly - 12} fontSize="11" fill={muted} textAnchor="middle">
-        まだ何も知らない
-      </text>
-      {/* 矢印：A が起こったと知る → 全体の取り替え */}
-      <path d="M 176 108 L 208 108" stroke={accent} strokeWidth="1.6" />
-      <path d="M 208 108 L 200 103 M 208 108 L 200 113" stroke={accent} strokeWidth="1.6" fill="none" />
-      <text x="192" y="98" fontSize="10.5" fill={accent} textAnchor="middle">
-        A を知る
-      </text>
-      {/* A の帯から新しい全体への広がり（点線） */}
-      <path d={`M ${lx + lw} ${ly} L ${rx} ${ly}`} stroke={muted} strokeWidth="1" strokeDasharray="4 3" />
-      <path d={`M ${lx + lw} ${ly + aH} L ${rx} ${ly + lh}`} stroke={muted} strokeWidth="1" strokeDasharray="4 3" />
-      {/* 右：A が新しい全体に拡大 */}
-      <rect
-        x={rx}
-        y={ly}
-        width={rw}
-        height={lh}
-        rx="8"
-        fill={aFill}
-        stroke={accent}
-        strokeWidth="1.6"
-      />
-      <rect x={rx} y={ly} width={rw} height={bH} fill={bFill} stroke={accent} strokeWidth="1.2" />
-      <text x={rx + rw / 2} y={ly + bH / 2 + 5} fontSize="13" fill={stroke} textAnchor="middle">
-        B
-      </text>
-      <text x={rx + rw / 2} y={ly + lh - 10} fontSize="11" fill={accent} textAnchor="middle">
-        新しい全体 ＝ A
-      </text>
-      <text x={rx + rw / 2} y={ly - 12} fontSize="11" fill={accent} textAnchor="middle">
-        A が起こった世界
-      </text>
-      <text x="180" y="204" fontSize="12" fill={accent} textAnchor="middle">
-        A が起こったと知ったとき、あなたの立っている「全体」はどちら？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * 確率 系7 step1・辞書「事後の確率」: 結果の列だけを新しい全体にする面積図（PROB_SHRINK の逆読み）。
- * 原因A・Bの2本の道が「結果が起こった世界」に流れ込み、その世界だけを新しい全体（分母）に取り替える。
- * 確率・割合の値は書かない。
- */
-export function ProbPosterior() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const discardFill = "color-mix(in oklch, var(--muted) 8%, transparent)";
-  const aFill = "color-mix(in oklch, var(--accent) 34%, transparent)";
-  const bFill = "color-mix(in oklch, var(--accent) 16%, transparent)";
-  // 左：もとの全体（原因A・Bの2行）。x 20..172, y 46..170
-  const lx = 20;
-  const ly = 46;
-  const lw = 152;
-  const lh = 124;
-  const aRow = 58; // 原因A の行の高さ（上）／残りが原因B の行
-  const aRes = 66; // 原因A の行のうち「結果が起こった」左部分の幅
-  const bRes = 42; // 原因B の行のうち「結果が起こった」左部分の幅
-  // 右：結果が起こった世界だけを取り出して新しい全体にする。x 232..332
-  const rx = 232;
-  const rw = 100;
-  const rTopH = 74; // 新しい全体の中の「原因A経由」の高さ（上）
-  return (
-    <svg
-      viewBox="0 0 360 214"
-      className="w-full h-auto"
-      style={{ maxWidth: 360 }}
-      role="img"
-      aria-label="左はもとの全体で、上の行が原因A、下の行が原因B。各行の左の濃い部分が『その原因を通って結果が起こった』道で、右のうすい部分は結果が起こらなかった世界。右では、結果が起こった左の2つの部分だけを取り出して積み上げ、新しい全体をつくる——その中で原因A経由が占める割合が事後の確率。確率や割合の値は書かない"
-    >
-      {/* 左：もとの全体（原因A行・原因B行） */}
-      <rect
-        x={lx}
-        y={ly}
-        width={lw}
-        height={lh}
-        rx="6"
-        fill={discardFill}
-        stroke={stroke}
-        strokeWidth="1.4"
-      />
-      {/* 原因A行の「結果が起こった」道 */}
-      <rect x={lx} y={ly} width={aRes} height={aRow} fill={aFill} stroke={accent} strokeWidth="1.2" />
-      {/* 原因B行の「結果が起こった」道 */}
-      <rect x={lx} y={ly + aRow} width={bRes} height={lh - aRow} fill={bFill} stroke={accent} strokeWidth="1.2" />
-      {/* 行の区切り */}
-      <path d={`M ${lx} ${ly + aRow} L ${lx + lw} ${ly + aRow}`} stroke={stroke} strokeWidth="1" strokeDasharray="3 3" />
-      <text x={lx + aRes / 2} y={ly + aRow / 2 + 4} fontSize="10.5" fill={stroke} textAnchor="middle">
-        A→結果
-      </text>
-      <text x={lx + bRes / 2} y={ly + aRow + (lh - aRow) / 2 + 4} fontSize="10.5" fill={stroke} textAnchor="middle">
-        B→結果
-      </text>
-      <text x={lx + lw - 6} y={ly + 16} fontSize="9.5" fill={muted} textAnchor="end">
-        原因A
-      </text>
-      <text x={lx + lw - 6} y={ly + aRow + 16} fontSize="9.5" fill={muted} textAnchor="end">
-        原因B
-      </text>
-      <text x={lx + aRes + (lw - aRes) / 2} y={ly + aRow / 2 + 4} fontSize="9" fill={muted} textAnchor="middle">
-        結果は
-      </text>
-      <text x={lx + aRes + (lw - aRes) / 2} y={ly + aRow / 2 + 15} fontSize="9" fill={muted} textAnchor="middle">
-        起こらず
-      </text>
-      <text x={lx + lw / 2} y={ly - 10} fontSize="10.5" fill={muted} textAnchor="middle">
-        起こりうるすべて
-      </text>
-      {/* 矢印：結果が起こった部分だけを取り出す */}
-      <path d="M 178 108 L 226 108" stroke={accent} strokeWidth="1.6" />
-      <path d="M 226 108 L 218 103 M 226 108 L 218 113" stroke={accent} strokeWidth="1.6" fill="none" />
-      <text x="202" y="98" fontSize="9.5" fill={accent} textAnchor="middle">
-        結果を知る
-      </text>
-      {/* 取り出しを示す点線 */}
-      <path d={`M ${lx + aRes} ${ly} L ${rx} ${ly}`} stroke={muted} strokeWidth="1" strokeDasharray="4 3" />
-      <path d={`M ${lx + bRes} ${ly + lh} L ${rx} ${ly + lh}`} stroke={muted} strokeWidth="1" strokeDasharray="4 3" />
-      {/* 右：結果が起こった世界だけを新しい全体に */}
-      <rect
-        x={rx}
-        y={ly}
-        width={rw}
-        height={lh}
-        rx="6"
-        fill={bFill}
-        stroke={accent}
-        strokeWidth="1.6"
-      />
-      <rect x={rx} y={ly} width={rw} height={rTopH} fill={aFill} stroke={accent} strokeWidth="1.2" />
-      <text x={rx + rw / 2} y={ly + rTopH / 2 + 4} fontSize="10" fill={stroke} textAnchor="middle">
-        A 経由
-      </text>
-      <text x={rx + rw / 2} y={ly + rTopH + (lh - rTopH) / 2 + 4} fontSize="10" fill={stroke} textAnchor="middle">
-        B 経由
-      </text>
-      <text x={rx + rw / 2} y={ly - 10} fontSize="10.5" fill={accent} textAnchor="middle">
-        新しい全体
-      </text>
-      <text x={rx + rw / 2} y={ly + lh + 16} fontSize="10" fill={accent} textAnchor="middle">
-        ＝結果が起こった世界
-      </text>
-      <text x="180" y="208" fontSize="12" fill={accent} textAnchor="middle">
-        結果が起こったと知ったとき、新しい「全体」はどの部分？
       </text>
     </svg>
   );
@@ -21388,590 +18567,6 @@ export function CountVenn() {
   );
 }
 
-/** 系4 step1: 区別ありの数えが2個ずつ束になる（重複度2）。組の総数は描かない。 */
-export function CountPairBundle() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const bundleFill = "color-mix(in oklch, var(--accent) 12%, transparent)";
-  const chip = (x: number, y: number, label: string, key: string) => (
-    <g key={key}>
-      <rect
-        x={x - 30}
-        y={y - 13}
-        width="60"
-        height="26"
-        rx="6"
-        fill={fillColor}
-        stroke={stroke}
-        strokeWidth="1.2"
-      />
-      <text x={x} y={y + 5} fontSize="13" fill={stroke} textAnchor="middle">
-        {label}
-      </text>
-    </g>
-  );
-  /** 「区別ありの数え」（あ→い と い→あ）が、同じ 1 組に束ねられる。 */
-  const rows = [
-    { y: 52, a: "あ→い", b: "い→あ" },
-    { y: 116, a: "あ→う", b: "う→あ" },
-    { y: 180, a: "い→う", b: "う→い" },
-  ];
-  return (
-    <svg
-      viewBox="0 0 340 224"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="区別ありの数えが2個ずつ束になる図。あ→いとい→あが同じ1組に束ねられる。どの束にも2つずつ入っている。組の総数は書かない"
-    >
-      <text x="70" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        区別ありの数え（2つずつ）
-      </text>
-      <text x="262" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        同じ組
-      </text>
-      {rows.map((r, i) => (
-        <g key={`r${i}`}>
-          <rect
-            x="18"
-            y={r.y - 26}
-            width="104"
-            height="52"
-            rx="10"
-            fill={bundleFill}
-            stroke={accent}
-            strokeWidth="1.2"
-            strokeDasharray="4 3"
-          />
-          {chip(70, r.y - 12, r.a, `a${i}`)}
-          {chip(70, r.y + 12, r.b, `b${i}`)}
-          <path
-            d={`M 126 ${r.y} L 226 ${r.y}`}
-            fill="none"
-            stroke={muted}
-            strokeWidth="1.2"
-          />
-          {chip(262, r.y, r.a.slice(0, 1) + "・" + r.a.slice(-1), `g${i}`)}
-        </g>
-      ))}
-      <text x="70" y="214" fontSize="11" fill={accent} textAnchor="middle">
-        どの束にも「2つずつ」——本当の組の数は？
-      </text>
-    </svg>
-  );
-}
-
-/** 系4 step5: 3つ組の並べ替えが束になる（重複度 3!=6）。組の総数は描かない。 */
-export function CountTripleBundle() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const bundleFill = "color-mix(in oklch, var(--accent) 12%, transparent)";
-  /** 同じ3人「あ・い・う」の並べ替え 6 通りが、1 つの組に束ねられる。 */
-  const perms = [
-    "あいう",
-    "あうい",
-    "いあう",
-    "いうあ",
-    "うあい",
-    "ういあ",
-  ];
-  const chip = (x: number, y: number, label: string, key: string) => (
-    <g key={key}>
-      <rect
-        x={x - 26}
-        y={y - 12}
-        width="52"
-        height="24"
-        rx="5"
-        fill={fillColor}
-        stroke={stroke}
-        strokeWidth="1.1"
-      />
-      <text x={x} y={y + 5} fontSize="12" fill={stroke} textAnchor="middle">
-        {label}
-      </text>
-    </g>
-  );
-  return (
-    <svg
-      viewBox="0 0 340 236"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="3つ組の並べ替えが束になる図。同じ3人あ・い・うの並べ替え6通りが、1つの組に束ねられる。束の中身は6つ。組の総数は書かない"
-    >
-      <text x="76" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        区別して並べる（順番つき）
-      </text>
-      <text x="272" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        同じ組
-      </text>
-      <rect
-        x="16"
-        y="34"
-        width="120"
-        height="176"
-        rx="12"
-        fill={bundleFill}
-        stroke={accent}
-        strokeWidth="1.2"
-        strokeDasharray="4 3"
-      />
-      {perms.map((p, i) => chip(76, 54 + i * 30, p, `p${i}`))}
-      <path
-        d="M 140 122 L 232 122"
-        fill="none"
-        stroke={muted}
-        strokeWidth="1.2"
-      />
-      {chip(272, 122, "あ・い・う", "grp")}
-      <text x="76" y="228" fontSize="11" fill={accent} textAnchor="middle">
-        1 組が「並べ替えの数」だけダブる——割る数は？
-      </text>
-    </svg>
-  );
-}
-
-/** 系5 step1: 減っていく枝の樹形図（順列）。使ったものは使えないので枝が1ずつやせる。総数は描かない。 */
-export function CountTreeShrink() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const dot = (x: number, y: number, key: string) => (
-    <circle
-      key={key}
-      cx={x}
-      cy={y}
-      r="8"
-      fill={fillColor}
-      stroke={stroke}
-      strokeWidth="1.2"
-    />
-  );
-  /** 1段目 3 本 → そのどれからも 2 本（1 つ使ったので減る）→ さらに 1 本。 */
-  const firsts = [50, 116, 182];
-  return (
-    <svg
-      viewBox="0 0 340 232"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="減っていく枝の樹形図。本数の数字は書かない。総数も書かない"
-    >
-      <text x="52" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        左
-      </text>
-      <text x="160" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        中
-      </text>
-      <text x="268" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        右
-      </text>
-      {firsts.map((fy, i) => (
-        <g key={`f${i}`}>
-          <path
-            d={`M 30 116 L 52 ${fy}`}
-            fill="none"
-            stroke={muted}
-            strokeWidth="1.2"
-          />
-          {dot(52, fy, `n${i}`)}
-          {[-18, 18].map((dy, j) => {
-            const my = fy + dy;
-            return (
-              <g key={`m${i}${j}`}>
-                <path
-                  d={`M 60 ${fy} L 160 ${my}`}
-                  fill="none"
-                  stroke={muted}
-                  strokeWidth="1"
-                  strokeDasharray="3 3"
-                />
-                {dot(160, my, `mn${i}${j}`)}
-                <path
-                  d={`M 168 ${my} L 268 ${my}`}
-                  fill="none"
-                  stroke={muted}
-                  strokeWidth="1"
-                  strokeDasharray="3 3"
-                />
-                {dot(268, my, `rn${i}${j}`)}
-              </g>
-            );
-          })}
-        </g>
-      ))}
-      {dot(30, 116, "root")}
-      <text x="160" y="222" fontSize="11" fill={accent} textAnchor="middle">
-        枝がやせていく——なぜ？
-      </text>
-    </svg>
-  );
-}
-
-/** 系5 step5: しばりのある枠（先頭が限られた種類だけ）。総数は描かない。 */
-export function CountSlotBound() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const openFill = "color-mix(in oklch, var(--accent) 5%, transparent)";
-  const boundFill = "color-mix(in oklch, var(--accent) 20%, transparent)";
-  const slot = (
-    x: number,
-    label: string,
-    bound: boolean,
-    key: string,
-  ) => (
-    <g key={key}>
-      <rect
-        x={x}
-        y="70"
-        width="58"
-        height="58"
-        rx="8"
-        fill={bound ? boundFill : openFill}
-        stroke={bound ? accent : stroke}
-        strokeWidth={bound ? 1.6 : 1.2}
-        strokeDasharray={bound ? "5 3" : undefined}
-      />
-      <text
-        x={x + 29}
-        y="104"
-        fontSize="13"
-        fill={bound ? accent : muted}
-        textAnchor="middle"
-      >
-        {label}
-      </text>
-    </g>
-  );
-  return (
-    <svg
-      viewBox="0 0 340 176"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="4つの枠が横に並び、いちばん左（先頭）の枠だけがしばりつきで、置ける種類が限られている。残りの枠は自由。しばりの強い所を先に決めるかを問う図。総数は書かない"
-    >
-      <text x="49" y="52" fontSize="11" fill={accent} textAnchor="middle">
-        しばりあり
-      </text>
-      <text x="223" y="52" fontSize="11" fill={muted} textAnchor="middle">
-        残りは自由に並べる
-      </text>
-      {slot(20, "限られた種類", true, "s0")}
-      {slot(106, "自由", false, "s1")}
-      {slot(192, "自由", false, "s2")}
-      {slot(278, "自由", false, "s3")}
-      <text x="170" y="160" fontSize="11" fill={accent} textAnchor="middle">
-        しばりの強い先頭から埋める？ 端から埋める？
-      </text>
-    </svg>
-  );
-}
-
-/** 系6 step1: 減らない枝の樹形図（使っても減らない）。総数は描かない。 */
-export function CountTreeConst() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const dot = (x: number, y: number, key: string) => (
-    <circle
-      key={key}
-      cx={x}
-      cy={y}
-      r="8"
-      fill={fillColor}
-      stroke={stroke}
-      strokeWidth="1.2"
-    />
-  );
-  /** どの段からも同じ 3 本が伸び続ける（使っても減らない）。 */
-  const firsts = [50, 116, 182];
-  return (
-    <svg
-      viewBox="0 0 340 232"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="減らない枝の樹形図。同じ本数のまま伸びることだけ示し、本数の数字は書かない"
-    >
-      <text x="52" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        1回め
-      </text>
-      <text x="160" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        2回め
-      </text>
-      <text x="268" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        3回め
-      </text>
-      {firsts.map((fy, i) => (
-        <g key={`f${i}`}>
-          <path
-            d={`M 30 116 L 52 ${fy}`}
-            fill="none"
-            stroke={muted}
-            strokeWidth="1.2"
-          />
-          {dot(52, fy, `n${i}`)}
-          {[-16, 0, 16].map((dy, j) => {
-            const my = fy + dy;
-            return (
-              <g key={`m${i}${j}`}>
-                <path
-                  d={`M 60 ${fy} L 160 ${my}`}
-                  fill="none"
-                  stroke={muted}
-                  strokeWidth="1"
-                  strokeDasharray="3 3"
-                />
-                {dot(160, my, `mn${i}${j}`)}
-                <path
-                  d={`M 168 ${my} L 268 ${my}`}
-                  fill="none"
-                  stroke={muted}
-                  strokeWidth="1"
-                  strokeDasharray="3 3"
-                />
-                {dot(268, my, `rn${i}${j}`)}
-              </g>
-            );
-          })}
-        </g>
-      ))}
-      {dot(30, 116, "root")}
-      <text x="160" y="222" fontSize="11" fill={accent} textAnchor="middle">
-        同じ本数のまま伸びる——なぜ？
-      </text>
-    </svg>
-  );
-}
-
-/** 系6 step5: 人→部屋の対応（選ぶ側の視点）。分け方の総数は描かない。 */
-export function CountRoomChoice() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const personFill = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const roomFill = "color-mix(in oklch, var(--accent) 12%, transparent)";
-  /** 4 人の子（左）が、東・西の 2 部屋（右）のどちらかを選ぶ矢印。 */
-  const people = [40, 88, 136, 184];
-  return (
-    <svg
-      viewBox="0 0 340 224"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="人から部屋への対応図。一人ずつが東の部屋か西の部屋のどちらかを選ぶ。各人の選び方は2通りで、それが人数ぶん続く。分け方の総数は書かない"
-    >
-      <text x="56" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        一人ずつが
-      </text>
-      <text x="260" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        部屋を選ぶ（2通り）
-      </text>
-      {/* 部屋 */}
-      <rect x="228" y="40" width="86" height="52" rx="10" fill={roomFill} stroke={accent} strokeWidth="1.3" />
-      <text x="271" y="71" fontSize="13" fill={accent} textAnchor="middle">東の部屋</text>
-      <rect x="228" y="132" width="86" height="52" rx="10" fill={roomFill} stroke={accent} strokeWidth="1.3" />
-      <text x="271" y="163" fontSize="13" fill={accent} textAnchor="middle">西の部屋</text>
-      {/* 人と、どちらの部屋も選べる点線矢印 */}
-      {people.map((py, i) => (
-        <g key={`p${i}`}>
-          <circle cx="48" cy={py} r="12" fill={personFill} stroke={stroke} strokeWidth="1.2" />
-          <text x="48" y={py + 5} fontSize="12" fill={stroke} textAnchor="middle">{i + 1}</text>
-          <path d={`M 62 ${py} L 226 66`} fill="none" stroke={muted} strokeWidth="1" strokeDasharray="3 3" />
-          <path d={`M 62 ${py} L 226 158`} fill="none" stroke={muted} strokeWidth="1" strokeDasharray="3 3" />
-        </g>
-      ))}
-      <text x="150" y="214" fontSize="11" fill={accent} textAnchor="middle">
-        「分ける」を「各人が選ぶ」と見ると？
-      </text>
-    </svg>
-  );
-}
-
-/** 系6 step10: 減る枝と減らない枝の対比。両方の総数は描かない。 */
-export function CountTwoTrees() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const dot = (x: number, y: number, key: string, faded = false) => (
-    <circle
-      key={key}
-      cx={x}
-      cy={y}
-      r="7"
-      fill={faded ? "none" : fillColor}
-      stroke={faded ? muted : stroke}
-      strokeWidth="1.1"
-      strokeDasharray={faded ? "3 3" : undefined}
-    />
-  );
-  /** 左＝減らない枝（3→3）／右＝減る枝（3→2）。同じ入口から、枝の伸び方だけがちがう。 */
-  return (
-    <svg
-      viewBox="0 0 340 236"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="減る枝と減らない枝の対比図。左は使っても減らないので枝が同じ本数のまま、右は使ったら減るので枝が1本ずつやせる。同じ入口から枝の伸び方だけがちがう。どちらの総数も書かない"
-    >
-      {/* 左：減らない枝 */}
-      <text x="86" y="24" fontSize="11" fill={accent} textAnchor="middle">
-        減らない枝（また使える）
-      </text>
-      {[54, 106, 158].map((fy, i) => (
-        <g key={`Lf${i}`}>
-          <path d={`M 24 106 L 44 ${fy}`} fill="none" stroke={muted} strokeWidth="1.1" />
-          {dot(44, fy, `Ln${i}`)}
-          {[-14, 0, 14].map((dy, j) => (
-            <g key={`Lc${i}${j}`}>
-              <path d={`M 51 ${fy} L 128 ${fy + dy}`} fill="none" stroke={muted} strokeWidth="1" strokeDasharray="3 3" />
-              {dot(128, fy + dy, `Lcn${i}${j}`)}
-            </g>
-          ))}
-        </g>
-      ))}
-      {dot(24, 106, "Lroot")}
-      <text x="86" y="204" fontSize="11" fill={muted} textAnchor="middle">
-        3 → 3
-      </text>
-      {/* 仕切り */}
-      <path d="M 170 40 L 170 200" fill="none" stroke={accent} strokeWidth="1.1" strokeDasharray="2 5" />
-      {/* 右：減る枝 */}
-      <text x="256" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        減る枝（使ったら消える）
-      </text>
-      {[54, 106, 158].map((fy, i) => (
-        <g key={`Rf${i}`}>
-          <path d={`M 196 106 L 216 ${fy}`} fill="none" stroke={muted} strokeWidth="1.1" />
-          {dot(216, fy, `Rn${i}`)}
-          {[-10, 10].map((dy, j) => (
-            <g key={`Rc${i}${j}`}>
-              <path d={`M 223 ${fy} L 300 ${fy + dy}`} fill="none" stroke={muted} strokeWidth="1" strokeDasharray="3 3" />
-              {dot(300, fy + dy, `Rcn${i}${j}`)}
-            </g>
-          ))}
-          {dot(300, fy - 26, `Rfade${i}`, true)}
-        </g>
-      ))}
-      {dot(196, 106, "Rroot")}
-      <text x="256" y="204" fontSize="11" fill={muted} textAnchor="middle">
-        3 → 2
-      </text>
-      <text x="170" y="226" fontSize="11" fill={accent} textAnchor="middle">
-        分かれ目は「使ったら減るか、減らないか」だけ
-      </text>
-    </svg>
-  );
-}
-
-/** 系7 step1: 順列の一覧が同じ顔ぶれごとに束になる（順列→組）。組の総数は描かない。 */
-export function CountPermBundle() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const bundleFill = "color-mix(in oklch, var(--accent) 12%, transparent)";
-  const chip = (x: number, y: number, label: string, key: string) => (
-    <g key={key}>
-      <rect x={x - 26} y={y - 12} width="52" height="24" rx="5" fill={fillColor} stroke={stroke} strokeWidth="1.1" />
-      <text x={x} y={y + 5} fontSize="12" fill={stroke} textAnchor="middle">{label}</text>
-    </g>
-  );
-  /** 同じ 3 人「甲・乙・丙」の並べ方 6 通り（順列）が、1 つの組に束ねられる。 */
-  const perms = ["甲乙丙", "甲丙乙", "乙甲丙", "乙丙甲", "丙甲乙", "丙乙甲"];
-  return (
-    <svg
-      viewBox="0 0 340 236"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="順列の一覧が同じ顔ぶれごとに束になる図。同じ3人の並べ方6通りが、順番を区別しない1つの組に束ねられる。束の中身は6つ。組の総数は書かない"
-    >
-      <text x="76" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        並べ方（順番あり）
-      </text>
-      <text x="272" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        同じ組（順番なし）
-      </text>
-      <rect x="16" y="34" width="120" height="176" rx="12" fill={bundleFill} stroke={accent} strokeWidth="1.2" strokeDasharray="4 3" />
-      {perms.map((p, i) => chip(76, 54 + i * 30, p, `p${i}`))}
-      <path d="M 140 122 L 232 122" fill="none" stroke={muted} strokeWidth="1.2" />
-      {chip(272, 122, "甲乙丙", "grp")}
-      <text x="76" y="228" fontSize="11" fill={accent} textAnchor="middle">
-        1 組が「並べ替えの数」だけ束になる——割る数は？
-      </text>
-    </svg>
-  );
-}
-
-/** 系7 step9: 多角形と頂点の選びの対応（3頂点で三角形）。図形の個数は描かない。 */
-export function CountPolygonPick() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const dotFill = "color-mix(in oklch, var(--accent) 10%, transparent)";
-  const cx = 110;
-  const cy = 118;
-  const R = 76;
-  const N = 13;
-  const pts = Array.from({ length: N }, (_, k) => {
-    const a = -Math.PI / 2 + (2 * Math.PI * k) / N;
-    return { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) };
-  });
-  const chosen = [0, 3, 5];
-  return (
-    <svg
-      viewBox="0 0 340 236"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="多角形の頂点から3つを選ぶと三角形が1つ決まる対応図。頂点を選ぶことと三角形を作ることが同じになる。三角形の総数は書かない"
-    >
-      {/* 多角形の辺 */}
-      <polygon
-        points={pts.map((p) => `${p.x},${p.y}`).join(" ")}
-        fill="none"
-        stroke={muted}
-        strokeWidth="1.1"
-      />
-      {/* 選んだ 3 頂点で作る三角形 */}
-      <polygon
-        points={chosen.map((k) => `${pts[k].x},${pts[k].y}`).join(" ")}
-        fill="color-mix(in oklch, var(--accent) 8%, transparent)"
-        stroke={accent}
-        strokeWidth="1.6"
-      />
-      {pts.map((p, k) => (
-        <circle
-          key={`v${k}`}
-          cx={p.x}
-          cy={p.y}
-          r={chosen.includes(k) ? 7 : 5}
-          fill={chosen.includes(k) ? dotFill : "none"}
-          stroke={chosen.includes(k) ? accent : stroke}
-          strokeWidth="1.3"
-        />
-      ))}
-      <text x="250" y="96" fontSize="12" fill={muted} textAnchor="middle">3 頂点を</text>
-      <text x="250" y="116" fontSize="12" fill={muted} textAnchor="middle">選ぶと</text>
-      <text x="250" y="136" fontSize="12" fill={accent} textAnchor="middle">三角形が1つ</text>
-      <text x="110" y="224" fontSize="11" fill={accent} textAnchor="middle">
-        「選ぶ」と「三角形を作る」は同じ？
-      </text>
-    </svg>
-  );
-}
-
 /** 系8 step1: 番号つき円卓。席が区別できるうちは、円卓もただの順列。 */
 export function CountCircleNum() {
   const stroke = "var(--foreground)";
@@ -22007,103 +18602,6 @@ export function CountCircleNum() {
       <text x="262" y="124" fontSize="12" fill={muted} textAnchor="middle">あるなら…</text>
       <text x="118" y="228" fontSize="11" fill={accent} textAnchor="middle">
         円くても、これは系5 の並べと同じ？
-      </text>
-    </svg>
-  );
-}
-
-/** 系8 step2: 1つの座り方が回転で束になる図。円順列の総数は書かない。 */
-export function CountRotateBundle() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const bundleFill = "color-mix(in oklch, var(--accent) 12%, transparent)";
-  /** 小さい円卓を並べ、席は点だけ（人数は読ませない） */
-  const mini = (mx: number, rot: number, key: string) => {
-    const r = 26;
-    const n = 4;
-    return (
-      <g key={key}>
-        <circle cx={mx} cy={92} r={r - 12} fill="none" stroke={muted} strokeWidth="1" />
-        {Array.from({ length: n }, (_, k) => {
-          const a = -Math.PI / 2 + (2 * Math.PI * ((k + rot) % n)) / n;
-          return (
-            <circle
-              key={`${key}${k}`}
-              cx={mx + r * Math.cos(a)}
-              cy={92 + r * Math.sin(a)}
-              r="3.5"
-              fill={stroke}
-            />
-          );
-        })}
-      </g>
-    );
-  };
-  return (
-    <svg
-      viewBox="0 0 340 200"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="同じ座り方がテーブルごと回転して並ぶ図。席は点だけ、人数は読ませない。総数は書かない"
-    >
-      <rect x="10" y="46" width="320" height="94" rx="12" fill={bundleFill} stroke={accent} strokeWidth="1.2" strokeDasharray="4 3" />
-      {[0, 1, 2].map((r) => mini(70 + r * 100, r, `m${r}`))}
-      <text x="170" y="30" fontSize="11" fill={muted} textAnchor="middle">
-        1 つの座り方を、テーブルごと回すと…
-      </text>
-      <text x="170" y="164" fontSize="11" fill={accent} textAnchor="middle">
-        番号を消したら、この束はぜんぶ「同じ」——束の中身は何個？
-      </text>
-    </svg>
-  );
-}
-
-/** 系8 step9: 裏返しで重なる2つの配置（ブレスレット）。総数は書かない。 */
-export function CountFlipPair() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const ring = (mx: number, mirror: boolean, key: string) => {
-    const r = 34;
-    const labels = ["あ", "い", "う", "え", "お"];
-    return (
-      <g key={key}>
-        <circle cx={mx} cy={100} r={r - 14} fill="none" stroke={muted} strokeWidth="1.1" />
-        {labels.map((l, k) => {
-          const base = -Math.PI / 2 + (2 * Math.PI * k) / 5;
-          const a = mirror ? Math.PI - base : base;
-          return (
-            <text
-              key={`${key}${k}`}
-              x={mx + r * Math.cos(a)}
-              y={100 + r * Math.sin(a) + 4}
-              fontSize="12"
-              fill={stroke}
-              textAnchor="middle"
-            >
-              {l}
-            </text>
-          );
-        })}
-      </g>
-    );
-  };
-  return (
-    <svg
-      viewBox="0 0 340 200"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="ビーズの輪と、それを裏返した鏡うつしの輪が並ぶ図。裏返して重なるものを同じとみなす。総数は書かない"
-    >
-      {ring(90, false, "a")}
-      {ring(250, true, "b")}
-      <path d="M 148 100 L 192 100" fill="none" stroke={accent} strokeWidth="1.4" strokeDasharray="5 3" />
-      <text x="170" y="88" fontSize="11" fill={accent} textAnchor="middle">裏返すと…</text>
-      <text x="170" y="180" fontSize="11" fill={accent} textAnchor="middle">
-        この 2 つを「同じ」とみなすなら、さらに何で割る？
       </text>
     </svg>
   );
@@ -22165,39 +18663,6 @@ export function CountSameBundle() {
   );
 }
 
-/** 系9 step5: 同じ文字のかたまりを1つの枠でくくる図。総数は書かない。 */
-export function CountBlock() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillColor = "color-mix(in oklch, var(--accent) 6%, transparent)";
-  const chip = (x: number, label: string, key: string) => (
-    <g key={key}>
-      <rect x={x - 15} y={78} width="30" height="28" rx="5" fill={fillColor} stroke={stroke} strokeWidth="1.1" />
-      <text x={x} y={97} fontSize="13" fill={stroke} textAnchor="middle">{label}</text>
-    </g>
-  );
-  const seq = ["り", "り", "り", "す", "と", "す", "と"];
-  return (
-    <svg
-      viewBox="0 0 340 180"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="り3枚をひとかたまりの枠でくくり、1文字あつかいで並べる図。かたまりの中は同じ文字。総数は書かない"
-    >
-      <rect x="16" y="66" width="112" height="52" rx="10" fill="none" stroke={accent} strokeWidth="1.6" strokeDasharray="5 3" />
-      {seq.map((l, j) => chip(34 + j * 38, l, `c${j}`))}
-      <text x="72" y="52" fontSize="11" fill={accent} textAnchor="middle">
-        ひとかたまり（1文字あつかい）
-      </text>
-      <text x="170" y="150" fontSize="11" fill={accent} textAnchor="middle">
-        かたまりの中は同じ「り」——中の入れかえは、数える？
-      </text>
-    </svg>
-  );
-}
-
 /** 系10 step1: 格子の最短経路と矢印の列の対応。経路数は書かない。 */
 export function CountGridArrows() {
   const stroke = "var(--foreground)";
@@ -22243,36 +18708,6 @@ export function CountGridArrows() {
       </text>
       <text x="170" y="178" fontSize="11" fill={accent} textAnchor="middle">
         道順と記号の列——数えるのは、どちらでもいい？
-      </text>
-    </svg>
-  );
-}
-
-/** 系10 step9: ○と仕切り棒の列と詰め合わせの対応（重複組合せ）。総数は書かない。 */
-export function CountStarsBars() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const slots = [0, 1, 2, 3, 4, 5, 6, 7];
-  return (
-    <svg
-      viewBox="0 0 340 170"
-      className="w-full h-auto"
-      style={{ maxWidth: 340 }}
-      role="img"
-      aria-label="○と仕切り棒の列の枠だけ。中身も個数ラベルも書かない"
-    >
-      {slots.map((j) => (
-        <g key={`s${j}`}>
-          <rect x={26 + j * 36} y={38} width="30" height="34" rx="6" fill="color-mix(in oklch, var(--accent) 4%, transparent)" stroke={stroke} strokeWidth="1.1" strokeDasharray="4 3" />
-          <text x={41 + j * 36} y={62} fontSize="15" fill={muted} textAnchor="middle">？</text>
-        </g>
-      ))}
-      <text x="170" y="112" fontSize="11" fill={muted} textAnchor="middle">
-        ○ と | を並べる列
-      </text>
-      <text x="170" y="152" fontSize="11" fill={accent} textAnchor="middle">
-        この列はどの詰め合わせか
       </text>
     </svg>
   );
@@ -22527,82 +18962,6 @@ export function SetVennThree() {
 }
 
 /**
- * 集合 系3 step5・辞書: ド・モルガンの「塗り比べ」2 枚。
- * 左＝「合わせてから外を見る」道、右＝「それぞれの外の重なり」道。
- * 「一致する」という宣言は書かず、キャプションは問いで終える
- * （2 つの道が同じ場所に着くかどうかは学習者が塗って発見する）。
- */
-export function SetDeMorgan() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const bg = "var(--background)";
-  const fillUnion = "color-mix(in oklch, var(--accent) 20%, transparent)";
-  return (
-    <svg
-      viewBox="0 0 360 220"
-      className="w-full h-auto"
-      style={{ maxWidth: 360 }}
-      role="img"
-      aria-label="2 枚の塗り比べ図。左は A と B を合わせた領域を塗り『その外を見ると？』と問い、右は輪だけ置いて重なりは問う。等式の片方は塗らない"
-    >
-      {/* 左パネル：A ∪ B を作って、その外を見る道 */}
-      <text x="90" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        合わせてから、外を見る道
-      </text>
-      <rect
-        x="14"
-        y="34"
-        width="152"
-        height="120"
-        rx="8"
-        fill={bg}
-        stroke={stroke}
-        strokeWidth="1.1"
-        strokeDasharray="4 3"
-      />
-      <circle cx="74" cy="92" r="34" fill={fillUnion} stroke={stroke} strokeWidth="1.3" />
-      <circle cx="108" cy="92" r="34" fill={fillUnion} stroke={stroke} strokeWidth="1.3" />
-      <text x="54" y="70" fontSize="12" fill={stroke} textAnchor="middle">A</text>
-      <text x="128" y="70" fontSize="12" fill={stroke} textAnchor="middle">B</text>
-      <text x="90" y="148" fontSize="10.5" fill={accent} textAnchor="middle">
-        塗ったのは「A または B」——その外は？
-      </text>
-
-      {/* 右パネル：輪だけ。外の重なりは問う（塗り分けは公式の景色側） */}
-      <text x="270" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        それぞれの外の、重なりの道
-      </text>
-      <rect
-        x="194"
-        y="34"
-        width="152"
-        height="120"
-        rx="8"
-        fill={bg}
-        stroke={stroke}
-        strokeWidth="1.1"
-        strokeDasharray="4 3"
-      />
-      <circle cx="254" cy="92" r="34" fill="none" stroke={stroke} strokeWidth="1.3" />
-      <circle cx="288" cy="92" r="34" fill="none" stroke={stroke} strokeWidth="1.3" />
-      <text x="234" y="70" fontSize="12" fill={stroke} textAnchor="middle">A</text>
-      <text x="308" y="70" fontSize="12" fill={stroke} textAnchor="middle">B</text>
-      <text x="270" y="148" fontSize="10.5" fill={accent} textAnchor="middle">
-        それぞれの外の、重なりはどこ？
-      </text>
-
-      <text x="180" y="182" fontSize="12" fill={accent} textAnchor="middle">
-        2 つの道は、同じ場所を塗っている？
-      </text>
-      <text x="180" y="202" fontSize="10.5" fill={muted} textAnchor="middle">
-        自分で塗り重ねて、確かめてみよう。
-      </text>
-    </svg>
-  );
-}
-
-/**
  * LOGIC_NUMLINE_GAP（系4 step1）：数直線上に、p を満たす範囲と q を満たす範囲を
  * ずらして重ねて描く。2 つの範囲の「ずれ」＝約束破り（反例）の住むすき間を「?」で示す。
  * 反例そのものの値は書かない（自得を裏切らない）。問いで終える。
@@ -22661,57 +19020,6 @@ export function LogicNumlineGap() {
 }
 
 /**
- * LOGIC_ARROW_ONEWAY（系4 step5）：内側の輪 p から外側の輪 q への一方通行の矢印。
- * 逆向き（q → p）には進入禁止マークを置いて、行きは歩けても帰りは歩けるとは限らない
- * ことを示す。各命題の真偽は書かない。問いで終える。
- */
-export function LogicArrowOneway() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const bg = "var(--background)";
-  const fillInner = "color-mix(in oklch, var(--accent) 20%, transparent)";
-  const fillOuter = "color-mix(in oklch, var(--accent) 8%, transparent)";
-  const noEntry = "color-mix(in oklch, var(--accent) 55%, var(--foreground))";
-  return (
-    <svg
-      viewBox="0 0 360 200"
-      className="w-full h-auto"
-      style={{ maxWidth: 360 }}
-      role="img"
-      aria-label="内側の小さな輪 p が、外側の大きな輪 q に含まれている図。p から q へは一方通行の矢印が通り、q から p へ戻る向きには進入禁止マークが置かれている。行きは歩けても帰り道も歩けるかを問う。命題の真偽は書かない"
-    >
-      {/* 外側の輪 q */}
-      <circle cx="130" cy="108" r="82" fill={fillOuter} stroke={stroke} strokeWidth="1.3" />
-      <text x="130" y="52" fontSize="13" fill={stroke} textAnchor="middle">q</text>
-      {/* 内側の輪 p */}
-      <circle cx="112" cy="120" r="40" fill={fillInner} stroke={stroke} strokeWidth="1.3" />
-      <text x="112" y="125" fontSize="13" fill={stroke} textAnchor="middle">p</text>
-
-      {/* 行き：p ならば q（一方通行の矢印） */}
-      <line x1="172" y1="96" x2="252" y2="80" stroke={accent} strokeWidth="2" />
-      <polygon points="252,80 242,78 245,88" fill={accent} />
-      <text x="214" y="66" fontSize="11" fill={accent} textAnchor="middle">
-        p ならば q
-      </text>
-
-      {/* 帰り：進入禁止（q → p は保証されない） */}
-      <line x1="252" y1="132" x2="176" y2="146" stroke={muted} strokeWidth="1.6" strokeDasharray="4 3" />
-      <text x="214" y="128" fontSize="11" fill={muted} textAnchor="middle">
-        q ならば p ？
-      </text>
-      {/* 進入禁止マーク */}
-      <circle cx="300" cy="112" r="18" fill={bg} stroke={noEntry} strokeWidth="2.4" />
-      <line x1="288" y1="112" x2="312" y2="112" stroke={noEntry} strokeWidth="2.4" />
-
-      <text x="180" y="186" fontSize="12" fill={accent} textAnchor="middle">
-        行きは歩けても、帰り道も同じように歩ける？
-      </text>
-    </svg>
-  );
-}
-
-/**
  * LOGIC_CHART（系5 step5・辞書 対偶）：もとの命題 p ⇒ q を左上に置き、
  * 逆（ひっくり返す）・裏（否定する）・対偶（否定してひっくり返す）を
  * 四つ角に配してラベル付きの矢印でつなぐチャート。
@@ -22728,17 +19036,17 @@ export function LogicChart() {
       <rect
         x={x}
         y={y}
-        width="132"
+        width="128"
         height="46"
         rx="7"
         fill={bg}
         stroke={stroke}
         strokeWidth="1.2"
       />
-      <text x={x + 66} y={y + 19} fontSize="11.5" fill={muted} textAnchor="middle">
+      <text x={x + 64} y={y + 19} fontSize="11.5" fill={muted} textAnchor="middle">
         {tag}
       </text>
-      <text x={x + 66} y={y + 37} fontSize="11" fill={stroke} textAnchor="middle">
+      <text x={x + 64} y={y + 37} fontSize="11" fill={stroke} textAnchor="middle">
         {formula}
       </text>
     </>
@@ -22749,40 +19057,40 @@ export function LogicChart() {
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
-      aria-label="四つ角のチャート。左上にもとの命題『p ならば q』、右上に逆『q ならば p』（横向きの矢印にラベル『ひっくり返す＝逆』）、左下に裏『p でないならば q でない』（縦向きの矢印にラベル『否定する＝裏』）、右下に対偶『q でないならば p でない』（ななめの矢印にラベル『否定してひっくり返す＝対偶』）。この 4 つのうちもとと真偽が必ず一致するのはどれかを問う。真偽の一致関係は書かない"
+      aria-label="四つ角のチャート。左上にもとの命題『p ならば q』、右上に逆『q ならば p』（横向きの矢印にラベル『ひっくり返す＝逆』）、左下に裏『p でないならば q でない』（縦向きの矢印にラベル『否定する＝裏』）、右下に対偶『q でないならば p でない』（ななめの矢印にラベル『否定してひっくり返す＝対偶』）。逆・裏・対偶の真偽が、もとと同じかを問う。真偽の一致関係は書かない"
     >
       {/* 4 つのボックス（見た目は同じ・答えを漏らさない） */}
-      {box(24, 30, "もと", "p ならば q")}
-      {box(204, 30, "逆", "q ならば p")}
-      {box(24, 150, "裏", "p でない → q でない")}
-      {box(204, 150, "対偶", "q でない → p でない")}
+      {box(8, 30, "もと", "p ならば q")}
+      {box(224, 30, "逆", "q ならば p")}
+      {box(8, 150, "裏", "p でない → q でない")}
+      {box(224, 150, "対偶", "q でない → p でない")}
 
       {/* 逆：もと → 右（ひっくり返す・横） */}
-      <line x1="156" y1="53" x2="204" y2="53" stroke={muted} strokeWidth="1.5" />
-      <polygon points="204,53 194,49 194,57" fill={muted} />
+      <line x1="140" y1="53" x2="216" y2="53" stroke={muted} strokeWidth="1.5" />
+      <polygon points="222,53 212,49 212,57" fill={muted} />
       <text x="180" y="45" fontSize="9.5" fill={muted} textAnchor="middle">
         ひっくり返す
       </text>
 
       {/* 裏：もと → 下（否定する・縦） */}
-      <line x1="90" y1="76" x2="90" y2="150" stroke={muted} strokeWidth="1.5" />
-      <polygon points="90,150 86,140 94,140" fill={muted} />
-      <text x="62" y="116" fontSize="9.5" fill={muted} textAnchor="middle">
+      <line x1="72" y1="78" x2="72" y2="142" stroke={muted} strokeWidth="1.5" />
+      <polygon points="72,148 68,138 76,138" fill={muted} />
+      <text x="44" y="116" fontSize="9.5" fill={muted} textAnchor="middle">
         否定する
       </text>
 
       {/* 対偶：もと → 右下（否定してひっくり返す・ななめ） */}
-      <line x1="150" y1="72" x2="214" y2="150" stroke={muted} strokeWidth="1.5" strokeDasharray="5 3" />
-      <polygon points="214,150 204,146 210,138" fill={muted} />
-      <text x="205" y="104" fontSize="9.5" fill={muted} textAnchor="middle">
+      <line x1="138" y1="78" x2="219" y2="143" stroke={muted} strokeWidth="1.5" strokeDasharray="5 3" />
+      <polygon points="225,148 214.7,144.9 219.8,138.6" fill={muted} />
+      <text x="222" y="104" fontSize="9.5" fill={muted} textAnchor="middle">
         否定して
       </text>
-      <text x="205" y="116" fontSize="9.5" fill={muted} textAnchor="middle">
+      <text x="222" y="116" fontSize="9.5" fill={muted} textAnchor="middle">
         ひっくり返す
       </text>
 
       <text x="180" y="238" fontSize="11.5" fill={accent} textAnchor="middle">
-        この 4 つのうち、もとと真偽が必ず一致するのはどれ？
+        逆・裏・対偶の真偽は、もとと同じ？
       </text>
     </svg>
   );
@@ -22801,7 +19109,7 @@ export function SetNecSuf() {
   const fillOuter = "color-mix(in oklch, var(--accent) 8%, transparent)";
   return (
     <svg
-      viewBox="0 0 360 210"
+      viewBox="0 0 360 226"
       className="w-full h-auto"
       style={{ maxWidth: 360 }}
       role="img"
@@ -22833,48 +19141,8 @@ export function SetNecSuf() {
         内側の望みは？
       </text>
 
-      <text x="180" y="200" fontSize="11.5" fill={accent} textAnchor="middle">
+      <text x="180" y="216" fontSize="11.5" fill={accent} textAnchor="middle">
         立つ側が変わると、条件の名前はどう変わる？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * SET_NECSUF_BREAK（系6 step5）：$1$ 点だけの集合と $2$ 点の集合。方程式の解集合が
- * 複数要素になり、包含が片側だけ生きる場面。どちらがどちらに含まれるか（包含の向き）は
- * 書かず、問いで終える。
- */
-export function SetNecSufBreak() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fill = "color-mix(in oklch, var(--accent) 14%, transparent)";
-  return (
-    <svg
-      viewBox="0 0 360 200"
-      className="w-full h-auto"
-      style={{ maxWidth: 360 }}
-      role="img"
-      aria-label="左に点が 1 つだけ入った集合、右に点が 2 つ入った集合を並べた図。1 点の集合は 2 点の集合にすっぽり入るか、包含はどちら向きに立つかを問う。包含の向きは書かない"
-    >
-      {/* 1 点だけの集合（左） */}
-      <text x="96" y="34" fontSize="11" fill={muted} textAnchor="middle">
-        1 点だけの集合
-      </text>
-      <ellipse cx="96" cy="108" rx="56" ry="46" fill={fill} stroke={stroke} strokeWidth="1.3" />
-      <circle cx="96" cy="108" r="5" fill={accent} />
-
-      {/* 2 点の集合（右） */}
-      <text x="264" y="34" fontSize="11" fill={muted} textAnchor="middle">
-        2 点の集合
-      </text>
-      <ellipse cx="264" cy="108" rx="62" ry="50" fill={fill} stroke={stroke} strokeWidth="1.3" />
-      <circle cx="240" cy="108" r="5" fill={accent} />
-      <circle cx="288" cy="108" r="5" fill={accent} />
-
-      <text x="180" y="188" fontSize="11.5" fill={accent} textAnchor="middle">
-        小さい方は大きい方にすっぽり入る？ 向きはどちら？
       </text>
     </svg>
   );
@@ -25105,7 +21373,7 @@ export function IntMultipleRuler() {
 
 // Math.tsx の末尾にそのまま貼れる形。マーカーは背骨 §3 の #19〜#21 に対応：
 //   <<INT_BUNDLE_BASE>>    → IntBundleBase   （10-1）
-//   <<INT_BASE_DIVSTAIRS>> → IntBaseDivstairs（10-3）
+//   <<INT_BASE_DIVSTAIRS>> → figuresHighSchool3.tsx（10-3）
 //   <<INT_BASE_REGROUP>>   → IntBaseRegroup  （10-7）
 // いずれも「答えになる並び・変換後の数字」を書いていない（figure-does-not-reveal-answer）。
 // キャプションはすべて問いで終える（Q5）。
@@ -25205,76 +21473,6 @@ export function IntBundleBase() {
 }
 
 /**
- * INT_BASE_DIVSTAIRS（整数 系10 step3・辞書 n進法）：
- * 割り算をくり返して余りを右に落としていく階段。
- * どの位から順に拾うのかを問うだけで、具体の数・余り・完成した並びは書かない。
- */
-export function IntBaseDivstairs() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillQ = "color-mix(in oklch, var(--foreground) 7%, transparent)";
-  const fillR = "color-mix(in oklch, var(--accent) 18%, transparent)";
-  const rows = [
-    { y: 46, label: "もとの数" },
-    { y: 80, label: "商" },
-    { y: 114, label: "その商" },
-  ];
-  return (
-    <svg
-      viewBox="0 0 390 208"
-      className="w-full h-auto"
-      style={{ maxWidth: 390 }}
-      role="img"
-      aria-label="もとの数を割って商とあまりに分け、商をまた割る、をくり返す階段の図。右側にあまりの箱が縦に並び、下から上へ向かう矢印が添えられている。具体の数やあまりの値、できあがる並びは書かない"
-    >
-      <text x="195" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        束にできなかった「はした」を、そのつど右に落としていく
-      </text>
-
-      {rows.map((r, i) => (
-        <g key={r.label}>
-          <rect x="34" y={r.y} width="120" height="26" rx="5" fill={fillQ} stroke={stroke} strokeWidth="1.2" />
-          <text x="94" y={r.y + 18} fontSize="11.5" fill={stroke} textAnchor="middle">
-            {r.label}
-          </text>
-          <path d={`M 154 ${r.y + 13} L 246 ${r.y + 13}`} stroke={muted} strokeWidth="1" strokeDasharray="4 3" />
-          <text x="200" y={r.y + 8} fontSize="9.5" fill={muted} textAnchor="middle">
-            割る
-          </text>
-          <rect x="248" y={r.y} width="52" height="26" rx="5" fill={fillR} stroke={stroke} strokeWidth="1.2" />
-          <text x="274" y={r.y + 18} fontSize="11.5" fill={stroke} textAnchor="middle">
-            あまり
-          </text>
-          {i < rows.length - 1 && (
-            <path
-              d={`M 94 ${r.y + 26} L 94 ${r.y + 34}`}
-              stroke={muted}
-              strokeWidth="1.1"
-            />
-          )}
-        </g>
-      ))}
-
-      <text x="94" y="158" fontSize="12" fill={muted} textAnchor="middle">
-        ⋮（商が 0 になるまで）
-      </text>
-
-      {/* 下から上へ拾う矢印 */}
-      <path d="M 322 138 L 322 52" fill="none" stroke={accent} strokeWidth="1.5" />
-      <path d="M 322 46 l -4 8 l 8 0 z" fill={accent} />
-      <text x="352" y="98" fontSize="10.5" fill={accent} textAnchor="middle">
-        拾う
-      </text>
-
-      <text x="195" y="186" fontSize="11.5" fill={accent} textAnchor="middle">
-        いちばん先に出たあまりは、どの位の数字になる？
-      </text>
-    </svg>
-  );
-}
-
-/**
  * INT_BASE_REGROUP（整数 系10 step7・辞書 n進法）：
  * 2 進法の桁を、まとめて区切ると別の底の 1 桁に対応することを示す図。
  * 中身の 0・1 は問題の値と無関係な見本にし、対応先の数字は「？」のまま伏せる。
@@ -25366,425 +21564,14 @@ export function IntBaseRegroup() {
 // Math.tsx の末尾にそのまま貼れる形。マーカー名は背骨 §3 の #3・#4 に対応。
 // （マーカー分岐 <<INT_FACTOR_TREE_STOP>> / <<INT_SQRT_FOLD>> の追加は統合担当が行う）
 
-/**
- * INT_FACTOR_TREE_STOP（整数 系2 step1・辞書 合成数）：
- * 数を 2 つのかけ算に分け、分けられる部品はもう一度分ける——という木が、
- * 下へ行くほど数が小さくなるので必ず止まる、という関係だけを示す図。
- * 具体の数・最小の素因数・素数か合成数かの結論は書かない
- * （figure-does-not-reveal-answer）。
- */
-export function IntFactorTreeStop() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillNode = "color-mix(in oklch, var(--foreground) 8%, transparent)";
-  const fillLeaf = "color-mix(in oklch, var(--accent) 18%, transparent)";
-  return (
-    <svg
-      viewBox="0 0 380 236"
-      className="w-full h-auto"
-      style={{ maxWidth: 380 }}
-      role="img"
-      aria-label="ある数が 2 つの部品のかけ算に分かれ、分けられる部品はさらに 2 つに分かれる木の図。下へ行くほど部品は小さくなり、分けられなくなった部品で枝が止まる。具体の数や答えは書かない"
-    >
-      <text x="190" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        分けられたら、その部品をもう一度分ける
-      </text>
-
-      {/* 枝 */}
-      <path d="M 190 56 L 118 96 M 190 56 L 262 96" fill="none" stroke={muted} strokeWidth="1.2" />
-      <path d="M 262 108 L 214 150 M 262 108 L 310 150" fill="none" stroke={muted} strokeWidth="1.2" />
-
-      {/* 根 */}
-      <rect x="150" y="34" width="80" height="26" rx="6" fill={fillNode} stroke={stroke} strokeWidth="1.3" />
-      <text x="190" y="52" fontSize="12" fill={stroke} textAnchor="middle">
-        もとの数
-      </text>
-
-      {/* 第 2 層 */}
-      <rect x="78" y="92" width="80" height="26" rx="6" fill={fillLeaf} stroke={stroke} strokeWidth="1.3" />
-      <text x="118" y="110" fontSize="12" fill={stroke} textAnchor="middle">
-        部品
-      </text>
-      <rect x="222" y="92" width="80" height="26" rx="6" fill={fillNode} stroke={stroke} strokeWidth="1.3" />
-      <text x="262" y="110" fontSize="12" fill={stroke} textAnchor="middle">
-        部品
-      </text>
-
-      {/* 第 3 層（葉） */}
-      <rect x="174" y="146" width="80" height="26" rx="6" fill={fillLeaf} stroke={stroke} strokeWidth="1.3" />
-      <text x="214" y="164" fontSize="12" fill={stroke} textAnchor="middle">
-        部品
-      </text>
-      <rect x="270" y="146" width="80" height="26" rx="6" fill={fillLeaf} stroke={stroke} strokeWidth="1.3" />
-      <text x="310" y="164" fontSize="12" fill={stroke} textAnchor="middle">
-        部品
-      </text>
-
-      {/* 葉の注記 */}
-      <text x="118" y="134" fontSize="10" fill={accent} textAnchor="middle">
-        もう分けられない
-      </text>
-      <text x="214" y="188" fontSize="10" fill={accent} textAnchor="middle">
-        もう分けられない
-      </text>
-      <text x="310" y="188" fontSize="10" fill={accent} textAnchor="middle">
-        もう分けられない
-      </text>
-
-      {/* 左の「小さくなる」矢印 */}
-      <path d="M 34 40 L 34 172" fill="none" stroke={muted} strokeWidth="1" />
-      <path d="M 34 172 l -4 -8 l 8 0 z" fill={muted} />
-      <text x="46" y="86" fontSize="10.5" fill={muted}>
-        下へ行くほど
-      </text>
-      <text x="46" y="100" fontSize="10.5" fill={muted}>
-        部品は小さくなる
-      </text>
-
-      <text x="190" y="218" fontSize="11.5" fill={accent} textAnchor="middle">
-        この枝分かれは、いつまでも続けられる？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * INT_SQRT_FOLD（整数 系2 step4・辞書 素数）：
- * N = a × b の部品が、大小の対になって折り返し点の両側に並ぶ数直線。
- * 小さい方の部品が折り返し点より右へは行けないことだけを示し、
- * 試すべき素数の個数・答えは書かない。
- */
-export function IntSqrtFold() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const y = 132;
-  const fold = 176;
-  return (
-    <svg
-      viewBox="0 0 380 208"
-      className="w-full h-auto"
-      style={{ maxWidth: 380 }}
-      role="img"
-      aria-label="1 から N までの数直線の上で、積が N になる 2 つの部品 a と b が、折り返し点をはさんで対になって並ぶ図。折り返し点は同じ数どうしのかけ算がちょうど N になる場所。試すべき素数の個数は書かない"
-    >
-      <text x="190" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        N = a × b のとき、a と b は必ず対で現れる
-      </text>
-
-      {/* 対をつなぐ弧 */}
-      <path d="M 62 122 Q 150 56 312 122" fill="none" stroke={muted} strokeWidth="1.1" strokeDasharray="4 3" />
-      <path d="M 122 124 Q 168 84 246 124" fill="none" stroke={muted} strokeWidth="1.1" strokeDasharray="4 3" />
-
-      {/* 数直線 */}
-      <path d={`M 40 ${y} L 350 ${y}`} fill="none" stroke={stroke} strokeWidth="1.3" />
-      <path d={`M 350 ${y} l -8 -4 l 0 8 z`} fill={stroke} />
-
-      {/* 折り返し点 */}
-      <path d={`M ${fold} ${y - 34} L ${fold} ${y + 14}`} stroke={accent} strokeWidth="1.6" strokeDasharray="4 3" />
-      <circle cx={fold} cy={y} r="4.5" fill={accent} />
-
-      {/* 対の点 */}
-      <circle cx="62" cy={y} r="4.5" fill={stroke} />
-      <text x="62" y={y + 20} fontSize="11.5" fill={stroke} textAnchor="middle">
-        a
-      </text>
-      <circle cx="312" cy={y} r="4.5" fill={stroke} />
-      <text x="312" y={y + 20} fontSize="11.5" fill={stroke} textAnchor="middle">
-        b
-      </text>
-      <circle cx="122" cy={y} r="3.5" fill={muted} />
-      <circle cx="246" cy={y} r="3.5" fill={muted} />
-
-      <text x="40" y={y + 20} fontSize="10.5" fill={muted} textAnchor="middle">
-        1
-      </text>
-      <text x="350" y={y + 20} fontSize="10.5" fill={muted} textAnchor="middle">
-        N
-      </text>
-
-      {/* 折り返し点の説明 */}
-      <text x={fold} y={y - 42} fontSize="10.5" fill={accent} textAnchor="middle">
-        同じ数どうしのかけ算が
-      </text>
-      <text x={fold} y={y - 30} fontSize="10.5" fill={accent} textAnchor="middle">
-        ちょうど N になる場所
-      </text>
-
-      {/* 左右の帯 */}
-      <path d={`M 40 ${y + 32} L ${fold} ${y + 32}`} fill="none" stroke={muted} strokeWidth="1" />
-      <path d={`M 40 ${y + 28} L 40 ${y + 36} M ${fold} ${y + 28} L ${fold} ${y + 36}`} stroke={muted} strokeWidth="1" />
-      <text x={(40 + fold) / 2} y={y + 48} fontSize="10.5" fill={muted} textAnchor="middle">
-        小さい方の部品はこちら側
-      </text>
-
-      <text x="190" y="198" fontSize="11.5" fill={accent} textAnchor="middle">
-        小さい方の部品は、この折り返しより右へ行ける？
-      </text>
-    </svg>
-  );
-}
-
 // Math.tsx の末尾にそのまま貼れる形。マーカー分岐（<<INT_PRIME_SHELF>> /
 // <<INT_DIVISOR_GRID>>）の追加はメインが行う。
 
-/**
- * INT_PRIME_SHELF（整数 系3 step1・辞書 素因数分解／約数の個数／平方数）：
- * 素因数の「在庫棚」。段ごとに同じ素数が積まれている様子だけを示す。
- * 具体の数・指数の値・約数の個数は書かない（figure-does-not-reveal-answer）。
- */
-export function IntPrimeShelf() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillToken = "color-mix(in oklch, var(--accent) 22%, transparent)";
-  const shelves = [
-    { y: 56, label: "素数 p の段", n: 4 },
-    { y: 96, label: "素数 q の段", n: 3 },
-    { y: 136, label: "素数 r の段", n: 1 },
-  ];
-  return (
-    <svg
-      viewBox="0 0 380 196"
-      className="w-full h-auto"
-      style={{ maxWidth: 380 }}
-      role="img"
-      aria-label="素因数の在庫棚の図。段ごとに 1 つの素数が積まれ、段によって積まれている個数が違う。具体の数や指数の値、約数の個数は書かない"
-    >
-      <text x="190" y="30" fontSize="11" fill={muted} textAnchor="middle">
-        1 つの数を分け切ると、素数が段ごとに積み上がる
-      </text>
-
-      {shelves.map((s) => (
-        <g key={s.label}>
-          {/* 棚板 */}
-          <path
-            d={`M 96 ${s.y + 16} L 340 ${s.y + 16}`}
-            stroke={stroke}
-            strokeWidth="1.3"
-          />
-          <text x="88" y={s.y + 12} fontSize="11.5" fill={stroke} textAnchor="end">
-            {s.label}
-          </text>
-          {/* 積まれた素数のこま */}
-          {Array.from({ length: s.n }).map((_, k) => (
-            <rect
-              key={k}
-              x={106 + k * 30}
-              y={s.y - 6}
-              width="22"
-              height="22"
-              rx="4"
-              fill={fillToken}
-              stroke={stroke}
-              strokeWidth="1.1"
-            />
-          ))}
-        </g>
-      ))}
-
-      {/* 右端の注記 */}
-      <path d="M 348 42 L 356 42 L 356 156 L 348 156" fill="none" stroke={muted} strokeWidth="1.1" />
-      <text x="360" y="94" fontSize="10.5" fill={muted}>
-        在
-      </text>
-      <text x="360" y="108" fontSize="10.5" fill={muted}>
-        庫
-      </text>
-
-      <text x="190" y="178" fontSize="11.5" fill={accent} textAnchor="middle">
-        分ける順番を変えたら、段の「何個ずつ」は変わる？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * INT_DIVISOR_GRID（整数 系3 step5・辞書 約数の個数）：
- * 「p を何個・q を何個」の格子表。かっこの積を開くと、ますの中に約数が
- * ちょうど 1 回ずつ現れる関係だけを示す。総和の値・個数の値は書かない。
- */
-export function IntDivisorGrid() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const grid = "color-mix(in oklch, var(--foreground) 12%, transparent)";
-  const cellFill = "color-mix(in oklch, var(--accent) 10%, transparent)";
-  const cols = ["1", "q", "q²"];
-  const rows = ["1", "p", "p²"];
-  const x0 = 118;
-  const y0 = 66;
-  const w = 62;
-  const h = 34;
-  return (
-    <svg
-      viewBox="0 0 380 216"
-      className="w-full h-auto"
-      style={{ maxWidth: 380 }}
-      role="img"
-      aria-label="よこに 1・q・q の 2 乗、たてに 1・p・p の 2 乗を並べた格子表。ますの中には、たてとよこをかけ合わせた約数が入る。総和の値や約数の個数は書かない"
-    >
-      <text x="190" y="26" fontSize="11" fill={muted} textAnchor="middle">
-        段ごとに「取り出せる分」を並べて、かけ合わせてみると
-      </text>
-
-      {/* 列見出し */}
-      {cols.map((c, j) => (
-        <text
-          key={`c${c}`}
-          x={x0 + j * w + w / 2}
-          y={y0 - 10}
-          fontSize="12.5"
-          fill={stroke}
-          textAnchor="middle"
-        >
-          {c}
-        </text>
-      ))}
-      {/* 行見出し */}
-      {rows.map((r, i) => (
-        <text
-          key={`r${r}`}
-          x={x0 - 14}
-          y={y0 + i * h + h / 2 + 4}
-          fontSize="12.5"
-          fill={stroke}
-          textAnchor="end"
-        >
-          {r}
-        </text>
-      ))}
-
-      {/* ます */}
-      {rows.map((r, i) =>
-        cols.map((c, j) => {
-          const label =
-            r === "1" && c === "1" ? "1" : r === "1" ? c : c === "1" ? r : `${r}${c}`;
-          return (
-            <g key={`${i}-${j}`}>
-              <rect
-                x={x0 + j * w}
-                y={y0 + i * h}
-                width={w}
-                height={h}
-                fill={cellFill}
-                stroke={grid}
-                strokeWidth="1"
-              />
-              <text
-                x={x0 + j * w + w / 2}
-                y={y0 + i * h + h / 2 + 4}
-                fontSize="12"
-                fill={stroke}
-                textAnchor="middle"
-              >
-                {label}
-              </text>
-            </g>
-          );
-        }),
-      )}
-
-      {/* 左と上のかっこ的な帯 */}
-      <text x="60" y={y0 + 1.5 * h + 4} fontSize="10.5" fill={muted} textAnchor="middle">
-        p の段
-      </text>
-      <text x={x0 + 1.5 * w} y={y0 - 30} fontSize="10.5" fill={muted} textAnchor="middle">
-        q の段
-      </text>
-
-      <text x="190" y="196" fontSize="11.5" fill={accent} textAnchor="middle">
-        ますに入る数は、この数の約数をちょうど 1 回ずつ並べている？
-      </text>
-    </svg>
-  );
-}
-
 // Math.tsx の末尾にそのまま貼れる形。
 // 併せて MathBody のマーカー分岐に
-//   <<INT_GCD_SHELF>>  → <IntGcdShelf />
+//   <<INT_GCD_SHELF>>  → figuresHighSchool3.tsx
 //   <<INT_MINMAX_SUM>> → <IntMinmaxSum />
 // を追加する（既存 INT_PLACE_SPLIT の分岐の隣）。
-
-/**
- * INT_GCD_SHELF（整数 系4 step1・辞書 最大公約数／最小公倍数／公約数）：
- * 2 つの数の素因数の在庫棚を上下に並べ、同じ素数の在庫がどれだけ重なっているかを見る図。
- * 具体の数・最大公約数・最小公倍数の値は一切書かず、素数は記号（●・▲）で表す。
- */
-export function IntGcdShelf() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const band = "color-mix(in oklch, var(--foreground) 5%, transparent)";
-  const tokenA = "color-mix(in oklch, var(--foreground) 22%, transparent)";
-  const tokenB = "color-mix(in oklch, var(--accent) 30%, transparent)";
-  const tri = (cx: number, cy: number) =>
-    `M ${cx} ${cy - 9} L ${cx + 8.5} ${cy + 6} L ${cx - 8.5} ${cy + 6} z`;
-  return (
-    <svg
-      viewBox="0 0 400 226"
-      className="w-full h-auto"
-      style={{ maxWidth: 400 }}
-      role="img"
-      aria-label="2 つの数の素因数の在庫棚を上下に並べた図。左の帯には同じ素数（丸印）、右の帯には別の素数（三角印）が、棚ごとに違う個数だけ置かれている。両方の棚から同時に取り出せる個数と、どちらの棚もまかなえる個数を問う。具体の数や最大公約数・最小公倍数の値は書かない"
-    >
-      <text x="200" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        2 つの数の在庫棚を、上下に並べてみる
-      </text>
-
-      {/* 素数ごとの帯 */}
-      <rect x="70" y="34" width="106" height="124" rx="8" fill={band} />
-      <rect x="192" y="34" width="106" height="124" rx="8" fill={band} />
-      <text x="123" y="50" fontSize="10.5" fill={muted} textAnchor="middle">
-        素数 ●
-      </text>
-      <text x="245" y="50" fontSize="10.5" fill={muted} textAnchor="middle">
-        素数 ▲
-      </text>
-
-      {/* 上の棚（a） */}
-      <text x="62" y="80" fontSize="11.5" fill={stroke} textAnchor="end">
-        a の棚
-      </text>
-      <circle cx="90" cy="76" r="9" fill={tokenA} stroke={stroke} strokeWidth="1.1" />
-      <circle cx="116" cy="76" r="9" fill={tokenA} stroke={stroke} strokeWidth="1.1" />
-      <circle cx="142" cy="76" r="9" fill={tokenA} stroke={stroke} strokeWidth="1.1" />
-      <path d={tri(212, 76)} fill={tokenA} stroke={stroke} strokeWidth="1.1" />
-      <path d={tri(238, 76)} fill={tokenA} stroke={stroke} strokeWidth="1.1" />
-      <path d="M 64 90 L 306 90" fill="none" stroke={stroke} strokeWidth="1.2" />
-
-      {/* 下の棚（b） */}
-      <text x="62" y="132" fontSize="11.5" fill={stroke} textAnchor="end">
-        b の棚
-      </text>
-      <circle cx="90" cy="128" r="9" fill={tokenB} stroke={stroke} strokeWidth="1.1" />
-      <circle cx="116" cy="128" r="9" fill={tokenB} stroke={stroke} strokeWidth="1.1" />
-      <path d={tri(212, 128)} fill={tokenB} stroke={stroke} strokeWidth="1.1" />
-      <path d={tri(238, 128)} fill={tokenB} stroke={stroke} strokeWidth="1.1" />
-      <path d={tri(264, 128)} fill={tokenB} stroke={stroke} strokeWidth="1.1" />
-      <path d="M 64 142 L 306 142" fill="none" stroke={stroke} strokeWidth="1.2" />
-
-      {/* 重なりを目で追う縦の点線 */}
-      <path d="M 90 60 L 90 150 M 116 60 L 116 150" fill="none" stroke={accent} strokeWidth="1" strokeDasharray="3 3" />
-      <path d="M 212 60 L 212 150 M 238 60 L 238 150" fill="none" stroke={accent} strokeWidth="1" strokeDasharray="3 3" />
-
-      <text x="318" y="80" fontSize="10.5" fill={muted}>
-        3 個
-      </text>
-      <text x="318" y="132" fontSize="10.5" fill={muted}>
-        2 個
-      </text>
-
-      <text x="200" y="182" fontSize="11.5" fill={accent} textAnchor="middle">
-        両方の棚から同時に取り出せるのは、素数ごとに何個まで？
-      </text>
-      <text x="200" y="202" fontSize="11.5" fill={accent} textAnchor="middle">
-        どちらの棚もまかなうには、素数ごとに何個要る？
-      </text>
-    </svg>
-  );
-}
 
 /**
  * INT_MINMAX_SUM（整数 系4 step4・辞書 最小公倍数）：
@@ -25856,139 +21643,10 @@ export function IntMinmaxSum() {
 }
 
 // Math.tsx の末尾にそのまま貼れる形。ディスパッチは
-//   <<INT_REMAINDER_RULER>> → <IntRemainderRuler />
-//   <<INT_REMAINDER_NEG>>   → <IntRemainderNeg />
+//   <<INT_REMAINDER_RULER>> → figuresHighSchool3.tsx
+//   <<INT_REMAINDER_NEG>>   → figuresHighSchool3.tsx
 //   <<INT_REMAINDER_BOXES>> → <IntRemainderBoxes />
 // を既存の分岐と同じ形で追加（統合担当が行う）。
-
-/**
- * INT_REMAINDER_RULER（整数 系5 step1・辞書 商と余り）：
- * 数直線を割る数 b ごとに区切り、a が目もりとどの目もりの間にいるかを示す。
- * 目もりは b, 2b, 3b と文字のまま置き、はしたの矢印には r とだけラベルする。
- * 具体の数・商・余りの値は書かない（figure-does-not-reveal-answer）。
- */
-export function IntRemainderRuler() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const y = 92;
-  const x0 = 36;
-  const gap = 72;
-  const marks = ["0", "b", "2b", "3b", "4b"];
-  const ax = x0 + 3 * gap + 40; // 3b と 4b の間に a
-  return (
-    <svg
-      viewBox="0 0 380 176"
-      className="w-full h-auto"
-      style={{ maxWidth: 380 }}
-      role="img"
-      aria-label="数直線に 0・b・2b・3b・4b の目もりを等間隔で打ち、3b と 4b の間に点 a を置いた図。3b から a までのへだたりに r とだけラベルを付け、はしたがどこまで大きくなれるかを問う。商や余りの具体の値は書かない"
-    >
-      <text x="190" y="30" fontSize="11" fill={muted} textAnchor="middle">
-        数直線を、割る数 b ごとに区切ってみると
-      </text>
-
-      {/* 数直線 */}
-      <path d={`M 20 ${y} L 360 ${y}`} fill="none" stroke={stroke} strokeWidth="1.3" />
-      <path d={`M 360 ${y} l -8 -4 l 0 8 z`} fill={stroke} />
-
-      {/* 目もり */}
-      {marks.map((m, k) => (
-        <g key={m}>
-          <path
-            d={`M ${x0 + k * gap} ${y - 8} L ${x0 + k * gap} ${y + 8}`}
-            stroke={stroke}
-            strokeWidth="1.2"
-          />
-          <text x={x0 + k * gap} y={y + 26} fontSize="11.5" fill={muted} textAnchor="middle">
-            {m}
-          </text>
-        </g>
-      ))}
-
-      {/* a の位置 */}
-      <circle cx={ax} cy={y} r="5.5" fill={accent} />
-      <text x={ax} y={y - 18} fontSize="13" fill={accent} textAnchor="middle">
-        a
-      </text>
-
-      {/* はしたの矢印 */}
-      <path d={`M ${x0 + 3 * gap} ${y + 44} L ${ax} ${y + 44}`} fill="none" stroke={accent} strokeWidth="1.2" />
-      <path d={`M ${x0 + 3 * gap} ${y + 40} L ${x0 + 3 * gap} ${y + 48}`} stroke={accent} strokeWidth="1.2" />
-      <path d={`M ${ax} ${y + 40} L ${ax} ${y + 48}`} stroke={accent} strokeWidth="1.2" />
-      <text x={(x0 + 3 * gap + ax) / 2} y={y + 62} fontSize="11.5" fill={accent} textAnchor="middle">
-        r
-      </text>
-
-      <text x="190" y="166" fontSize="11.5" fill={accent} textAnchor="middle">
-        このはした r は、どこまで大きくなれる？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * INT_REMAINDER_NEG（整数 系5 step3・辞書 商と余り）：
- * 0 より左でも目もりが同じはばで続き、はしたは「左の目もりから右向き」に
- * 測ることを示す。商・余りの値は書かない。
- */
-export function IntRemainderNeg() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const y = 92;
-  const x0 = 40;
-  const gap = 62;
-  const marks = ["−3b", "−2b", "−b", "0", "b"];
-  const ax = x0 + 1 * gap + 34; // −2b と −b の間に a
-  return (
-    <svg
-      viewBox="0 0 380 176"
-      className="w-full h-auto"
-      style={{ maxWidth: 380 }}
-      role="img"
-      aria-label="0 をはさんで左右に同じはばの目もり（マイナス 3b、マイナス 2b、マイナス b、0、b）を打った数直線の図。0 より左にある点 a と、その左どなりの目もりから a までのへだたりを示し、はしたをどちら向きに測るかを問う。商や余りの値は書かない"
-    >
-      <text x="190" y="30" fontSize="11" fill={muted} textAnchor="middle">
-        目もりは、0 より左にも同じはばで続いている
-      </text>
-
-      <path d="M 20 92 L 360 92" fill="none" stroke={stroke} strokeWidth="1.3" />
-      <path d="M 360 92 l -8 -4 l 0 8 z" fill={stroke} />
-
-      {marks.map((m, k) => (
-        <g key={m}>
-          <path
-            d={`M ${x0 + k * gap} ${y - 8} L ${x0 + k * gap} ${y + 8}`}
-            stroke={stroke}
-            strokeWidth="1.2"
-          />
-          <text x={x0 + k * gap} y={y + 26} fontSize="11.5" fill={muted} textAnchor="middle">
-            {m}
-          </text>
-        </g>
-      ))}
-
-      {/* a（0 より左） */}
-      <circle cx={ax} cy={y} r="5.5" fill={accent} />
-      <text x={ax} y={y - 18} fontSize="13" fill={accent} textAnchor="middle">
-        a
-      </text>
-
-      {/* 左どなりの目もりから a へ、右向きの矢印 */}
-      <path d={`M ${x0 + gap} ${y + 46} L ${ax - 6} ${y + 46}`} fill="none" stroke={accent} strokeWidth="1.2" />
-      <path d={`M ${ax} ${y + 46} l -7 -4 l 0 8 z`} fill={accent} />
-      <path d={`M ${x0 + gap} ${y + 42} L ${x0 + gap} ${y + 50}`} stroke={accent} strokeWidth="1.2" />
-      <text x={(x0 + gap + ax) / 2} y={y + 64} fontSize="11.5" fill={accent} textAnchor="middle">
-        ？
-      </text>
-
-      <text x="190" y="166" fontSize="11.5" fill={accent} textAnchor="middle">
-        0 より左でも、はしたはどちらの目もりから、どちら向きに測る？
-      </text>
-    </svg>
-  );
-}
 
 /**
  * INT_REMAINDER_BOXES（整数 系5 step6・辞書 剰余）：
@@ -26188,238 +21846,9 @@ export function IntEuclidStairs() {
 
 // Math.tsx の末尾にそのまま貼れる形。マーカーは背骨 §3 の #14・#15 に対応。
 
-/**
- * INT_LATTICE_LINE（整数 系7 step1・辞書 格子点／不定方程式）：
- * 格子（たて・よこの目もりがそろう点の並び）の上に、同じ傾きの直線を 2 本引いた図。
- * 一方は格子の点を通り、もう一方は点と点のすき間をぬける。
- * どちらがどちらか・なぜ分かれるかは書かず、問いのまま残す
- * （figure-does-not-reveal-answer）。
- */
-export function IntLatticeLine() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const cols = [0, 1, 2, 3, 4, 5, 6, 7];
-  const rows = [0, 1, 2, 3, 4];
-  const X0 = 40;
-  const Y0 = 36;
-  const DX = 40;
-  const DY = 32;
-  // 直線ア：y = 196 − 0.8x（格子の点をちょうど通る）
-  // 直線イ：y = 212 − 0.8x（点と点のまん中を通る）
-  return (
-    <svg
-      viewBox="0 0 380 232"
-      className="w-full h-auto"
-      style={{ maxWidth: 380 }}
-      role="img"
-      aria-label="たて・よこに等間隔で並んだ点の格子の上に、傾きの等しい直線が 2 本引かれている図。一方は格子の点の上を通り、もう一方は点と点のすき間をぬけていく。座標の数値や解の値は書かない"
-    >
-      <text x="190" y="20" fontSize="11" fill={muted} textAnchor="middle">
-        たてもよこも整数になる点（格子の点）の上に、同じ傾きの直線を 2 本
-      </text>
-
-      {/* 格子の点 */}
-      {rows.map((i) =>
-        cols.map((j) => (
-          <circle
-            key={`${i}-${j}`}
-            cx={X0 + j * DX}
-            cy={Y0 + i * DY}
-            r="3"
-            fill={muted}
-          />
-        )),
-      )}
-
-      {/* 直線ア（格子の点を通る） */}
-      <path d="M 28 173.6 L 212 26.4" fill="none" stroke={accent} strokeWidth="1.8" />
-      <text x="218" y="26" fontSize="11.5" fill={accent}>
-        ア
-      </text>
-
-      {/* 直線イ（点と点のあいだをぬける） */}
-      <path
-        d="M 40 180 L 244 16.8"
-        fill="none"
-        stroke={stroke}
-        strokeWidth="1.6"
-        strokeDasharray="5 4"
-      />
-      <text x="250" y="18" fontSize="11.5" fill={stroke}>
-        イ
-      </text>
-
-      <text x="190" y="212" fontSize="11.5" fill={accent} textAnchor="middle">
-        格子の点をつかまえているのはどちら？ その違いを決めているのは何？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * INT_EUCLID_BACK（整数 系7 step4・辞書 特殊解と一般解）：
- * 互除法のわり算の行を上から下へ並べ、そこを下から上へ読み返す矢印を添えた図。
- * 具体の数・商・余り・特殊解の値はいっさい書かず、
- * 「降りるときに書いたものを、昇りながら書きかえていく」という向きだけを見せる。
- */
-export function IntEuclidBack() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillRow = "color-mix(in oklch, var(--foreground) 6%, transparent)";
-  const rows = [
-    { y: 44, left: "大きい数", right: "□ × 小さい数 ＋ あまり ①" },
-    { y: 84, left: "小さい数", right: "□ × あまり ① ＋ あまり ②" },
-    { y: 124, left: "あまり ①", right: "□ × あまり ② ＋ 1" },
-  ];
-  return (
-    <svg
-      viewBox="0 0 400 208"
-      className="w-full h-auto"
-      style={{ maxWidth: 400 }}
-      role="img"
-      aria-label="互除法のわり算の行が上から下へ 3 段並び、左に下向きの矢印（わって、あまりを取る）、右に上向きの矢印（下でできた 1 を、上の数の組み合わせに書きかえていく）が添えられた図。具体の数や商・あまりの値、できあがる組の値は書かない"
-    >
-      <text x="200" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        降りるときに書いた行を、こんどは昇りながら読み返す
-      </text>
-
-      {rows.map((r) => (
-        <g key={r.left}>
-          <rect
-            x="52"
-            y={r.y}
-            width="278"
-            height="28"
-            rx="5"
-            fill={fillRow}
-            stroke={stroke}
-            strokeWidth="1.1"
-          />
-          <text x="62" y={r.y + 19} fontSize="11.5" fill={stroke}>
-            {r.left}
-          </text>
-          <text x="122" y={r.y + 19} fontSize="11.5" fill={muted}>
-            =
-          </text>
-          <text x="136" y={r.y + 19} fontSize="11.5" fill={stroke}>
-            {r.right}
-          </text>
-        </g>
-      ))}
-
-      {/* 左：降りる矢印 */}
-      <path d="M 38 44 L 38 148" fill="none" stroke={muted} strokeWidth="1.2" />
-      <path d="M 38 152 l -4 -8 l 8 0 z" fill={muted} />
-      <text x="18" y="96" fontSize="10" fill={muted} textAnchor="middle" transform="rotate(-90 18 96)">
-        わって、あまりを取る
-      </text>
-
-      {/* 右：昇る矢印 */}
-      <path d="M 348 148 L 348 44" fill="none" stroke={accent} strokeWidth="1.4" />
-      <path d="M 348 40 l -4 8 l 8 0 z" fill={accent} />
-      <text
-        x="370"
-        y="96"
-        fontSize="10"
-        fill={accent}
-        textAnchor="middle"
-        transform="rotate(90 370 96)"
-      >
-        1 を書きかえながら戻る
-      </text>
-
-      <text x="200" y="186" fontSize="11.5" fill={accent} textAnchor="middle">
-        いちばん下でできた 1 を上へ戻していくと、最後は何の何倍どうしの和になる？
-      </text>
-    </svg>
-  );
-}
-
-// マーカー対応：<<INT_PERIOD_OVERLAP>> → IntPeriodOverlap（step1）
+// マーカー対応：<<INT_PERIOD_OVERLAP>> → figuresHighSchool3.tsx（step1）
 //               <<INT_PERIOD_TRANSLATE>> → IntPeriodTranslate（step3・質的変化）
 // どちらも新規。系列7 の <<INT_LATTICE_LINE>> は流用しない（並列委譲の衝突回避）。
-
-/**
- * INT_PERIOD_OVERLAP（整数 系8 step1・辞書 周期）：
- * 「◯で割ると△余る数」の並びを 2 本の数直線に印し、はばの違う 2 つの並びが
- * どこかで出会うことだけを示す。最小の解・周期の値は書かない
- * （figure-does-not-reveal-answer）。
- */
-export function IntPeriodOverlap() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const yA = 66;
-  const yB = 124;
-  const x0 = 34;
-  const gapA = 40;
-  const gapB = 58;
-  const marksA = [0, 1, 2, 3, 4, 5, 6, 7];
-  const marksB = [0, 1, 2, 3, 4];
-  return (
-    <svg
-      viewBox="0 0 400 196"
-      className="w-full h-auto"
-      style={{ maxWidth: 400 }}
-      role="img"
-      aria-label="2 本の数直線。上の線には一定のはばで印が並び、下の線には別のはばで印が並ぶ。右方向に伸びる矢印の先にはてなマークがあり、2 つの印が初めて重なる場所と、その後の重なりの間かくを問う。具体の数値は書かない"
-    >
-      <text x="200" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        それぞれの条件を満たす数を、数直線に印してみると
-      </text>
-
-      {/* 上の並び */}
-      <text x="12" y={yA - 18} fontSize="10.5" fill={muted}>
-        一方の条件を満たす数（同じはばで並ぶ）
-      </text>
-      <path d={`M ${x0 - 14} ${yA} L 372 ${yA}`} fill="none" stroke={stroke} strokeWidth="1.2" />
-      <path d={`M 372 ${yA} l -8 -4 l 0 8 z`} fill={stroke} />
-      {marksA.map((k) => (
-        <circle key={`a${k}`} cx={x0 + k * gapA} cy={yA} r="5" fill={accent} />
-      ))}
-      <path
-        d={`M ${x0} ${yA - 16} L ${x0 + gapA} ${yA - 16}`}
-        fill="none"
-        stroke={muted}
-        strokeWidth="1"
-      />
-      <text x={x0 + gapA / 2} y={yA - 21} fontSize="10" fill={muted} textAnchor="middle">
-        はば
-      </text>
-
-      {/* 下の並び */}
-      <text x="12" y={yB - 18} fontSize="10.5" fill={muted}>
-        もう一方の条件を満たす数（別のはばで並ぶ）
-      </text>
-      <path d={`M ${x0 - 14} ${yB} L 372 ${yB}`} fill="none" stroke={stroke} strokeWidth="1.2" />
-      <path d={`M 372 ${yB} l -8 -4 l 0 8 z`} fill={stroke} />
-      {marksB.map((k) => (
-        <circle key={`b${k}`} cx={x0 + 12 + k * gapB} cy={yB} r="5" fill={stroke} />
-      ))}
-      <path
-        d={`M ${x0 + 12} ${yB + 16} L ${x0 + 12 + gapB} ${yB + 16}`}
-        fill="none"
-        stroke={muted}
-        strokeWidth="1"
-      />
-      <text x={x0 + 12 + gapB / 2} y={yB + 27} fontSize="10" fill={muted} textAnchor="middle">
-        別のはば
-      </text>
-
-      {/* 重なりを問う縦の帯 */}
-      <path d="M 352 48 L 352 142" fill="none" stroke={accent} strokeWidth="1.4" strokeDasharray="4 3" />
-      <text x="352" y="42" fontSize="12" fill={accent} textAnchor="middle">
-        ？
-      </text>
-
-      <text x="200" y="178" fontSize="11.5" fill={accent} textAnchor="middle">
-        2 つの印が初めて重なるのはどこ？ そのあとの重なりはどんな間かく？
-      </text>
-    </svg>
-  );
-}
 
 /**
  * INT_PERIOD_TRANSLATE（整数 系8 step3・質的変化）：
@@ -26490,187 +21919,9 @@ export function IntPeriodTranslate() {
 }
 
 // Math.tsx の末尾にそのまま貼れる形。あわせて renderer の分岐に
-//   <<INT_DIVISOR_PAIRS>> → <IntDivisorPairs />
-//   <<INT_NARROW_CANDIDATES>> → <IntNarrowCandidates />
+//   <<INT_DIVISOR_PAIRS>> → figuresHighSchool3.tsx
+//   <<INT_NARROW_CANDIDATES>> → figuresHighSchool3.tsx
 // を追加する（統合担当が既存の <<INT_PLACE_SPLIT>> の分岐の隣に置く）。
-
-/**
- * INT_DIVISOR_PAIRS（整数 系9 step1）：
- * 「かっこ × かっこ ＝ 決まった数」のとき、かっこの中身として来られる整数の組を
- * 並べた表。正の側と負の側が対になって現れることだけを示し、
- * 具体の解の組・個数は書かない（figure-does-not-reveal-answer）。
- */
-export function IntDivisorPairs() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillPos = "color-mix(in oklch, var(--foreground) 8%, transparent)";
-  const fillNeg = "color-mix(in oklch, var(--accent) 18%, transparent)";
-  const rows = [
-    { y: 60, a: "1", b: "その数", neg: false },
-    { y: 88, a: "その数", b: "1", neg: false },
-    { y: 116, a: "−1", b: "−（その数）", neg: true },
-    { y: 144, a: "−（その数）", b: "−1", neg: true },
-  ];
-  return (
-    <svg
-      viewBox="0 0 390 216"
-      className="w-full h-auto"
-      style={{ maxWidth: 390 }}
-      role="img"
-      aria-label="かっことかっこのかけ算が決まった数になるとき、左のかっこの中身と右のかっこの中身として来られる整数の組を並べた表。正の側の組と負の側の組が対になって並ぶ。具体の解の組や個数は書かない"
-    >
-      <text x="195" y="24" fontSize="11" fill={muted} textAnchor="middle">
-        （　　）×（　　）＝ 決まった数
-      </text>
-
-      {/* 見出し行 */}
-      <text x="118" y="46" fontSize="10.5" fill={muted} textAnchor="middle">
-        左のかっこの中身
-      </text>
-      <text x="272" y="46" fontSize="10.5" fill={muted} textAnchor="middle">
-        右のかっこの中身
-      </text>
-
-      {rows.map((r) => (
-        <g key={r.a + r.b}>
-          <rect
-            x="48"
-            y={r.y - 15}
-            width="140"
-            height="24"
-            rx="5"
-            fill={r.neg ? fillNeg : fillPos}
-            stroke={stroke}
-            strokeWidth="1.1"
-          />
-          <text x="118" y={r.y + 2} fontSize="12" fill={stroke} textAnchor="middle">
-            {r.a}
-          </text>
-          <text x="196" y={r.y + 2} fontSize="11" fill={muted} textAnchor="middle">
-            ×
-          </text>
-          <rect
-            x="204"
-            y={r.y - 15}
-            width="140"
-            height="24"
-            rx="5"
-            fill={r.neg ? fillNeg : fillPos}
-            stroke={stroke}
-            strokeWidth="1.1"
-          />
-          <text x="274" y={r.y + 2} fontSize="12" fill={stroke} textAnchor="middle">
-            {r.b}
-          </text>
-        </g>
-      ))}
-
-      {/* 正・負の側のしるし */}
-      <path d="M 38 45 L 30 45 L 30 101 L 38 101" fill="none" stroke={muted} strokeWidth="1.1" />
-      <text x="24" y="76" fontSize="9.5" fill={muted} textAnchor="end">
-        正
-      </text>
-      <path d="M 38 103 L 30 103 L 30 159 L 38 159" fill="none" stroke={accent} strokeWidth="1.1" />
-      <text x="24" y="134" fontSize="9.5" fill={accent} textAnchor="end">
-        負
-      </text>
-
-      <text x="195" y="180" fontSize="10.5" fill={muted} textAnchor="middle">
-        右の数が素数でなければ、行はもっと増える
-      </text>
-
-      <text x="195" y="202" fontSize="11.5" fill={accent} textAnchor="middle">
-        並べられる行は、いくつまで？ 負の側を忘れていない？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * INT_NARROW_CANDIDATES（整数 系9 step4）：
- * 無限の候補 → 条件で絞る → $1$ つずつ確かめる、の $3$ 段。
- * 絞ったところが終点ではないこと（必要条件どまり）を問いで示し、
- * 残る解・個数は書かない。
- */
-export function IntNarrowCandidates() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillWide = "color-mix(in oklch, var(--foreground) 6%, transparent)";
-  const fillNarrow = "color-mix(in oklch, var(--accent) 16%, transparent)";
-  const boxes = [0, 1, 2, 3, 4];
-  return (
-    <svg
-      viewBox="0 0 390 236"
-      className="w-full h-auto"
-      style={{ maxWidth: 390 }}
-      role="img"
-      aria-label="3 段の図。1 段目は両側に矢印がのびる無限の候補、2 段目は条件によって挟まれた有限の範囲、3 段目は残った候補を 1 つずつ確かめる箱の列。どれが解として残るかは書かない"
-    >
-      {/* 1 段目：無限の候補 */}
-      <text x="24" y="30" fontSize="10.5" fill={muted}>
-        ① 整数ならどこまでも
-      </text>
-      <rect x="24" y="38" width="342" height="26" rx="6" fill={fillWide} stroke={muted} strokeWidth="1" strokeDasharray="4 3" />
-      <path d="M 40 51 L 24 51" fill="none" stroke={muted} strokeWidth="1.2" />
-      <path d="M 24 51 l 8 -4 l 0 8 z" fill={muted} />
-      <path d="M 350 51 L 366 51" fill="none" stroke={muted} strokeWidth="1.2" />
-      <path d="M 366 51 l -8 -4 l 0 8 z" fill={muted} />
-      <text x="195" y="55" fontSize="11" fill={muted} textAnchor="middle">
-        候補は数え切れない
-      </text>
-
-      <path d="M 195 70 L 195 84" stroke={accent} strokeWidth="1.4" />
-      <path d="M 195 88 l -4 -8 l 8 0 z" fill={accent} />
-      <text x="205" y="82" fontSize="10" fill={accent}>
-        条件で挟む
-      </text>
-
-      {/* 2 段目：絞られた範囲 */}
-      <text x="24" y="110" fontSize="10.5" fill={muted}>
-        ② 範囲が決まる
-      </text>
-      <rect x="130" y="118" width="130" height="26" rx="6" fill={fillNarrow} stroke={stroke} strokeWidth="1.2" />
-      <path d="M 130 112 L 130 150 M 260 112 L 260 150" stroke={accent} strokeWidth="1.4" />
-      <text x="195" y="135" fontSize="11" fill={stroke} textAnchor="middle">
-        候補は有限個
-      </text>
-
-      <path d="M 195 156 L 195 170" stroke={accent} strokeWidth="1.4" />
-      <path d="M 195 174 l -4 -8 l 8 0 z" fill={accent} />
-      <text x="205" y="168" fontSize="10" fill={accent}>
-        1 つずつ
-      </text>
-
-      {/* 3 段目：個別に確かめる */}
-      <text x="24" y="196" fontSize="10.5" fill={muted}>
-        ③ 当てはめて確かめる
-      </text>
-      {boxes.map((k) => (
-        <g key={k}>
-          <rect
-            x={130 + k * 26}
-            y="186"
-            width="22"
-            height="22"
-            rx="4"
-            fill="none"
-            stroke={stroke}
-            strokeWidth="1.1"
-          />
-          <text x={141 + k * 26} y="202" fontSize="11" fill={muted} textAnchor="middle">
-            ?
-          </text>
-        </g>
-      ))}
-
-      <text x="195" y="228" fontSize="11.5" fill={accent} textAnchor="middle">
-        ② まで来たら、そこで答えを言い切ってよい？
-      </text>
-    </svg>
-  );
-}
 
 /**
  * POLY_CUBE_LAYERS（式と証明 系1 step1・derivation・辞書 展開）：
@@ -27072,413 +22323,6 @@ export function FracTelescope() {
  *
  * すべて「答えを書かない・最後の行を問いで終える」を守っている。
  */
-
-/**
- * POLY_DEGREE_RULER（式と証明 系3 step1・derivation・辞書 整式/次数）：
- * 項ごとの背の高さ（次数）を目もりの上にならべ、いちばん高いものを見るという
- * 関係だけを示す図。目もりに乗せられる式かどうかの線引きも問いとして添える。
- * 問題の式の次数も、どの式が整式かも書かない。
- */
-export function PolyDegreeRuler() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const chip = "color-mix(in oklch, var(--foreground) 7%, transparent)";
-  const warm = "color-mix(in oklch, var(--accent) 14%, transparent)";
-  const ticks = [0, 1, 2, 3, 4, 5];
-  // 一般の説明用の配置（問題の式とは無関係）。項が乗る目もりだけを示す。
-  const terms = [
-    { label: "項ア", at: 1 },
-    { label: "項イ", at: 3 },
-    { label: "項ウ", at: 0 },
-  ];
-  const xOf = (t: number) => 52 + t * 56;
-  return (
-    <svg
-      viewBox="0 0 390 236"
-      className="w-full h-auto"
-      style={{ maxWidth: 390 }}
-      role="img"
-      aria-label="項ごとの次数を目もりの上にならべ、いちばん高いものを見ることを示すものさしの図。式全体の次数の欄は空のまま。下段は、文字がどこにいる式ならこの目もりに乗せられるかを問う"
-    >
-      <text x="195" y="20" fontSize="11" fill={muted} textAnchor="middle">
-        項ごとの背の高さをならべてみる
-      </text>
-
-      {/* ものさし */}
-      <path d={`M ${xOf(0) - 22} 104 L ${xOf(5) + 22} 104`} stroke={stroke} strokeWidth="1.3" />
-      {ticks.map((t) => (
-        <g key={t}>
-          <path d={`M ${xOf(t)} 104 L ${xOf(t)} 112`} stroke={stroke} strokeWidth="1.1" />
-          <text x={xOf(t)} y={126} fontSize="10.5" fill={muted} textAnchor="middle">
-            {t}
-          </text>
-        </g>
-      ))}
-      <text x={xOf(5) + 26} y={126} fontSize="10" fill={muted}>
-        次数
-      </text>
-
-      {/* 項のチップ */}
-      {terms.map((tm, i) => (
-        <g key={tm.label}>
-          <rect
-            x={xOf(tm.at) - 24}
-            y={52 + i * 0}
-            width="48"
-            height="26"
-            rx="5"
-            fill={chip}
-            stroke={stroke}
-            strokeWidth="1.1"
-          />
-          <text x={xOf(tm.at)} y={70} fontSize="11" fill={stroke} textAnchor="middle">
-            {tm.label}
-          </text>
-          <path
-            d={`M ${xOf(tm.at)} 78 L ${xOf(tm.at)} 102`}
-            stroke={muted}
-            strokeWidth="1"
-            strokeDasharray="3 3"
-          />
-        </g>
-      ))}
-
-      {/* 式全体の次数（空欄） */}
-      <rect x="126" y="140" width="138" height="30" rx="6" fill={warm} stroke={accent} strokeWidth="1.2" />
-      <text x="195" y="160" fontSize="11.5" fill={stroke} textAnchor="middle">
-        式全体の次数 ＝ ？
-      </text>
-
-      {/* 線引きの問い */}
-      <rect
-        x="24"
-        y="182"
-        width="342"
-        height="28"
-        rx="6"
-        fill="none"
-        stroke={muted}
-        strokeWidth="1"
-        strokeDasharray="5 3"
-      />
-      <text x="195" y="200" fontSize="10.5" fill={muted} textAnchor="middle">
-        文字が「下」「中」「肩」「関数のなか」にいる式も、この目もりに乗る？
-      </text>
-
-      <text x="195" y="228" fontSize="11.5" fill={accent} textAnchor="middle">
-        いちばん高い目もりにいるのは、どの項？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * POLY_DIVISION_STAIRS（式と証明 系3 step2・derivation・辞書 除法の基本式）：
- * いちばん高い項をそろえて引く、という筆算の階段のかたちだけを示す図。
- * 商・余り・各段の式は書かない（空欄のまま）。
- */
-export function PolyDivisionStairs() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const cell = "color-mix(in oklch, var(--foreground) 6%, transparent)";
-  const cols = ["高い", "", "", "低い"];
-  const colX = (k: number) => 150 + k * 52;
-  return (
-    <svg
-      viewBox="0 0 390 240"
-      className="w-full h-auto"
-      style={{ maxWidth: 390 }}
-      role="img"
-      aria-label="整式の筆算を階段として示す図。いちばん高い項をそろえて引くことを 2 段ぶん描き、商・余り・各段の式はすべて空欄のまま"
-    >
-      <text x="195" y="20" fontSize="11" fill={muted} textAnchor="middle">
-        いちばん高いところをそろえて、引く
-      </text>
-
-      {/* 商の段（空欄） */}
-      <text x="30" y="48" fontSize="10" fill={muted}>
-        上に立つもの
-      </text>
-      {[0, 1].map((k) => (
-        <rect
-          key={`q${k}`}
-          x={colX(k)}
-          y={34}
-          width="44"
-          height="22"
-          rx="4"
-          fill="none"
-          stroke={accent}
-          strokeWidth="1.1"
-          strokeDasharray="4 3"
-        />
-      ))}
-
-      {/* 割る式 */}
-      <rect x="24" y="66" width="104" height="30" rx="5" fill={cell} stroke={stroke} strokeWidth="1.2" />
-      <text x="76" y="86" fontSize="11" fill={stroke} textAnchor="middle">
-        割る式（　　）
-      </text>
-      <path d="M 134 62 L 134 100" stroke={stroke} strokeWidth="1.2" />
-      <path d="M 134 62 L 350 62" stroke={stroke} strokeWidth="1.2" />
-
-      {/* 割られる式の桁 */}
-      {cols.map((c, k) => (
-        <g key={`a${k}`}>
-          <rect x={colX(k)} y={68} width="44" height="26" rx="4" fill={cell} stroke={stroke} strokeWidth="1.1" />
-          <text x={colX(k) + 22} y={58} fontSize="9.5" fill={muted} textAnchor="middle">
-            {c}
-          </text>
-        </g>
-      ))}
-
-      {/* 1 段目 */}
-      {[0, 1].map((k) => (
-        <rect
-          key={`s1${k}`}
-          x={colX(k)}
-          y={104}
-          width="44"
-          height="24"
-          rx="4"
-          fill="none"
-          stroke={muted}
-          strokeWidth="1.1"
-          strokeDasharray="4 3"
-        />
-      ))}
-      <path d={`M ${colX(0) - 12} 134 L ${colX(3) + 44} 134`} stroke={stroke} strokeWidth="1" />
-      <text x="30" y="122" fontSize="10" fill={accent}>
-        ① そろえて引く
-      </text>
-
-      {/* 1 段目のあとの残り */}
-      {[1, 2, 3].map((k) => (
-        <rect
-          key={`r1${k}`}
-          x={colX(k)}
-          y={142}
-          width="44"
-          height="24"
-          rx="4"
-          fill={cell}
-          stroke={stroke}
-          strokeWidth="1.1"
-        />
-      ))}
-      <text x="30" y="158" fontSize="10" fill={muted}>
-        残り
-      </text>
-
-      {/* 2 段目 */}
-      {[1, 2].map((k) => (
-        <rect
-          key={`s2${k}`}
-          x={colX(k)}
-          y={174}
-          width="44"
-          height="24"
-          rx="4"
-          fill="none"
-          stroke={muted}
-          strokeWidth="1.1"
-          strokeDasharray="4 3"
-        />
-      ))}
-      <path d={`M ${colX(1) - 12} 204 L ${colX(3) + 44} 204`} stroke={stroke} strokeWidth="1" />
-      <text x="30" y="192" fontSize="10" fill={accent}>
-        ② もう一度？
-      </text>
-
-      <text x="195" y="230" fontSize="11.5" fill={accent} textAnchor="middle">
-        残ったものは、どこまで低くなれば、もう引けない？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * POLY_REMAINDER_DEGREE（式と証明 系3 step9・derivation・辞書 除法の基本式）：
- * 次数を段に見立て、割る式の次数より下の帯に余りが落ちることだけを示す図。
- * 余りの式も、その係数も書かない。
- */
-export function PolyRemainderDegree() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const upper = "color-mix(in oklch, var(--foreground) 5%, transparent)";
-  const lower = "color-mix(in oklch, var(--accent) 13%, transparent)";
-  const levels = [
-    { y: 44, label: "3 次" },
-    { y: 74, label: "2 次" },
-    { y: 104, label: "1 次" },
-    { y: 134, label: "定数（0 次）" },
-  ];
-  return (
-    <svg
-      viewBox="0 0 390 224"
-      className="w-full h-auto"
-      style={{ maxWidth: 390 }}
-      role="img"
-      aria-label="次数を段に見立て、割る式の次数より下の帯に余りが落ちることを示す図。余りの式も係数も書かない"
-    >
-      <text x="195" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        次数を段に見立てると
-      </text>
-
-      {/* 上の帯（まだ取り出せる） */}
-      <rect x="96" y="34" width="222" height="56" rx="6" fill={upper} stroke={muted} strokeWidth="1" />
-      {/* 下の帯（余りが落ちる） */}
-      <rect x="96" y="94" width="222" height="56" rx="6" fill={lower} stroke={accent} strokeWidth="1.2" />
-
-      {levels.map((l) => (
-        <g key={l.label}>
-          <text x="86" y={l.y + 4} fontSize="10.5" fill={muted} textAnchor="end">
-            {l.label}
-          </text>
-          <path d={`M 96 ${l.y} L 318 ${l.y}`} stroke={muted} strokeWidth="0.8" strokeDasharray="3 4" />
-        </g>
-      ))}
-
-      {/* 割る式の高さ */}
-      <path d="M 88 90 L 330 90" stroke={stroke} strokeWidth="1.6" />
-      <text x="334" y="86" fontSize="10" fill={stroke}>
-        割る式
-      </text>
-      <text x="208" y="60" fontSize="10.5" fill={muted} textAnchor="middle">
-        ここにいる間は、まだ取り出せる
-      </text>
-
-      {/* 余りの空欄 */}
-      <rect x="150" y="106" width="116" height="30" rx="6" fill="none" stroke={accent} strokeWidth="1.2" strokeDasharray="5 3" />
-      <text x="208" y="126" fontSize="11.5" fill={stroke} textAnchor="middle">
-        余り ＝ ？
-      </text>
-
-      {/* 落ちる矢印 */}
-      <path d="M 122 60 L 122 112" stroke={accent} strokeWidth="1.4" />
-      <path d="M 122 112 l -4 -8 l 8 0 z" fill={accent} />
-      <text x="118" y="168" fontSize="10" fill={accent} textAnchor="middle">
-        押し下げる
-      </text>
-
-      <text x="195" y="196" fontSize="11" fill={muted} textAnchor="middle">
-        下の帯に置ける式には、文字がいくつまで残れる？
-      </text>
-      <text x="195" y="216" fontSize="11.5" fill={accent} textAnchor="middle">
-        帯の高さが決まると、余りの形は先に見積もれる？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * POLY_BOX_PICK（式と証明 系2 step1・derivation・辞書 二項定理）：
- * 同じかっこを 3 つ並べたとき、それぞれから一方だけを取り出して
- * かけ合わせるという「取り出しの構造」を示す図。
- * 取り出し方が何通りあるか（＝係数）は書かない。
- */
-export function PolyBoxPick() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const box = "color-mix(in oklch, var(--foreground) 6%, transparent)";
-  const chipA = "color-mix(in oklch, var(--foreground) 10%, transparent)";
-  const chipB = "color-mix(in oklch, var(--accent) 16%, transparent)";
-  const boxes = [
-    { x: 30, label: "1 つ目" },
-    { x: 145, label: "2 つ目" },
-    { x: 260, label: "3 つ目" },
-  ];
-  return (
-    <svg
-      viewBox="0 0 390 214"
-      className="w-full h-auto"
-      style={{ maxWidth: 390 }}
-      role="img"
-      aria-label="同じかっこが 3 つ並び、それぞれの中に前の部分とうしろの部分が入っている図。各かっこから一方だけを取り出してかけ合わせる構造を示し、取り出し方が何通りあるかは書かない"
-    >
-      <text x="195" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        どのかっこからも、取り出せるのは一方だけ
-      </text>
-
-      {boxes.map((b) => (
-        <g key={b.label}>
-          <rect
-            x={b.x}
-            y="38"
-            width="100"
-            height="72"
-            rx="8"
-            fill={box}
-            stroke={stroke}
-            strokeWidth="1.2"
-          />
-          <text x={b.x + 50} y="33" fontSize="10" fill={muted} textAnchor="middle">
-            {b.label}
-          </text>
-          <rect
-            x={b.x + 12}
-            y="50"
-            width="34"
-            height="24"
-            rx="5"
-            fill={chipA}
-            stroke={stroke}
-            strokeWidth="1"
-          />
-          <text x={b.x + 29} y="67" fontSize="12" fill={stroke} textAnchor="middle">
-            x
-          </text>
-          <rect
-            x={b.x + 54}
-            y="50"
-            width="34"
-            height="24"
-            rx="5"
-            fill={chipB}
-            stroke={stroke}
-            strokeWidth="1"
-          />
-          <text x={b.x + 71} y="67" fontSize="12" fill={stroke} textAnchor="middle">
-            y
-          </text>
-          <text x={b.x + 50} y="98" fontSize="10" fill={muted} textAnchor="middle">
-            どちらか一方
-          </text>
-          <path
-            d={`M ${b.x + 50} 112 L ${b.x + 50} 132`}
-            stroke={accent}
-            strokeWidth="1.3"
-          />
-          <path d={`M ${b.x + 50} 132 l -4 -7 l 8 0 z`} fill={accent} />
-        </g>
-      ))}
-
-      {/* 取り出したものを並べてかけ合わせる */}
-      <rect
-        x="76"
-        y="138"
-        width="238"
-        height="34"
-        rx="6"
-        fill="none"
-        stroke={stroke}
-        strokeWidth="1.2"
-        strokeDasharray="5 3"
-      />
-      <text x="195" y="160" fontSize="13" fill={stroke} textAnchor="middle">
-        （　）×（　）×（　）
-      </text>
-
-      <text x="195" y="200" fontSize="11.5" fill={accent} textAnchor="middle">
-        うしろを 1 回だけ取るのは、どのかっこから？ 何通りある？
-      </text>
-    </svg>
-  );
-}
 
 /**
  * POLY_EXPONENT_BALANCE（式と証明 系2 step9・辞書 二項定理）：
@@ -28275,62 +23119,6 @@ export function IneqDiffSign() {
 }
 
 /**
- * INEQ_SQUARE_FLOOR（式と証明 系7 step3・derivation・辞書 等号成立条件／平方完成）：
- * 平方はどんな中身でも床（0）より下へ行けず、床に触れるのはただ 1 点であることを示す図。
- * 触れる位置の値は書かない（step3・step4 の答えそのものなので）。
- */
-export function IneqSquareFloor() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const under = "color-mix(in oklch, var(--foreground) 6%, transparent)";
-  return (
-    <svg
-      viewBox="0 0 390 214"
-      className="w-full h-auto"
-      style={{ maxWidth: 390 }}
-      role="img"
-      aria-label="下に凸の曲線が水平な床の線にちょうど 1 点で触れている図。床より下の帯には入れないことを示し、触れる点の位置の値は書かない"
-    >
-      <text x="195" y="20" fontSize="11" fill={muted} textAnchor="middle">
-        中身が何であっても、平方は床より下へ行けない
-      </text>
-
-      {/* 床より下の帯（立ち入れない側） */}
-      <rect x="40" y="148" width="310" height="30" fill={under} />
-      <text x="195" y="168" fontSize="10" fill={muted} textAnchor="middle">
-        この帯には入れない
-      </text>
-
-      {/* 床 */}
-      <path d="M 40 148 L 358 148" stroke={stroke} strokeWidth="1.4" />
-      <text x="30" y="152" fontSize="11.5" fill={stroke} textAnchor="end">0</text>
-
-      {/* 平方の曲線 */}
-      <path
-        d="M 92 44 Q 195 216 298 44"
-        fill="none"
-        stroke={accent}
-        strokeWidth="1.6"
-        transform="translate(0,-1)"
-      />
-
-      {/* 触れる 1 点 */}
-      <circle cx="195" cy="148" r="3.4" fill={accent} />
-      <path d="M 195 148 L 195 108" stroke={accent} strokeWidth="1.1" strokeDasharray="3 3" />
-      <text x="195" y="100" fontSize="12" fill={accent} textAnchor="middle">？</text>
-      <text x="286" y="128" fontSize="10.5" fill={muted} textAnchor="middle">
-        触れるのは 1 点だけ
-      </text>
-
-      <text x="195" y="202" fontSize="11.5" fill={accent} textAnchor="middle">
-        床にぴったり触れるのは、平方の中身がどんな値のとき？
-      </text>
-    </svg>
-  );
-}
-
-/**
  * INEQ_SQUARE_BOTH（式と証明 系7 step8・derivation・辞書 不等式）：
  * 根号があって大小が読めない 2 つの量を、2 乗の世界へ移して読む道すじの図。
  * どちらが大きいかの結論は上段でも下段でも書かず、移してよい前提を問いにして終える。
@@ -28397,223 +23185,6 @@ export function IneqSquareBoth() {
  *
  * 3 枚とも「答えを書かない・最後の行を問いで終える」を守っている。
  */
-
-/**
- * AMGM_BALANCE（式と証明 系8 step1・derivation・辞書 相加平均・相乗平均の関係）：
- * 同じ長さのひもを 1 回切って長方形をつくる図。切る場所を 3 通り示し、
- * 囲える広さは「？」のままにする。**面積がいちばん大きくなる切り方（正方形）は描かない**。
- */
-export function AmgmBalance() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const fillA = "color-mix(in oklch, var(--foreground) 7%, transparent)";
-  const rope = "color-mix(in oklch, var(--accent) 22%, transparent)";
-  // 半周は 3 つとも同じ（12 めもり）。切る場所だけを変える。
-  const cuts = [
-    { cx: 68, p: 2, mark: "①" },
-    { cx: 195, p: 4, mark: "②" },
-    { cx: 322, p: 5, mark: "③" },
-  ];
-  const SCALE = 5; // 1 めもり = 5px
-  const HALF = 12; // 半周のめもり数
-  const BAR = 72; // ひも（半周ぶん）の描画幅
-  const BASE = 158; // 長方形の底辺の y
-
-  return (
-    <svg
-      viewBox="0 0 390 210"
-      className="w-full h-auto"
-      style={{ maxWidth: 390 }}
-      role="img"
-      aria-label="同じ長さのひもを 1 回切って長方形をつくる図。切る場所を 3 通り示し、囲える広さはすべて疑問符のままにしてある。いちばん広くなる切り方は描かない"
-    >
-      <text x="195" y="20" fontSize="11" fill={muted} textAnchor="middle">
-        同じ長さのひもを 1 回切って、長方形をつくる
-      </text>
-
-      {cuts.map(({ cx, p, mark }) => {
-        const left = cx - BAR / 2;
-        const cut = left + (BAR * p) / HALF;
-        const w = p * SCALE;
-        const h = (HALF - p) * SCALE;
-        return (
-          <g key={mark}>
-            {/* ひも（半周ぶん）と切る場所 */}
-            <rect x={left} y={40} width={BAR} height="9" rx="4" fill={rope} stroke={stroke} strokeWidth="1" />
-            <path d={`M ${cut} 34 L ${cut} 55`} stroke={accent} strokeWidth="1.6" />
-            <text x={cut} y={30} fontSize="9.5" fill={accent} textAnchor="middle">
-              ここで切る
-            </text>
-
-            {/* 切ってできた 2 つの長さを、たてと横にした長方形 */}
-            <rect
-              x={cx - w / 2}
-              y={BASE - h}
-              width={w}
-              height={h}
-              fill={fillA}
-              stroke={stroke}
-              strokeWidth="1.2"
-            />
-            <text x={cx} y={BASE - h / 2 + 4} fontSize="12" fill={stroke} textAnchor="middle">
-              ？
-            </text>
-            <text x={cx} y={BASE + 15} fontSize="10" fill={muted} textAnchor="middle">
-              切り方 {mark}
-            </text>
-          </g>
-        );
-      })}
-
-      <text x="195" y="196" fontSize="11.5" fill={accent} textAnchor="middle">
-        切る場所を動かすと、囲える広さはどこでいちばん大きくなる？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * AMGM_PAIRING（式と証明 系8 step8・derivation・辞書 相加平均・相乗平均の関係）：
- * 1 つの式を「2 つのかたまり」に切り分ける切り方が何通りかあることだけを示す図。
- * どちらの切り方が正しいかも、かけ合わせた結果も、最小値も書かない。
- */
-export function AmgmPairing() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const chip = "color-mix(in oklch, var(--foreground) 6%, transparent)";
-  const rows = [
-    { y: 58, label: "切り方 ①" },
-    { y: 122, label: "切り方 ②" },
-  ];
-  return (
-    <svg
-      viewBox="0 0 390 210"
-      className="w-full h-auto"
-      style={{ maxWidth: 390 }}
-      role="img"
-      aria-label="1 つの式を 2 つのかたまりに切り分ける切り方が何通りかあることを示す図。かけ合わせた結果も、どちらの切り方がよいかも書かない"
-    >
-      <text x="195" y="22" fontSize="11" fill={muted} textAnchor="middle">
-        同じ式でも、2 つのかたまりへの切り分け方は 1 通りではない
-      </text>
-
-      {rows.map((r) => (
-        <g key={r.label}>
-          <text x="14" y={r.y + 24} fontSize="10" fill={muted}>
-            {r.label}
-          </text>
-          <rect x="84" y={r.y} width="86" height="38" rx="6" fill={chip} stroke={stroke} strokeWidth="1.2" />
-          <text x="127" y={r.y + 24} fontSize="13" fill={stroke} textAnchor="middle">
-            （　　）
-          </text>
-          <text x="182" y={r.y + 25} fontSize="13" fill={accent} textAnchor="middle">
-            ×
-          </text>
-          <rect x="194" y={r.y} width="86" height="38" rx="6" fill={chip} stroke={stroke} strokeWidth="1.2" />
-          <text x="237" y={r.y + 24} fontSize="13" fill={stroke} textAnchor="middle">
-            （　　）
-          </text>
-          <text x="296" y={r.y + 25} fontSize="13" fill={stroke}>
-            ＝
-          </text>
-          <rect
-            x="318"
-            y={r.y}
-            width="54"
-            height="38"
-            rx="6"
-            fill="none"
-            stroke={accent}
-            strokeWidth="1.2"
-            strokeDasharray="5 3"
-          />
-          <text x="345" y={r.y + 25} fontSize="13" fill={accent} textAnchor="middle">
-            ？
-          </text>
-        </g>
-      ))}
-
-      <text x="195" y="186" fontSize="11.5" fill={accent} textAnchor="middle">
-        かけ合わせたときに文字が消えるのは、どちらの切り方？
-      </text>
-    </svg>
-  );
-}
-
-/**
- * AMGM_EQUALITY_FAIL（式と証明 系8 step9・derivation・辞書 等号成立条件）：
- * 「これより下には行けない床」に実際にさわれる点が、動ける範囲の外にある図。
- * 床の高さも、範囲の中での本当のいちばん低い値も書かない（どちらも「？」のまま）。
- */
-export function AmgmEqualityFail() {
-  const stroke = "var(--foreground)";
-  const accent = "var(--accent)";
-  const muted = "var(--muted)";
-  const band = "color-mix(in oklch, var(--accent) 12%, transparent)";
-  const FLOOR = 159; // 床（下限）の y
-  const TOUCH = 92.8; // 床にさわれる点の x
-  const LEFT = 141.4; // 動ける範囲の左端の x
-  const curve =
-    "60,125 63.6,137.2 68.5,146.9 74.6,153.5 80.7,156.9 92.8,159 105,157.7 " +
-    "117.1,154.9 141.4,146.9 165.7,137.2 202.1,121.3 238.5,104.5 287.1,81.5 360,46.4";
-  return (
-    <svg
-      viewBox="0 0 390 224"
-      className="w-full h-auto"
-      style={{ maxWidth: 390 }}
-      role="img"
-      aria-label="下に行けない床の線と、その床にさわれる点、そして動ける範囲を示す図。さわれる点は範囲の外にある。床の高さも範囲の中での最小の値も書かない"
-    >
-      <text x="195" y="18" fontSize="11" fill={muted} textAnchor="middle">
-        下に行けない床と、動ける範囲
-      </text>
-
-      {/* 動ける範囲の帯 */}
-      <rect x={LEFT} y="28" width={370 - LEFT} height={175 - 28} fill={band} />
-      <path d={`M ${LEFT} 28 L ${LEFT} 175`} stroke={accent} strokeWidth="1.4" />
-      <text x={(LEFT + 370) / 2} y="42" fontSize="10.5" fill={accent} textAnchor="middle">
-        動ける範囲
-      </text>
-
-      {/* 軸 */}
-      <path d="M 50 175 L 372 175" stroke={stroke} strokeWidth="1.1" />
-      <path d="M 50 28 L 50 175" stroke={stroke} strokeWidth="1.1" />
-
-      {/* 床（下限） */}
-      <path
-        d={`M 50 ${FLOOR} L 372 ${FLOOR}`}
-        stroke={muted}
-        strokeWidth="1.2"
-        strokeDasharray="6 4"
-      />
-      <text x="54" y={FLOOR - 6} fontSize="9.5" fill={muted}>
-        これより下には行けない床
-      </text>
-
-      {/* 式の値のようす */}
-      <polyline points={curve} fill="none" stroke={stroke} strokeWidth="1.6" />
-
-      {/* 床にさわれる点（範囲の外） */}
-      <circle cx={TOUCH} cy={FLOOR} r="3.6" fill={accent} />
-      <path d={`M ${TOUCH} ${FLOOR} L ${TOUCH} 184`} stroke={accent} strokeWidth="1" strokeDasharray="3 3" />
-      <text x={TOUCH - 4} y="196" fontSize="9.5" fill={accent} textAnchor="middle">
-        床にさわれる点
-      </text>
-
-      {/* 範囲の左端の上にある点 */}
-      <circle cx={LEFT} cy="146.9" r="3.6" fill="none" stroke={accent} strokeWidth="1.4" />
-      <text x={LEFT + 10} y="140" fontSize="12" fill={accent}>
-        ？
-      </text>
-
-      <text x="195" y="216" fontSize="11.5" fill={accent} textAnchor="middle">
-        床にさわれる点が範囲の外にあるとき、範囲の中でいちばん低いのはどこ？
-      </text>
-    </svg>
-  );
-}
 
 /** 微分・積分 系1 step1: 曲線上の 2 点を結ぶ直線（割線）。傾きの値は描かない。 */
 export function CalcSecant() {

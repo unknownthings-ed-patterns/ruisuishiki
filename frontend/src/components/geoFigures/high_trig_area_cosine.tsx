@@ -206,14 +206,14 @@ const H9 = () => <Clasp V={[92, 194]} u={31} a={5} b={5} deg={D9} h={238} la="a�
 function H10() {
   const { V, E, P } = sas([92, 174], 29, 6, 5, 90);
   return (
-    <Fig h={218} label="a＝6、b＝5、はさむ角 90 度の三角形。高さは 5 sin 90 度で 5、辺 b そのもの。面積は 15" caption="垂線が辺 b に重なる（切れ端は 5 cos90°＝0）">
+    <Fig h={218} label="a＝6、b＝5、はさむ角 90 度の三角形。高さは辺 b そのもので 5、底辺の切れ端は 0。面積は 15" caption="垂線が辺 b に重なる（底辺の切れ端は 0）">
       <polygon points={poly(V, E, P)} fill={FILL} stroke={INK} strokeWidth="1.6" />
       <L a={V} b={P} c={HOT} w={3} />
       <Sq v={V} p={E} q={P} c={HOT} />
       <T p={[V[0] + 28, V[1] - 13]} s="90°" c={HOT} size={13} bold />
       <Lab a={V} b={E} away={P} s="a＝6" />
       <Lab a={V} b={P} away={E} s="b＝5" d={24} c={HOT} />
-      <T p={[V[0] + 16, V[1] - 160]} s="高さ＝5 sin90°＝5" c={HOT} size={13} anchor="start" />
+      <T p={[V[0] + 16, V[1] - 160]} s="高さ＝辺 b＝5" c={HOT} size={13} anchor="start" />
       <T p={[258, 66]} s="S＝6×5÷2＝15" c={HOT} bold />
     </Fig>
   );

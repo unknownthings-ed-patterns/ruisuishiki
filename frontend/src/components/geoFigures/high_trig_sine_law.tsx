@@ -220,13 +220,15 @@ function H5() {
   );
 }
 
-/* ---------- step6・9：∠A＝30° の三角形に、直径 BD をかき足す ---------- */
+/* ---------- step6（∠A＝30°）・step9（∠A＝45°）：三角形に、直径 BD をかき足す ---------- */
 
 const O6: Pt = [148, 122];
 const R6 = 96;
-const B6 = pol(O6, R6, 240), C6 = pol(O6, R6, 300), D6 = pol(O6, R6, 60), A6 = pol(O6, R6, 128);
+/** ∠A＝t の三角形 ABC と、直径のもう一方の端 D。中心角 BOC は 2t。A は、O が辺に重ならない位置に置く。 */
+const ring = (t: number) => ({ b: pol(O6, R6, 270 - t), c: pol(O6, R6, 270 + t), d: pol(O6, R6, 90 - t), a: pol(O6, R6, t > 30 ? 104 : 128) });
 
-function Diameter({ a, known }: { a: string; known: boolean }) {
+function Diameter({ a, known, t }: { a: string; known: boolean; t: number }) {
+  const { a: A6, b: B6, c: C6, d: D6 } = ring(t);
   return (
     <g>
       <Circle o={O6} r={R6} />
@@ -235,33 +237,34 @@ function Diameter({ a, known }: { a: string; known: boolean }) {
       <L a={B6} b={D6} c={HOT} w={3} />
       <L a={B6} b={C6} c={HOT} w={2.6} />
       <Sq v={C6} p={B6} q={D6} />
-      <Ang v={A6} p={B6} q={C6} s="30°" r={34} d={68} c={HOT} w={2} bold={!known} size={known ? 13 : 14} />
-      <Ang v={D6} p={B6} q={C6} s="30°" r={30} d={60} c={ACC} w={1.8} />
+      <Ang v={A6} p={B6} q={C6} s={`${t}°`} r={34} d={68 - (t - 30)} c={HOT} w={2} bold={!known} size={known ? 13 : 14} />
+      <Ang v={D6} p={B6} q={C6} s={`${t}°`} r={t > 30 ? 24 : 30} d={t > 30 ? 42 : 60} c={ACC} w={1.8} />
       <T p={off(D6, O6)} s="D" />
       <Dot p={O6} />
       <T p={[O6[0] + 13, O6[1] + 8]} s="O" size={13} />
-      <T p={[O6[0], B6[1] + 28]} s={a} c={HOT} />
+      <T p={[O6[0], B6[1] + (t > 30 ? 20 : 28)]} s={a} c={HOT} />
     </g>
   );
 }
 function S9() {
+  const { a: A6, b: B6, c: C6 } = ring(45);
   return (
-    <Fig h={262} label="円に内接する三角形 ABC。角 A は 30 度、辺 a は 4。外接円の半径 R はたずねている値" caption="外接円の半径 R は？">
+    <Fig h={262} label="円に内接する三角形 ABC。角 A は 45 度、辺 a は 6。外接円の半径 R はたずねている値" caption="外接円の半径 R は？">
       <Circle o={O6} r={R6} c={INK} />
       <Tri a={A6} b={B6} c={C6} o={O6} />
-      <Ang v={A6} p={B6} q={C6} s="30°" r={34} d={68} />
-      <T p={[O6[0], B6[1] + 28]} s="a ＝ 4" />
+      <Ang v={A6} p={B6} q={C6} s="45°" r={30} d={51} />
+      <T p={[O6[0], B6[1] + 22]} s="a ＝ 6" />
       <Dot p={O6} />
       <T p={[O6[0] + 2, O6[1] - 9]} s="O" size={13} />
       <L a={O6} b={pol(O6, R6, 15)} c={ACC} w={1.5} dash="5 4" />
-      <Q p={[O6[0] + 52, O6[1] + 14]} s="R ?" />
+      <Q p={[O6[0] + 69, O6[1] + 9]} s="R ?" />
     </Fig>
   );
 }
 function H6() {
   return (
     <Fig h={262} label="辺 a が 2 の三角形 ABC の外接円に、長さ 4 の直径 BD をひく。角 BCD は 90 度で、角 D は角 A と等しく 30 度" caption="同じ弧 BC を見る角だから、A と D は等しい">
-      <Diameter a="a ＝ 2" known={false} />
+      <Diameter a="a ＝ 2" known={false} t={30} />
       <T p={[256, 112]} s="直径 BD ＝ 4" c={HOT} size={13} anchor="start" />
       <T p={[256, 136]} s="sin D ＝ 2/4" size={13} anchor="start" />
     </Fig>
@@ -269,10 +272,10 @@ function H6() {
 }
 function H9() {
   return (
-    <Fig h={262} label="辺 a が 4、角 A が 30 度の三角形 ABC の外接円に、直径 BD をひく。直径は 8、半径 R は 4" caption="4 ÷ sin 30° は、円の直径 BD">
-      <Diameter a="a ＝ 4" known />
-      <T p={[256, 112]} s="直径 BD ＝ 8" c={HOT} size={13} anchor="start" />
-      <T p={[256, 136]} s="R ＝ 4" size={15} bold anchor="start" />
+    <Fig h={262} label="辺 a が 6、角 A が 45 度の三角形 ABC の外接円に、直径 BD をひく。直径は 6√2、半径 R は 3√2" caption="6 ÷ sin 45° は、円の直径 BD">
+      <Diameter a="a ＝ 6" known t={45} />
+      <T p={[256, 112]} s="直径 BD ＝ 6√2" c={HOT} size={13} anchor="start" />
+      <T p={[256, 136]} s="R ＝ 3√2" size={15} bold anchor="start" />
     </Fig>
   );
 }
@@ -282,7 +285,7 @@ function H9() {
 function H7() {
   const a = pol(O4, R4, 180), c = pol(O4, R4, 0), b = pol(O4, R4, 60);
   return (
-    <Fig h={240} label="円に内接する三角形 ABC。角 B は 90 度。向かい合う辺の比 a 対 b が 1 対 2 なので、角 A は 30 度" caption="sin の比 1：2 は、辺の比 a：b と同じ">
+    <Fig h={240} label="円に内接する三角形 ABC。角 B は 90 度。向かい合う辺の比 a 対 b が 1 対 2 なので、角 A は 30 度" caption="辺の比 a：b ＝ 1：2 が、そのまま sin の比になる">
       <Circle o={O4} r={R4} />
       <Tri a={a} b={b} c={c} o={O4} />
       <L a={b} b={c} c={HOT} w={2.8} />

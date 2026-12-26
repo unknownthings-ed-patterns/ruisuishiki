@@ -114,4 +114,12 @@ assert.equal(evaluateAnswer("1,7,2,8"), null, "digit-by-digit commas are invalid
 assert.equal(evaluateAnswer("12,34"), null, "two-digit group is invalid");
 assert.equal(judgeSingle("3,2", 32), false);
 
+// 番号で答える問題の丸数字（2026-12-27）。続けて打っても 1 つずつの番号として読む。
+close(evaluateAnswer("③"), 3, "circled digit");
+assert.equal(judgeSolutionSet("①,③", [1, 3]), true);
+assert.equal(judgeSolutionSet("①、③", [1, 3]), true);
+assert.equal(judgeSolutionSet("①③", [1, 3]), true);
+assert.equal(judgeSolutionSet("②,④", [1, 3]), false);
+assert.equal(judgeSingle("①③", 13), false);
+
 console.log("answerEval: all regression tests passed");

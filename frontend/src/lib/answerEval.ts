@@ -36,6 +36,9 @@ export const ANSWER_TOL = 1e-6;
  */
 export function normalizeInput(input: string): string {
   return input
+    // 「正しいものの番号を答える」問題で、①・③ と打たれることがある（①③ のように続けて打っても 1,3 と読む）。
+    .replace(/([①-⑳])(?=[①-⑳])/g, "$1,")
+    .replace(/[①-⑳]/g, (c) => String(c.charCodeAt(0) - 0x2460 + 1))
     .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
     .replace(/[．。]/g, ".")
     .replace(/[，、]/g, ",")

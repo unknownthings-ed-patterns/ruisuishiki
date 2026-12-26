@@ -1,4 +1,4 @@
-/** 高校・三角比 系列6「三角比の相互関係」：ヒント3の図（HGH）と、step4・9 の問題の図（HGS。sinθ＝3/5 の鈍角の点を正しい位置にかいたもの）。step8 は式の変形だけなので図なし。 */
+/** 高校・三角比 系列6「三角比の相互関係」：ヒント3の図（HGH）と、step4・9 の問題の図（HGS。step4 は sinθ＝3/5 の鈍角の点を正しい位置に、step9 は高さ 2/3 の線だけをかいたもの）。step8 は式の変形だけなので図なし。 */
 
 import type { ReactElement } from "react";
 import { ACC, Arc, Dot, FILL, Fig, HOT, Head, INK, L, MUTED, Q, Sq, T, pol, poly } from "../figuresMiddleGeoKit";
@@ -51,25 +51,39 @@ function Tri({ x, y, sx, sy, found, slope, one }: { x: number; y: number; sx: st
   );
 }
 
-/** step4・9 の問題の図：高さ 3/5 の鈍角の点 P。横の位置は問われている値なので「?」。 */
+/** step4 の問題の図：高さ 3/5 の鈍角の点 P。問われているのは x 座標なので、「?」は x 軸の目盛りに付ける。 */
 function Q2() {
   const p: Pt = [O[0] - 0.8 * R, O[1] - 0.6 * R];
   const f: Pt = [p[0], O[1]];
   return (
-    <Fig h={222} label="単位円の左半分にある、高さ 5 分の 3 の点 P。角シータは鈍角。横の位置はたずねている値" caption="鈍角 θ の点 P。高さは 3/5、横の位置は？">
+    <Fig h={222} label="単位円の左半分にある、高さ 5 分の 3 の点 P。角シータは鈍角。P の真下の x 軸の目盛り、つまり x 座標はたずねている値" caption="鈍角 θ の点 P。高さは 3/5、x 座標は？">
       <Semi />
       <polygon points={poly(O, f, p)} fill={FILL} />
       <L a={O} b={p} w={1.8} />
       <L a={f} b={p} w={1.6} />
-      <L a={O} b={f} c={ACC} w={2.4} />
+      <L a={[f[0], f[1] - 5]} b={[f[0], f[1] + 6]} c={ACC} w={2.6} />
       <Sq v={f} p={O} q={p} />
       <Arc o={O} r={22} a1={0} a2={deg(0.6, -0.8)} />
       <T p={[O[0] + 18, O[1] - 26]} s="θ" it />
       <T p={[138, 122]} s="1" />
       <T p={[f[0] + 7, O[1] - 24]} s="3/5" anchor="start" />
-      <Q p={[(O[0] + f[0]) / 2, O[1] + 20]} />
+      <Q p={[f[0], O[1] + 23]} />
       <Dot p={p} c={ACC} />
       <T p={[p[0] - 12, p[1] - 5]} s="P" />
+    </Fig>
+  );
+}
+
+/** step9 の問題の図：高さ 2/3 の線だけ。点が左右どちらにあるかは、考えることなのでかかない。 */
+function S9() {
+  const y = O[1] - (2 / 3) * R;
+  return (
+    <Fig h={222} label="単位円の上半分と、高さ 3 分の 2 のところに引いた横の点線。点 P はかかれていない" caption="高さ 2/3 の線。鈍角 θ の点 P は、どこにある？">
+      <Semi />
+      <L a={[24, y]} b={[336, y]} c={ACC} w={1.5} dash="5 4" />
+      <T p={[O[0] + 7, y - 7]} s="2/3" c={ACC} anchor="start" />
+      <T p={[O[0] + R, O[1] + 19]} s="1" size={13} />
+      <T p={[O[0] - R, O[1] + 19]} s="−1" size={13} />
     </Fig>
   );
 }
@@ -99,29 +113,29 @@ function H3() {
     </Fig>
   );
 }
-/** sinθ＝3/5 の 2 点。鈍角の点 P が答え、右の点は鋭角の値。 */
-function Two({ note }: { note: string }) {
-  const m: Pt = [O[0] + 0.8 * R, O[1] - 0.6 * R];
+/** 同じ高さ y の 2 点。鈍角の点 P が答え、右の点は鋭角の値。sx・sy は x・y の大きさの書き方。 */
+function Two({ note, x, y, sx, sy }: { note: string; x: number; y: number; sx: string; sy: string }) {
+  const m: Pt = [O[0] + x * R, O[1] - y * R];
   const f: Pt = [m[0], O[1]];
   return (
     <g>
       <Semi />
-      <L a={[O[0] - 0.8 * R, m[1]]} b={m} c={MUTED} w={1.1} dash="4 3" />
+      <L a={[O[0] - x * R, m[1]]} b={m} c={MUTED} w={1.1} dash="4 3" />
       <L a={O} b={m} c={MUTED} w={1.2} dash="4 3" />
       <L a={f} b={m} c={MUTED} w={1.2} dash="4 3" />
       <L a={O} b={f} c={MUTED} w={2} />
       <Dot p={m} c={MUTED} />
       <T p={[m[0] + 8, m[1] - 6]} s={note} c={MUTED} size={12} anchor="start" />
-      <T p={[f[0] - 7, O[1] - 24]} s="3/5" c={MUTED} size={13} anchor="end" />
-      <T p={[(O[0] + f[0]) / 2 + 4, O[1] + 19]} s="4/5" c={MUTED} size={13} />
-      <Tri x={-4 / 5} y={3 / 5} sx="−4/5" sy="3/5" found="x" one={[138, 122]} />
+      <T p={[f[0] - 7, O[1] - 24]} s={sy} c={MUTED} size={13} anchor="end" />
+      <T p={[(O[0] + f[0]) / 2 + 4, O[1] + 19]} s={sx} c={MUTED} size={13} />
+      <Tri x={-x} y={y} sx={`−${sx}`} sy={sy} found="x" one={[O[0] - x * 52, O[1] - y * 83]} />
     </g>
   );
 }
 function H4() {
   return (
     <Fig h={222} label="単位円で高さが 5 分の 3 の点は左右に 1 つずつある。鈍角の点 P は左側で、横の位置はマイナス 5 分の 4" caption="高さ 3/5 の点は 2 つ。鈍角は左の点">
-      <Two note="鋭角の点" />
+      <Two note="鋭角の点" x={4 / 5} y={3 / 5} sx="4/5" sy="3/5" />
     </Fig>
   );
 }
@@ -202,36 +216,37 @@ function H7() {
 }
 function H9() {
   return (
-    <Fig h={222} label="単位円で高さが 5 分の 3 の 2 点。右の点は鋭角のときの答え 5 分の 4、左の点 P が今回の答えマイナス 5 分の 4" caption="右の点を答えると、別の角の答えになる">
-      <Two note="鋭角の答え" />
+    <Fig h={222} label="単位円で高さが 3 分の 2 の 2 点。右の点は鋭角のときの答え 3 分の √5、左の点 P が今回の答えマイナス 3 分の √5" caption="右の点を答えると、別の角の答えになる">
+      <Two note="鋭角の答え" x={Math.sqrt(5) / 3} y={2 / 3} sx="√5/3" sy="2/3" />
     </Fig>
   );
 }
 function H10() {
-  const u = 27;
-  const a: Pt = [22, 158];
-  const f: Pt = [a[0] + 4 * u, a[1]];
-  const b: Pt = [f[0], a[1] - 3 * u];
+  const u = 42;
+  const k = 2 * Math.SQRT2;
+  const a: Pt = [14, 158];
+  const f: Pt = [a[0] + k * u, a[1]];
+  const b: Pt = [f[0], a[1] - u];
   const o: Pt = [204, 158];
   const r = 118;
-  const th = deg(3, 4);
+  const th = deg(1, k);
   const p = pol(o, r, th);
   const g: Pt = [p[0], o[1]];
   return (
-    <Fig h={210} label="左は斜辺 5、向かい 3、となり 4 の直角三角形。右は単位円の中の、斜辺 1、高さ 5 分の 3、横 5 分の 4 の直角三角形。左の辺を 5 で割ると右になる" caption="左の 3 辺を 5 で割ると、右の三角形">
+    <Fig h={210} label="左は斜辺 3、向かい 1、となり 2√2 の直角三角形。右は単位円の中の、斜辺 1、高さ 3 分の 1、横 3 分の 2√2 の直角三角形。左の辺を 3 で割ると右になる" caption="左の 3 辺を 3 で割ると、右の三角形">
       <polygon points={poly(a, f, b)} fill={FILL} stroke={INK} strokeWidth="1.6" />
       <L a={a} b={f} c={HOT} w={2.6} />
       <L a={a} b={b} c={HOT} w={2.6} />
       <Sq v={f} p={a} q={b} />
       <Arc o={a} r={24} a1={0} a2={th} c={HOT} w={1.6} />
-      <T p={[a[0] + 35, a[1] - 7]} s="θ" c={HOT} it size={13} />
-      <T p={[a[0] + 2 * u, a[1] + 18]} s="4" c={HOT} bold />
-      <T p={[a[0] + 1.75 * u, a[1] - 1.75 * u]} s="5" c={HOT} />
-      <T p={[f[0] + 6, a[1] - 1.4 * u]} s="3" anchor="start" />
-      <T p={[a[0] + 2 * u, 30]} s="図で三平方" size={13} c={MUTED} />
+      <T p={[a[0] + 37, a[1] - 3]} s="θ" c={HOT} it size={11} />
+      <T p={[a[0] + (k * u) / 2, a[1] + 18]} s="2√2" c={HOT} bold />
+      <T p={[a[0] + (k * u) / 2 - 4, a[1] - u / 2 - 9]} s="3" c={HOT} />
+      <T p={[f[0] + 7, a[1] - u / 2 + 5]} s="1" anchor="start" />
+      <T p={[a[0] + (k * u) / 2, 30]} s="図で三平方" size={13} c={MUTED} />
       <L a={[150, 92]} b={[192, 92]} c={ACC} w={1.6} />
       <Head from={[150, 92]} to={[194, 92]} c={ACC} />
-      <T p={[171, 84]} s="÷5" c={ACC} />
+      <T p={[171, 84]} s="÷3" c={ACC} />
       <polygon points={poly(o, g, p)} fill={FILL} stroke={INK} strokeWidth="1.6" />
       <Arc o={o} r={r} a1={0} a2={72} w={1.4} />
       <L a={o} b={[334, o[1]]} c={MUTED} w={1} />
@@ -239,10 +254,10 @@ function H10() {
       <L a={o} b={p} c={HOT} w={2.6} />
       <Sq v={g} p={o} q={p} />
       <Arc o={o} r={24} a1={0} a2={th} c={HOT} w={1.6} />
-      <T p={[o[0] + 35, o[1] - 7]} s="θ" c={HOT} it size={13} />
-      <T p={[o[0] + 0.4 * r, o[1] + 18]} s="4/5" c={HOT} size={15} bold />
-      <T p={[o[0] + 0.36 * r, o[1] - 0.4 * r]} s="1" c={HOT} />
-      <T p={[g[0] - 5, o[1] - 0.2 * r]} s="3/5" size={12} anchor="end" />
+      <T p={[o[0] + 37, o[1] - 3]} s="θ" c={HOT} it size={11} />
+      <T p={[o[0] + 0.47 * r, o[1] + 18]} s="2√2/3" c={HOT} size={15} bold />
+      <T p={[o[0] + 0.45 * r, o[1] - 0.24 * r]} s="1" c={HOT} />
+      <T p={[g[0] - 5, o[1] - 0.13 * r]} s="1/3" size={12} anchor="end" />
       <Dot p={p} />
       <T p={[p[0] + 12, p[1] - 4]} s="P" />
       <T p={[290, 30]} s="単位円の座標" size={13} c={MUTED} />
@@ -252,7 +267,7 @@ function H10() {
 
 export const FIGURES: Record<string, () => ReactElement> = {
   "<<HGS_algebra1_trig_identity_01_4>>": Q2,
-  "<<HGS_algebra1_trig_identity_01_9>>": Q2,
+  "<<HGS_algebra1_trig_identity_01_9>>": S9,
   "<<HGH_algebra1_trig_identity_01_1>>": H1,
   "<<HGH_algebra1_trig_identity_01_2>>": H2,
   "<<HGH_algebra1_trig_identity_01_3>>": H3,

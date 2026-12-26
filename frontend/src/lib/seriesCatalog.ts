@@ -1550,7 +1550,7 @@ export const STATIC_CATALOG: CatalogEntry[] = [
     subjectLabel: "高校数学Ⅰ・A",
     topicGroup: "確率",
     shortDescription:
-      "場合の数との合流（分母と分子は同じ基準）— 順列・組合せがそのまま確率の分母に。内訳の積・区別する／しないの交差検算・どの2つも隣り合わないまで",
+      "場合の数との合流（分母と分子は同じ基準）— 順列・組合せがそのまま確率の分母に。内訳の積・色だけで数えてよい理由・どの2つも隣り合わないまで",
   },
   {
     series: PROB_ADDSUB_SERIES,

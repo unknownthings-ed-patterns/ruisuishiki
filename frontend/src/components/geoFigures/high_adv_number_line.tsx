@@ -70,24 +70,28 @@ function S5() {
 const N6: Line = { lo: 0, hi: 9, y: 70 };
 function S7() {
   return (
-    <Ratio n={N6} h={122} label="数直線。A(2) と B を結ぶ線分を 2 対 3 に内分する点 P の座標が 4。B の座標はたずねている値" caption="AP : PB ＝ 2 : 3 のとき、B の座標は？">
-      <Hop n={N6} a={2} b={4} s="2" c={ACC} />
-      <Hop n={N6} a={4} b={7} s="3" c={ACC} />
-      <P n={N6} v={2} s="A(2)" />
-      <P n={N6} v={4} s="P(4)" />
-      <P n={N6} v={7} s="B(?)" c={ACC} bold />
+    <Ratio n={N7} h={122} label="数直線。A(1) と B を結ぶ線分を 2 対 3 に内分する点 P の座標が 5。B の座標はたずねている値" caption="AP : PB ＝ 2 : 3 のとき、B の座標は？">
+      <Hop n={N7} a={1} b={5} s="2" c={ACC} />
+      <Hop n={N7} a={5} b={11} s="3" c={ACC} />
+      <P n={N7} v={1} s="A(1)" />
+      <P n={N7} v={5} s="P(5)" />
+      <P n={N7} v={11} s="B(?)" c={ACC} bold />
     </Ratio>
   );
 }
 const N9: Line = { lo: 0, hi: 12, y: 110 };
+/** step7：A(1)・P(5)・B(11)。 */
+const N7: Line = { lo: 0, hi: 12, y: 70 };
+/** step10：A(1)・B(7)・P(10)。 */
+const N10: Line = { lo: 0, hi: 11, y: 110 };
 function S10() {
   return (
-    <Ratio n={N9} h={162} label="数直線。A(2) と B を結ぶ線分を 3 対 1 に外分する点 P の座標が 11。B の座標はたずねている値" caption="AP : BP ＝ 3 : 1 のとき、B の座標は？">
-      <Hop n={N9} a={2} b={11} s="3" c={ACC} h={68} />
-      <Hop n={N9} a={8} b={11} s="1" c={ACC} h={16} />
-      <P n={N9} v={2} s="A(2)" />
-      <P n={N9} v={11} s="P(11)" />
-      <P n={N9} v={8} s="B(?)" c={ACC} bold />
+    <Ratio n={N10} h={162} label="数直線。A(1) と B を結ぶ線分を 3 対 1 に外分する点 P の座標が 10。B の座標はたずねている値" caption="AP : BP ＝ 3 : 1 のとき、B の座標は？">
+      <Hop n={N10} a={1} b={10} s="3" c={ACC} h={68} />
+      <Hop n={N10} a={7} b={10} s="1" c={ACC} h={16} />
+      <P n={N10} v={1} s="A(1)" />
+      <P n={N10} v={10} s="P(10)" />
+      <P n={N10} v={7} s="B(?)" c={ACC} bold />
     </Ratio>
   );
 }
@@ -174,18 +178,18 @@ function H6() {
   );
 }
 function H7() {
-  const n: Line = { ...N6, y: 92 };
+  const n: Line = { ...N7, y: 92 };
   return (
-    <Fig h={144} label="数直線の A(2) から P(4) までが 2 つ分で長さ 2。1 つ分は 1 なので、P から 3 つ分進んだ 7 が B" caption="P から 3 つ分進んだ所が B">
-      <Note y={22}>AP ＝ 2 が 2 つ分だから、1 つ分は 1</Note>
+    <Fig h={144} label="数直線の A(1) から P(5) までが 2 つ分で長さ 4。1 つ分は 2 なので、P から 3 つ分の 6 進んだ 11 が B" caption="P から 3 つ分進んだ所が B">
+      <Note y={22}>AP ＝ 4 が 2 つ分だから、1 つ分は 2</Note>
       <Base n={n} />
-      <Cuts n={n} at={[2, 3, 4, 5, 6, 7]} />
-      <Bar n={n} a={4} b={7} />
-      <Hop n={n} a={2} b={4} s="2" c={ACC} />
-      <Hop n={n} a={4} b={7} s="3" />
-      <P n={n} v={2} s="A(2)" />
-      <P n={n} v={4} s="P(4)" />
-      <P n={n} v={7} s="B(7)" c={HOT} bold />
+      <Cuts n={n} at={[1, 3, 5, 7, 9, 11]} />
+      <Bar n={n} a={5} b={11} />
+      <Hop n={n} a={1} b={5} s="2 つ分で 4" c={ACC} />
+      <Hop n={n} a={5} b={11} s="3 つ分で 6" />
+      <P n={n} v={1} s="A(1)" />
+      <P n={n} v={5} s="P(5)" />
+      <P n={n} v={11} s="B(11)" c={HOT} bold />
     </Fig>
   );
 }
@@ -222,18 +226,18 @@ function H9() {
   );
 }
 function H10() {
-  const n: Line = { ...N9, y: 130 };
+  const n: Line = { ...N10, y: 130 };
   return (
-    <Fig h={182} label="数直線の A(2) から P(11) までの 9 が 3 つ分なので、1 つ分は 3。P から左へ 1 つ分戻った 8 が B" caption="P から 1 つ分、3 だけ戻った所が B">
+    <Fig h={182} label="数直線の A(1) から P(10) までの 9 が 3 つ分なので、1 つ分は 3。P から左へ 1 つ分戻った 7 が B" caption="P から 1 つ分、3 だけ戻った所が B">
       <Note y={20}>AP ＝ 9 が 3 つ分だから、1 つ分は 3</Note>
       <Base n={n} />
-      <Cuts n={n} at={[2, 5, 8, 11]} />
-      <Bar n={n} a={8} b={11} />
-      <Hop n={n} a={2} b={11} s="3 つ分で 9" c={ACC} h={66} />
-      <T p={[X(n, 9.5), n.y - 13]} s="1 つ分" c={HOT} size={13} />
-      <P n={n} v={2} s="A(2)" />
-      <P n={n} v={11} s="P(11)" />
-      <P n={n} v={8} s="B(8)" c={HOT} bold />
+      <Cuts n={n} at={[1, 4, 7, 10]} />
+      <Bar n={n} a={7} b={10} />
+      <Hop n={n} a={1} b={10} s="3 つ分で 9" c={ACC} h={66} />
+      <T p={[X(n, 8.5), n.y - 13]} s="1 つ分" c={HOT} size={13} />
+      <P n={n} v={1} s="A(1)" />
+      <P n={n} v={10} s="P(10)" />
+      <P n={n} v={7} s="B(7)" c={HOT} bold />
     </Fig>
   );
 }

@@ -198,27 +198,29 @@ function H8() {
     </Fig>
   );
 }
-const G9: Plane = { o: [106, 128], s: 17, x: [-4.6, 10.6], y: [-6.7, 6.7] };
+const G9: Plane = { o: [92, 160], s: 18, x: [-3.6, 10.4], y: [-4.4, 8] };
 function H9() {
-  const c = at(G9, 3, 0), e = at(G9, 9, 0);
+  const c = at(G9, 3, 2), e = at(G9, 8, 2);
   return (
-    <Fig h={272} label="中心は縦の直線 x ＝ 3 の上のどこか。中心が x 軸上にあるのは (3, 0) のときで、円は (x − 3)² ＋ y² ＝ 36、半径 6" caption="x 軸上に来るのは (3, 0) だけ。半径 6">
+    <Fig h={272} label="中心は縦の青い点線 x ＝ 3 の上のどこか。直線 y ＝ 2 の上にもあるので、赤い点 (3, 2) に決まる。円は半径 5、m ＝ −4" caption="y ＝ 2 の上に来るのは (3, 2)">
       <Axes g={G9} />
-      <CircleEq g={G9} p={3} q={0} r={6} fill={FILL} />
-      <L a={at(G9, 3, 6.7)} b={at(G9, 3, -6.7)} c={ACC} w={1.6} dash="5 4" />
-      <Dot p={at(G9, 3, 3)} c={ACC} />
-      <Dot p={at(G9, 3, -3)} c={ACC} />
-      <T p={[165, 81]} s="(3, −m/2)" c={ACC} size={13} anchor="start" />
-      <L a={at(G9, 3, 2.4)} b={at(G9, 3, 0.5)} c={HOT} w={2} />
-      <Head from={at(G9, 3, 2.4)} to={at(G9, 3, 0.4)} c={HOT} s={8} />
-      <L a={at(G9, 3, -2.4)} b={at(G9, 3, -0.5)} c={HOT} w={2} />
-      <Head from={at(G9, 3, -2.4)} to={at(G9, 3, -0.4)} c={HOT} s={8} />
+      <CircleEq g={G9} p={3} q={2} r={5} fill={FILL} />
+      <L a={at(G9, 3, 8)} b={at(G9, 3, -4.4)} c={ACC} w={1.6} dash="5 4" />
+      <L a={at(G9, -3.6, 2)} b={at(G9, 10.4, 2)} w={1.4} />
+      <T p={[at(G9, 10.4, 2)[0] + 6, c[1] + 5]} s="y ＝ 2" size={13} anchor="start" />
+      <Dot p={at(G9, 3, 4.5)} c={ACC} />
+      <Dot p={at(G9, 3, -1.4)} c={ACC} />
+      <T p={[c[0] + 7, at(G9, 3, 4.5)[1] + 5]} s="(3, −m/2)" c={ACC} size={13} anchor="start" />
+      <L a={at(G9, 3, 4)} b={at(G9, 3, 2.6)} c={HOT} w={2} />
+      <Head from={at(G9, 3, 4)} to={at(G9, 3, 2.4)} c={HOT} s={8} />
+      <L a={at(G9, 3, -0.8)} b={at(G9, 3, 1.4)} c={HOT} w={2} />
+      <Head from={at(G9, 3, -0.8)} to={at(G9, 3, 1.6)} c={HOT} s={8} />
       <L a={c} b={e} c={HOT} w={3} />
       <Dot p={c} c={HOT} />
-      <T p={[150, 122]} s="(3, 0)" c={HOT} size={13} anchor="end" />
-      <T p={[210, 121]} s="6" c={HOT} size={16} bold />
-      <T p={[268, 214]} s="m ＝ 0" anchor="start" />
-      <T p={[268, 236]} s="半径 6" c={HOT} size={16} bold anchor="start" />
+      <T p={[c[0] - 6, c[1] - 7]} s="(3, 2)" c={HOT} size={13} anchor="end" />
+      <T p={[c[0] + 52, c[1] - 7]} s="5" c={HOT} size={16} bold />
+      <T p={[268, 214]} s="m ＝ −4" anchor="start" />
+      <T p={[268, 236]} s="半径 5" c={HOT} size={16} bold anchor="start" />
     </Fig>
   );
 }
