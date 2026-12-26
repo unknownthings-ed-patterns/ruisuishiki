@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { MathBody, MathText } from "@/components/Math";
+import { MathLines } from "@/components/MathLines";
 import {
   ANSWER_TOL,
   evaluateAnswer,
@@ -1000,7 +1001,7 @@ export default function Play() {
                   status === "correct" ? "color-mix(in oklch, var(--surface) 70%, var(--accent-warm) 30%)" : "var(--surface)",
               }}
             >
-              <p
+              <div
                 className="text-foreground"
                 style={{
                   fontSize: "clamp(17px, 1.25rem, 20px)",
@@ -1008,8 +1009,8 @@ export default function Play() {
                   letterSpacing: "0.04em",
                 }}
               >
-                <MathText text={step.questionText} />
-              </p>
+                <MathLines text={step.questionText} />
+              </div>
               {/* 問題理解の足場図（Step 1 や 質的変化のステップだけに置く、
                   フェードアウトする足場のパタン）。答えは見せず、配置・関係だけを示す。 */}
               {step.figureMarker && !step.figureFolded && (
@@ -1167,12 +1168,12 @@ export default function Play() {
                     </span>
                     {/* 図を先に見てから文を読む。ヒント3では問題の図がもう画面にないため */}
                     {hint.figure && <MathBody text={hint.figure} />}
-                    <p
+                    <div
                       className="mt-1.5 text-foreground"
                       style={{ fontSize: "15px", lineHeight: 1.8 }}
                     >
-                      <MathText text={hint.text} />
-                    </p>
+                      <MathLines text={hint.text} />
+                    </div>
                   </div>
 
                   {/* ヒント1 の直後に、前題カードをスライドインで表示
@@ -1201,12 +1202,12 @@ export default function Play() {
                       >
                         {t("前の問題", "まえの もんだい")}
                       </span>
-                      <p
+                      <div
                         className="mt-1.5 text-foreground/85"
                         style={{ fontSize: "14px", lineHeight: 1.8 }}
                       >
-                        <MathText text={comparedStep.questionText} />
-                      </p>
+                        <MathLines text={comparedStep.questionText} />
+                      </div>
                       {series.showComparedFigure && comparedStep.figureMarker && (
                         <MathBody text={comparedStep.figureMarker} />
                       )}

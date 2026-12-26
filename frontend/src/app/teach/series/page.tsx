@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MathText } from "@/components/Math";
+import { MathLines } from "@/components/MathLines";
 import {
   OPERATOR_LABELS,
   OperatorFootprintView,
@@ -453,12 +454,12 @@ export default function SeriesPreview() {
                     <MathText text={step.formulaPreview} />
                   </span>
                 </div>
-                <p
+                <div
                   className="text-foreground"
                   style={{ fontSize: "15px", lineHeight: 1.9 }}
                 >
-                  <MathText text={step.questionText} />
-                </p>
+                  <MathLines text={step.questionText} />
+                </div>
                 {/* 解答欄：印刷では空欄になる */}
                 <p
                   className="mt-2 text-muted tnum print-hide-answer"

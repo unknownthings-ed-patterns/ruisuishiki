@@ -18,6 +18,7 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { MathBody, MathText } from "@/components/Math";
+import { MathLines } from "@/components/MathLines";
 import { countMora } from "@/lib/moraCount";
 import { getMentorText } from "@/lib/mentorTexts";
 import { catalogFocusHref, rememberCatalogFocus } from "@/lib/seriesCatalog";
@@ -958,12 +959,12 @@ export default function HaikuPlay() {
 
         {/* 問題文 */}
         <section className="p-6 sm:p-8 rounded-lg border border-border" style={{ background: "var(--surface)" }}>
-          <p
+          <div
             className="text-foreground"
             style={{ fontSize: "clamp(16px, 1.2rem, 19px)", lineHeight: 1.9, letterSpacing: "0.04em" }}
           >
-            <MathText text={step.questionText} />
-          </p>
+            <MathLines text={step.questionText} />
+          </div>
         </section>
 
         {/* 模範句（読み比べの素材）。読み比べ(comparison)ではここが主役。
@@ -1417,9 +1418,9 @@ export default function HaikuPlay() {
               <span className="text-muted" style={{ fontSize: "11px", letterSpacing: "0.2em" }}>
                 ヒント {hint.layer}
               </span>
-              <p className="mt-1.5 text-foreground" style={{ fontSize: "15px", lineHeight: 1.8 }}>
-                <MathText text={hint.text} />
-              </p>
+              <div className="mt-1.5 text-foreground" style={{ fontSize: "15px", lineHeight: 1.8 }}>
+                <MathLines text={hint.text} />
+              </div>
             </div>
           ))}
           {hintsOpened < 3 && (
