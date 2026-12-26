@@ -2,7 +2,7 @@
 /* かけらの谷：1つ分の大きさが ちがう かけらは くっつかない。細かく分けて そろえると 合体（通分）。
    まとめ直すと 短く書ける（約分）。答えの分数は 光の輪に たまり、ちょうど1で りゅうが 目ざめる */
 const gcd=(a,b)=>b?gcd(b,a%b):a, red=([n,d])=>{const g=gcd(n,d)||1;return[n/g,d/g]}, fadd=(a,b)=>red([a[0]*b[1]+b[0]*a[1],a[1]*b[1]]), fsub=(a,b)=>red([a[0]*b[1]-b[0]*a[1],a[1]*b[1]]), lcm=(a,b)=>a*b/gcd(a,b);
-const R=s=>s.replace(/\{([^{}\/|]+)\/([^{}|]+)\}([。、」]*)/g,'<span class="nw"><span class="fq"><span>$1</span><span>$2</span></span>$3</span>').replace(/□に入る数は/g,'<span class="nw">□に入る数は</span>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const R=s=>s.replace(/∫([₋₀-₉]+)([⁻⁰¹²³⁴-⁹]+) ?(\([^()]*\)|\|[^|]*\|)?(dx)?/g,(m,a,b,c='',d='')=>`<span class="nw"><span class="itg"><b>∫</b><span><i>${b}</i><i>${a}</i></span></span>${c}${d}</span>`).replace(/\{([^{}\/|]+)\/([^{}|]+)\}([。、」]*)/g,'<span class="nw"><span class="fq"><span>$1</span><span>$2</span></span>$3</span>').replace(/□に入る数は/g,'<span class="nw">□に入る数は</span>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const fsay=t=>say(R(t)), Fr=([n,d])=>`{${n}/${d}}`, mixed=f=>{const[n,d]=red(f),w=Math.floor(n/d),r=n%d;return(w||!r?w:'')+(r?`{${r}/${d}}`:'')};
 const FC=['#ffb547','#45d4ff','#ff7f9f','#7be495','#b18cff','#ffe066','#4fa3ff','#ff9a5c','#5fe3c8','#f08cf0'];
 
