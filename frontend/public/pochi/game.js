@@ -5,7 +5,7 @@ const FAST=/[?&]fast/.test(location.search), CALM=matchMedia('(prefers-reduced-m
 const KEY='pochi_no_mori_v1';
 const fresh=()=>({step:0,h:[],t:[],o:[],dex:{},log:{},trial:null,free:0,snd:true});
 let S=fresh();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof asQ==='function')asQ()};
 const total=()=>S.h.length*100+S.t.length*10+S.o.length;
 const hk=n=>(n===0?'ひき':[1,6,8].includes(n%10)||n%10===0?'ぴき':n%10===3?'びき':'ひき'), hiki=n=>n+hk(n);
 
